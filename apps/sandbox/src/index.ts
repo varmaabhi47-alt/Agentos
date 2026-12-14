@@ -74,7 +74,8 @@ export default {
     const execution = candidate as SandboxExecutionRequest;
     const timeoutMs = execution.timeoutMs ?? MAX_TIMEOUT_MS;
     const outputLimit = execution.maxOutputBytes ?? MAX_OUTPUT_BYTES;
-    const sandboxId = `task-${execution.taskId}`;
+    const sandboxId = `job-${crypto.randomUUID()}`;
+    const startedAt = Date.now();
     const sandbox = getSandbox(env.Sandbox, sandboxId);
 
     try {
@@ -99,6 +100,7 @@ export default {
         exitCode: result.exitCode,
         timedOut: result.timedOut,
         truncated: result.truncated,
+        durationMs: Date.now() - startedAt,
         networkAccess: false,
         externalActions: false,
       }, result.timedOut ? 408 : 200);
