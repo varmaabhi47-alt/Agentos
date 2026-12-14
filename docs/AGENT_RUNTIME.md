@@ -13,7 +13,7 @@
 
 ## Not yet active
 
-These modules are foundations, not a running autonomous service. There are no provider adapters, no model credentials, no background task consumer, no sandbox execution service, no web-search connector, and no external-action executor connected yet.
+These modules are foundations, not a running autonomous service. There are provider adapter foundations but no configured model credentials or background task consumer, no sandbox execution service, no web-search connector, and no external-action executor connected yet.
 
 The planner currently performs transparent keyword routing. It does not claim to understand a task using an LLM. The model router fails closed when no configured free provider is available. The agent catalog lists available role definitions; it does not indicate that agents are online or executing.
 
