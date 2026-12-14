@@ -203,7 +203,7 @@ async function handle(request: Request, env: Env): Promise<Response> {
     }
   }
 
-  if (request.method === 'GET' && url.pathname === '/api/agents') return json({ agents: listAgents(), execution: 'disabled' });
+  if (request.method === 'GET' && url.pathname === '/api/agents') return json({ agents: listAgents(), execution: env.AGENTOS_WORKER_ENABLED === 'true' ? 'guarded-background-worker' : 'disabled', sandboxConfigured: env.AGENTOS_SANDBOX_ENABLED === 'true' && Boolean(env.AGENTOS_SANDBOX_URL && env.AGENTOS_SANDBOX_TOKEN) });
 
   if (request.method === 'GET' && url.pathname === '/api/providers') {
     const providerEnv = env as ProviderEnvironment;
