@@ -68,3 +68,22 @@ This is a queue coordination API, not a background worker. No scheduled consumer
 ## Global pause control
 
 Set the Worker variable `AGENTOS_PAUSED=true` to prevent the internal claim endpoint from leasing new work. `GET /api/status` reports the pause state. Remove the variable or set it to `false` to allow claims again. This does not terminate an already-running worker; workers must continue checking cancellation and lease heartbeats. The pause switch is server-side and does not create an external-action executor.
+
+
+## Guarded scheduled task worker
+
+A Cloudflare scheduled handler now checks for work once per minute. It is inert unless the server-side Worker variable `AGENTOS_WORKER_ENABLED=true` is explicitly set, and it also stops claiming tasks when `AGENTOS_PAUSED=true`. It checks that at least one explicitly acknowledged, allowlisted provider is configured before leasing a task, so an unconfigured system does not burn attempts.
+
+For a claimed task, the worker sends only the task description to the selected provider; it does not retrieve or transmit stored memories. The model is instructed that it has no tools, internet, shell, or external-action capability. Its draft output is stored in `task_results` and included in authenticated task-list responses. Provider errors enter the existing bounded retry/failure path. A task result is a model-generated draft, not a verified answer or an executed plan.
+
+New migration: apply `0005_task_results.sql` after migrations `0001`–`0004`.
+
+### Worker activation safeguards
+
+- The scheduled trigger is configured, but the worker remains disabled by default.
+- Do not set `AGENTOS_WORKER_ENABLED=true` until provider billing/privacy settings are checked and the required migrations are applied.
+- Gemini free-tier prompts may be used to improve Google products; do not send confidential or sensitive content.
+- Provider free-tier limits and terms can change; zero billing is not guaranteed by this code.
+- No internet search, code execution, filesystem access, or external action tools are connected.
+- External actions remain prohibited in the runtime. Any future external-action executor must create a canonical approval request and wait for explicit user approval.
+- No Cloudflare deployment, D1 migration, provider key configuration, or worker activation was performed by this commit.
