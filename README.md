@@ -53,7 +53,7 @@ See `apps/api/wrangler.toml`. Do not deploy until the user explicitly approves d
 - `GET /api/approvals` — pending approval requests.
 - `POST /api/approvals/:id/decision` — record approve/reject decision only. Approval does not itself execute an external action.
 
-All write routes require an `Authorization: Bearer <AGENTOS_API_TOKEN>` header. Configure the token as a Worker secret; never put it in frontend source code.
+All write routes require an `Authorization: Bearer <AGENTOS_API_TOKEN>` header. Configure the token as a Worker secret; never put it in frontend source code or any `VITE_*` variable. The browser dashboard is read-only until a proper user authentication/session layer is implemented.
 
 ## Build status
 
