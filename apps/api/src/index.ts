@@ -7,6 +7,7 @@ export interface Env {
   DB: D1Database;
   AGENTOS_API_TOKEN: string;
   DASHBOARD_ORIGIN?: string;
+  AGENTOS_PAUSED?: string;
   GEMINI_API_KEY?: string;
   GEMINI_FREE_TIER_ACK?: string;
   GEMINI_MODEL?: string;
@@ -50,7 +51,7 @@ async function handle(request: Request, env: Env): Promise<Response> {
   if (request.method === 'GET' && url.pathname === '/api/status') {
     try {
       await env.DB.prepare('SELECT 1').first();
-      return json({ ok: true, database: 'ready', environment: 'Cloudflare Worker', execution: 'disabled' });
+      return json({ ok: true, database: 'ready', environment: 'Cloudflare Worker', execution: 'disabled', paused: env.AGENTOS_PAUSED === 'true' });
     } catch {
       return json({ ok: false, database: 'unavailable', execution: 'disabled' }, 503);
     }
@@ -77,6 +78,7 @@ async function handle(request: Request, env: Env): Promise<Response> {
     }
 
     if (request.method === 'POST' && url.pathname === '/api/internal/tasks/claim') {
+      if (env.AGENTOS_PAUSED === 'true') return json({ error: 'AgentOS is paused; no task can be claimed.' }, 423);
       const task = await claimNextTask(env.DB);
       return json({ task, claimed: Boolean(task), executed: false, note: 'A lease was assigned; no task code or external action was executed.' });
     }
