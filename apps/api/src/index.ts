@@ -118,6 +118,7 @@ async function handle(request: Request, env: Env): Promise<Response> {
       const planErrors = validateDraftPlan(plan);
       if (planErrors.length) return json({ error: 'Draft plan validation failed.', details: planErrors }, 422);
       await env.DB.prepare('INSERT INTO tasks (id, description, status, plan_json) VALUES (?, ?, ?, ?)').bind(id, description, 'queued', JSON.stringify(plan)).run();
+      await env.DB.prepare('INSERT INTO task_events (id, task_id, event_type, details_json) VALUES (?, ?, ?, ?)').bind(crypto.randomUUID(), id, 'task.created', JSON.stringify({ planner: 'keyword-draft' })).run();
       return json({
         task: { id, description, status: 'queued', created_at: createdAt },
         plan,
