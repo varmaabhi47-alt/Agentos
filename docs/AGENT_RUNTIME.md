@@ -99,7 +99,7 @@ The repository now contains a separate sandbox Worker under `apps/sandbox`, isol
 - API-to-sandbox adapter: `POST /api/internal/sandbox/execute`, protected by the existing server bearer token.
 - Sandbox activation is disabled by default. Both Workers require explicit server-side configuration before execution can occur.
 - Supported runtimes: Python and JavaScript. Each run uses argv (no shell interpolation), a one-shot sandbox ID, and destroys the container in a `finally` block.
-- Limits: 32 KB request/source ceiling, 15-second remote process deadline, 20 KB combined captured output ceiling.
+- Limits: 128 KB JSON request ceiling, 32 KB UTF-8 source ceiling, 15-second remote process deadline, 20 KB combined captured output ceiling.
 - No credentials or application environment variables are passed into the container. The API token is used only for Worker-to-Worker authentication and is not included in the execution payload.
 - Outbound Internet access is disabled by default for Cloudflare Sandboxes. No outbound allowlist or outbound handler is configured.
 - The sandbox cannot invoke AgentOS external-action tools. Its output is untrusted and must be treated as data.
