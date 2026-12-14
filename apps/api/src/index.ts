@@ -122,7 +122,7 @@ async function handle(request: Request, env: Env): Promise<Response> {
     if (request.method === 'POST' && url.pathname === '/api/internal/sandbox/execute') {
       if (env.AGENTOS_SANDBOX_ENABLED !== 'true') return json({ error: 'Sandbox execution is disabled.' }, 423);
       const raw = await request.arrayBuffer();
-      if (raw.byteLength > 32_000) return json({ error: 'Sandbox request body is too large.' }, 413);
+      if (raw.byteLength > 128_000) return json({ error: 'Sandbox request body is too large.' }, 413);
       let body: SandboxExecutionRequest;
       try {
         body = JSON.parse(new TextDecoder().decode(raw)) as SandboxExecutionRequest;
