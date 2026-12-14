@@ -93,7 +93,7 @@ async function handle(request: Request, env: Env): Promise<Response> {
   if (request.method === 'GET' && url.pathname === '/api/status') {
     try {
       await env.DB.prepare('SELECT 1').first();
-      return json({ ok: true, database: 'ready', environment: 'Cloudflare Worker', execution: 'disabled', paused: env.AGENTOS_PAUSED === 'true' });
+      return json({ ok: true, database: 'ready', environment: 'Cloudflare Worker', workerEnabled: env.AGENTOS_WORKER_ENABLED === 'true', paused: env.AGENTOS_PAUSED === 'true', note: 'Worker activation also requires an acknowledged provider and applied migrations.' });
     } catch {
       return json({ ok: false, database: 'unavailable', execution: 'disabled' }, 503);
     }
