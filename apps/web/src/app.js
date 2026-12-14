@@ -1,7 +1,6 @@
 import './styles.css';
 
 const API_BASE = (import.meta.env.VITE_AGENTOS_API_URL || '').replace(/\/$/, '');
-const API_TOKEN = import.meta.env.VITE_AGENTOS_API_TOKEN || '';
 const $ = (id) => document.getElementById(id);
 const connection = $('connection');
 const submitButton = $('submit-task');
@@ -22,7 +21,6 @@ function setDisconnected(message = 'API not connected') {
 async function api(path, options = {}) {
   if (!API_BASE) throw new Error('API URL is not configured.');
   const headers = { ...(options.headers || {}) };
-  if (API_TOKEN) headers.Authorization = `Bearer ${API_TOKEN}`;
   if (options.body) headers['Content-Type'] = 'application/json';
   const response = await fetch(`${API_BASE}${path}`, { ...options, headers });
   const data = await response.json().catch(() => ({}));
@@ -84,8 +82,8 @@ async function refresh() {
     $('approval-count').textContent = String(approvals.approvals.length);
     renderTasks(tasks.tasks);
     renderApprovals(approvals.approvals);
-    submitButton.disabled = status.database !== 'ready';
-    $('form-message').textContent = status.database === 'ready' ? 'Tasks are queued only; agent execution is not enabled yet.' : 'D1 database is not ready.';
+    submitButton.disabled = true;
+    $('form-message').textContent = status.database === 'ready' ? 'Connected in read-only mode. Task submission stays disabled until secure user authentication is implemented.' : 'D1 database is not ready.';
   } catch (error) {
     setDisconnected(error.message);
   }
@@ -96,6 +94,10 @@ $('task-form').addEventListener('submit', async (event) => {
   const description = $('task-input').value.trim();
   if (!description) return;
   submitButton.disabled = true;
+  $('form-message').textContent = 'Task submission is not enabled in the browser yet.';
+  submitButton.disabled = true;
+  return;
+  /* Future authenticated submission handler intentionally not enabled. */
   $('form-message').textContent = 'Submitting task to the API…';
   try {
     await api('/api/tasks', { method: 'POST', body: JSON.stringify({ description }) });
