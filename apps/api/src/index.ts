@@ -65,7 +65,7 @@ async function handle(request: Request, env: Env): Promise<Response> {
   }
 
   const isRead = request.method === 'GET' && ['/api/tasks', '/api/approvals'].includes(url.pathname);
-  const isWrite = request.method === 'POST' && ['/api/tasks', '/api/internal/tasks/claim', /^\\/api\\/approvals\\/[^/]+\\/decision$/, /^\\/api\\/tasks\\/[^/]+\\/cancel$/, /^\\/api\\/internal\\/tasks\\/[^/]+\\/(heartbeat|complete|fail)$/].some((route) => typeof route === 'string' ? route === url.pathname : route.test(url.pathname));
+  const isWrite = request.method === 'POST' && (url.pathname === '/api/tasks' || url.pathname === '/api/internal/tasks/claim' || /^\/api\/approvals\/[^/]+\/decision$/.test(url.pathname) || /^\/api\/tasks\/[^/]+\/cancel$/.test(url.pathname) || /^\/api\/internal\/tasks\/[^/]+\/(heartbeat|complete|fail)$/.test(url.pathname));
   if (!isRead && !isWrite) return json({ error: 'Not found' }, 404);
   // Task and approval records are private, including read access.
   if ((isRead || isWrite) && !authorized(request, env)) return json({ error: 'Unauthorized' }, 401);
