@@ -3,6 +3,8 @@ import { createDraftPlan, validateDraftPlan } from './agents/orchestrator';
 import { createFreeProviders, getProviderSetupStatus, type ProviderEnvironment } from './agents/providers';
 import { claimNextTask, completeTask, extendTaskLease, failTask, requestTaskCancellation } from './agents/task-queue';
 import { ModelRouter } from './agents/model-router';
+import { RemoteSandboxRuntime } from './agents/sandbox-runtime';
+import type { SandboxExecutionRequest } from './agents/sandbox-policy';
 
 export interface Env {
   DB: D1Database;
@@ -16,6 +18,9 @@ export interface Env {
   GROQ_API_KEY?: string;
   GROQ_ZERO_BILLING_ACK?: string;
   GROQ_MODEL?: string;
+  AGENTOS_SANDBOX_URL?: string;
+  AGENTOS_SANDBOX_TOKEN?: string;
+  AGENTOS_SANDBOX_ENABLED?: string;
 }
 
 type TaskRow = { id: string; description: string; status: string; created_at: string; updated_at: string; attempts: number; max_attempts: number; retry_after_at: string | null; last_error: string | null; cancel_requested: number; plan_json: string | null; result_provider: string | null; result_model: string | null; result_text: string | null; result_created_at: string | null };
@@ -93,7 +98,7 @@ async function handle(request: Request, env: Env): Promise<Response> {
   if (request.method === 'GET' && url.pathname === '/api/status') {
     try {
       await env.DB.prepare('SELECT 1').first();
-      return json({ ok: true, database: 'ready', environment: 'Cloudflare Worker', workerEnabled: env.AGENTOS_WORKER_ENABLED === 'true', paused: env.AGENTOS_PAUSED === 'true', note: 'Worker activation also requires an acknowledged provider and applied migrations.' });
+      return json({ ok: true, database: 'ready', environment: 'Cloudflare Worker', workerEnabled: env.AGENTOS_WORKER_ENABLED === 'true', paused: env.AGENTOS_PAUSED === 'true', sandboxConfigured: env.AGENTOS_SANDBOX_ENABLED === 'true' && Boolean(env.AGENTOS_SANDBOX_URL && env.AGENTOS_SANDBOX_TOKEN), note: 'Worker activation also requires an acknowledged provider and applied migrations.' });
     } catch {
       return json({ ok: false, database: 'unavailable', execution: 'disabled' }, 503);
     }
@@ -108,12 +113,29 @@ async function handle(request: Request, env: Env): Promise<Response> {
   }
 
   const isRead = request.method === 'GET' && ['/api/tasks', '/api/approvals'].includes(url.pathname);
-  const isWrite = request.method === 'POST' && (url.pathname === '/api/tasks' || url.pathname === '/api/internal/tasks/claim' || /^\/api\/approvals\/[^/]+\/decision$/.test(url.pathname) || /^\/api\/tasks\/[^/]+\/cancel$/.test(url.pathname) || /^\/api\/internal\/tasks\/[^/]+\/(heartbeat|complete|fail)$/.test(url.pathname));
+  const isWrite = request.method === 'POST' && (url.pathname === '/api/tasks' || url.pathname === '/api/internal/tasks/claim' || url.pathname === '/api/internal/sandbox/execute' || /^\/api\/approvals\/[^/]+\/decision$/.test(url.pathname) || /^\/api\/tasks\/[^/]+\/cancel$/.test(url.pathname) || /^\/api\/internal\/tasks\/[^/]+\/(heartbeat|complete|fail)$/.test(url.pathname));
   if (!isRead && !isWrite) return json({ error: 'Not found' }, 404);
   // Task and approval records are private, including read access.
   if ((isRead || isWrite) && !authorized(request, env)) return json({ error: 'Unauthorized' }, 401);
 
   try {
+    if (request.method === 'POST' && url.pathname === '/api/internal/sandbox/execute') {
+      if (env.AGENTOS_SANDBOX_ENABLED !== 'true') return json({ error: 'Sandbox execution is disabled.' }, 423);
+      let body: SandboxExecutionRequest;
+      try {
+        body = await request.json() as SandboxExecutionRequest;
+      } catch {
+        return json({ error: 'Invalid JSON request.' }, 400);
+      }
+      const runtime = new RemoteSandboxRuntime(
+        env.AGENTOS_SANDBOX_URL,
+        env.AGENTOS_SANDBOX_TOKEN,
+        env.AGENTOS_SANDBOX_ENABLED === 'true',
+      );
+      const result = await runtime.execute(body);
+      return json({ taskId: body.taskId, executed: true, result });
+    }
+
     if (request.method === 'GET' && url.pathname === '/api/tasks') {
       const result = await env.DB.prepare('SELECT t.id, t.description, t.status, t.created_at, t.updated_at, t.attempts, t.max_attempts, t.retry_after_at, t.last_error, t.cancel_requested, t.plan_json, r.provider AS result_provider, r.model AS result_model, r.output_text AS result_text, r.created_at AS result_created_at FROM tasks t LEFT JOIN task_results r ON r.task_id = t.id ORDER BY t.created_at DESC LIMIT 100').all<TaskRow>();
       return json({ tasks: (result.results || []).map((task) => ({ ...task, plan: task.plan_json ? JSON.parse(task.plan_json) : null, plan_json: undefined, result: task.result_text ? { provider: task.result_provider, model: task.result_model, text: task.result_text, created_at: task.result_created_at } : null })) });
