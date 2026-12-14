@@ -66,7 +66,7 @@ export class RemoteSandboxRuntime implements SandboxRuntime {
         "Content-Type": "application/json",
       },
       body: JSON.stringify(request),
-      signal: AbortSignal.timeout(25_000),
+      signal: AbortSignal.timeout(60_000),
     });
 
     const payload = await response.json() as Record<string, unknown>;
