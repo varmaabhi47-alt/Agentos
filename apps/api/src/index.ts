@@ -1,6 +1,7 @@
 export interface Env {
   DB: D1Database;
   AGENTOS_API_TOKEN: string;
+  DASHBOARD_ORIGIN?: string;
 }
 
 type TaskRow = { id: string; description: string; status: string; created_at: string };
@@ -12,15 +13,16 @@ const json = (data: unknown, status = 200) =>
     headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' },
   });
 
-const corsHeaders = {
-  'Access-Control-Allow-Origin': '*',
-  'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
-  'Access-Control-Allow-Headers': 'Content-Type, Authorization',
-};
-
-function withCors(response: Response): Response {
+function withCors(response: Response, request: Request, env: Env): Response {
   const headers = new Headers(response.headers);
-  for (const [key, value] of Object.entries(corsHeaders)) headers.set(key, value);
+  const origin = request.headers.get('Origin');
+  const allowedOrigin = env.DASHBOARD_ORIGIN;
+  if (origin && allowedOrigin && origin === allowedOrigin) {
+    headers.set('Access-Control-Allow-Origin', allowedOrigin);
+    headers.set('Vary', 'Origin');
+    headers.set('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
+    headers.set('Access-Control-Allow-Headers', 'Content-Type, Authorization');
+  }
   return new Response(response.body, { status: response.status, headers });
 }
 
@@ -43,10 +45,13 @@ async function handle(request: Request, env: Env): Promise<Response> {
     }
   }
 
+  if (request.method === 'GET' && url.pathname === '/api/agents') return json({ agents: listAgents(), execution: 'disabled' });
+
   const isRead = request.method === 'GET' && ['/api/tasks', '/api/approvals'].includes(url.pathname);
   const isWrite = request.method === 'POST' && ['/api/tasks', /^\/api\/approvals\/[^/]+\/decision$/].some((route) => typeof route === 'string' ? route === url.pathname : route.test(url.pathname));
   if (!isRead && !isWrite) return json({ error: 'Not found' }, 404);
-  if (isWrite && !authorized(request, env)) return json({ error: 'Unauthorized' }, 401);
+  // Task and approval records are private, including read access.
+  if ((isRead || isWrite) && !authorized(request, env)) return json({ error: 'Unauthorized' }, 401);
 
   try {
     if (request.method === 'GET' && url.pathname === '/api/tasks') {
@@ -84,6 +89,6 @@ async function handle(request: Request, env: Env): Promise<Response> {
 
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
-    return withCors(await handle(request, env));
+    return withCors(await handle(request, env), request, env);
   },
 };
