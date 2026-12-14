@@ -1,4 +1,3 @@
-import type { ExecutionPlan } from './types';
 
 export interface ClaimedTask {
   id: string;
@@ -32,8 +31,8 @@ export async function claimNextTask(db: D1Like, leaseSeconds = 300): Promise<Cla
   const now = new Date();
   const nowIso = now.toISOString();
   // Recover work abandoned by a crashed worker. Cancellation wins over retry.
-  await db.prepare(\`INSERT INTO task_events (id, task_id, event_type, details_json) SELECT lower(hex(randomblob(16))), id, 'task.lease_expired', '{}' FROM tasks WHERE status = 'running' AND lease_expires_at <= ?\`).bind(nowIso).run();
-  await db.prepare(\`UPDATE tasks SET status = CASE WHEN cancel_requested = 1 THEN 'cancelled' WHEN attempts >= max_attempts THEN 'failed' ELSE 'queued' END, finished_at = CASE WHEN cancel_requested = 1 OR attempts >= max_attempts THEN ? ELSE finished_at END, retry_after_at = CASE WHEN cancel_requested = 0 AND attempts < max_attempts THEN ? ELSE retry_after_at END, lease_token = NULL, lease_expires_at = NULL, last_error = CASE WHEN cancel_requested = 1 THEN 'Cancellation observed after lease expiry.' ELSE 'Worker lease expired before completion.' END, updated_at = ? WHERE status = 'running' AND lease_expires_at <= ?\`).bind(nowIso, nowIso, nowIso, nowIso).run();
+  await db.prepare("INSERT INTO task_events (id, task_id, event_type, details_json) SELECT lower(hex(randomblob(16))), id, 'task.lease_expired', '{}' FROM tasks WHERE status = 'running' AND lease_expires_at <= ?").bind(nowIso).run();
+  await db.prepare("UPDATE tasks SET status = CASE WHEN cancel_requested = 1 THEN 'cancelled' WHEN attempts >= max_attempts THEN 'failed' ELSE 'queued' END, finished_at = CASE WHEN cancel_requested = 1 OR attempts >= max_attempts THEN ? ELSE finished_at END, retry_after_at = CASE WHEN cancel_requested = 0 AND attempts < max_attempts THEN ? ELSE retry_after_at END, lease_token = NULL, lease_expires_at = NULL, last_error = CASE WHEN cancel_requested = 1 THEN 'Cancellation observed after lease expiry.' ELSE 'Worker lease expired before completion.' END, updated_at = ? WHERE status = 'running' AND lease_expires_at <= ?").bind(nowIso, nowIso, nowIso, nowIso).run();
   const leaseUntil = new Date(now.getTime() + safeLease * 1000).toISOString();
 
   const task = await db.prepare(`
