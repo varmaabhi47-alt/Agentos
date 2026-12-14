@@ -11,7 +11,7 @@ const TOPICS:Record<string,string[]> = {
 };
 const POSITIVE=["great","love","excellent","best","success","improved","helpful","excited","win"];
 const NEGATIVE=["bad","hate","worst","fail","broken","scam","problem","angry","crash"];
-function matches(text:string,words:string[]){const t=text.toLowerCase();return words.filter(w=>t.includes(w))}
+function matches(text:string,words:string[]){const t=" "+text.toLowerCase().replace(/[^a-z0-9]+/g," ")+" ";return words.filter(w=>t.includes(" "+w.toLowerCase().replace(/[^a-z0-9]+/g," ")+" "))}
 export async function analyzePosts(env:AnalysisEnv){
   const q=await env.DB.prepare("SELECT id,subreddit,title,permalink,score,num_comments,created_utc FROM collected_posts ORDER BY created_utc DESC LIMIT 500").all<PostRow>();
   const posts=q.results||[];
