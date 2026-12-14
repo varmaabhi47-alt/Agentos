@@ -8,11 +8,11 @@ Cloudflare Workers + D1 foundation for unattended, read-only Reddit monitoring t
 - Persistent multi-subreddit watchlist.
 - Automatic scheduled collection every 30 minutes (Cloudflare Cron Trigger).
 - Stores actual post titles, permalinks, authors, scores, comment counts, and timestamps returned by Reddit.
-- Activity log for scheduled runs and errors.
+- Activity log for scheduled runs and errors.\n- Rule-based topic, engagement, and experimental title-language signals, generated after successful collection and visible in the dashboard.
 - OAuth access and refresh tokens encrypted at rest with AES-GCM using `APP_SESSION_SECRET`.
 - Session cookies are HttpOnly, Secure, and SameSite=Lax.
 
-This is an automated monitoring foundation, not yet a complete AI analyst. AI classification, summaries, trend detection, alerting, and insight generation are not implemented yet. No demo Reddit data or fabricated metrics are displayed.
+The project includes a transparent, rule-based analysis layer. It groups post titles into a small keyword taxonomy, ranks highly engaged discussions using score + 2 × comments, and reports experimental positive/negative title-word counts. Every insight is derived from collected Reddit posts and its method is disclosed. This is not an LLM, does not understand full post bodies or comments, and its keyword sentiment pulse is not a validated sentiment model. No demo Reddit data or fabricated metrics are displayed.
 
 ## Autonomy and safety
 
