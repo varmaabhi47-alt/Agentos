@@ -69,21 +69,46 @@ export class RemoteSandboxRuntime implements SandboxRuntime {
       signal: AbortSignal.timeout(60_000),
     });
 
-    const payload = await response.json() as Record<string, unknown>;
+    let payload: Record<string, unknown>;
+    try {
+      const decoded: unknown = await response.json();
+      if (!decoded || typeof decoded !== "object" || Array.isArray(decoded)) {
+        throw new Error("Response must be a JSON object.");
+      }
+      payload = decoded as Record<string, unknown>;
+    } catch {
+      throw new Error(`Remote sandbox HTTP ${response.status}: invalid JSON response.`);
+    }
+
+    // A timeout is a completed execution outcome, not a transport failure.
+    // Preserve its bounded stdout/stderr so the task can be recorded rather than retried.
+    const validExecution = typeof payload.stdout === "string" &&
+      typeof payload.stderr === "string" &&
+      typeof payload.exitCode === "number" &&
+      Number.isInteger(payload.exitCode);
+    if (response.status === 408 && validExecution && payload.timedOut === true) {
+      return {
+        stdout: payload.stdout as string,
+        stderr: payload.stderr as string,
+        exitCode: payload.exitCode as number,
+        durationMs: typeof payload.durationMs === "number" && Number.isFinite(payload.durationMs) ? payload.durationMs : 0,
+        truncated: payload.truncated === true,
+        timedOut: true,
+      };
+    }
     if (!response.ok) {
       const message = typeof payload.error === "string" ? payload.error : "Remote sandbox execution failed.";
       throw new Error(`Remote sandbox HTTP ${response.status}: ${message}`);
     }
-    if (typeof payload.stdout !== "string" || typeof payload.stderr !== "string" ||
-        typeof payload.exitCode !== "number") {
+    if (!validExecution) {
       throw new Error("Remote sandbox returned an invalid execution result.");
     }
 
     return {
-      stdout: payload.stdout,
-      stderr: payload.stderr,
-      exitCode: payload.exitCode,
-      durationMs: typeof payload.durationMs === "number" ? payload.durationMs : 0,
+      stdout: payload.stdout as string,
+      stderr: payload.stderr as string,
+      exitCode: payload.exitCode as number,
+      durationMs: typeof payload.durationMs === "number" && Number.isFinite(payload.durationMs) ? payload.durationMs : 0,
       truncated: payload.truncated === true,
       timedOut: payload.timedOut === true,
     };
