@@ -222,12 +222,16 @@ async function handle(request: Request, env: Env): Promise<Response> {
       if (env.AGENTOS_SANDBOX_ENABLED !== 'true') return json({ error: 'Sandbox execution is disabled.' }, 423);
       const raw = await request.arrayBuffer();
       if (raw.byteLength > 128_000) return json({ error: 'Sandbox request body is too large.' }, 413);
-      let body: SandboxExecutionRequest;
+      let parsed: unknown;
       try {
-        body = JSON.parse(new TextDecoder().decode(raw)) as SandboxExecutionRequest;
+        parsed = JSON.parse(new TextDecoder().decode(raw));
       } catch {
         return json({ error: 'Invalid JSON request.' }, 400);
       }
+      if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+        return json({ error: 'A JSON object is required.' }, 400);
+      }
+      const body = parsed as SandboxExecutionRequest;
       const runtime = new RemoteSandboxRuntime(
         env.AGENTOS_SANDBOX_URL,
         env.AGENTOS_SANDBOX_TOKEN,
