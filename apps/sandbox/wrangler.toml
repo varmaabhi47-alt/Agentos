@@ -1,0 +1,23 @@
+name = "agentos-sandbox"
+main = "src/index.ts"
+compatibility_date = "2026-12-14"
+compatibility_flags = ["nodejs_compat"]
+
+# Separate Worker: do not merge this into the public dashboard/API Worker.
+# Container execution is available only on Workers Paid. Do not deploy without approval.
+[[containers]]
+class_name = "Sandbox"
+image = "./Dockerfile"
+instance_type = "lite"
+max_instances = 1
+
+[[durable_objects.bindings]]
+name = "Sandbox"
+class_name = "Sandbox"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Sandbox"]
+
+[vars]
+SANDBOX_ENABLED = "false"
