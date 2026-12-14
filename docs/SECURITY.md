@@ -12,6 +12,13 @@
 8. Every action proposal, decision, and execution result must be auditable.
 9. Provide a global pause/kill control before enabling autonomous execution.
 
+## Current API protections
+
+- Task and approval read/write endpoints require the server-side bearer token.
+- Public status and agent-catalog endpoints expose no task or memory content.
+- Cross-origin browser access is enabled only when the request origin exactly matches the configured `DASHBOARD_ORIGIN`.
+- The browser app must never receive the privileged Worker token. A proper user-session/authentication layer is required before dashboard access to private task data is enabled.
+
 ## Threats to address before enabling agents
 
 - Prompt injection through websites, documents, code comments, and tool output.
@@ -23,6 +30,6 @@
 
 ## Current limitations
 
-The initial API token is a simple bearer-token gate for write endpoints. It is a development scaffold, not production-grade identity or authorization. CORS is permissive for initial local testing. Before public deployment, configure a strict dashboard origin allowlist, authentication, rate limits, token rotation, audit writes, and abuse protection.
+The initial API token is a simple bearer-token gate for private endpoints. It is a development scaffold, not production-grade identity or authorization. Before public deployment, configure a strict dashboard origin allowlist, user authentication, rate limits, token rotation, append-only audit writes, and abuse protection.
 
-The approval endpoint only records a decision and explicitly does not execute an action. Do not interpret it as a complete approval enforcement system.
+The approval endpoint only records a decision and explicitly does not execute an action. Do not interpret it as a complete approval enforcement system. No autonomous agent executor is enabled.
