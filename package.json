@@ -1,17 +1,18 @@
 {
-  "name": "agentos",
+  "name": "reddit-ai-agent",
   "version": "0.1.0",
   "private": true,
-  "description": "Approval-first multi-agent workspace",
+  "type": "module",
   "scripts": {
-    "dev:web": "vite apps/web --host 0.0.0.0",
-    "build:web": "vite build apps/web",
-    "dev:api": "wrangler dev --config apps/api/wrangler.toml",
-    "typecheck:api": "tsc -p apps/api/tsconfig.json --noEmit"
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "typecheck": "tsc --noEmit",
+    "db:local": "wrangler d1 migrations apply reddit-agent --local",
+    "db:remote": "wrangler d1 migrations apply reddit-agent --remote"
   },
   "devDependencies": {
+    "@cloudflare/workers-types": "^4.20261214.0",
     "typescript": "^5.9.3",
-    "vite": "^7.2.2",
     "wrangler": "^4.50.0"
   }
 }
