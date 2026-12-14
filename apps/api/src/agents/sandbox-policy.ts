@@ -15,6 +15,7 @@ export interface SandboxExecutionResult {
   exitCode: number;
   durationMs: number;
   truncated: boolean;
+  timedOut?: boolean;
 }
 
 export interface SandboxExecutionPolicy {
