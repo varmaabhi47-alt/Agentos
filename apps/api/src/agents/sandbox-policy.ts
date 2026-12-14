@@ -44,6 +44,10 @@ export function validateSandboxRequest(
   policy: SandboxExecutionPolicy = DEFAULT_SANDBOX_POLICY,
 ): string[] {
   const errors: string[] = [];
+  const input = request as unknown as Record<string, unknown>;
+  const allowedKeys = new Set(['taskId', 'language', 'source', 'timeoutMs', 'maxOutputBytes']);
+  if (Object.keys(input).some((key) => !allowedKeys.has(key))) errors.push('Unsupported sandbox request field.');
+  if (Object.prototype.hasOwnProperty.call(input, 'secrets')) errors.push('Secrets cannot be passed to sandbox jobs.');
   if (!policy.enabled) errors.push('Sandbox execution is disabled by policy.');
   if (!/^[a-zA-Z0-9_-]{1,128}$/.test(request.taskId)) errors.push('Invalid task ID.');
   if (!policy.allowedLanguages.includes(request.language)) errors.push('Language is not allowed.');
@@ -55,6 +59,5 @@ export function validateSandboxRequest(
   if (request.maxOutputBytes !== undefined && (!Number.isInteger(request.maxOutputBytes) || request.maxOutputBytes < 1 || request.maxOutputBytes > policy.maxOutputBytes)) {
     errors.push('Requested output limit is outside the permitted range.');
   }
-  if (request.networkAccess !== undefined) errors.push('Network access cannot be enabled for sandbox jobs.');
   return errors;
 }
