@@ -72,18 +72,21 @@ function renderApprovals(items) {
 
 async function refresh() {
   try {
-    const status = await api('/api/status');
-    const [tasks, approvals] = await Promise.all([api('/api/tasks'), api('/api/approvals')]);
-    connection.textContent = 'API connected';
+    const [status, catalog] = await Promise.all([api('/api/status'), api('/api/agents')]);
+    connection.textContent = 'API reachable';
     connection.className = 'status-pill status-ok';
     $('system-label').textContent = status.database === 'ready' ? 'Backend ready' : 'Database unavailable';
-    $('system-detail').textContent = status.environment || 'Connected';
-    $('queued-count').textContent = String(tasks.tasks.filter((t) => t.status === 'queued').length);
-    $('approval-count').textContent = String(approvals.approvals.length);
-    renderTasks(tasks.tasks);
-    renderApprovals(approvals.approvals);
+    $('system-detail').textContent = status.execution === 'disabled'
+      ? `${catalog.agents.length} agent roles registered · execution disabled`
+      : 'Connected';
+    $('queued-count').textContent = 'Private';
+    $('approval-count').textContent = 'Private';
+    $('tasks-list').textContent = 'Task data is protected. Secure user sign-in is required before the dashboard can display private tasks.';
+    $('tasks-list').className = 'empty-state';
+    $('approvals-list').textContent = 'Approval data is protected. Secure user sign-in is required before the dashboard can display private approvals.';
+    $('approvals-list').className = 'empty-state';
     submitButton.disabled = true;
-    $('form-message').textContent = status.database === 'ready' ? 'Connected in read-only mode. Task submission stays disabled until secure user authentication is implemented.' : 'D1 database is not ready.';
+    $('form-message').textContent = 'Dashboard is in read-only mode until secure user authentication is implemented.';
   } catch (error) {
     setDisconnected(error.message);
   }
