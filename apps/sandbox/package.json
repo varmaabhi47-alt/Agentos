@@ -4,7 +4,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "typecheck": "tsc -p tsconfig.json --noEmit"
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "tsx --test tests/*.test.ts"
   },
   "dependencies": {
     "@cloudflare/sandbox": "next"
@@ -12,6 +13,7 @@
   "devDependencies": {
     "typescript": "^5.9.3",
     "wrangler": "^4.50.0",
-    "@cloudflare/workers-types": "*"
+    "@cloudflare/workers-types": "*",
+    "tsx": "^4.20.6"
   }
 }
