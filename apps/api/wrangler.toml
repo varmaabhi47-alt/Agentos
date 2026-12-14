@@ -13,3 +13,7 @@ APP_ENV = "development"
 
 # Set AGENTOS_API_TOKEN with: npx wrangler secret put AGENTOS_API_TOKEN
 # Never put secrets in this file. Do not deploy until the user approves.
+# The scheduled handler is inert unless AGENTOS_WORKER_ENABLED=true is set
+# as a Worker variable. Deployments remain manual and approval-gated.
+[triggers]
+crons = ["* * * * *"]
