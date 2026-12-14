@@ -6,7 +6,6 @@ export interface SandboxExecutionRequest {
   source: string;
   timeoutMs?: number;
   maxOutputBytes?: number;
-  networkAccess?: false;
   secrets?: never;
 }
 
