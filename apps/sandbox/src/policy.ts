@@ -1,40 +1,42 @@
-export type SandboxLanguage = "javascript" | "python";
+import type { SandboxExecutionRequest } from "../../api/src/agents/sandbox-policy";
 
-export interface SandboxExecutionRequest {
-  taskId: string;
-  language: SandboxLanguage;
-  source: string;
-  timeoutMs?: number;
-  maxOutputBytes?: number;
-}
-
-const ALLOWED_LANGUAGES: readonly SandboxLanguage[] = ["javascript", "python"];
-const MAX_SOURCE_BYTES = 32_000;
-const MAX_TIMEOUT_MS = 15_000;
-const MAX_OUTPUT_BYTES = 20_000;
+export const SANDBOX_EXECUTION_POLICY = {
+  enabled: true,
+  allowedLanguages: ["javascript", "python"] as const,
+  maxSourceBytes: 32_000,
+  maxTimeoutMs: 15_000,
+  maxOutputBytes: 20_000,
+  networkAccess: false as const,
+  secretInjection: false as const,
+  externalActions: false as const,
+};
 
 export function validateSandboxRequest(request: Record<string, unknown>): string[] {
   const errors: string[] = [];
+  if (!SANDBOX_EXECUTION_POLICY.enabled) errors.push("Sandbox execution is disabled by policy.");
   if (typeof request.taskId !== "string" || !/^[a-zA-Z0-9_-]{1,128}$/.test(request.taskId)) {
     errors.push("Invalid task ID.");
   }
-  if (typeof request.language !== "string" || !ALLOWED_LANGUAGES.includes(request.language as SandboxLanguage)) {
+  if (typeof request.language !== "string" ||
+      !SANDBOX_EXECUTION_POLICY.allowedLanguages.includes(request.language as "javascript" | "python")) {
     errors.push("Language is not allowed.");
   }
   if (typeof request.source !== "string" || !request.source.trim()) {
     errors.push("Source code is required.");
-  } else if (new TextEncoder().encode(request.source).byteLength > MAX_SOURCE_BYTES) {
+  } else if (new TextEncoder().encode(request.source).byteLength > SANDBOX_EXECUTION_POLICY.maxSourceBytes) {
     errors.push("Source code exceeds the configured size limit.");
   }
   if (request.timeoutMs !== undefined &&
       (typeof request.timeoutMs !== "number" || !Number.isInteger(request.timeoutMs) ||
-       request.timeoutMs < 100 || request.timeoutMs > MAX_TIMEOUT_MS)) {
+       request.timeoutMs < 100 || request.timeoutMs > SANDBOX_EXECUTION_POLICY.maxTimeoutMs)) {
     errors.push("Requested timeout is outside the permitted range.");
   }
   if (request.maxOutputBytes !== undefined &&
       (typeof request.maxOutputBytes !== "number" || !Number.isInteger(request.maxOutputBytes) ||
-       request.maxOutputBytes < 1 || request.maxOutputBytes > MAX_OUTPUT_BYTES)) {
+       request.maxOutputBytes < 1 || request.maxOutputBytes > SANDBOX_EXECUTION_POLICY.maxOutputBytes)) {
     errors.push("Requested output limit is outside the permitted range.");
   }
   return errors;
 }
+
+export type { SandboxExecutionRequest };
