@@ -4,10 +4,10 @@
   "private": true,
   "description": "Approval-first multi-agent workspace",
   "scripts": {
-    "dev:web": "vite --host 0.0.0.0",
-    "build:web": "vite build",
-    "dev:api": "wrangler dev",
-    "typecheck:api": "tsc --noEmit"
+    "dev:web": "vite apps/web --host 0.0.0.0",
+    "build:web": "vite build apps/web",
+    "dev:api": "wrangler dev --config apps/api/wrangler.toml",
+    "typecheck:api": "tsc -p apps/api/tsconfig.json --noEmit"
   },
   "devDependencies": {
     "@cloudflare/workers-types": "^4.20261214.0",
