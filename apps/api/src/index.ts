@@ -81,7 +81,7 @@ async function handle(request: Request, env: Env): Promise<Response> {
       return json({ task, claimed: Boolean(task), executed: false, note: 'A lease was assigned; no task code or external action was executed.' });
     }
 
-    const internalMatch = url.pathname.match(/^\\/api\\/internal\\/tasks\\/([^/]+)\\/(heartbeat|complete|fail)$/);
+    const internalMatch = url.pathname.match(/^\/api\/internal\/tasks\/([^/]+)\/(heartbeat|complete|fail)$/);
     if (request.method === 'POST' && internalMatch) {
       const leaseToken = request.headers.get('X-AgentOS-Lease-Token') || '';
       if (!leaseToken || leaseToken.length > 128) return json({ error: 'A valid lease token is required.' }, 400);
@@ -102,7 +102,7 @@ async function handle(request: Request, env: Env): Promise<Response> {
       return json({ outcome }, outcome === 'stale' ? 409 : 200);
     }
 
-    const cancelMatch = url.pathname.match(/^\\/api\\/tasks\\/([^/]+)\\/cancel$/);
+    const cancelMatch = url.pathname.match(/^\/api\/tasks\/([^/]+)\/cancel$/);
     if (request.method === 'POST' && cancelMatch) {
       const ok = await requestTaskCancellation(env.DB, cancelMatch[1]);
       return json({ ok, note: 'Cancellation is requested; any running worker must observe it and stop safely.' }, ok ? 200 : 404);
