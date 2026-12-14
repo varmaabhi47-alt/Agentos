@@ -1,6 +1,6 @@
 import { listAgents } from './agents/registry';
 import { createDraftPlan, validateDraftPlan } from './agents/orchestrator';
-import { getProviderSetupStatus, type ProviderEnvironment } from './agents/providers';
+import { createFreeProviders, getProviderSetupStatus, type ProviderEnvironment } from './agents/providers';
 
 export interface Env {
   DB: D1Database;
@@ -58,7 +58,9 @@ async function handle(request: Request, env: Env): Promise<Response> {
   if (request.method === 'GET' && url.pathname === '/api/agents') return json({ agents: listAgents(), execution: 'disabled' });
 
   if (request.method === 'GET' && url.pathname === '/api/providers') {
-    return json({ providers: getProviderSetupStatus(env as ProviderEnvironment), inference: 'not invoked by this endpoint' });
+    const providerEnv = env as ProviderEnvironment;
+    const configured = createFreeProviders(providerEnv).map((provider) => provider.id);
+    return json({ providers: getProviderSetupStatus(providerEnv), eligibleProviderIds: configured, inference: 'not invoked by this endpoint' });
   }
 
   const isRead = request.method === 'GET' && ['/api/tasks', '/api/approvals'].includes(url.pathname);
