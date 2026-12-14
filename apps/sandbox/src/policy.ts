@@ -1,4 +1,12 @@
-import type { SandboxExecutionRequest } from "../../api/src/agents/sandbox-policy";
+export type SandboxLanguage = "javascript" | "python";
+
+export interface SandboxExecutionRequest {
+  taskId: string;
+  language: SandboxLanguage;
+  source: string;
+  timeoutMs?: number;
+  maxOutputBytes?: number;
+}
 
 export const SANDBOX_EXECUTION_POLICY = {
   enabled: true,
@@ -18,7 +26,7 @@ export function validateSandboxRequest(request: Record<string, unknown>): string
     errors.push("Invalid task ID.");
   }
   if (typeof request.language !== "string" ||
-      !SANDBOX_EXECUTION_POLICY.allowedLanguages.includes(request.language as "javascript" | "python")) {
+      !SANDBOX_EXECUTION_POLICY.allowedLanguages.includes(request.language as SandboxLanguage)) {
     errors.push("Language is not allowed.");
   }
   if (typeof request.source !== "string" || !request.source.trim()) {
@@ -38,5 +46,3 @@ export function validateSandboxRequest(request: Record<string, unknown>): string
   }
   return errors;
 }
-
-export type { SandboxExecutionRequest };
