@@ -89,20 +89,33 @@ New migration: apply `0005_task_results.sql` after migrations `0001`–`0004`.
 - No Cloudflare deployment, D1 migration, provider key configuration, or worker activation was performed by this commit.
 
 
-## Isolated code-execution sandbox foundation
+## Isolated code-execution sandbox
 
-AgentOS now has a sandbox policy contract and runtime adapter boundary:
+The repository now contains a separate sandbox Worker under `apps/sandbox`, isolated from the dashboard/API Worker:
 
-- Allowed language identifiers are JavaScript and Python.
-- Source size is capped at 32 KB.
-- Per-job timeout is capped at 15 seconds.
-- Captured output is capped at 20 KB.
-- Network access, secret injection, and external actions are prohibited by policy.
-- The default policy is disabled.
-- The default runtime fails closed; it does not execute code in the API Worker.
+- Uses Cloudflare Sandbox SDK 1.0 preview (`@cloudflare/sandbox@next`) and a matching `cloudflare/sandbox:next-python` container image.
+- Dedicated Worker and Durable Object binding; it is not merged into the main API Worker.
+- Internal endpoint: `POST /internal/execute`, protected by a separate `SANDBOX_API_TOKEN`.
+- API-to-sandbox adapter: `POST /api/internal/sandbox/execute`, protected by the existing server bearer token.
+- Sandbox activation is disabled by default. Both Workers require explicit server-side configuration before execution can occur.
+- Supported runtimes: Python and JavaScript. Each run uses argv (no shell interpolation), a one-shot sandbox ID, and destroys the container in a `finally` block.
+- Limits: 32 KB request/source ceiling, 15-second remote process deadline, 20 KB combined captured output ceiling.
+- No credentials or application environment variables are passed into the container. The API token is used only for Worker-to-Worker authentication and is not included in the execution payload.
+- Outbound Internet access is disabled by default for Cloudflare Sandboxes. No outbound allowlist or outbound handler is configured.
+- The sandbox cannot invoke AgentOS external-action tools. Its output is untrusted and must be treated as data.
 
-**Important platform/cost constraint (checked 14 Dec 2026):** Cloudflare's container-backed Sandbox service is documented as available on the Workers Paid plan. Cloudflare's published Workers Paid minimum is USD $5/month. Cloudflare Dynamic Workers, an alternative for isolated JavaScript execution, are also documented as Workers Paid-only. Therefore neither option satisfies AgentOS's ₹0/month requirement. Sources: [Sandbox overview](https://developers.cloudflare.com/sandbox/) and [Workers pricing](https://developers.cloudflare.com/workers/platform/pricing/).
+The main API Worker now has a server-authenticated internal route and a remote adapter, but scheduled model tasks do not yet generate code or call the sandbox automatically. That integration remains a separate development step. The default API-side sandbox policy remains disabled.
 
-The next implementation step is a real container-backed adapter, with a dedicated sandbox Worker/container, strict egress denial, per-task ephemeral workspace, no application secrets, bounded execution and output, and destruction/cleanup. It must remain disabled until a compatible plan is explicitly approved. We will not substitute `eval`, `node:vm`, or local Miniflare for a security boundary. Cloudflare explicitly warns that Miniflare is not hardened for running untrusted code.
+### Cost and activation gate
 
-No sandbox container has been created, no paid plan has been enabled, and no code has been executed by this foundation.
+Cloudflare documents container-backed Sandboxes as available on the Workers Paid plan. The Workers Paid account minimum is USD $5/month. This conflicts with the project's ₹0/month requirement. Therefore:
+
+- No Cloudflare Paid plan has been enabled or purchased.
+- No sandbox Worker has been deployed.
+- No container image has been built or started in Cloudflare.
+- No sandbox secrets or endpoint URLs have been configured.
+- `SANDBOX_ENABLED` remains `false` in the committed Wrangler configuration.
+- No untrusted code has been executed.
+
+The code and CI type-check are a deploy-ready foundation, not evidence of a running sandbox. Do not deploy, enable, or incur charges without the user's explicit approval. Do not replace container isolation with `eval`, `Function`, `node:vm`, or Miniflare.
+
