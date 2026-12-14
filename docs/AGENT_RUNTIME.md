@@ -87,3 +87,22 @@ New migration: apply `0005_task_results.sql` after migrations `0001`–`0004`.
 - No internet search, code execution, filesystem access, or external action tools are connected.
 - External actions remain prohibited in the runtime. Any future external-action executor must create a canonical approval request and wait for explicit user approval.
 - No Cloudflare deployment, D1 migration, provider key configuration, or worker activation was performed by this commit.
+
+
+## Isolated code-execution sandbox foundation
+
+AgentOS now has a sandbox policy contract and runtime adapter boundary:
+
+- Allowed language identifiers are JavaScript and Python.
+- Source size is capped at 32 KB.
+- Per-job timeout is capped at 15 seconds.
+- Captured output is capped at 20 KB.
+- Network access, secret injection, and external actions are prohibited by policy.
+- The default policy is disabled.
+- The default runtime fails closed; it does not execute code in the API Worker.
+
+**Important platform/cost constraint (checked 14 Dec 2026):** Cloudflare's container-backed Sandbox service is documented as available on the Workers Paid plan. Cloudflare's published Workers Paid minimum is USD $5/month. Cloudflare Dynamic Workers, an alternative for isolated JavaScript execution, are also documented as Workers Paid-only. Therefore neither option satisfies AgentOS's ₹0/month requirement. Sources: [Sandbox overview](https://developers.cloudflare.com/sandbox/) and [Workers pricing](https://developers.cloudflare.com/workers/platform/pricing/).
+
+The next implementation step is a real container-backed adapter, with a dedicated sandbox Worker/container, strict egress denial, per-task ephemeral workspace, no application secrets, bounded execution and output, and destruction/cleanup. It must remain disabled until a compatible plan is explicitly approved. We will not substitute `eval`, `node:vm`, or local Miniflare for a security boundary. Cloudflare explicitly warns that Miniflare is not hardened for running untrusted code.
+
+No sandbox container has been created, no paid plan has been enabled, and no code has been executed by this foundation.
