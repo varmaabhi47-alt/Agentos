@@ -4,7 +4,8 @@ import { createFreeProviders, getProviderSetupStatus, type ProviderEnvironment }
 import { claimNextTask, completeTask, extendTaskLease, failTask, requestTaskCancellation } from './agents/task-queue';
 import { ModelRouter } from './agents/model-router';
 import { RemoteSandboxRuntime } from './agents/sandbox-runtime';
-import type { SandboxExecutionRequest } from './agents/sandbox-policy';
+import type { SandboxExecutionRequest, SandboxExecutionResult } from './agents/sandbox-policy';
+import type { ModelResponse } from './agents/types';
 
 export interface Env {
   DB: D1Database;
@@ -48,6 +49,56 @@ function withCors(response: Response, request: Request, env: Env): Response {
 function authorized(request: Request, env: Env): boolean {
   const supplied = request.headers.get('Authorization') || '';
   return Boolean(env.AGENTOS_API_TOKEN) && supplied === `Bearer ${env.AGENTOS_API_TOKEN}`;
+}
+
+
+function parseGeneratedCode(text: string): { language: "python" | "javascript"; source: string } {
+  const cleaned = text.trim();
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(cleaned);
+  } catch {
+    throw new Error("Engineering agent did not return the required JSON code payload.");
+  }
+  if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
+    throw new Error("Engineering agent returned an invalid code payload.");
+  }
+  const value = parsed as Record<string, unknown>;
+  if (value.language !== "python" && value.language !== "javascript") {
+    throw new Error("Generated code language must be Python or JavaScript.");
+  }
+  if (typeof value.source !== "string" || !value.source.trim()) {
+    throw new Error("Generated code source is empty.");
+  }
+  if (new TextEncoder().encode(value.source).byteLength > 32_000) {
+    throw new Error("Generated code exceeds the 32 KB source limit.");
+  }
+  return { language: value.language, source: value.source };
+}
+
+function formatCodeTaskOutput(
+  code: { language: "python" | "javascript"; source: string },
+  execution?: SandboxExecutionResult,
+): string {
+  const fence = String.fromCharCode(96).repeat(3);
+  const parts = ["## Generated code", fence + code.language + "\n" + code.source + "\n" + fence];
+  if (!execution) {
+    parts.push("**Execution:** Not run. The isolated sandbox is not enabled and configured.");
+    return parts.join("\n\n");
+  }
+  parts.push("**Execution:** " + (execution.timedOut ? "Timed out" : execution.exitCode === 0 ? "Completed successfully" : "Exited with an error"));
+  parts.push("**Exit code:** " + execution.exitCode);
+  parts.push("**Duration:** " + execution.durationMs + " ms");
+  if (execution.truncated) parts.push("Output was truncated at the configured limit.");
+  if (execution.stdout) parts.push("**stdout**\n\n" + fence + "text\n" + execution.stdout + "\n" + fence);
+  if (execution.stderr) parts.push("**stderr**\n\n" + fence + "text\n" + execution.stderr + "\n" + fence);
+  return parts.join("\n\n");
+}
+
+async function cancellationRequested(env: Env, taskId: string): Promise<boolean> {
+  const row = await env.DB.prepare("SELECT cancel_requested FROM tasks WHERE id = ?")
+    .bind(taskId).first<{ cancel_requested: number }>();
+  return row?.cancel_requested === 1;
 }
 
 async function runOneBackgroundTask(env: Env): Promise<void> {
