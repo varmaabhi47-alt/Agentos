@@ -29,3 +29,8 @@ The planner currently performs transparent keyword routing. It does not claim to
 8. Test prompt-injection and secret-exfiltration defenses.
 
 No deployment is performed by this milestone.
+## Task planning API
+
+When an authenticated client submits a task, the Worker now creates a deterministic draft plan using the specialist registry, validates its steps, and stores the plan JSON alongside the queued task. The create response includes the draft plan and explicitly states that no execution occurred. Authenticated task listing includes the parsed draft plan.
+
+The planner is currently keyword-based, not LLM-based. Apply migration `0003_task_plans.sql` before using task creation against a deployed D1 database. The browser remains read-only until user authentication is implemented.
