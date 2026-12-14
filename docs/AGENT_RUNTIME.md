@@ -108,7 +108,7 @@ The main API Worker now has a server-authenticated internal route and a remote a
 
 ### Cost and activation gate
 
-Cloudflare documents container-backed Sandboxes as available on the Workers Paid plan. The Workers Paid account minimum is USD $5/month. This conflicts with the project's ₹0/month requirement. Therefore:
+Cloudflare documents container-backed Sandboxes as available on the Workers Paid plan. The account minimum is USD $5/month. The included monthly Containers allowance is 25 GiB-hours of memory, 375 vCPU-minutes, and 200 GB-hours of disk; usage above those allowances is billed separately. The Free plan lists no Containers allowance. This conflicts with the project's ₹0/month requirement. Therefore:
 
 - No Cloudflare Paid plan has been enabled or purchased.
 - No sandbox Worker has been deployed.
