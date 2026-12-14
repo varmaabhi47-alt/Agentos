@@ -1,0 +1,18 @@
+{
+  "name": "agentos",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Approval-first multi-agent workspace",
+  "scripts": {
+    "dev:web": "vite --host 0.0.0.0",
+    "build:web": "vite build",
+    "dev:api": "wrangler dev",
+    "typecheck:api": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20261214.0",
+    "typescript": "^5.9.3",
+    "vite": "^7.2.2",
+    "wrangler": "^4.50.0"
+  }
+}
