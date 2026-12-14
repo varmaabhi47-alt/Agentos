@@ -45,6 +45,7 @@ export function validateSandboxRequest(
   policy: SandboxExecutionPolicy = DEFAULT_SANDBOX_POLICY,
 ): string[] {
   const errors: string[] = [];
+  if (!policy.enabled) errors.push('Sandbox execution is disabled by policy.');
   if (!/^[a-zA-Z0-9_-]{1,128}$/.test(request.taskId)) errors.push('Invalid task ID.');
   if (!policy.allowedLanguages.includes(request.language)) errors.push('Language is not allowed.');
   if (typeof request.source !== 'string' || !request.source.trim()) errors.push('Source code is required.');
