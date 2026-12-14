@@ -50,6 +50,11 @@ test("rejects timeouts and output caps beyond policy", () => {
   assert.equal(errors.length, 2);
 });
 
+test("rejects attempts to add network access or pass secrets", () => {
+  assert.ok(validateSandboxRequest({ taskId: "a", language: "python", source: "print(1)", networkAccess: true }).length > 0);
+  assert.ok(validateSandboxRequest({ taskId: "a", language: "python", source: "print(1)", secrets: { KEY: "value" } }).length > 0);
+});
+
 test("network, secrets, and external actions remain hard-disabled", () => {
   assert.equal(SANDBOX_EXECUTION_POLICY.networkAccess, false);
   assert.equal(SANDBOX_EXECUTION_POLICY.secretInjection, false);
