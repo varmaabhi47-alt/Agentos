@@ -1,4 +1,5 @@
 import { listAgents } from './agents/registry';
+import { createDraftPlan, validateDraftPlan } from './agents/orchestrator';
 
 export interface Env {
   DB: D1Database;
@@ -6,7 +7,7 @@ export interface Env {
   DASHBOARD_ORIGIN?: string;
 }
 
-type TaskRow = { id: string; description: string; status: string; created_at: string };
+type TaskRow = { id: string; description: string; status: string; created_at: string; plan_json: string | null };
 type ApprovalRow = { id: string; action_summary: string; status: string; created_at: string };
 
 const json = (data: unknown, status = 200) =>
@@ -57,8 +58,8 @@ async function handle(request: Request, env: Env): Promise<Response> {
 
   try {
     if (request.method === 'GET' && url.pathname === '/api/tasks') {
-      const result = await env.DB.prepare('SELECT id, description, status, created_at FROM tasks ORDER BY created_at DESC LIMIT 100').all<TaskRow>();
-      return json({ tasks: result.results || [] });
+      const result = await env.DB.prepare('SELECT id, description, status, created_at, plan_json FROM tasks ORDER BY created_at DESC LIMIT 100').all<TaskRow>();
+      return json({ tasks: (result.results || []).map((task) => ({ ...task, plan: task.plan_json ? JSON.parse(task.plan_json) : null, plan_json: undefined })) });
     }
 
     if (request.method === 'POST' && url.pathname === '/api/tasks') {
@@ -66,8 +67,17 @@ async function handle(request: Request, env: Env): Promise<Response> {
       const description = typeof body.description === 'string' ? body.description.trim() : '';
       if (!description || description.length > 4000) return json({ error: 'Description must be 1–4000 characters.' }, 400);
       const id = crypto.randomUUID();
-      await env.DB.prepare('INSERT INTO tasks (id, description, status) VALUES (?, ?, ?)').bind(id, description, 'queued').run();
-      return json({ task: { id, description, status: 'queued' }, executed: false }, 201);
+      const createdAt = new Date().toISOString();
+      const plan = createDraftPlan({ id, description, createdAt, status: 'queued' });
+      const planErrors = validateDraftPlan(plan);
+      if (planErrors.length) return json({ error: 'Draft plan validation failed.', details: planErrors }, 422);
+      await env.DB.prepare('INSERT INTO tasks (id, description, status, plan_json) VALUES (?, ?, ?, ?)').bind(id, description, 'queued', JSON.stringify(plan)).run();
+      return json({
+        task: { id, description, status: 'queued', created_at: createdAt },
+        plan,
+        executed: false,
+        note: 'This is a draft plan only. No agent execution or external action has occurred.',
+      }, 201);
     }
 
     if (request.method === 'GET' && url.pathname === '/api/approvals') {
