@@ -48,3 +48,18 @@ The read-only `GET /api/providers` endpoint reports whether each provider is con
 Important: a free-tier acknowledgement is an operator safeguard, not a guarantee against provider billing. Confirm billing is disabled in the provider account before configuring a key. Free-tier availability, quotas, model IDs, and terms can change. Gemini free-tier prompts may be used to improve Google products; do not send confidential or sensitive data. Adapters retry a 429 once using the provider's Retry-After header when available, then fail closed.
 
 No provider keys have been configured by this commit. No inference has been run, no task worker has been activated, and no deployment has been performed.
+
+
+## Durable task queue foundation
+
+Migration `0004_task_execution.sql` adds bounded retry metadata, task leases, cancellation flags, and a task event history. The authenticated Worker API now supports:
+
+- `POST /api/internal/tasks/claim`: atomically leases one eligible queued task for up to five minutes.
+- `POST /api/internal/tasks/:id/heartbeat`: extends a valid lease.
+- `POST /api/internal/tasks/:id/complete`: records completion only when the lease token matches.
+- `POST /api/internal/tasks/:id/fail`: records failure and schedules bounded exponential retries (maximum three attempts by default).
+- `POST /api/tasks/:id/cancel`: cancels queued work immediately or flags running work for cooperative cancellation.
+
+Internal queue routes require the server bearer token. Worker lifecycle calls also require the task-specific lease token in `X-AgentOS-Lease-Token`. A stale worker cannot complete or fail a task after losing its lease. Expired leases are recovered on the next claim request; cancelled work is not retried. Task creation, claims, retries, cancellation, and completion are recorded in `task_events`.
+
+This is a queue coordination API, not a background worker. No scheduled consumer calls the claim endpoint yet, and the API does not execute plans, invoke model providers, run generated code, or perform external actions. A task marked completed at this stage means only that a trusted internal worker reported completion; there is not yet a real agent execution engine. Apply migrations `0001_initial.sql` through `0004_task_execution.sql` in order before using these endpoints against D1.
