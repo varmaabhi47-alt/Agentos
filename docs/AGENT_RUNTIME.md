@@ -104,7 +104,7 @@ The repository now contains a separate sandbox Worker under `apps/sandbox`, isol
 - Outbound Internet access is disabled by default for Cloudflare Sandboxes. No outbound allowlist or outbound handler is configured.
 - The sandbox cannot invoke AgentOS external-action tools. Its output is untrusted and must be treated as data.
 
-The main API Worker now has a server-authenticated internal route and a remote adapter, but scheduled model tasks do not yet generate code or call the sandbox automatically. That integration remains a separate development step. The default API-side sandbox policy remains disabled.
+The main API Worker now has a server-authenticated internal route and a remote adapter. A task whose description begins with `sandbox:` is sent through a dedicated code-generation prompt that must return a strict JSON `{language, source}` payload. The worker checks cancellation before execution, validates the generated source, and invokes the isolated sandbox only when `AGENTOS_SANDBOX_ENABLED=true` and the endpoint/token are configured. Otherwise it returns the generated code as a draft marked **Not run**. Ordinary tasks never invoke the sandbox. The default API-side sandbox policy remains disabled.
 
 ### Cost and activation gate
 
