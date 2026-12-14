@@ -9,7 +9,7 @@ interface Env {
   SANDBOX_ENABLED?: string;
 }
 
-const MAX_BODY_BYTES = 32_000;
+const MAX_BODY_BYTES = 128_000;
 const MAX_TIMEOUT_MS = 15_000;
 const MAX_OUTPUT_BYTES = 20_000;
 
@@ -83,7 +83,7 @@ export default {
       // Never pass credentials or environment variables into the sandbox.
       const argv: [string, ...string[]] = execution.language === "python"
         ? ["python3", "-I", "-c", execution.source]
-        : ["node", "--input-type=commonjs", "-e", execution.source];
+        : ["node", "-e", execution.source];
 
       const process = await sandbox.exec(argv, { timeout: timeoutMs });
       const result = await process.output({
