@@ -74,7 +74,7 @@ Set the Worker variable `AGENTOS_PAUSED=true` to prevent the internal claim endp
 
 A Cloudflare scheduled handler now checks for work once per minute. It is inert unless the server-side Worker variable `AGENTOS_WORKER_ENABLED=true` is explicitly set, and it also stops claiming tasks when `AGENTOS_PAUSED=true`. It checks that at least one explicitly acknowledged, allowlisted provider is configured before leasing a task, so an unconfigured system does not burn attempts.
 
-For a claimed task, the worker sends only the task description to the selected provider; it does not retrieve or transmit stored memories. The model is instructed that it has no tools, internet, shell, or external-action capability. Its draft output is stored in `task_results` and included in authenticated task-list responses. Provider errors enter the existing bounded retry/failure path. A task result is a model-generated draft, not a verified answer or an executed plan.
+For ordinary tasks, the worker sends only the task description to the selected provider; it does not retrieve or transmit stored memories. The model has no tools, internet, shell, or external-action capability, and its draft output is stored in `task_results`. The explicit `sandbox:` code-task path uses a separate code-generation prompt and, only when the sandbox is enabled and configured, sends the generated source to the isolated no-network container. No external-action tools are available in either path. Provider and sandbox errors enter the existing bounded retry/failure path. Model-generated drafts and code are untrusted outputs, not verified answers or executed external actions.
 
 New migration: apply `0005_task_results.sql` after migrations `0001`–`0004`.
 
