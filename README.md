@@ -1,36 +1,56 @@
 # Reddit AI Agent
 
-Initial Cloudflare Workers + D1 foundation for official-API Reddit monitoring.
+Cloudflare Workers + D1 foundation for unattended, read-only Reddit monitoring through the official Reddit OAuth/API.
 
-## Status
+## Current capabilities
 
-Includes a responsive dashboard, Reddit OAuth authorization-code flow, persistent multi-subreddit watchlist, on-demand collector, post storage, and activity log. This is not yet a complete AI agent: scheduled monitoring, AI analysis, reply drafting, moderation triage, and publishing are not implemented. No demo Reddit data or fabricated metrics are displayed.
+- Private dashboard with Reddit OAuth sign-in.
+- Persistent multi-subreddit watchlist.
+- Automatic scheduled collection every 30 minutes (Cloudflare Cron Trigger).
+- Stores actual post titles, permalinks, authors, scores, comment counts, and timestamps returned by Reddit.
+- Activity log for scheduled runs and errors.
+- OAuth access and refresh tokens encrypted at rest with AES-GCM using `APP_SESSION_SECRET`.
+- Session cookies are HttpOnly, Secure, and SameSite=Lax.
 
-## Safe operating model
+This is an automated monitoring foundation, not yet a complete AI analyst. AI classification, summaries, trend detection, alerting, and insight generation are not implemented yet. No demo Reddit data or fabricated metrics are displayed.
 
-Monitoring only. No posting, commenting, voting, DMs, bans, or removals. Any future consequential action must require explicit human approval. Use only Reddit-approved API access, comply with current terms and rate limits, and do not scrape or bypass limits. Do not send Reddit content to external AI services unless permitted by Reddit's current terms.
+## Autonomy and safety
 
-## Deploy
+The collector runs without a manual button. It reads public subreddit listing data through the authenticated official Reddit API and writes it to the project's D1 database.
 
-1. Create a Cloudflare D1 database and copy its ID into wrangler.toml.
-2. Run npm install.
-3. Apply schema: npx wrangler d1 migrations apply reddit-agent --remote
-4. Set secrets: REDDIT_CLIENT_ID, REDDIT_CLIENT_SECRET, REDDIT_REDIRECT_URI, APP_SESSION_SECRET.
-5. Register the exact callback URL in your Reddit app settings and obtain any required Reddit API approval.
-6. Deploy: npm run deploy.
+It does **not** create posts/comments, vote, send DMs, ban users, remove content, or take moderation actions. These capabilities are not implemented. Do not bypass Reddit API access controls or rate limits. Use Reddit content with external AI providers only if the applicable Reddit terms and permissions allow it.
 
-The callback URL is https://YOUR-WORKER.workers.dev/api/auth/callback. Never commit credentials. Collection is manual/on-demand in this version; automation is deliberately off.
+The current collector checks up to 20 enabled subreddits per run, fetches up to 25 newest posts per subreddit, and spaces subreddit requests by at least 1.1 seconds. Review current Reddit API rules and the permissions on your Reddit app before deployment.
+
+## Required setup before it can run
+
+1. Create a Cloudflare D1 database named `reddit-agent` and put its database ID in `wrangler.toml`.
+2. Install dependencies with `npm install`.
+3. Apply the D1 schema with `npx wrangler d1 migrations apply reddit-agent --remote`.
+4. Configure these Worker secrets:
+   - `REDDIT_CLIENT_ID`
+   - `REDDIT_CLIENT_SECRET`
+   - `REDDIT_REDIRECT_URI`
+   - `APP_SESSION_SECRET` (at least 32 characters; use a strong random secret and keep it safe)
+5. Configure `REDDIT_USER_AGENT` as a descriptive Reddit API user-agent identifying your app and a valid contact method, following Reddit's current API guidance.
+6. Register the exact callback URL `https://YOUR-WORKER.workers.dev/api/auth/callback` in your Reddit app settings and obtain any required Reddit API approval.
+7. Deploy with `npm run deploy`.
+
+Never commit credentials or paste them into chat. Keep `APP_SESSION_SECRET` stable: changing it makes previously encrypted Reddit tokens unreadable. If it is lost or intentionally rotated, reconnect Reddit after safely handling the existing token row.
+
+## Schedule
+
+The Worker Cron Trigger is configured as `*/30 * * * *` (every 30 minutes). Cloudflare must be deployed with this configuration for scheduled execution to begin. The dashboard's automation indicator describes the configured schedule; it does not prove that a deployment or a successful collection has occurred. Check the activity log for actual runs and errors.
 
 ## API
 
-GET /api/health
-GET /api/auth/reddit
-GET /api/auth/callback
-GET /api/subreddits
-POST /api/subreddits with {"name":"technology"}
-DELETE /api/subreddits/:name
-POST /api/monitor/run
-GET /api/posts
-GET /api/activity
+- `GET /api/health`
+- `GET /api/auth/reddit`
+- `GET /api/auth/callback`
+- `POST /api/auth/logout`
+- `GET/POST /api/subreddits`
+- `DELETE /api/subreddits/:name`
+- `GET /api/posts`
+- `GET /api/activity`
 
-Cloudflare quotas and Reddit API limits can change. This project does not promise unlimited or universally zero-cost operation.
+Cloudflare quotas, Reddit API limits, and Reddit developer requirements can change. This project does not promise unlimited or universally zero-cost operation.
