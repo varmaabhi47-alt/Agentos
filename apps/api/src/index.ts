@@ -2,7 +2,7 @@ import { listAgents } from './agents/registry';
 import { createDraftPlan, validateDraftPlan } from './agents/orchestrator';
 import { createFreeProviders, getProviderSetupStatus, type ProviderEnvironment } from './agents/providers';
 import { claimNextTask, completeTask, extendTaskLease, failTask, requestTaskCancellation } from './agents/task-queue';
-import { ModelRouter, NoProviderAvailableError } from './agents/model-router';
+import { ModelRouter } from './agents/model-router';
 
 export interface Env {
   DB: D1Database;
@@ -18,7 +18,7 @@ export interface Env {
   GROQ_MODEL?: string;
 }
 
-type TaskRow = { id: string; description: string; status: string; created_at: string; updated_at: string; attempts: number; max_attempts: number; retry_after_at: string | null; last_error: string | null; cancel_requested: number; plan_json: string | null };
+type TaskRow = { id: string; description: string; status: string; created_at: string; updated_at: string; attempts: number; max_attempts: number; retry_after_at: string | null; last_error: string | null; cancel_requested: number; plan_json: string | null; result_provider: string | null; result_model: string | null; result_text: string | null; result_created_at: string | null };
 type ApprovalRow = { id: string; action_summary: string; status: string; created_at: string };
 
 const json = (data: unknown, status = 200) =>
@@ -115,8 +115,8 @@ async function handle(request: Request, env: Env): Promise<Response> {
 
   try {
     if (request.method === 'GET' && url.pathname === '/api/tasks') {
-      const result = await env.DB.prepare('SELECT id, description, status, created_at, updated_at, attempts, max_attempts, retry_after_at, last_error, cancel_requested, plan_json FROM tasks ORDER BY created_at DESC LIMIT 100').all<TaskRow>();
-      return json({ tasks: (result.results || []).map((task) => ({ ...task, plan: task.plan_json ? JSON.parse(task.plan_json) : null, plan_json: undefined })) });
+      const result = await env.DB.prepare('SELECT t.id, t.description, t.status, t.created_at, t.updated_at, t.attempts, t.max_attempts, t.retry_after_at, t.last_error, t.cancel_requested, t.plan_json, r.provider AS result_provider, r.model AS result_model, r.output_text AS result_text, r.created_at AS result_created_at FROM tasks t LEFT JOIN task_results r ON r.task_id = t.id ORDER BY t.created_at DESC LIMIT 100').all<TaskRow>();
+      return json({ tasks: (result.results || []).map((task) => ({ ...task, plan: task.plan_json ? JSON.parse(task.plan_json) : null, plan_json: undefined, result: task.result_text ? { provider: task.result_provider, model: task.result_model, text: task.result_text, created_at: task.result_created_at } : null })) });
     }
 
     if (request.method === 'POST' && url.pathname === '/api/internal/tasks/claim') {
