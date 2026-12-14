@@ -15,7 +15,7 @@ export interface Env {
   GROQ_MODEL?: string;
 }
 
-type TaskRow = { id: string; description: string; status: string; created_at: string; plan_json: string | null };
+type TaskRow = { id: string; description: string; status: string; created_at: string; updated_at: string; attempts: number; max_attempts: number; retry_after_at: string | null; last_error: string | null; cancel_requested: number; plan_json: string | null };
 type ApprovalRow = { id: string; action_summary: string; status: string; created_at: string };
 
 const json = (data: unknown, status = 200) =>
@@ -65,7 +65,7 @@ async function handle(request: Request, env: Env): Promise<Response> {
   }
 
   const isRead = request.method === 'GET' && ['/api/tasks', '/api/approvals'].includes(url.pathname);
-  const isWrite = request.method === 'POST' && ['/api/tasks', /^\/api\/approvals\/[^/]+\/decision$/].some((route) => typeof route === 'string' ? route === url.pathname : route.test(url.pathname));
+  const isWrite = request.method === 'POST' && ['/api/tasks', '/api/internal/tasks/claim', /^\\/api\\/approvals\\/[^/]+\\/decision$/, /^\\/api\\/tasks\\/[^/]+\\/cancel$/, /^\\/api\\/internal\\/tasks\\/[^/]+\\/(heartbeat|complete|fail)$/].some((route) => typeof route === 'string' ? route === url.pathname : route.test(url.pathname));
   if (!isRead && !isWrite) return json({ error: 'Not found' }, 404);
   // Task and approval records are private, including read access.
   if ((isRead || isWrite) && !authorized(request, env)) return json({ error: 'Unauthorized' }, 401);
