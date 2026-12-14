@@ -1,6 +1,7 @@
 import { listAgents } from './agents/registry';
 import { createDraftPlan, validateDraftPlan } from './agents/orchestrator';
 import { createFreeProviders, getProviderSetupStatus, type ProviderEnvironment } from './agents/providers';
+import { claimNextTask, completeTask, extendTaskLease, failTask, requestTaskCancellation } from './agents/task-queue';
 
 export interface Env {
   DB: D1Database;
@@ -71,8 +72,40 @@ async function handle(request: Request, env: Env): Promise<Response> {
 
   try {
     if (request.method === 'GET' && url.pathname === '/api/tasks') {
-      const result = await env.DB.prepare('SELECT id, description, status, created_at, plan_json FROM tasks ORDER BY created_at DESC LIMIT 100').all<TaskRow>();
+      const result = await env.DB.prepare('SELECT id, description, status, created_at, updated_at, attempts, max_attempts, retry_after_at, last_error, cancel_requested, plan_json FROM tasks ORDER BY created_at DESC LIMIT 100').all<TaskRow>();
       return json({ tasks: (result.results || []).map((task) => ({ ...task, plan: task.plan_json ? JSON.parse(task.plan_json) : null, plan_json: undefined })) });
+    }
+
+    if (request.method === 'POST' && url.pathname === '/api/internal/tasks/claim') {
+      const task = await claimNextTask(env.DB);
+      return json({ task, claimed: Boolean(task), executed: false, note: 'A lease was assigned; no task code or external action was executed.' });
+    }
+
+    const internalMatch = url.pathname.match(/^\\/api\\/internal\\/tasks\\/([^/]+)\\/(heartbeat|complete|fail)$/);
+    if (request.method === 'POST' && internalMatch) {
+      const leaseToken = request.headers.get('X-AgentOS-Lease-Token') || '';
+      if (!leaseToken || leaseToken.length > 128) return json({ error: 'A valid lease token is required.' }, 400);
+      const taskId = internalMatch[1];
+      const operation = internalMatch[2];
+      if (operation === 'heartbeat') {
+        const ok = await extendTaskLease(env.DB, taskId, leaseToken);
+        return json({ ok, error: ok ? undefined : 'Lease is stale or cancellation was requested.' }, ok ? 200 : 409);
+      }
+      const body = await request.json() as { summary?: unknown; error?: unknown };
+      if (operation === 'complete') {
+        const summary = typeof body.summary === 'string' ? body.summary.slice(0, 2000) : '';
+        const ok = await completeTask(env.DB, taskId, leaseToken, summary);
+        return json({ ok, executed: false, error: ok ? undefined : 'Lease is stale or cancellation was requested.' }, ok ? 200 : 409);
+      }
+      const errorMessage = typeof body.error === 'string' ? body.error : 'Task failed without a supplied error message.';
+      const outcome = await failTask(env.DB, taskId, leaseToken, errorMessage);
+      return json({ outcome }, outcome === 'stale' ? 409 : 200);
+    }
+
+    const cancelMatch = url.pathname.match(/^\\/api\\/tasks\\/([^/]+)\\/cancel$/);
+    if (request.method === 'POST' && cancelMatch) {
+      const ok = await requestTaskCancellation(env.DB, cancelMatch[1]);
+      return json({ ok, note: 'Cancellation is requested; any running worker must observe it and stop safely.' }, ok ? 200 : 404);
     }
 
     if (request.method === 'POST' && url.pathname === '/api/tasks') {
