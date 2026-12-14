@@ -25,3 +25,7 @@ jobs:
         run: npm run build:web
       - name: Type-check Worker API
         run: npm run typecheck:api
+      - name: Install sandbox Worker dependencies
+        run: npm install --prefix apps/sandbox --no-package-lock
+      - name: Type-check sandbox Worker
+        run: npm run typecheck --prefix apps/sandbox
