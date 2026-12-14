@@ -19,13 +19,13 @@ The planner currently performs transparent keyword routing. It does not claim to
 
 ## Next requirements before autonomy
 
-1. Implement and test real provider adapters against current free-tier terms.
+1. Add provider adapter integration tests and verify live free-tier terms/quotas before enabling keys.
 2. Add secure user sessions; do not expose privileged Worker tokens in the browser.
-3. Add task claiming with leases, retries, idempotency, and cancellation.
+3. Build a scheduled/background task consumer with idempotent execution and lease-aware cancellation.
 4. Add isolated sandbox execution with strict resource and network controls.
 5. Add approval records bound to a canonical action payload, expiry, user identity, and one-time nonce.
-6. Add append-only audit writes for planning, tool use, approvals, and results.
-7. Add monitoring, quotas, and a global pause switch.
+6. Add append-only audit writes for planning, tool use, approvals, and results; task lifecycle events now have their own table.
+7. Add metrics, quota enforcement, and alerting; a server-side task-claim pause switch now exists.
 8. Test prompt-injection and secret-exfiltration defenses.
 
 No deployment is performed by this milestone.
