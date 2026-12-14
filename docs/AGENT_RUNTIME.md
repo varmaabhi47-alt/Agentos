@@ -63,3 +63,8 @@ Migration `0004_task_execution.sql` adds bounded retry metadata, task leases, ca
 Internal queue routes require the server bearer token. Worker lifecycle calls also require the task-specific lease token in `X-AgentOS-Lease-Token`. A stale worker cannot complete or fail a task after losing its lease. Expired leases are recovered on the next claim request; cancelled work is not retried. Task creation, claims, retries, cancellation, and completion are recorded in `task_events`.
 
 This is a queue coordination API, not a background worker. No scheduled consumer calls the claim endpoint yet, and the API does not execute plans, invoke model providers, run generated code, or perform external actions. A task marked completed at this stage means only that a trusted internal worker reported completion; there is not yet a real agent execution engine. Apply migrations `0001_initial.sql` through `0004_task_execution.sql` in order before using these endpoints against D1.
+
+
+## Global pause control
+
+Set the Worker variable `AGENTOS_PAUSED=true` to prevent the internal claim endpoint from leasing new work. `GET /api/status` reports the pause state. Remove the variable or set it to `false` to allow claims again. This does not terminate an already-running worker; workers must continue checking cancellation and lease heartbeats. The pause switch is server-side and does not create an external-action executor.
