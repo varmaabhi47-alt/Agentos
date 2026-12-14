@@ -1,0 +1,89 @@
+export interface Env {
+  DB: D1Database;
+  AGENTOS_API_TOKEN: string;
+}
+
+type TaskRow = { id: string; description: string; status: string; created_at: string };
+type ApprovalRow = { id: string; action_summary: string; status: string; created_at: string };
+
+const json = (data: unknown, status = 200) =>
+  new Response(JSON.stringify(data), {
+    status,
+    headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' },
+  });
+
+const corsHeaders = {
+  'Access-Control-Allow-Origin': '*',
+  'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
+  'Access-Control-Allow-Headers': 'Content-Type, Authorization',
+};
+
+function withCors(response: Response): Response {
+  const headers = new Headers(response.headers);
+  for (const [key, value] of Object.entries(corsHeaders)) headers.set(key, value);
+  return new Response(response.body, { status: response.status, headers });
+}
+
+function authorized(request: Request, env: Env): boolean {
+  const supplied = request.headers.get('Authorization') || '';
+  return Boolean(env.AGENTOS_API_TOKEN) && supplied === `Bearer ${env.AGENTOS_API_TOKEN}`;
+}
+
+async function handle(request: Request, env: Env): Promise<Response> {
+  const url = new URL(request.url);
+  if (request.method === 'OPTIONS') return new Response(null, { status: 204 });
+  if (request.method === 'GET' && url.pathname === '/health') return json({ ok: true, service: 'agentos-api' });
+
+  if (request.method === 'GET' && url.pathname === '/api/status') {
+    try {
+      await env.DB.prepare('SELECT 1').first();
+      return json({ ok: true, database: 'ready', environment: 'Cloudflare Worker', execution: 'disabled' });
+    } catch {
+      return json({ ok: false, database: 'unavailable', execution: 'disabled' }, 503);
+    }
+  }
+
+  const isRead = request.method === 'GET' && ['/api/tasks', '/api/approvals'].includes(url.pathname);
+  const isWrite = request.method === 'POST' && ['/api/tasks', /^\/api\/approvals\/[^/]+\/decision$/].some((route) => typeof route === 'string' ? route === url.pathname : route.test(url.pathname));
+  if (!isRead && !isWrite) return json({ error: 'Not found' }, 404);
+  if (isWrite && !authorized(request, env)) return json({ error: 'Unauthorized' }, 401);
+
+  try {
+    if (request.method === 'GET' && url.pathname === '/api/tasks') {
+      const result = await env.DB.prepare('SELECT id, description, status, created_at FROM tasks ORDER BY created_at DESC LIMIT 100').all<TaskRow>();
+      return json({ tasks: result.results || [] });
+    }
+
+    if (request.method === 'POST' && url.pathname === '/api/tasks') {
+      const body = await request.json() as { description?: unknown };
+      const description = typeof body.description === 'string' ? body.description.trim() : '';
+      if (!description || description.length > 4000) return json({ error: 'Description must be 1–4000 characters.' }, 400);
+      const id = crypto.randomUUID();
+      await env.DB.prepare('INSERT INTO tasks (id, description, status) VALUES (?, ?, ?)').bind(id, description, 'queued').run();
+      return json({ task: { id, description, status: 'queued' }, executed: false }, 201);
+    }
+
+    if (request.method === 'GET' && url.pathname === '/api/approvals') {
+      const result = await env.DB.prepare("SELECT id, action_summary, status, created_at FROM approvals WHERE status = 'pending' ORDER BY created_at DESC LIMIT 100").all<ApprovalRow>();
+      return json({ approvals: result.results || [] });
+    }
+
+    const match = url.pathname.match(/^\/api\/approvals\/([^/]+)\/decision$/);
+    if (request.method === 'POST' && match) {
+      const body = await request.json() as { decision?: unknown };
+      if (body.decision !== 'approved' && body.decision !== 'rejected') return json({ error: 'Decision must be approved or rejected.' }, 400);
+      const result = await env.DB.prepare("UPDATE approvals SET status = ?, decided_at = CURRENT_TIMESTAMP WHERE id = ? AND status = 'pending'").bind(body.decision, match[1]).run();
+      if (!result.meta.changes) return json({ error: 'Approval not found or already decided.' }, 404);
+      return json({ id: match[1], status: body.decision, executed: false, note: 'Recording a decision does not execute the external action.' });
+    }
+  } catch {
+    return json({ error: 'Database operation failed.' }, 500);
+  }
+  return json({ error: 'Not found' }, 404);
+}
+
+export default {
+  async fetch(request: Request, env: Env): Promise<Response> {
+    return withCors(await handle(request, env));
+  },
+};
