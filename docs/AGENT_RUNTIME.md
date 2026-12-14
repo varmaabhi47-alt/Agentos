@@ -34,3 +34,17 @@ No deployment is performed by this milestone.
 When an authenticated client submits a task, the Worker now creates a deterministic draft plan using the specialist registry, validates its steps, and stores the plan JSON alongside the queued task. The create response includes the draft plan and explicitly states that no execution occurred. Authenticated task listing includes the parsed draft plan.
 
 The planner is currently keyword-based, not LLM-based. Apply migration `0003_task_plans.sql` before using task creation against a deployed D1 database. The browser remains read-only until user authentication is implemented.
+
+
+## Opt-in provider adapters
+
+Server-only adapters now exist for Gemini and Groq. They are not invoked automatically and no inference endpoint is exposed yet. A provider is included only when its API key and exact acknowledgement flag are both present:
+
+- Gemini: set Worker secrets `GEMINI_API_KEY` and `GEMINI_FREE_TIER_ACK=I_ACCEPT_FREE_TIER_DATA_TERMS`. The only allowed model ID is `gemini-2.5-flash`.
+- Groq: set Worker secrets `GROQ_API_KEY` and `GROQ_ZERO_BILLING_ACK=I_CONFIRMED_BILLING_DISABLED`. The only allowed model ID is `llama-3.3-70b-versatile`.
+
+The read-only `GET /api/providers` endpoint reports whether each provider is configured and whether its model passes the allowlist. It does not call either provider. Keys must be stored as Worker secrets and never in dashboard/browser configuration.
+
+Important: a free-tier acknowledgement is an operator safeguard, not a guarantee against provider billing. Confirm billing is disabled in the provider account before configuring a key. Free-tier availability, quotas, model IDs, and terms can change. Gemini free-tier prompts may be used to improve Google products; do not send confidential or sensitive data. Adapters retry a 429 once using the provider's Retry-After header when available, then fail closed.
+
+No provider keys have been configured by this commit. No inference has been run, no task worker has been activated, and no deployment has been performed.
