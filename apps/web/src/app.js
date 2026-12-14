@@ -89,26 +89,9 @@ async function refresh() {
   }
 }
 
-$('task-form').addEventListener('submit', async (event) => {
+$('task-form').addEventListener('submit', (event) => {
   event.preventDefault();
-  const description = $('task-input').value.trim();
-  if (!description) return;
-  submitButton.disabled = true;
-  $('form-message').textContent = 'Task submission is not enabled in the browser yet.';
-  submitButton.disabled = true;
-  return;
-  /* Future authenticated submission handler intentionally not enabled. */
-  $('form-message').textContent = 'Submitting task to the API…';
-  try {
-    await api('/api/tasks', { method: 'POST', body: JSON.stringify({ description }) });
-    $('task-input').value = '';
-    $('form-message').textContent = 'Task queued. It has not been executed.';
-    await refresh();
-  } catch (error) {
-    $('form-message').textContent = error.message;
-  } finally {
-    submitButton.disabled = false;
-  }
+  $('form-message').textContent = 'Task submission is disabled until secure user authentication is implemented.';
 });
 
 if (API_BASE) refresh();
