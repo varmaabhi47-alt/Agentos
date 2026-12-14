@@ -1,3 +1,5 @@
+import { listAgents } from './agents/registry';
+
 export interface Env {
   DB: D1Database;
   AGENTOS_API_TOKEN: string;
