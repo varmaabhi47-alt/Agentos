@@ -53,7 +53,7 @@ function authorized(request: Request, env: Env): boolean {
 
 
 function parseGeneratedCode(text: string): { language: "python" | "javascript"; source: string } {
-  const cleaned = text.trim();
+  const cleaned = text.trim().replace(/^\\x60{3}(?:json)?\\s*/i, "").replace(/\\s*\\x60{3}$/, "");
   let parsed: unknown;
   try {
     parsed = JSON.parse(cleaned);
