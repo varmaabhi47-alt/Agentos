@@ -85,6 +85,7 @@ export class RemoteSandboxRuntime implements SandboxRuntime {
       exitCode: payload.exitCode,
       durationMs: typeof payload.durationMs === "number" ? payload.durationMs : 0,
       truncated: payload.truncated === true,
+      timedOut: payload.timedOut === true,
     };
   }
 
