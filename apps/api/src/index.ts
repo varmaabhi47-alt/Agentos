@@ -146,6 +146,14 @@ async function runOneBackgroundTask(env: Env): Promise<void> {
         Boolean(env.AGENTOS_SANDBOX_URL && env.AGENTOS_SANDBOX_TOKEN);
       if (sandboxReady) {
         const runtime = new RemoteSandboxRuntime(env.AGENTOS_SANDBOX_URL, env.AGENTOS_SANDBOX_TOKEN, true);
+        await env.DB.prepare(
+          'INSERT INTO task_events (id, task_id, event_type, details_json) VALUES (?, ?, ?, ?)',
+        ).bind(crypto.randomUUID(), task.id, 'task.sandbox_started', JSON.stringify({
+          language: code.language,
+          sourceBytes: new TextEncoder().encode(code.source).byteLength,
+          timeoutMs: 15_000,
+          networkAccess: false,
+        })).run();
         const execution = await runtime.execute({
           taskId: task.id,
           language: code.language,
@@ -153,6 +161,14 @@ async function runOneBackgroundTask(env: Env): Promise<void> {
           timeoutMs: 15_000,
           maxOutputBytes: 20_000,
         });
+        await env.DB.prepare(
+          'INSERT INTO task_events (id, task_id, event_type, details_json) VALUES (?, ?, ?, ?)',
+        ).bind(crypto.randomUUID(), task.id, 'task.sandbox_finished', JSON.stringify({
+          exitCode: execution.exitCode,
+          timedOut: execution.timedOut === true,
+          durationMs: execution.durationMs,
+          truncated: execution.truncated,
+        })).run();
         output = formatCodeTaskOutput(code, execution).slice(0, 20_000);
       } else {
         output = formatCodeTaskOutput(code).slice(0, 20_000);
