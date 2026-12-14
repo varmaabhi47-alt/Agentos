@@ -1,10 +1,17 @@
 import { listAgents } from './agents/registry';
 import { createDraftPlan, validateDraftPlan } from './agents/orchestrator';
+import { getProviderSetupStatus, type ProviderEnvironment } from './agents/providers';
 
 export interface Env {
   DB: D1Database;
   AGENTOS_API_TOKEN: string;
   DASHBOARD_ORIGIN?: string;
+  GEMINI_API_KEY?: string;
+  GEMINI_FREE_TIER_ACK?: string;
+  GEMINI_MODEL?: string;
+  GROQ_API_KEY?: string;
+  GROQ_ZERO_BILLING_ACK?: string;
+  GROQ_MODEL?: string;
 }
 
 type TaskRow = { id: string; description: string; status: string; created_at: string; plan_json: string | null };
@@ -49,6 +56,10 @@ async function handle(request: Request, env: Env): Promise<Response> {
   }
 
   if (request.method === 'GET' && url.pathname === '/api/agents') return json({ agents: listAgents(), execution: 'disabled' });
+
+  if (request.method === 'GET' && url.pathname === '/api/providers') {
+    return json({ providers: getProviderSetupStatus(env as ProviderEnvironment), inference: 'not invoked by this endpoint' });
+  }
 
   const isRead = request.method === 'GET' && ['/api/tasks', '/api/approvals'].includes(url.pathname);
   const isWrite = request.method === 'POST' && ['/api/tasks', /^\/api\/approvals\/[^/]+\/decision$/].some((route) => typeof route === 'string' ? route === url.pathname : route.test(url.pathname));
