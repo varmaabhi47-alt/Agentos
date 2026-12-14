@@ -81,7 +81,7 @@ export default {
     try {
       // @cloudflare/sandbox@next starts containers with outbound Internet disabled by default.
       // Never pass credentials or environment variables into the sandbox.
-      const argv = execution.language === "python"
+      const argv: [string, ...string[]] = execution.language === "python"
         ? ["python3", "-I", "-c", execution.source]
         : ["node", "--input-type=commonjs", "-e", execution.source];
 
