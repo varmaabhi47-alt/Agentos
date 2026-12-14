@@ -21,6 +21,9 @@ export const SANDBOX_EXECUTION_POLICY = {
 
 export function validateSandboxRequest(request: Record<string, unknown>): string[] {
   const errors: string[] = [];
+  const allowedKeys = new Set(["taskId", "language", "source", "timeoutMs", "maxOutputBytes"]);
+  if (Object.keys(request).some((key) => !allowedKeys.has(key))) errors.push("Unsupported sandbox request field.");
+  if (Object.prototype.hasOwnProperty.call(request, "secrets")) errors.push("Secrets cannot be passed to sandbox jobs.");
   if (!SANDBOX_EXECUTION_POLICY.enabled) errors.push("Sandbox execution is disabled by policy.");
   if (typeof request.taskId !== "string" || !/^[a-zA-Z0-9_-]{1,128}$/.test(request.taskId)) {
     errors.push("Invalid task ID.");
