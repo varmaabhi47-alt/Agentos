@@ -3,7 +3,7 @@ import { DEFAULT_RUNTIME_POLICY, type ExecutionPlan, type PlannedStep, type Task
 
 const ROUTES: Array<{ agentId: PlannedStep['agentId']; terms: string[]; objective: string; output: string }> = [
   { agentId: 'research', terms: ['research', 'compare', 'find sources', 'investigate', 'latest'], objective: 'Gather and evaluate relevant evidence.', output: 'A source-backed research brief.' },
-  { agentId: 'engineering', terms: ['build', 'code', 'develop', 'debug', 'software', 'app'], objective: 'Design and implement the requested software change in an isolated sandbox.', output: 'A tested code change and implementation notes.' },
+  { agentId: 'engineering', terms: ['build', 'code', 'develop', 'debug', 'software', 'app', 'sandbox'], objective: 'Design and implement the requested software change in an isolated sandbox.', output: 'A tested code change and implementation notes.' },
   { agentId: 'science', terms: ['scientific', 'paper', 'study', 'experiment', 'hypothesis'], objective: 'Review scientific evidence and methods.', output: 'A reproducible scientific analysis.' },
   { agentId: 'finance', terms: ['stock', 'investment', 'valuation', 'financial', 'portfolio'], objective: 'Analyze financial information and risks without placing trades.', output: 'A sourced financial analysis.' },
   { agentId: 'security', terms: ['security', 'audit', 'vulnerability', 'threat', 'secure'], objective: 'Review defensive security risks and mitigations.', output: 'A defensive security assessment.' },
