@@ -14,7 +14,10 @@ PROBLEM_CUES=("remain challenging","remains challenging","remain difficult","rem
  "bottleneck","not yet","has not been","have not been","underexplored","under-explored",
  "insufficient","inadequate","fails to","failure to","challenge remains","major challenge",
  "key challenge","significant challenge","face challenges","faces challenges",
- "face a challenge","faces a challenge","facing challenges")
+ "face a challenge","faces a challenge","facing challenges","remains unclear","remain unclear",
+ "not well understood","poorly understood","limited understanding","not sufficient",
+ "not enough","does not fully determine","does not adequately explain","cannot fully explain",
+ "not been investigated","has not been investigated","have not been investigated")
 METHOD_CUES=("we propose","we present","we introduce","we develop","we demonstrate","we apply",
  "our method","our approach","our framework","our model","the proposed","a novel","algorithm","framework","approach","method",
  "we used","we employ","we employed","we conducted","we performed","we implemented",
@@ -34,6 +37,7 @@ METHOD_CONCEPTS = frozenset({
     "formal verification", "sensor fusion", "decision analysis", "statistical modelling",
     "psychometrics", "epidemiological modelling", "ecological modelling",
     "simulation methods", "experimental design", "qualitative analysis", "survey methods",
+    "analytical chemistry",
 })
 
 STOP=set("""a an the and or but if while with without in on at by for from of to into via is are was were
