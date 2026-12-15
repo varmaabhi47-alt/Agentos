@@ -12,6 +12,20 @@ class OpportunityTests(unittest.TestCase):
         self.assertGreaterEqual(ranked[0]["opportunity_score"],70)
         self.assertEqual(ranked[0]["score_components"]["citation_neighbour_support"],12)
         self.assertEqual(ranked[0]["score_type"],"heuristic_retrieval_score_not_probability")
+        self.assertTrue(ranked[0]["citation_context"]["problem_paper_cites_method_paper"])
+        self.assertTrue(ranked[0]["citation_context"]["support_is_context_not_proof"])
+
+
+    def test_shared_references_are_exposed_as_context_not_proof(self):
+        papers=[
+          {"url":"a","id":"A","referenced_works":["R1","R2"]},
+          {"url":"b","id":"B","referenced_works":["R1","R2","R3"]}]
+        ranked=rank_candidates([{"problem_url":"a","method_url":"b",
+          "problem_field":"Energy","method_field":"Computer Science",
+          "mapped_bridges":["nuclear energy systems → simulation methods"],
+          "lexical_overlap":0.1}],papers)
+        self.assertEqual(ranked[0]["citation_context"]["shared_reference_count"],2)
+        self.assertEqual(ranked[0]["score_components"]["citation_neighbour_support"],12)
 
     def test_pdf_selection_is_bounded_and_deduplicated(self):
         papers=[{"url":x,"full_text_pdf_url":"https://x/"+x+".pdf"} for x in "abcdef"]
