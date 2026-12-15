@@ -1,5 +1,2778 @@
 {
- "status":"not_run","generated_at":null,"window_days":7,"paper_count":0,"source_counts":{},"papers":[],"candidate_connections":[],
- "verification":{"warnings":["Initial build is committed. Run the research scan workflow to retrieve real papers."],"metadata_only_count":0,"novelty_verified":false,"claims_verified":false},
- "source_errors":[],"method":"No scan has run yet; no sample or fabricated research is displayed."
+  "generated_at": "2026-12-15T16:17:23.849177+00:00",
+  "window_days": 7,
+  "paper_count": 100,
+  "source_counts": {
+    "OpenAlex": 100
+  },
+  "papers": [
+    {
+      "id": "https://openalex.org/W7233225145",
+      "source": "OpenAlex",
+      "title": "Body Form and Architectural Elements for Conservation-Led Daylight Optimization in Cultural Museum: A Case Study of Ikom, Cross River State, Nigeria",
+      "date": "2027-11-14",
+      "url": "https://doi.org/10.64488/kwmij.v2i2.63",
+      "doi": "https://doi.org/10.64488/kwmij.v2i2.63",
+      "authors": [
+        "Charles Bassey Ephraim",
+        "Eugene Ehimatie Atamewan"
+      ],
+      "field": "Arts and Humanities",
+      "topics": [
+        "Conservation Techniques and Studies",
+        "Cultural Heritage Management and Preservation",
+        "Building Energy and Comfort Optimization"
+      ],
+      "abstract": "Daylight is a valued architectural resource in museum design, yet uncontrolled daylight exposes cultural artifacts to fading, embrittlement, colour change, ultraviolet degradation, glare, and thermal stress. This exploratory article examines how the body form and architectural elements of a cultural museum in Ikom, Cross River State, Nigeria, can optimize daylight while protecting light-sensitive artifacts. Using an exploratory, mixed-methods, design-based approach, and the study integrates literature review, climate and site analysis, cultural heritage assessment, case-study review, and daylight-performance simulation. The article proposes a “Sheltered Grove of Memory” concept: a compact, clustered museum form in which bright public and circulation spaces are separated from low-light, conservation-controlled galleries. The proposed strategy uses deep-plan gallery cores, shaded courtyards, high-level clerestories, roof monitors, light wells, external shading fins, light shelves, diffusing ceilings, ultraviolet-filtered glazing, and automated shading. Conservation thresholds guide the design: a maximum of approximately 50 lux for highly sensitive artifacts, 150–200 lux for moderately sensitive artifacts, and up to 300 lux for durable materials such as stone, ceramic, and metal. The study argues that successful tropical museum daylighting depends not on maximizing transparency but on controlling luminous contrast, solar exposure, and cumulative light dosage",
+      "open_access": true,
+      "triage_score": 100,
+      "concepts": [
+        "climate",
+        "materials",
+        "optimization"
+      ],
+      "evidence_status": "abstract_available"
+    },
+    {
+      "id": "https://openalex.org/W7236652412",
+      "source": "OpenAlex",
+      "title": "Dynamic Deformation of Polycrystalline Alloys",
+      "date": "2027-11-01",
+      "url": "https://doi.org/10.15407/ufm.27.04.840",
+      "doi": "https://doi.org/10.15407/ufm.27.04.840",
+      "authors": [
+        "I.E. Volokitona"
+      ],
+      "field": "Engineering",
+      "topics": [
+        "High-Velocity Impact and Material Behavior",
+        "Microstructure and mechanical properties",
+        "Metallurgy and Material Forming"
+      ],
+      "abstract": "Since the mid-20th century, industries characterized by the exploitation of solid materials under extreme dynamic loading (most notably aerospace, defence, and high-speed mechanical engineering) have undergone transformative growth. This evolution marked by surging production capacities and the integration of cutting-edge manufacturing technologies has catalysed a critical need for optimizing physical and mechanical properties. Consequently, there is an escalating demand for advanced polycrystalline alloys with precisely tailored performance characteristics capable of withstanding high-strain-rate deformation. To address these challenges, researchers are globally leveraging a synergistic approach, combining sophisticated experimental techniques with advanced computational constitutive modelling. These efforts aim to decode the complex multiscale phenomena, including shock-wave propagation, localized adiabatic shearing, and structural phase transitions occurring within the materials under microsecond-scale loading. This paper provides a rigorous and comprehensive systematic review of the global scientific landscape. It synthesizes current literature regarding both empirical observations and theoretical frameworks, focusing on the fundamental mechanisms of dynamic deformation, energy dissipation, and fracture evolution in modern polycrystalline systems. The analysis can serve as a foundation for developing predictive models for the next generation of structural materials.",
+      "open_access": true,
+      "triage_score": 90.0,
+      "concepts": [
+        "aerospace",
+        "materials"
+      ],
+      "evidence_status": "abstract_available"
+    },
+    {
+      "id": "https://openalex.org/W7236676737",
+      "source": "OpenAlex",
+      "title": "Evolution of Approaches to the Formation and Functionalization of Porous Cast Aluminium: from Defectoscopy to Programmable Metamaterials",
+      "date": "2027-11-01",
+      "url": "https://doi.org/10.15407/ufm.27.04.743",
+      "doi": "https://doi.org/10.15407/ufm.27.04.743",
+      "authors": [
+        "V.V. Kovalenko",
+        "Minitska Nataliya V.",
+        "A.V. Minitskyi",
+        "M.M. Yamshynskyi",
+        "P.V. Sivolapov",
+        "Ye. P. Chvertko",
+        "D.S. Leonov",
+        "М.Yu. Barabash"
+      ],
+      "field": "Engineering",
+      "topics": [
+        "Cellular and Composite Structures",
+        "Aluminum Alloys Composites Properties",
+        "Nanoporous metals and alloys"
+      ],
+      "abstract": "The modern development of the aerospace, automotive, defence and mechanical-engineering sectors drives a fundamental transition from traditional monolithic metallic alloys to hybrid materials with a controlled internal architecture. Porous cast aluminium fabricated via the vacuum infiltration of a melt into a removable salt space holder represents an advanced metamaterial, whose structural and functional properties can be precisely programmed during the casting stage. This review paper provides a comprehensive analysis of the thermodynamic, hydrodynamic, and micromechanical regularities governing the formation of an open-cell porous structure. The fundamental bifilm theory is considered, explaining the defectometric advantages of the quiescent-infiltration method over traditional stochastic gas-foaming processes. The micromechanics of interpore connectivity window formation are detailed based on the physical ‘air collar’ model, alongside the mechanisms of evaporation–condensation during the sintering of sodium chloride and the unique phenomenon of thermal exfoliation. The structural and functional properties of various metallic matrices (based on Al–Si, Al–Cu, Al–Zn, and magnesium alloys’ systems) are substantiated. Furthermore, the strategic prospects of utilising porous aluminium in high-performance thermal-management systems, broadband acoustic damping, electromagnetic shielding, environmental filtration, and advanced ballistic protection are analysed.",
+      "open_access": true,
+      "triage_score": 90.0,
+      "concepts": [
+        "aerospace",
+        "materials"
+      ],
+      "evidence_status": "abstract_available"
+    },
+    {
+      "id": "https://openalex.org/W7236812235",
+      "source": "OpenAlex",
+      "title": "Descriptive Approaches to Crystallization and Recrystallization Front Transformations",
+      "date": "2027-11-01",
+      "url": "https://doi.org/10.15407/ufm.27.04.767",
+      "doi": "https://doi.org/10.15407/ufm.27.04.767",
+      "authors": [
+        "K.O. Chornoivanenko",
+        "K.I. Uzlov",
+        "Ye.L. Povzlo",
+        "V.F. Mazorchuk"
+      ],
+      "field": "Materials Science",
+      "topics": [
+        "Solidification and crystal growth phenomena",
+        "Metallurgical Processes and Thermodynamics",
+        "Crystallization and Solubility Studies"
+      ],
+      "abstract": "The paper presents a comprehensive analysis of physical, mathematical, and computational approaches used to describe the transformation and propagation of crystallization and recrystallization fronts. The discussion begins with classical sharp-interface models, where the Stefan’s model serves as the fundamental description of phase-front transformation governed by heat conduction and solutal diffusion. Extensions of this model, via the Gibbs–Thomson relation, incorporate interfacial curvature and interfacial velocity effects, which are necessary for accurate modelling of interfacial-transformation processes. The Mullins–Sekerka theory examined in this work describes the morphological instability of the crystallization front, identifying the conditions, under which a planar interface loses stability and evolves into cellular or dendritic morphology. This theory accounts for impurity diffusion, undercooling, and surface energy, enabling the determination of critical growth rates and characteristic perturbation wavelengths. The Jackson–Hunt theory is considered as classical model of eutectic transformation, describing lamellar or rod-like structures and determining the optimal spacing between lamellae based on the minimal undercooling condition. The work also discusses diffuse interface (phase field) models, emphasizing their advantages for describing complex morphologies and topological changes. The thin-interface analysis is presented as a mathematical framework ensuring quantitative consistency between phase-field simulations and sharp-interface models. Corrections such as antitrapping fluxes guarantee modelling accuracy, even when the interfacial thickness and curvature are increased. The chapters describe finite-difference and finite-element schemes, stability conditions, adaptive meshing, and the role of multilevel and GPU-accelerated solvers in achieving high-accuracy simulations of crystallization and recrystallization processes. Classical theories including interface-motion kinetics description, the Mullins–Sekerka stability limits, and Jackson–Hunt law reproduction are regarded as essential tools for validating quantitative models. Finally, the work offers practical recommendations for selecting between sharp-interface models, phase-field models, multiphase approaches, cellular automata, and hybrid approaches depending on material system complexity, required accuracy, and available computational resources. The presented general concept integrates theory, asymptotic analysis, and modern computational methods to support predictive modelling of interfacial transformations under contemporary materials-processing conditions.",
+      "open_access": true,
+      "triage_score": 90.0,
+      "concepts": [
+        "biology",
+        "materials"
+      ],
+      "evidence_status": "abstract_available"
+    },
+    {
+      "id": "https://openalex.org/W7220390255",
+      "source": "OpenAlex",
+      "title": "Phytochemical analysis by UPLC-MS/MS, in silico molecular docking, and evaluation of the antimicrobial, antioxidant, and enzyme inhibitory effects of Thymus leucotrichus var. leucotrichus Hal.",
+      "date": "2027-10-05",
+      "url": "https://doi.org/10.25135/rnp.2607.3986",
+      "doi": "https://doi.org/10.25135/rnp.2607.3986",
+      "authors": [
+        "Figen Orhan",
+        "Leyla Güven",
+        "Adem Ertürk",
+        "Furkan Çaloğlu",
+        "Muhammet Enes Özakın",
+        "İlhami Gülçın"
+      ],
+      "field": "Agricultural and Biological Sciences",
+      "topics": [
+        "Phytochemistry and Biological Activities",
+        "Medicinal Plant Research",
+        "Essential Oils and Antimicrobial Activity"
+      ],
+      "abstract": "This study investigated the phytochemical composition and biological potential of the methanol extract of the aboveground parts of Thymus leucotrichus var. leucotrichus (METL), a high-altitude Thymus taxon used as a spice and medicinal plant. METL was evaluated for antioxidant activity (Fe3+, Cu2+, and Fe3+-TPTZ reduction; DPPH, ABTS, and DMPD radical scavenging assays), antimicrobial activity, and its inhibitory effects on α-glycosidase (α-Gly), acetylcholinesterase (AChE), carbonic anhydrase I and II (CA I and II), total phenolic and flavonoid content, phenolic compound analysis via UPLC-MS/MS, and the binding effect of the major active compound, rosmarinic acid, on enzymes. At 20 μg/mL, METL showed absorbances of 0.718, 0.856, and 1.152 in the Fe3+, Cu2+, and Fe3+-TPTZ reduction assays, respectively. The IC50 values for DPPH, ABTS, and DMPD radical scavenging were 20.39, 19.16, and 94.53 μg/mL, respectively. The IC50 values for METL’s inhibitory effects on AChE, α-Gly, and CA I and II enzymes are 3.40 μg/mL, 9.2 μg/mL, 11.50 μg/mL, and 12.9 μg/mL, respectively. The total phenolic content of METL is 186.66 mg/g GAE, and the total flavonoid content is 161.94 mg/g QE. UPLC-MS/MS analysis of METL identified rosmarinic acid (RA) at 17,961.65 μg/g, cinnamic acid at 2,189.88 μg/g, and chlorogenic acid at 281.16 μg/g as the major components. The correlation between RA and enzymes was then investigated using molecular docking analysis. The antimicrobial activity of METL was tested against a total of 12 isolates, comprising 8 standard strains and 4 hospital strains. METL exhibited a minimum inhibitory concentration (MIC) of 0.5 mg/mL against Escherichia coli, Pseudomonas aeruginosa, Klebsiella pneumoniae, colistin-resistant K. pneumoniae, Bacillus cereus, Proteus mirabilis, and Candida albicans. Overall, the findings demonstrate that METL combines marked antioxidant capacity, antimicrobial activity, and inhibitory effects on AChE, α-Gly, and CA I-II, with RA as its predominant quantified phenolic constituent.",
+      "open_access": true,
+      "triage_score": 90.0,
+      "concepts": [
+        "biology",
+        "climate"
+      ],
+      "evidence_status": "abstract_available"
+    },
+    {
+      "id": "https://openalex.org/W7239873358",
+      "source": "OpenAlex",
+      "title": "The West Asian center of pottery origin",
+      "date": "2027-12-15",
+      "url": "https://doi.org/10.20874/2071-0437-2026-75-4-1",
+      "doi": "https://doi.org/10.20874/2071-0437-2026-75-4-1",
+      "authors": [
+        "A.V. Grigorieva",
+        "Lyudmila N. Mylnikova"
+      ],
+      "field": "Arts and Humanities",
+      "topics": [
+        "Ancient Near East History",
+        "Archaeology and ancient environmental studies",
+        "Ancient Mediterranean Archaeology and History"
+      ],
+      "abstract": "This paper investigates the origins and developmental trajectory of ceramic production in Western Asia. The analysis is framed within a reassessment of the conventional link between pottery and the transition to a productive economy. Drawing on archaeological materials from sites in Central Anatolia, the Zagros Mountains, the Northern Levant, and Upper Mesopotamia, the study identifies early experimental approaches to clay recy-cling and the transition to stable ceramic traditions. It is demonstrated that the earliest finds of heat-treated clay in Central Anatolia and the Zagros predominantly reflect experimental practices and do not exhibit direct continuity with the subsequent ceramic developments. In the Northern Levant and Upper Mesopotamia, the evolution of ceramics technology is associated with the established tradition of White Ware, produced from gypsum and lime-stone-based materials; this tradition influenced the pace and the specific character of technological development. Consequently, two distinct models of early pottery development within this center are distinguished, contingent upon the presence or absence of a competing gypsum-based tradition. It is concluded that regional heterogeneity and diversity contributed to the formation of ceramic production across Western Asia.",
+      "open_access": true,
+      "triage_score": 80.0,
+      "concepts": [
+        "materials"
+      ],
+      "evidence_status": "abstract_available"
+    },
+    {
+      "id": "https://openalex.org/W7250208147",
+      "source": "OpenAlex",
+      "title": "The Role of Nuclear Energy in Sustainable Development and Energy Security: A Review",
+      "date": "2027-12-10",
+      "url": "https://doi.org/10.51244/ijrsi.2026.1311000203",
+      "doi": "https://doi.org/10.51244/ijrsi.2026.1311000203",
+      "authors": [
+        "Sajal Kumar Mondal"
+      ],
+      "field": "Energy",
+      "topics": [
+        "Global Energy Security and Policy",
+        "Advanced Power Generation Technologies",
+        "Nuclear reactor physics and engineering"
+      ],
+      "abstract": "Nuclear energy is increasingly discussed as a source of low-carbon electricity and a contributor to sustainable development and energy security. However, concerns about safety, radioactive waste, accidents, public acceptance, and long-term management remain significant. This study conducted a systematic literature review guided by the Preferred Reporting Items for Systematic Reviews and Meta-Analyses (PRISMA) framework. Literature was collected from Scopus in August 2026, covering English-language research articles and book chapters. Of the 82 references examined, 43 were classified as core studies, 22 as supporting studies, and 17 were excluded based on predefined inclusion and exclusion criteria. Data were extracted on publication year, study focus, nuclear-energy themes, sustainability and energy-security dimensions, methods, and major findings. The selected literature was synthesised thematically. The findings indicate that nuclear energy can support low-carbon energy systems and reliable electricity supply. However, safety, waste management, public acceptance, and high investment requirements continue to pose challenges. Growing research attention focuses on advanced reactors, small modular reactors (SMRs), nuclear hydrogen, and fusion, although these technologies differ in their maturity and readiness for deployment. The review identifies limited integration of environmental, technological, economic, and social dimensions as a key research gap. Nuclear energy’s contribution to sustainable development and long-term energy security depends on safe, responsible, and well-planned development. Future research should address integrated energy systems, waste management, public participation, advanced technologies, and nuclear–renewable energy integration",
+      "open_access": true,
+      "triage_score": 80.0,
+      "concepts": [
+        "climate"
+      ],
+      "evidence_status": "abstract_available"
+    },
+    {
+      "id": "https://openalex.org/W7250266056",
+      "source": "OpenAlex",
+      "title": "Synthesis of noncanonical PtdInsP3 by Streptomyces inositol phosphate kinase triggers cell death",
+      "date": "2027-12-10",
+      "url": "https://doi.org/10.1042/bcj20260590",
+      "doi": "https://doi.org/10.1042/bcj20260590",
+      "authors": [
+        "Adolfo Saiardi",
+        "Xue Bessie Su",
+        "Yue Zhang",
+        "Lorcan O'Kane",
+        "jingyi Wang",
+        "An-Li Andrea Ko",
+        "Esme Brown",
+        "Amina Mudhaffer"
+      ],
+      "field": "Biochemistry, Genetics and Molecular Biology",
+      "topics": [
+        "Bacterial Genetics and Biotechnology",
+        "Protein Kinase Regulation and GTPase Signaling",
+        "Microbial Natural Products and Biosynthesis"
+      ],
+      "abstract": "Phosphatidylinositol phosphates (PtdInsPs) and inositol phosphates (InsPs) are essential signalling molecules in eukaryotes. Although most bacteria lack the capacity to synthesise these metabolites, several species within the Streptomyces genus encode putative InsP kinases (IPKs) in their genomes. While inositol is commonly incorporated into aminoglycoside antibiotics produced by Streptomyces, the inositol ring is not known to undergo phosphorylation, suggesting that these bacterial IPKs may have alternative functions. In this study, we have determined the biochemical activities of two Streptomyces IPKs, which we have named SxIPK and SoIPK. Despite their sequence homology to eukaryotic IPK superfamily members, neither enzyme phosphorylates InsPs in vitro and in vivo. Surprisingly, expression of the Streptomyces SoIPK in yeast significantly altered the cellular PtdInsP profile, including the synthesis of a noncanonical, previously unappreciated, species of PtdInsP3. These changes disrupted membrane organelle morphology and identity, ultimately compromising plasma membrane integrity and causing yeast cell death. Expression of SoIPK in mammalian cells similarly reduced cell viability. Together, these findings suggest that Streptomyces species may exploit nonconventional IPKs, as effectors to manipulate membrane structures and phosphoinositide signalling in eukaryotes, to benefit bacterial growth and survival.",
+      "open_access": true,
+      "triage_score": 80.0,
+      "concepts": [
+        "biology"
+      ],
+      "evidence_status": "abstract_available"
+    },
+    {
+      "id": "https://openalex.org/W7214040991",
+      "source": "OpenAlex",
+      "title": "ASSESSMENT OF CAMP, ACTH, CORTISOL, AND MAGNESIUM IN MIGRAINE DURING ICTAL AND INTERICTAL PERIODS",
+      "date": "2027-11-30",
+      "url": "https://doi.org/10.48176/esmj.2026.298",
+      "doi": "https://doi.org/10.48176/esmj.2026.298",
+      "authors": [
+        "Canan Karadağ",
+        "Kaplan Muzaffer Ustdal"
+      ],
+      "field": "Medicine",
+      "topics": [
+        "Migraine and Headache Studies",
+        "Magnesium in Health and Disease",
+        "Inflammasome and immune disorders"
+      ],
+      "abstract": "Introduction: Migraine is a common primary headache disorder associated with neuronal excitability, trigeminovascular activation, and neuroendocrine responses. Magnesium, cyclic adenosine monophosphate (cAMP), adrenocorticotropic hormone (ACTH), and cortisol may contribute to migraine biology. This study aimed to evaluate these markers in patients with migraine during ictal and interictal periods. Methods: This case-control study included 40 patients with migraine and 20 healthy controls. Migraine was diagnosed according to the International Headache Society criteria. Blood samples were obtained from migraine patients during both ictal and interictal periods and once from healthy controls. Serum magnesium, plasma ACTH, serum cortisol, and plasma cAMP levels were measured. Results: Serum magnesium levels were significantly lower in migraine patients during both ictal and interictal periods compared with controls (0.74 ± 0.16 and 0.74 ± 0.11 vs. 0.87 ± 0.11 mmol/L, p<0.005). Plasma ACTH levels were significantly higher during both periods compared with controls (39.65 ± 27.35 and 39.07 ± 19.04 vs. 24.53 ± 6.54 pg/mL, p<0.005). Plasma cAMP levels were also significantly higher in migraine patients (5.57 ± 1.73 and 5.73 ± 2.42 vs. 4.68 ± 1.41 pmol/mL, p<0.05). Serum cortisol levels did not differ significantly. A negative correlation was found between ACTH and cortisol levels in migraine patients. Conclusion: These findings suggest that migraine may be associated with persistent alterations in magnesium status, cyclic nucleotide activity, and hypothalamic-pituitary-adrenal axis regulation. The presence of similar biochemical changes during both ictal and interictal periods supports the concept that migraine is not limited to acute attacks but may reflect an underlying biological susceptibility.",
+      "open_access": true,
+      "triage_score": 80.0,
+      "concepts": [
+        "biology"
+      ],
+      "evidence_status": "abstract_available"
+    },
+    {
+      "id": "https://openalex.org/W4414909651",
+      "source": "OpenAlex",
+      "title": "Clinical Spectrum and Outcome in Children Presenting with Empyema Thoracis in Tertiary Care Hospital: Role of Intrapleural Streptokinase",
+      "date": "2027-11-23",
+      "url": "https://doi.org/10.53350/pjmhs20231711458",
+      "doi": "https://doi.org/10.53350/pjmhs20231711458",
+      "authors": [
+        "Sadia Qasim",
+        "Tahira Aslam",
+        "Afsheen Batool Raza"
+      ],
+      "field": "Medicine",
+      "topics": [
+        "Pleural and Pulmonary Diseases",
+        "Pericarditis and Cardiac Tamponade",
+        "Pneumothorax, Barotrauma, Emphysema"
+      ],
+      "abstract": "Aims and Objectives: To correlate clinical symptoms of empyema thoracis with treatment outcome. To analyze role of intra-pleural streptokinase in Empyema thoracis. Material and Methods: This cross sectional study was carried out at the department of pediatric medicine unit, UCHS and The Children Hospital, Lahore, spanning from December 10, 2022, to June 9, 2023. Non-Probability, Consecutive sampling technique was used. A total of 70 children who met the inclusion criteria were enrolled in the study. The patients were classified based on their need for various treatment options such as IV antibiotics with chest tube drainage, intrapleural streptokinase, and decortication surgery. The data was inputted and analyzed using SPSS version 25, stratified by age and gender in relation to treatment outcomes. A significance level of p≤0.05 was deemed as significant. Results: Of these 70 study cases, 55(78.6%) were male patients and 15(21.4%) were female patients. Mean age of our study cases was 7.6±4.6 years. According to clinical spectrum of empyema thoracis distribution, 70(100.0%) had fever, 59(84.3%) had respiratory distress, 61(87.1%) had cough, 42(60.0%) had hemoptysis and 32(45.7%) had chest pain. Conclusion: Prompt recognition and appropriate management of pneumonia can avert the progression to empyema. Utilizing antibiotics alongside chest tube placement and administration of streptokinase has shown to be a successful approach in addressing pyogenic empyema thoracis in children residing in resource-limited environments. Keywords: Parapneumonic Effusion, Complications, Clinical Spectrum, Outcome, Chest Tube.",
+      "open_access": true,
+      "triage_score": 80.0,
+      "concepts": [
+        "materials"
+      ],
+      "evidence_status": "abstract_available"
+    },
+    {
+      "id": "https://openalex.org/W7230894695",
+      "source": "OpenAlex",
+      "title": "Integrating Vertical Green Façades to Enhance Energy Efficiency in Mixed-Use Buildings in a Highland Tropical Climate: A Mixed-Methods Study of Jos, Nigeria",
+      "date": "2027-11-14",
+      "url": "https://doi.org/10.64488/kwmij.v2i2.62",
+      "doi": "https://doi.org/10.64488/kwmij.v2i2.62",
+      "authors": [
+        "Rhema Emmanuel Ogwurike",
+        "Henry Emusa",
+        "Abraham Atai"
+      ],
+      "field": "Environmental Science",
+      "topics": [
+        "Urban Heat Island Mitigation",
+        "Building Energy and Comfort Optimization",
+        "Building energy efficiency and sustainability"
+      ],
+      "abstract": "Mixed-use buildings in Nigeria are among the most energy-intensive building typologies because their reinforced-concrete and glazed envelopes admit large quantities of solar heat, while unreliable grid supply forces dependence on fossil-fuelled standby generators. In Jos, a highland tropical city where an urban heat island has been documented, façade-based passive strategies remain largely unexplored. This study investigated the integration of vertical green façades (VGF) to enhance energy efficiency in the design of a mixed-use building in Jos. A mixed-methods design was adopted, combining a structured literature review, field observation and microclimate measurement at a 0.42-hectare site on Rayfield Road (Jos South), a questionnaire survey of 27 architects and allied professionals, the analysis of five case studies (World Trade Center Abuja; One Central Park, Sydney; Bosco Verticale, Milan; Parkroyal on Pickering, Singapore; and Oasia Hotel Downtown, Singapore), and whole-building energy simulation in DesignBuilder/EnergyPlus of a baseline, a VGS-integrated and a fully optimised building model. Survey respondents broadly agreed that vertical green façades reduce cooling energy (77.8%) and improve thermal comfort (77.8%), and identified technical expertise, client awareness, local performance data, building codes and maintenance as the principal barriers to adoption. Simulated annual cooling energy use intensity fell from 312 kWh/m² in the baseline model to 218 kWh/m² (−30.1%) with greenery concentrated on the south and west façades, and to 165 kWh/m² (−47.1%) when the green façade was combined with shading devices, high-performance glazing and cross-ventilation. Peak cooling load fell from 285 kW to 205 kW and 158 kW respectively. The findings demonstrate that orientation-differentiated vertical green façades, stepped planted terraces and rainwater-fed irrigation can deliver substantial cooling-energy savings in mixed-use buildings on the Jos Plateau, and support the recognition of vertical greenery as a compliance route in Nigeria's building energy-efficiency policy.",
+      "open_access": true,
+      "triage_score": 80.0,
+      "concepts": [
+        "climate"
+      ],
+      "evidence_status": "abstract_available"
+    },
+    {
+      "id": "https://openalex.org/W7225623747",
+      "source": "OpenAlex",
+      "title": "Aromatic polyketides from the marine-derived fungus Aspergillus unguis PM03: α-glucosidase inhibitory activity, structure-activity relationship, molecular docking and ADMET evaluation",
+      "date": "2027-11-09",
+      "url": "https://doi.org/10.25135/rnp.2609.4014",
+      "doi": "https://doi.org/10.25135/rnp.2609.4014",
+      "authors": [
+        "Thùy Linh Nguyễn",
+        "Phí Thị Đào",
+        "Văn Hiếu Trần",
+        "Linh Tran",
+        "Timofey V. Malyarenko",
+        "Vũ Thị Thu Huyền",
+        "Hoang Thi Hong Lien",
+        "Van Cuong Pham"
+      ],
+      "field": "Immunology and Microbiology",
+      "topics": [
+        "Microbial Natural Products and Biosynthesis",
+        "Marine Sponges and Natural Products",
+        "Bioactive natural compounds"
+      ],
+      "abstract": "Chemical investigation of Aspergillus unguis PM03 yielded eight known aromatic polyketides, including unguinol (1), nidulin (2), 2,4-dichlorounguinol (3), 2-chlorounguinol (4), emeguisin B (5), aspergillusether A (6), guisinol (7), and isosclerone (8). Their structures were established by spectroscopic analysis and comparison with published data. All isolated compounds were evaluated for cytotoxicity against four human cancer cell lines (KB, Hep-G2, A549, and MCF-7) and for α-glucosidase inhibitory activity. None of the compounds exhibited significant cytotoxicity (IC50 > 128 μM). Compounds 1, 3, 5, 7, and 8 inhibited α-glucosidase, with guisinol (7) showing the strongest activity (IC50 = 4.01 μM), followed by isosclerone (8) (11.39 μM), emeguisin B (5) (24.31 μM), unguinol (1) (26.28 μM), and 2,4-dichlorounguinol (3) (28.83 μM). To our knowledge, this is the first report of the α-glucosidase inhibitory activity of compounds 1–7. A preliminary structure–activity relationship analysis suggested that the substitution pattern of the aromatic polyketides may affect their inhibitory activity. Molecular docking of compounds 1–7 and four aromatic polyketides previously isolated in our studies was performed against penicillin-binding protein 2a (PBP2a; PDB ID: 1MWT), together with in silico ADMET prediction to assess their pharmacokinetic properties.",
+      "open_access": true,
+      "triage_score": 80.0,
+      "concepts": [
+        "biology"
+      ],
+      "evidence_status": "abstract_available"
+    },
+    {
+      "id": "https://openalex.org/W7236670451",
+      "source": "OpenAlex",
+      "title": "Mn-Based Antiferromagnetic Thin Films: Diffusion-Controlled Ordering, Thermal Stability, and Exchange Coupling in Multilayer Systems",
+      "date": "2027-11-01",
+      "url": "https://doi.org/10.15407/ufm.27.04.698",
+      "doi": "https://doi.org/10.15407/ufm.27.04.698",
+      "authors": [
+        "T.I. Verbytska and Yu.M. Makogon"
+      ],
+      "field": "Physics and Astronomy",
+      "topics": [
+        "Magnetic properties of thin films",
+        "Magnetic Properties of Alloys",
+        "Heusler alloys: electronic and magnetic properties"
+      ],
+      "abstract": "This review examines the role of thin-film antiferromagnetic (AFM) materials and AFM/FM compositions in the development of modern antiferromagnetic-spintronics technologies. Information regarding the crystalline and electronic structures, as well as the magnetic ordering of L 1 0 - and L 1 2 -type Mn– Me intermetallic phases, is systematized. The specific features of forming Mn-containing AFM films via magnetron sputtering and molecular-beam epitaxy are described, along with the influence of various deposition parameters on microstructure and magnetic properties. The problems related to diffusion, phase metastability, and microstructure control in thin films of Mn-based (Mn–Pd, Mn–Pt, Mn–Ir) systems are analysed from the perspectives of lattice symmetry, magnetic configuration, and phase stability. The properties of bulk materials and thin films are compared. Mechanisms of exchange bias in Mn-based AFM/FM-multilayer structures are examined, and the roles of interfaces, the degree of AFM-layer ordering, and defects are analysed. Key challenges and prospects regarding the integration of Mn-based AFM films into spintronic devices are summarized. Promising directions for future research, such as the control of spin–orbit torques, spin pumping, the spin Hall effect, and the spin Seebeck effect, are being formulated.",
+      "open_access": true,
+      "triage_score": 80.0,
+      "concepts": [
+        "materials"
+      ],
+      "evidence_status": "abstract_available"
+    },
+    {
+      "id": "https://openalex.org/W7236720448",
+      "source": "OpenAlex",
+      "title": "Surface Hardening Technologies for Hot Forming Dies",
+      "date": "2027-11-01",
+      "url": "https://doi.org/10.15407/ufm.27.04.868",
+      "doi": "https://doi.org/10.15407/ufm.27.04.868",
+      "authors": [
+        "А.V. Volokitin",
+        "E.N. Reshotkina",
+        "B.B. Makhmutov"
+      ],
+      "field": "Materials Science",
+      "topics": [
+        "Metal Alloys Wear and Properties",
+        "Surface Treatment and Residual Stress",
+        "Surface Treatment and Coatings"
+      ],
+      "abstract": "With the development of economic globalisation and industry restructuring, it has become clear that the level of development of forging and stamping production has become an important indicator of the level of industrial development in the world. Stamping is a basic manufacturing industry, and the level of development of forging and stamping production has become a key indicator of the level of development of the manufacturing base. In recent years, with the rapid development of production, the demand for stamped products has grown, and the requirements for the performance of stamping tools and their working life have increased significantly. Common types of failures in hot stamping of steels and alloys are represented by surface wear of dies and thermal fatigue, which cause the appearance of intergranular cracks. Therefore, the search for methods to improve surface properties and extend the service life of hot-stamping tools is an important challenge in the modern system of studies within the field of condensed matter physics.",
+      "open_access": true,
+      "triage_score": 80.0,
+      "concepts": [
+        "materials"
+      ],
+      "evidence_status": "abstract_available"
+    },
+    {
+      "id": "https://openalex.org/W7236767649",
+      "source": "OpenAlex",
+      "title": "Critical Current in Superconductors with Strong Pinning of Abrikosov’s Vortice",
+      "date": "2027-11-01",
+      "url": "https://doi.org/10.15407/ufm.27.04.673",
+      "doi": "https://doi.org/10.15407/ufm.27.04.673",
+      "authors": [
+        "O.L. Kasatkin",
+        "V.S. Flis",
+        "O.A. Kalenyuk",
+        "V.Ye. Moshchil",
+        "V.P. Tsvitkovskyi",
+        "A.P. Shapovalov",
+        "T.O. Prikhna",
+        "O.A. Kordyuk"
+      ],
+      "field": "Physics and Astronomy",
+      "topics": [
+        "Physics of Superconductivity and Magnetism",
+        "Superconducting Materials and Applications",
+        "Superconductivity in MgB2 and Alloys"
+      ],
+      "abstract": "One of the most important challenges in applied superconductivity is increasing the current-carrying capacity and, accordingly, the critical current of superconducting materials used in modern electrical engineering and electronics. To solve this problem, it is necessary to create conditions for the effective pinning of Abrikosov’s vortices and impede their movement under the influence of the Lorentz force generated by the transport current. Numerous research groups try to solve it in an optimal way by choosing the relevant artificial defect nanostructure implanted inside the superconductor material in order to prevent magnetic-fluxons’ motion and the corresponding resistive state of the superconductor caused by this motion. In the present work, we review mechanisms of effective vortexes’ pinning in moderately anisotropic 3 D superconductors produced by nanosize structural defects of different dimensionality, as well as the so-called ‘magnetic’ mechanism of pinning in the hybrid superconductor/ferromagnet ( S/F ) structures, and estimate their effect on the critical-current value and its dependences on the external parameters, such as temperature and applied DC magnetic-field value and orientation with respect to crystalline axes. We also present some experimental results on critical-current measurements in high- T c superconducting materials: pulse-laser deposited thin Y–Ba–Cu–O films, as well as bulk MgB 2 samples and films of them with different defect nanostructures.",
+      "open_access": true,
+      "triage_score": 80.0,
+      "concepts": [
+        "materials"
+      ],
+      "evidence_status": "abstract_available"
+    },
+    {
+      "id": "https://openalex.org/W7236838774",
+      "source": "OpenAlex",
+      "title": "High-Entropy Alloys Fabricated by Mechanical Alloying and Spark Plasma Sintering: Microstructure and Mechanical Properties",
+      "date": "2027-11-01",
+      "url": "https://doi.org/10.15407/ufm.27.04.795",
+      "doi": "https://doi.org/10.15407/ufm.27.04.795",
+      "authors": [
+        "B.M. Mordyuk",
+        "M.O. Vasylyev",
+        "S.M. Voloshko"
+      ],
+      "field": "Engineering",
+      "topics": [
+        "High Entropy Alloys Studies",
+        "Microstructure and mechanical properties",
+        "Intermetallics and Advanced Alloy Properties"
+      ],
+      "abstract": "This work considers a special class of functional materials, viz. , high-entropy alloys (HEAs). HEAs have attracted significant attention due to their unique combination of structural stability and superior mechanical properties, which arise from their multicomponent compositions and high configurational entropy. This review focuses on the structure and properties of equiatomic and non-equiatomic HEAs synthesised by mechanical alloying (MA) followed by spark plasma sintering (SPS), emphasising the relationship between processing conditions, phase formation, and mechanical performance. Two types of HEAs are considered: equiatomic (CoCrFeNiTi, TiZrNbMoTa, CoCrFeNiMnA, AlCoCrFeNi, CoCrFeMnNi, AlCuCrFeMnW, AlCoCuNiZn, AlCoCrFeNi) and non-equiatomic (CoCrFeNiTi x , CoCrFeNiMn x , CoCrCuFeNiMo x , Co 25 Ni 25 Fe 25 Al 7.5 Cu 17.5 , CoFeNiAl 0.5 Ti 0.5 , AlCoCrFeNi 2.1 , Al 0.3 CoCrFeMnNi, AlFeCuCrMg x , Al 0.5 CrFeNiCo 0.3 C 0.2 , Al 0.75 FeNiCrCoTi 0.25 , Ni 1.5 Co 1.5 CrFeTi 0.5 , Al 30 Ti 35 Mg 5 V 10 Fe 8 Cr 12 , Cu x Zn y Ti 20 Fe 20 Cr 20 , Nb 25 Mo 25 Ta 25 W 25 , (CuCrFeTiZn) 100− x Pb x , Al 35 Cr 14 Mg 6 Ti 35 V 10 , Al 0.1 CrNbVMo, AlCoCrFeMnSi x , Al 0.1 CoCrFeNi). The influence of the following additional elements on the structure and mechanical properties has been studied: Ti, Mn, Mo, Al, Cu, Ni, Mg, Co, Cr, W, Pb, V, and Si. The effects of ball-milling speed and ball-to-powder weight ratio on the alloying behaviour are detected. The microstructure and phase characteristics are characterised using x-ray diffraction, scanning electron microscopy and transmission electron microscopy. As for mechanical characteristics, the combined effects of MA and SPS on microhardness are evaluated, and the strengthening mechanisms are presented.",
+      "open_access": true,
+      "triage_score": 80.0,
+      "concepts": [
+        "materials"
+      ],
+      "evidence_status": "abstract_available"
+    },
+    {
+      "id": "https://openalex.org/W7242018362",
+      "source": "OpenAlex",
+      "title": "Simulating hydrothermal CO2 transport and seawater acidification: a case study at Panarea (Aeolian Islands, Central Mediterranean)",
+      "date": "2027-11-01",
+      "url": "https://doi.org/10.3301/rol.2026.51",
+      "doi": "https://doi.org/10.3301/rol.2026.51",
+      "authors": [
+        "Giordana Zocco",
+        "Annarita Borgosano",
+        "Maria Rosaria Plutino",
+        "Silvia Sfameni",
+        "Giuseppe Sabatino",
+        "Valentina Volpi",
+        "Cinzia De Vittor",
+        "Giuseppe De Rosa"
+      ],
+      "field": "Earth and Planetary Sciences",
+      "topics": [
+        "Ocean Acidification Effects and Responses",
+        "CO2 Sequestration and Geologic Interactions",
+        "Marine Plankton and Biogeochemistry"
+      ],
+      "abstract": "Submarine hydrothermal emissions are a natural source of CO2 in the oceans, capable of causing significant changes in seawater chemistry at local scales and actively contributing to the global carbon cycle. This study examines CO2 dissolution processes in marine water columns from coastal hydrothermal sources, focusing on the island of Panarea. Using PHREEQC simulations, point sources with high CO2 concentration are compared to diffuse emission fields with lower concentration. This study models the vertical transport of CO2 bubbles and geochemical changes during ascent, quantifying variations in pH and water chemistry at different depths. Results indicate significant differences between source types, with implications for local acidification. This modelling framework provides new tools for evaluating ocean acidification impacts in both natural CO2 vent systems and potential submarine carbon storage scenarios.",
+      "open_access": false,
+      "triage_score": 80.0,
+      "concepts": [
+        "climate"
+      ],
+      "evidence_status": "abstract_available"
+    },
+    {
+      "id": "https://openalex.org/W7223887922",
+      "source": "OpenAlex",
+      "title": "Bionavigator Personalized Learning Package In General Biology 2",
+      "date": "2027-10-27",
+      "url": "https://doi.org/10.5281/zenodo.23679561",
+      "doi": "https://doi.org/10.5281/zenodo.23679561",
+      "authors": [
+        "Joriane Lorenz Deocampo"
+      ],
+      "field": "Social Sciences",
+      "topics": [
+        "Science Education and Pedagogy",
+        "Learning Styles and Cognitive Differences",
+        "Educational Methods and Outcomes"
+      ],
+      "abstract": "Personalized learning has the potential to address differences in learners' readiness and pace, yet evidence on its use in senior high school biology remains limited in local public-school contexts. This study evaluated BioNavigator, a personalized learning package in General Biology 2, and examined learners' and the teacher-implementer's experiences during its use. A quasi-experimental nonequivalent control-group design with a qualitative component was employed among 66 Grade 12 Science, Technology, Engineering, and Mathematics learners at Zarraga National High School. Thirty-three learners received BioNavigator-based instruction, while 33 received the lecture method. A validated 60-item General Biology 2 Understanding Assessment with a Kuder-Richardson 20 reliability coefficient of 0.825 was administered as pre-test and post-test. Descriptive statistics, Mann-Whitney U tests, Wilcoxon signed-rank tests, and thematic analysis were used. The groups had comparable pre-test performance (U = 461.150, p = .878). Both groups improved significantly, but the BioNavigator group obtained a higher post-test mean (M = 49.45, SD = 2.36) than the lecture group (M = 47.12, SD = 3.67), with a significant between-group difference (U = 308.000, p = .033). Qualitative findings indicated that the package stimulated curiosity, deepened conceptual understanding, strengthened scientific reasoning, supported mastery and confidence, and helped learners connect science with societal issues. The teacher-implementer likewise observed stronger participation and independent learning, while recommending differentiated supports and more collaboration. BioNavigator therefore offers a promising supplementary approach for improving understanding in General Biology 2 when implemented with structured teacher guidance, differentiated materials, and collaborative learning opportunities.",
+      "open_access": true,
+      "triage_score": 80.0,
+      "concepts": [
+        "materials"
+      ],
+      "evidence_status": "abstract_available"
+    },
+    {
+      "id": "https://openalex.org/W7223701423",
+      "source": "OpenAlex",
+      "title": "Phenolic profile and biological activities of ultrasound-assisted aqueous-ethanolic extracts of Tamarix hispida Willd",
+      "date": "2027-10-26",
+      "url": "https://doi.org/10.25135/rnp.2608.4005",
+      "doi": "https://doi.org/10.25135/rnp.2608.4005",
+      "authors": [
+        "Arailym Amanzholkyzy",
+        "Dilaycan Çam",
+        "Gulin Gumusbulut Sener",
+        "Shynar Zhumagaliyeva",
+        "Nurgul A. Sultanova",
+        "Zharylkasyn A. Abilov",
+        "Mehmet Öztürk",
+        "Muhammad Iqbal Choudhary"
+      ],
+      "field": "Agricultural and Biological Sciences",
+      "topics": [
+        "Medicinal Plant Research",
+        "Phytochemicals and Antioxidant Activities",
+        "Phytochemistry and Biological Activities"
+      ],
+      "abstract": "Tamarix hispida Willd. (Tamarisk; locally known as “zhyngyl” in Kazakh) is a halophyte traditionally used for dysentery, rheumatism, and ulcers, with reported antioxidant and prolyl endopeptidase-inhibitory activities. This study investigated the phenolic profiles and biological activities of 10%, 50%, and 70% aqueous-ethanolic extracts (THU-10, THU-50, and THU-70) obtained by ultrasound-assisted extraction (UAE). Phenolic constituents were analyzed by HPLC-DAD, and antioxidant, enzyme inhibitory, anti-inflammatory, and cytotoxic activities were evaluated. Eleven phenolic compounds, including rutin, gallic acid, epicatechin, fisetin, and p-hydroxybenzaldehyde were identified, where rutin was the predominant quantified phenolic compound, reaching 2.78, 3.88, and 4.42 mg/g in THU-10, THU-50, and THU-70, respectively. THU-10 showed the strongest antioxidant activity in the ABTS and DPPH assays (IC50 = 2.13 ± 0.75 and 6.01 ± 0.30 µg/mL, respectively) and the strongest AChE and BChE inhibition (IC50 = 21.90 ± 0.70 and 38.71 ± 0.19 µg/mL, respectively). The extracts also inhibited α-amylase, α-glucosidase, and pancreatic lipase. THU-70 exhibited the strongest anti-inflammatory activity (IC50 = 18.4 ± 0.2 µg/mL). In the BSLA, the tested extracts showed no activity and were considered non-cytotoxic. UAE reduced extraction time from 48 h to 25 min and increased extract yield 3–4-fold. Overall, solvent composition significantly influenced the phenolic profiles and biological activities of T. hispida extracts.",
+      "open_access": true,
+      "triage_score": 80.0,
+      "concepts": [
+        "biology"
+      ],
+      "evidence_status": "abstract_available"
+    },
+    {
+      "id": "https://openalex.org/W7224958315",
+      "source": "OpenAlex",
+      "title": "Effect Of Thiamine Pyrophosphate as an Adjunct to Metformin in Type 2 Diabetes: A Randomized, Controlled Pilot Clinical Trial",
+      "date": "2027-10-22",
+      "url": "https://doi.org/10.26717/bjstr.2026.67.010455",
+      "doi": "https://doi.org/10.26717/bjstr.2026.67.010455",
+      "authors": [
+        "Melchor Alpízar Salazar",
+        "María Fernanda Alpízar Sanchez",
+        "Magalie Manuell Retana",
+        "Eliane Durán Manuell",
+        "Carlos Jiménez Collado",
+        "Mónica Leticia Vallejo González",
+        "Miguel Alejandro Trejo",
+        "Priscila Judith Torres Granados"
+      ],
+      "field": "Biochemistry, Genetics and Molecular Biology",
+      "topics": [
+        "Biochemical Acid Research Studies",
+        "Alcoholism and Thiamine Deficiency",
+        "Diabetes Treatment and Management"
+      ],
+      "abstract": "Type 2 diabetes mellitus (T2DM) is a chronic metabolic disorder characterized by persistent hyperglycemia and an increased risk of cardiovascular and microvascular complications. Functional thiamine deficiency and altered activity of thiamine-dependent enzymes have been implicated in the metabolic dysregulation associated with diabetes. Thiamine pyrophosphate (TPP), the biologically active form of vitamin B1, plays a central role in mitochondrial glucose metabolism and may contribute to improved metabolic control. A randomized, placebo-controlled pilot clinical trial was conducted to evaluate the effect of TPP as an adjunct treatment to metformin in patients with T2DM with inadequate glycaemic control. Twenty-seven participants receiving stable metformin therapy were randomly assigned to receive weekly intravenous TPP or placebo for 12 weeks. Anthropometric, hemodynamic, and biochemical variables were assessed, including glycated haemoglobin (HbA1c), fasting glucose, and lipid profile. Inflammatory markers were also analysed. Both within-group and between-group statistical analyses were performed. Results: Twenty-seven patients were included in the final analysis. The intervention group showed a significant reduction in HbA1c (-7.4%, p = 0.003) and systolic blood pressure (-5.3%, p = 0.032). Other metabolic and inflammatory parameters showed favourable trends without reaching statistical significance. The intervention was well tolerated, and no serious adverse events were reported. Adjunctive therapy with thiamine pyrophosphate demonstrated promising effects on glycaemic control and hemodynamic parameters in patients with T2DM treated with metformin. These findings support the need for larger randomized clinical trials to confirm the potential therapeutic role of TPP in diabetes management.",
+      "open_access": true,
+      "triage_score": 80.0,
+      "concepts": [
+        "biology"
+      ],
+      "evidence_status": "abstract_available"
+    },
+    {
+      "id": "https://openalex.org/W7223049554",
+      "source": "OpenAlex",
+      "title": "Integrated multi-omics reveals the multidimensional mechanisms of Niuhuang Shangqing capsule against internal excess-heat pattern constipation",
+      "date": "2027-10-20",
+      "url": "https://doi.org/10.25135/rnp.2606.3966",
+      "doi": "https://doi.org/10.25135/rnp.2606.3966",
+      "authors": [
+        "Shujing Zhang",
+        "战世凯",
+        "Shudong Lin",
+        "Kexin Zhao",
+        "Jing Xu",
+        "Hongye Pan",
+        "Zhiwen Fu",
+        "Huihui Jin"
+      ],
+      "field": "Medicine",
+      "topics": [
+        "Gastrointestinal motility and disorders",
+        "Traditional Chinese Medicine Studies",
+        "Traditional Chinese Medicine Analysis"
+      ],
+      "abstract": "Niuhuang Shangqing Capsule (NHSQC) is a classical heat-pattern-related multi-herb traditional Chinese medicine formula. This study investigated its therapeutic effects and mechanisms in a mouse model of internal excess-heat pattern constipation using integrated metabolomics and gut microbiota multi-omics. Ultra-performance liquid chromatography-mass spectrometry (UPLC-MS) putatively annotated 201 compounds in NHSQC. A constipation model was established by combined administration of a hot-nature herbal extract and loperamide. NHSQC treatment significantly shortened the time to first black stool, increased fecal water content, and enhanced small intestinal transit rate. It upregulated colonic tight junction protein expression, improved serum gastrointestinal hormone profiles, increased goblet cell numbers, and reduced levels of inflammatory cytokines (IL-1, TNF-, IL-6). Furthermore, NHSQC modulated gut microbiota composition, altered fecal metabolite profiles, and preliminarily indicated the involvement of the FoxO signaling pathway in its protective effects. These findings provide pre-clinical evidence that NHSQC alleviates internal excess-heat pattern constipation through a multi-dimensional regulatory network involving multiple components, molecular targets, gut microbiota, and metabolic signaling including the FoxO pathway to restore intestinal function.",
+      "open_access": true,
+      "triage_score": 80.0,
+      "concepts": [
+        "biology"
+      ],
+      "evidence_status": "abstract_available"
+    },
+    {
+      "id": "https://openalex.org/W7220904423",
+      "source": "OpenAlex",
+      "title": "Extraction and purification, pharmacological effects, and product development of oridonin: a review",
+      "date": "2027-10-08",
+      "url": "https://doi.org/10.25135/rnp.2606.3965",
+      "doi": "https://doi.org/10.25135/rnp.2606.3965",
+      "authors": [
+        "Mingfang Gao",
+        "Xin Liao",
+        "Meng Li",
+        "Yezi Ma",
+        "Longzhu Yang",
+        "Dongdong Zhang",
+        "Hao Fan",
+        "Xiaomei Song"
+      ],
+      "field": "Agricultural and Biological Sciences",
+      "topics": [
+        "Phytochemistry and Biological Activities",
+        "Bioactive Natural Diterpenoids Research",
+        "Traditional Chinese Medicine Analysis"
+      ],
+      "abstract": "Isodon rubescens (I. rubescens), a plant of the family Lamiaceae, is the dried aerial part of I. rubescens (Hemsl.) Hara. It has the effects of clearing heat and detoxifying, relieving pain, promoting blood circulation, and reducing swelling. As a highly valued traditional Chinese medicine, it contains a variety of chemical components. Among them, oridonin (ORI) exhibits antibacterial, anti-inflammatory, and anticancer properties, garnering significant attention in pharmacological research. Furthermore, ORI serves as a crucial quality control marker for I. rubescens. It can exert biological effects on the nervous, cardiovascular, and visceral organ systems via multiple signaling pathways, thereby conferring potential therapeutic value for related diseases. To improve the efficacy and safety of its applications and ensure that the isolated monomer compounds exhibit high purity and favorable stability, the extraction and purification processes have been optimized. Synthetic ORI-derived products exhibit anti-inflammatory and antibacterial activities, which are widely used as dietary supplements and functional beverages in daily life. Therefore, this paper reviews the source, extraction and purification, pharmacological effects, derivatives, content determination, toxicity and product applications of ORI. This has updated and deepened the understanding of ORI, thereby providing a theoretical foundation for its further research.",
+      "open_access": true,
+      "triage_score": 80.0,
+      "concepts": [
+        "biology"
+      ],
+      "evidence_status": "abstract_available"
+    },
+    {
+      "id": "https://openalex.org/W7223185300",
+      "source": "OpenAlex",
+      "title": "Assessing Biophilic Design Integration in Rehabilitation Architecture: A Case Study of Amazing Healthcare and Rehabilitation Centre, Abuja",
+      "date": "2027-10-07",
+      "url": "https://doi.org/10.64488/kwmij.v2i2.45",
+      "doi": "https://doi.org/10.64488/kwmij.v2i2.45",
+      "authors": [
+        "Biemshenyan Bala",
+        "Henry Emusa",
+        "Abraham Atai"
+      ],
+      "field": "Engineering",
+      "topics": [
+        "Healthcare Facilities Design and Sustainability",
+        "Urban Green Space and Health",
+        "Facilities and Workplace Management"
+      ],
+      "abstract": "Biophilic design provides an architectural approach for introducing contact with natural environmental qualities into healthcare settings, yet its application within rehabilitation architecture in Nigeria remains insufficiently documented. This study assessed the provision of selected biophilic design attributes at Amazing Healthcare and Rehabilitation Centre, Abuja, and examined their recognition among patients and healthcare staff. A descriptive case study design combining architectural assessment and questionnaire administration was adopted. Six attributes were assessed: indoor plants and green walls, natural light and daylighting, water features, views of outdoor landscapes and gardens, natural materials, and biomorphic forms and organic patterns. A study developed Biophilic Design Assessment Checklist was used to assess observed provision on an ordinal scale from 0 to 100, while 43 valid questionnaire responses were analysed using frequencies and percentages. Natural light and daylighting recorded the highest provision score at 60/100. Indoor plants and green walls, views of outdoor landscapes and gardens, natural materials, and biomorphic forms and organic patterns each recorded 20/100, while no water feature was observed. Respondent recognition was highest for indoor plants and green walls (76.7%), followed by natural light and daylighting and water features (67.4% each), and views of outdoor landscapes and gardens (65.1%). The findings indicate a clear difference between respondents’ recognition of biophilic qualities and their physical provision within the facility. They also establish the importance of giving greater architectural attention to natural environmental qualities in rehabilitation settings. The findings provide a basis for strengthening biophilic design consideration in rehabilitation facilities across Nigeria, particularly through appropriate provision of daylight, vegetation, landscape views, natural materials and outdoor spaces. The study does not establish clinical or psychological effects of biophilic design, but provides a structured basis for advancing its consideration in rehabilitation architecture and for further investigation across Nigerian healthcare facilities.",
+      "open_access": true,
+      "triage_score": 80.0,
+      "concepts": [
+        "materials"
+      ],
+      "evidence_status": "abstract_available"
+    },
+    {
+      "id": "https://openalex.org/W7225864059",
+      "source": "OpenAlex",
+      "title": "Longitudinal paired abTCR-sequencing reveals clonal succession from conserved to de novo spike-specific T cell responses during repeated COVID-19 mRNA vaccinations.",
+      "date": "2027-12-11",
+      "url": "https://doi.org/10.5281/zenodo.21881943",
+      "doi": "https://doi.org/10.5281/zenodo.21881943",
+      "authors": [
+        "Hiroyasu Aoki"
+      ],
+      "field": "Medicine",
+      "topics": [
+        "SARS-CoV-2 and COVID-19 Research",
+        "T-cell and B-cell Immunology",
+        "vaccines and immunoinformatics approaches"
+      ],
+      "abstract": "The code and data to reproduce the results of the paper \"Longitudinal paired abTCR-sequencing reveals clonal succession from conserved to de novo spike-specific T cell responses during repeated COVID-19 mRNA vaccinations.\" \"JPNCoV_Dataanalysis_Main_uploaded.R' is the code to reproduce most of the results, which can be ran on R 4.4.0. \"cd8.submit_clumping_order.sh,\" \"Fig2_SingleCellAnalysis.ipynb,\" \"Make_sequence_logo.sh,\" \" and the two python scripts in \"code\" directory is needed to prepare a part of the figures. Directories \"rawdata,\" \"metadata,\" and \"reference\" contain input dataset that is needed for the main R script. Directory \"processed_rep\" contains data that is needed for reproducing the whole manuscript.",
+      "open_access": true,
+      "triage_score": 70.0,
+      "concepts": [],
+      "evidence_status": "abstract_available"
+    },
+    {
+      "id": "https://openalex.org/W7220860426",
+      "source": "OpenAlex",
+      "title": "【預刊】（39卷）Authority-Seeking Partisanship and the Fragile Foundations of Japanese Democracy",
+      "date": "2027-12-01",
+      "url": "https://doi.org/10.53106/1018189x202607101",
+      "doi": "https://doi.org/10.53106/1018189x202607101",
+      "authors": [
+        "司宇航"
+      ],
+      "field": "Social Sciences",
+      "topics": [
+        "Electoral Systems and Political Participation",
+        "Political Theory and Democracy",
+        "Political Conflict and Governance"
+      ],
+      "abstract": "日本民主的穩定可能部分源於公民對權威的支持，而非對民主原則的認同。本文運用亞洲民主動態調查的資料，檢驗了威權價值對民主正當性與體制支持產生的影響，並分析其與政黨認同之間的關聯。結果顯示威權價值愈高的日本民眾，愈不傾向認同民主為最佳政體，卻愈支持現行政治體制。此外，威權價值亦與非執政陣營支持者轉向認同執政陣營具有穩定關聯，本文將此現象概念化為「權威追求式政黨認同」。當體制支持主要建立於對權威與執政者的支持，而非對民主程序與權力制衡的信念時，可能高估了民主體制的實際韌性。",
+      "open_access": false,
+      "triage_score": 70.0,
+      "concepts": [],
+      "evidence_status": "abstract_available"
+    },
+    {
+      "id": "https://openalex.org/W7222281793",
+      "source": "OpenAlex",
+      "title": "【預刊】（39卷）擬制所得如何影響社會救助？基於模式家庭與行政數據分析的政策模擬研究",
+      "date": "2027-12-01",
+      "url": "https://doi.org/10.53106/1018189x202604001",
+      "doi": "https://doi.org/10.53106/1018189x202604001",
+      "authors": [
+        "Julia Shu‐Huah Wang",
+        "Kuan-Ming Chen",
+        "顏嘉樂 Chia-Le Yen",
+        "江婉瑄 Wan-Hsuan Chiang",
+        "Pin‐Chen Chiang",
+        "吳靖 Jing Wu",
+        "林芊佑 Chien-Yu Lin",
+        "吳邦豪 Pang-Hau Wu"
+      ],
+      "field": "Social Sciences",
+      "topics": [
+        "Social Policy and Reform Studies",
+        "Income, Poverty, and Inequality",
+        "Social Policies and Family"
+      ],
+      "abstract": "臺灣社會救助制度強調自立，對無薪資證明者設有「擬制所得」制度，導致部分弱勢者無法取得低收資格。本研究結合模式家庭數據與政府行政資料，量化模擬取消擬制所得的政策效果，探討對福利慷慨度、減貧效能與覆蓋率的影響，並引入國際比較視角。研究顯示，取消擬制所得可改善無薪資家庭的處境，但卻僅足以維持基本生活。該改變對整體社會救助覆蓋率影響有限，不致引發負擔劇增疑慮。與國際相比，取消擬制所得不致使臺灣成為慷慨福利國。將社會救助的所得調查制度改革為更能反映家庭實際收入的方式，將有助於提升制度公平性與支持弱勢家庭。",
+      "open_access": false,
+      "triage_score": 70.0,
+      "concepts": [],
+      "evidence_status": "abstract_available"
+    },
+    {
+      "id": "https://openalex.org/W7239831837",
+      "source": "OpenAlex",
+      "title": "【預刊】（39卷）The Relationship between Homeownership and Unemployment Rates: An Empirical Analysis of County-Level Panel Data in Taiwan",
+      "date": "2027-12-01",
+      "url": "https://doi.org/10.53106/1018189x202608001",
+      "doi": "https://doi.org/10.53106/1018189x202608001",
+      "authors": [
+        "Mu-jung Chang",
+        "姚名鴻 Ming-Hung Yao"
+      ],
+      "field": "Economics, Econometrics and Finance",
+      "topics": [
+        "Housing Market and Economics",
+        "Regional Economic Trends and Sectoral Structure",
+        "Labor market dynamics and wage inequality"
+      ],
+      "abstract": "本研究以2000至2023年臺灣19縣市追蹤資料，探討住宅自有率與區域失業率之關聯。研究採雙向固定效果、動態固定效果與相關隨機效果模型，並輔以淨遷移率、一般化動差估計（GMM）及年齡別失業率，檢驗流動性限制、動態穩健性與年齡異質性。實證結果顯示，在控制縣市差異、年度共同衝擊與失業率動態後，住宅自有率與失業率呈正向關聯；淨遷移率分析支持流動性限制機制，GMM結果顯示失業率具持續性，而年齡別分析未發現此關聯集中於特定族群。整體而言，本文提供符合Oswald假說之臺灣縣市層級證據，補充住宅市場結構與區域勞動市場調整之研究。",
+      "open_access": false,
+      "triage_score": 70.0,
+      "concepts": [],
+      "evidence_status": "abstract_available"
+    },
+    {
+      "id": "https://openalex.org/W7250364112",
+      "source": "OpenAlex",
+      "title": "【預刊】（39卷）Same Form, Different Substance: Provident Fund and Individual Retirement Account Schemes through the Lenses of the Developmental State and Neoliberalism",
+      "date": "2027-12-01",
+      "url": "https://doi.org/10.53106/1018189x202604102",
+      "doi": "https://doi.org/10.53106/1018189x202604102",
+      "authors": [
+        "Hung-Yang Lin",
+        "劉侑學 You-Syue Liou"
+      ],
+      "field": "Social Sciences",
+      "topics": [
+        "Social Policy and Reform Studies",
+        "Financial Literacy, Pension, Retirement Analysis",
+        "Asian Industrial and Economic Development"
+      ],
+      "abstract": "自世界銀行發表《扭轉老年危機：保障老人及促進成長》以來，年金研究多以確定給付與確定提撥探討改革，並將個人帳戶視為確定提撥的形式。然而，既有文獻較少關注個人帳戶的內部差異：一是由國家主導、集中管理基金的公積金制度；二是強調市場競爭、由私人機構管理的個人退休金帳戶。兩者雖同以個人帳戶累積退休資產，卻在國家介入程度、基金治理及政策運作邏輯上存在差異，其成因亦有待解釋。本文考察兩類制度的起源、發展與運作原則，結合國家案例，從國家角色及政治經濟脈絡比較制度差異，補充既有研究不足。",
+      "open_access": false,
+      "triage_score": 70.0,
+      "concepts": [],
+      "evidence_status": "abstract_available"
+    },
+    {
+      "id": "https://openalex.org/W2883057125",
+      "source": "OpenAlex",
+      "title": "Kwestionariusz Zaangażowania w Diałania Znaczące (KZDZ) B. Goldberg, E. S. Brintnell i J. Goldberga. Adaptacja Polska",
+      "date": "2027-11-30",
+      "url": "https://doi.org/10.18290/rpsych.2017.20.4-6pl",
+      "doi": "https://doi.org/10.18290/rpsych.2017.20.4-6pl",
+      "authors": [
+        "Agnieszka Bożek",
+        "Aleksandra Tokarz"
+      ],
+      "field": "Business, Management and Accounting",
+      "topics": [
+        "Job Satisfaction and Organizational Behavior",
+        "Psychological Well-being and Life Satisfaction",
+        "Education and Work Dynamics"
+      ],
+      "abstract": "This study aimed to determine the psychometric properties of the Polish version of the Engagement in Meaningful Activities Survey (EMAS; B. Goldberg, Brintnell, & J. Goldberg), which measures engagement in meaningful activities, understood as activities that serve a purpose significant from a personal or cultural perspective. We present definitions of key concepts, previous research related to the survey, and preliminary research on the Polish version of the survey. The study was conducted on a sample of 237 individuals: employees of cultural institutions, care associations, and corporations as well as teachers working in special schools and high schools. The results indicate a high reliability of the tool (Cronbach’s α = .88). They also reveal relations between engagement in meaningful activities and variables such as meaningfulness of work (r = .65) and job satisfaction (r = .65), and differences across professions in the level of engagement in meaningful activities.",
+      "open_access": true,
+      "triage_score": 70.0,
+      "concepts": [],
+      "evidence_status": "abstract_available"
+    },
+    {
+      "id": "https://openalex.org/W2883186907",
+      "source": "OpenAlex",
+      "title": "Metapoznanie nasila depresję poprzez cechę lęku: badania w populacji osób zdrowych psychicznie",
+      "date": "2027-11-30",
+      "url": "https://doi.org/10.18290/rpsych.2017.20.4-2pl",
+      "doi": "https://doi.org/10.18290/rpsych.2017.20.4-2pl",
+      "authors": [
+        "Ewelina Cichoń",
+        "Radosław Kryciński",
+        "Marcin Florkowski",
+        "Remigiusz Szczepanowski"
+      ],
+      "field": "Psychology",
+      "topics": [
+        "Anxiety, Depression, Psychometrics, Treatment, Cognitive Processes",
+        "Psychological Treatments and Assessments",
+        "Identity, Memory, and Therapy"
+      ],
+      "abstract": "Previous studies show that maladaptive metacognitive beliefs may constitute the psychopathological core of anxiety and depression. Recent findings also indicate that anxiety exacerbates the severity of depression. We investigated the hypothesis that anxiety mediates the relationship between faulty metacognitive beliefs and depressive symptoms in normal subjects. Two hundred and eight normal participants completed the Metacognitions Questionnaire (MCQ), the State-Trait Anxiety Inventory(STAI), and the Beck Depression Inventory (BDI). We performed mediation analysis to explore the relationships between metacognition, depression, and trait anxiety as a mediator. Our study showed that positive beliefs about worry, negative beliefs about uncontrollability and danger, low cognitive confidence, and negative beliefs about the need to control thoughts, and cognitive self-consciousness were mediated by the level of anxiety associated withthe severity of depression. Moreover, the mediation analysis indicated that only cognitive confidence beliefs directly influenced the intensity of depressive symptoms.",
+      "open_access": true,
+      "triage_score": 70.0,
+      "concepts": [],
+      "evidence_status": "abstract_available"
+    },
+    {
+      "id": "https://openalex.org/W2883612394",
+      "source": "OpenAlex",
+      "title": "The Polish adaptation of the engagement in meaningful activities survey (EMAS)",
+      "date": "2027-11-30",
+      "url": "https://doi.org/10.18290/rpsych.2017.20.4-6en",
+      "doi": "https://doi.org/10.18290/rpsych.2017.20.4-6en",
+      "authors": [
+        "Agnieszka Bożek",
+        "Aleksandra Tokarz"
+      ],
+      "field": "Psychology",
+      "topics": [
+        "Psychological Well-being and Life Satisfaction",
+        "Job Satisfaction and Organizational Behavior",
+        "Education and Work Dynamics"
+      ],
+      "abstract": "This study aimed to determine the psychometric properties of the Polish version of the Engagement in Meaningful Activities Survey (EMAS; B. Goldberg, Brintnell, & J. Goldberg), which measures engagement in meaningful activities, understood as activities that serve a purpose significant from a personal or cultural perspective. We present definitions of key concepts, previous research related to the survey, and preliminary research on the Polish version of the survey. The study was conducted on a sample of 237 individuals: employees of cultural institutions, care associations, and corporations as well as teachers working in special schools and high schools. The results indicate a high reliability of the tool (Cronbach’s α = .88). They also reveal relations between engagement in meaningful activities and variables such as meaningfulness of work (r = .65) and job satisfaction (r = .65), and differences across professions in the level of engagement in meaningful activities.",
+      "open_access": true,
+      "triage_score": 70.0,
+      "concepts": [],
+      "evidence_status": "abstract_available"
+    },
+    {
+      "id": "https://openalex.org/W2883728054",
+      "source": "OpenAlex",
+      "title": "The results of the preliminary validation of the Polish version of the Multiple Stimulus Types Ambiguity Tolerance Scale",
+      "date": "2027-11-30",
+      "url": "https://doi.org/10.18290/rpsych.2017.20.4-5en",
+      "doi": "https://doi.org/10.18290/rpsych.2017.20.4-5en",
+      "authors": [
+        "Bogusława Lachowska",
+        "Karolina Magdalena Ludwikowska-Świeboda"
+      ],
+      "field": "Decision Sciences",
+      "topics": [
+        "Psychometric Methodologies and Testing",
+        "Personality Traits and Psychology",
+        "Decision-Making and Behavioral Economics"
+      ],
+      "abstract": "This paper presents the Polish version of the Multiple Stimulus Types Ambiguity Tolerance Scale (MSTAT-II) developed by D. L. McLain: a short 13-item measure of an individual’s orientation, ranging from aversion to attraction, toward stimuli that are complex, unfamiliar, and insoluble. The aim of the study was to determine the validity and reliability of the scale. The participants in the study were 303 first-year students, aged 17 to 24: 234 women and 69 men. The authors chose this kind of sample because the significance of ambiguity tolerance should be particularly high in the case of the individual’s adaptation to the demands of a new and complex situation, such as the beginning of studies. Confirmatory factor analysis confirmed the hypothesized one-factor structure of the model of ambiguity tolerance. The study also revealed a moderate positive relationship between MSTAT-II/PL scores and scores on the Tolerance for Ambiguity Scale (TAS) by Herman and colleagues, measuring ambiguity tolerance; MSTAT-II/PL scores were positively related to extraversion, openness to experience, conscientiousness, positive affect, and satisfaction with life, as well as negatively related to neuroticism and negative affect. The results obtained support the use of the Polish version of the Multiple Stimulus Types Ambiguity Tolerance Scale as a reliable (Cronbach’s α = .85) and valid measure of ambiguity tolerance.",
+      "open_access": true,
+      "triage_score": 70.0,
+      "concepts": [],
+      "evidence_status": "abstract_available"
+    },
+    {
+      "id": "https://openalex.org/W2883820093",
+      "source": "OpenAlex",
+      "title": "Polish adaptation of Carol Ryff’s Psychological Well-Being Scales",
+      "date": "2027-11-30",
+      "url": "https://doi.org/10.18290/rpsych.2017.20.4-4en",
+      "doi": "https://doi.org/10.18290/rpsych.2017.20.4-4en",
+      "authors": [
+        "Dominika Karaś",
+        "Jan Cieciuch"
+      ],
+      "field": "Psychology",
+      "topics": [
+        "Psychological Well-being and Life Satisfaction",
+        "Psychometric Methodologies and Testing",
+        "Health, psychology, and well-being"
+      ],
+      "abstract": "The Psychological Well-Being Scales (PWBS) is a questionnaire designed by Ryff (1989) to mea-sure six dimensions of eudaimonic well-being: self-acceptance, positive relations with others, autonomy, environmental mastery, purpose in life, and personal growth. Translated into several dozen languages, this questionnaire is a commonly used instrument for measuring well-being. The article presents the effects of work on the Polish adaptation of two versions of the PWBS: full (84-item) and short (18-item), conducted as a series of four studies with a total sample of 2,035 participants aged 13 to 78. The results confirmed the reliability of the full version of the PWBS and the six-factor structure of well-being. They also confirmed the criterion validity of the questionnaire, reflected in correlations with validation instruments.",
+      "open_access": true,
+      "triage_score": 70.0,
+      "concepts": [],
+      "evidence_status": "abstract_available"
+    },
+    {
+      "id": "https://openalex.org/W2883832002",
+      "source": "OpenAlex",
+      "title": "Grandparental social support and communication with peers as predictores of resilience in adolescents from single-mother families",
+      "date": "2027-11-30",
+      "url": "https://doi.org/10.18290/rpsych.2017.20.4-3en",
+      "doi": "https://doi.org/10.18290/rpsych.2017.20.4-3en",
+      "authors": [
+        "Elżbieta Wiesława Napora"
+      ],
+      "field": "Psychology",
+      "topics": [
+        "Resilience and Mental Health",
+        "Psychosocial Factors Impacting Youth",
+        "Family Dynamics and Relationships"
+      ],
+      "abstract": "In the research paradigm focused on the stress-loaded functioning of single-mother families it has been observed that the efficiency of coping with stress depends on many factors, among which social support is one of the most important. Research results show that a higher level of social support is usually associated with more positive indicators of the functioning of an individual. On the basis of this assumption it was expected that social support provided by grandparents would be a significant predictor of mental resilience in adolescent grandchildren from single-mother families – also in conditions differentiated by household type: living with or without grandparents. Studies performed on a sample of 278 adolescents with the Berlin Social Support Scales (BSSS), the Adolescent–Peer Communication Scale, and the Resilience Measurement Scale (SPP-18) have shown that grandparental social support is not the only predictor of adolescents’ functioning.",
+      "open_access": true,
+      "triage_score": 70.0,
+      "concepts": [],
+      "evidence_status": "abstract_available"
+    },
+    {
+      "id": "https://openalex.org/W2883837113",
+      "source": "OpenAlex",
+      "title": "Rekursja jako wspólna podstawa procesów umysłowych, komunikacyjnych i językowych",
+      "date": "2027-11-30",
+      "url": "https://doi.org/10.18290/rpsych.2017.20.4-1pl",
+      "doi": "https://doi.org/10.18290/rpsych.2017.20.4-1pl",
+      "authors": [
+        "Anna Filip",
+        "Arkadiusz Białek",
+        "Marta Białecka‐Pikul"
+      ],
+      "field": "Arts and Humanities",
+      "topics": [
+        "Syntax, Semantics, Linguistic Variation",
+        "Language Development and Disorders",
+        "Child and Animal Learning Development"
+      ],
+      "abstract": "For nearly twenty years there has been an ongoing debate in international journals concerning the recursiveness of human mental processes. The main instigator of the debate and at the same time the main exponent of the term “recursion” is Noam Chomsky. According to him, recursion is an exclusive property of the syntax of the so-called “internal language of mind” (I-language). This conclusion has been contested by researchers claiming that recursion can also be observed in: communication, theory of mind, the syntax of complementation, or pragmatics. The article presents some arguments in favor of understanding recursion as a common ground of all the above phenomena as long as they are analyzed from a developmental perspective, with the dynamics and sequentiality of the constantly occurring processes and changes taken into account.",
+      "open_access": true,
+      "triage_score": 70.0,
+      "concepts": [],
+      "evidence_status": "abstract_available"
+    },
+    {
+      "id": "https://openalex.org/W2883905625",
+      "source": "OpenAlex",
+      "title": "Metacognition increases the severity of depression through trait anxiety in a nonclinical population",
+      "date": "2027-11-30",
+      "url": "https://doi.org/10.18290/rpsych.2017.20.4-2en",
+      "doi": "https://doi.org/10.18290/rpsych.2017.20.4-2en",
+      "authors": [
+        "Ewelina Cichoń",
+        "Radosław Kryciński",
+        "Marcin Florkowski",
+        "Remigiusz Szczepanowski"
+      ],
+      "field": "Psychology",
+      "topics": [
+        "Anxiety, Depression, Psychometrics, Treatment, Cognitive Processes",
+        "Psychological Treatments and Assessments",
+        "Identity, Memory, and Therapy"
+      ],
+      "abstract": "Previous studies show that maladaptive metacognitive beliefs may constitute the psychopathological core of anxiety and depression. Recent findings also indicate that anxiety exacerbates the severity of depression. We investigated the hypothesis that anxiety mediates the relationship between faulty metacognitive beliefs and depressive symptoms in normal subjects. Two hundred and eight normal participants completed the Metacognitions Questionnaire (MCQ), the State-Trait Anxiety Inventory(STAI), and the Beck Depression Inventory (BDI). We performed mediation analysis to explore the relationships between metacognition, depression, and trait anxiety as a mediator. Our study showed that positive beliefs about worry, negative beliefs about uncontrollability and danger, low cognitive confidence, and negative beliefs about the need to control thoughts, and cognitive self-consciousness were mediated by the level of anxiety associated withthe severity of depression. Moreover, the mediation analysis indicated that only cognitive confidence beliefs directly influenced the intensity of depressive symptoms.",
+      "open_access": true,
+      "triage_score": 70.0,
+      "concepts": [],
+      "evidence_status": "abstract_available"
+    },
+    {
+      "id": "https://openalex.org/W2884019784",
+      "source": "OpenAlex",
+      "title": "Wsparcie społeczne dziadków i komunikowanie się z rówieśnikami jako predyktory prężności u adolescentów z rodzin samotnych matek",
+      "date": "2027-11-30",
+      "url": "https://doi.org/10.18290/rpsych.2017.20.4-3pl",
+      "doi": "https://doi.org/10.18290/rpsych.2017.20.4-3pl",
+      "authors": [
+        "Elżbieta Wiesława Napora"
+      ],
+      "field": "Psychology",
+      "topics": [
+        "Resilience and Mental Health",
+        "Psychosocial Factors Impacting Youth",
+        "Family Dynamics and Relationships"
+      ],
+      "abstract": "In the research paradigm focused on the stress-loaded functioning of single-mother families it has been observed that the efficiency of coping with stress depends on many factors, among which social support is one of the most important. Research results show that a higher level of social support is usually associated with more positive indicators of the functioning of an individual. On the basis of this assumption it was expected that social support provided by grandparents would be a significant predictor of mental resilience in adolescent grandchildren from single-mother families – also in conditions differentiated by household type: living with or without grandparents. Studies performed on a sample of 278 adolescents with the Berlin Social Support Scales (BSSS), the Adolescent–Peer Communication Scale, and the Resilience Measurement Scale (SPP-18) have shown that grandparental social support is not the only predictor of adolescents’ functioning.",
+      "open_access": true,
+      "triage_score": 70.0,
+      "concepts": [],
+      "evidence_status": "abstract_available"
+    },
+    {
+      "id": "https://openalex.org/W2884761504",
+      "source": "OpenAlex",
+      "title": "Recursion as a common groung of mental, communicative, and linguistic processes",
+      "date": "2027-11-30",
+      "url": "https://doi.org/10.18290/rpsych.2017.20.4-1en",
+      "doi": "https://doi.org/10.18290/rpsych.2017.20.4-1en",
+      "authors": [
+        "Anna Filip",
+        "Arkadiusz Białek",
+        "Marta Białecka‐Pikul"
+      ],
+      "field": "Arts and Humanities",
+      "topics": [
+        "Syntax, Semantics, Linguistic Variation",
+        "Child and Animal Learning Development",
+        "Language Development and Disorders"
+      ],
+      "abstract": "For nearly twenty years there has been an ongoing debate in international journals concerning the recursiveness of human mental processes. The main instigator of the debate and at the same time the main exponent of the term “recursion” is Noam Chomsky. According to him, recursion is an exclusive property of the syntax of the so-called “internal language of mind” (I-language). This conclusion has been contested by researchers claiming that recursion can also be observed in: communication, theory of mind, the syntax of complementation, or pragmatics. The article presents some arguments in favor of understanding recursion as a common ground of all the above phenomena as long as they are analyzed from a developmental perspective, with the dynamics and sequentiality of the constantly occurring processes and changes taken into account.",
+      "open_access": true,
+      "triage_score": 70.0,
+      "concepts": [],
+      "evidence_status": "abstract_available"
+    },
+    {
+      "id": "https://openalex.org/W2884789465",
+      "source": "OpenAlex",
+      "title": "Wyniki wstępnej walidacji polskiej wersji Skali Tolerancji Niejednoznaczności Wielorakich Typów Bodźców",
+      "date": "2027-11-30",
+      "url": "https://doi.org/10.18290/rpsych.2017.20.4-5pl",
+      "doi": "https://doi.org/10.18290/rpsych.2017.20.4-5pl",
+      "authors": [
+        "Bogusława Lachowska",
+        "Karolina Magdalena Ludwikowska-Świeboda"
+      ],
+      "field": "Decision Sciences",
+      "topics": [
+        "Psychometric Methodologies and Testing",
+        "Psychological and Educational Research Studies",
+        "Personality Traits and Psychology"
+      ],
+      "abstract": "This paper presents the Polish version of the Multiple Stimulus Types Ambiguity Tolerance Scale (MSTAT-II) developed by D. L. McLain: a short 13-item measure of an individual’s orientation, ranging from aversion to attraction, toward stimuli that are complex, unfamiliar, and insoluble. The aim of the study was to determine the validity and reliability of the scale. The participants in the study were 303 first-year students, aged 17 to 24: 234 women and 69 men. The authors chose this kind of sample because the significance of ambiguity tolerance should be particularly high in the case of the individual’s adaptation to the demands of a new and complex situation, such as the beginning of studies. Confirmatory factor analysis confirmed the hypothesized one-factor structure of the model of ambiguity tolerance. The study also revealed a moderate positive relationship between MSTAT-II/PL scores and scores on the Tolerance for Ambiguity Scale (TAS) by Herman and colleagues, measuring ambiguity tolerance; MSTAT-II/PL scores were positively related to extraversion, openness to experience, conscientiousness, positive affect, and satisfaction with life, as well as negatively related to neuroticism and negative affect. The results obtained support the use of the Polish version of the Multiple Stimulus Types Ambiguity Tolerance Scale as a reliable (Cronbach’s α = .85) and valid measure of ambiguity tolerance.",
+      "open_access": true,
+      "triage_score": 70.0,
+      "concepts": [],
+      "evidence_status": "abstract_available"
+    },
+    {
+      "id": "https://openalex.org/W2942374723",
+      "source": "OpenAlex",
+      "title": "Polska adaptacja Kwestionariusza Dobrostanu (Psychological Well-Being Scales) Caroll Ryff",
+      "date": "2027-11-30",
+      "url": "https://doi.org/10.18290/rpsych.2017.20.4-4pl",
+      "doi": "https://doi.org/10.18290/rpsych.2017.20.4-4pl",
+      "authors": [
+        "Dominika Karaś",
+        "Jan Cieciuch"
+      ],
+      "field": "Psychology",
+      "topics": [
+        "Psychological Well-being and Life Satisfaction",
+        "Psychometric Methodologies and Testing",
+        "Health, psychology, and well-being"
+      ],
+      "abstract": "The Psychological Well-Being Scales (PWBS) is a questionnaire designed by Ryff (1989) to mea-sure six dimensions of eudaimonic well-being: self-acceptance, positive relations with others, autonomy, environmental mastery, purpose in life, and personal growth. Translated into several dozen languages, this questionnaire is a commonly used instrument for measuring well-being. The article presents the effects of work on the Polish adaptation of two versions of the PWBS: full (84-item) and short (18-item), conducted as a series of four studies with a total sample of 2,035 participants aged 13 to 78. The results confirmed the reliability of the full version of the PWBS and the six-factor structure of well-being. They also confirmed the criterion validity of the questionnaire, reflected in correlations with validation instruments.",
+      "open_access": true,
+      "triage_score": 70.0,
+      "concepts": [],
+      "evidence_status": "abstract_available"
+    },
+    {
+      "id": "https://openalex.org/W7247647563",
+      "source": "OpenAlex",
+      "title": "Service Quality Priorities in Culinary Booth Customer Satisfaction",
+      "date": "2027-11-30",
+      "url": "https://doi.org/10.21070/acopen.12.2027.14318",
+      "doi": "https://doi.org/10.21070/acopen.12.2027.14318",
+      "authors": [
+        "Aditya Rachmansyah",
+        "Iriani Iriani"
+      ],
+      "field": "Business, Management and Accounting",
+      "topics": [
+        "Customer Service Quality and Loyalty",
+        "Consumer Behavior and Marketing Influence",
+        "Healthcare Quality and Satisfaction"
+      ],
+      "abstract": "General Background: Competition in the culinary industry requires businesses to enhance the quality of their services to uphold client contentment and business sustainability. Es Puter Soerabaja has experienced a decline in sales, which is suspected to be influenced by service quality that has not fully met customer expectations. Specific Background: An evaluation of the quality of service is needed to gauge the level of client satisfaction and pinpoint the service features that ought to be prioritized for enhancement at the Rungkut and Gayungsari booths. Knowledge Gap: Previous studies generally used only a single method to measure customer satisfaction, resulting in a lack of comprehensive analysis regarding satisfaction levels, service gaps, and priority service improvements specifically for each booth. Aims: This research intends to evaluate the satisfaction levels of customers, identify the gaps between customer expectations and perceived performance, and ascertain which service features should take precedence for enhancement at Es Puter Soerabaja by utilizing the Customer Satisfaction Index (CSI), GAP Analysis, and Importance Performance Analysis (IPA) techniques. Methods: This research utilized a quantitative method by gathering information via surveys handed out to customers at the Rungkut and Gayungsari booths. The information was examined using the Customer Satisfaction Index (CSI) to assess general customers satisfaction, GAP Analysis to identify service gaps, and Importance Performance Analysis (IPA) to determine priority service attributes for improvement. Results: The results showed that customer satisfaction at both booths was categorized as satisfied, with a CSI value of 80.42%. However, all service attributes showed negative gap values with a median of -0.32, indicating that service performance had not fully met customer expectations. The IPA results indicated that the priority improvements at the Rungkut booth included booth cleanliness, price information accuracy, employee readiness in answering customer questions, and queue effectiveness. Meanwhile, at the Gayungsari booth, the priority improvements included location accessibility, supporting facilities, employee responsiveness, and employee friendliness. Novelty: This study integrates CSI, GAP Analysis, and IPA methods to provide a more comprehensive evaluation of customer satisfaction by comparing results from two different booths within the same culinary business. Implications: The findings indicate that service quality improvements should focus on priority attributes according to the characteristics of each booth. The execution of these improvements is anticipated to boost customer satisfaction, strengthen business competitiveness, and support the improvement of Es Puter Soerabaja’s sales performance. Highlights: Customer satisfaction was categorized as satisfied with a CSI value of 42% All service attributes showed negative gap values with a median of -32 Improvement priorities differed between the Rungkut and Gayungsari booths based on service characteristics Keywords: Customer Satisfaction Index, GAP Analysis, Importance Performance Analysis, Service Quality, Customer Satisfaction",
+      "open_access": true,
+      "triage_score": 70.0,
+      "concepts": [],
+      "evidence_status": "abstract_available"
+    },
+    {
+      "id": "https://openalex.org/W7240260464",
+      "source": "OpenAlex",
+      "title": "A new cytochalasin from the marine-derived fungus Diaporthe sp. P-L3",
+      "date": "2027-11-27",
+      "url": "https://doi.org/10.25135/rnp.2608.3998",
+      "doi": "https://doi.org/10.25135/rnp.2608.3998",
+      "authors": [
+        "Yu-Ting Wu",
+        "Wen-Hui Su",
+        "Tong-Xun Huang",
+        "Zhen-Xiong Lin",
+        "Yingying Lan",
+        "Chien-Chun Liu",
+        "Ta-Hui Lin"
+      ],
+      "field": "Immunology and Microbiology",
+      "topics": [
+        "Microbial Natural Products and Biosynthesis",
+        "Marine Sponges and Natural Products",
+        "Bioactive Natural Diterpenoids Research"
+      ],
+      "abstract": "Chemical investigation of the marine-derived fungus Diaporthe sp. P-L3 led to the isolation of a new cytochalasin, 13-methylueckerchalasin B (1), alongside three known analogues (2–4) and one aliphatic acid (5). The structure of compound 1 was elucidated by extensive NMR spectroscopic analysis (1H, 13C, HSQC, COSY, HMBC, and NOESY) and HRESIMS data. Its absolute configuration was assigned by comparison of the experimental and calculated ECD spectra. All isolated compounds were evaluated for their cytotoxic activity against the MCF-7 and SW480 tumor cell lines, only compound 4 showed weak cytotoxicity against SW480 cell line with an IC50 value of 13.7 µM.",
+      "open_access": true,
+      "triage_score": 70.0,
+      "concepts": [],
+      "evidence_status": "abstract_available"
+    },
+    {
+      "id": "https://openalex.org/W7213460057",
+      "source": "OpenAlex",
+      "title": "New spirostane-type steroidal saponins from Aletris spicata and pancreatic lipase inhibitory activity",
+      "date": "2027-11-26",
+      "url": "https://doi.org/10.25135/rnp.2610.4048",
+      "doi": "https://doi.org/10.25135/rnp.2610.4048",
+      "authors": [
+        "Kai-xu Long",
+        "Shuang Zhang",
+        "Qi-Mao Wang",
+        "Qun-ying Long",
+        "Yi-rui Liu",
+        "Ying Zhou",
+        "Xin Yin"
+      ],
+      "field": "Chemistry",
+      "topics": [
+        "Phytochemical Studies and Bioactivities",
+        "Natural product bioactivities and synthesis",
+        "Phytochemistry and Biological Activities"
+      ],
+      "abstract": "Phytochemical investigation of Aletris spicata (Thunb.) Franch. resulted in the isolation of three steroidal saponins, including a new steroidal saponin, spicatasteroidaloside A (1) and two known analogues (2–3). In addition, compounds 2 were isolated from A. spicata for the first time. Their structures were unambiguously established by comprehensive spectroscopic analyses, including NMR, IR, and HR-ESI-MS. Compound 3 exhibited moderate pancreatic lipase inhibitory activity (IC50 = 0.21 ± 0.045 mg/mL). The binding of compound 3 with pancreatic lipase was mainly maintained by van der waals forces and hydrogen-bond interactions, with a binding energy of −4.3 kcal/mol.",
+      "open_access": true,
+      "triage_score": 70.0,
+      "concepts": [],
+      "evidence_status": "abstract_available"
+    },
+    {
+      "id": "https://openalex.org/W7240037998",
+      "source": "OpenAlex",
+      "title": "Evaluation of the chemical composition of Eucalyptus sargentii maiden leaf essential oil variations from Cyprus",
+      "date": "2027-11-26",
+      "url": "https://doi.org/10.25135/rnp.2610.4054",
+      "doi": "https://doi.org/10.25135/rnp.2610.4054",
+      "authors": [
+        "Mehmet Arter",
+        "Duygu Yiğit Hanoğlu",
+        "Fehmi Burak Alkaş",
+        "Mustapha Bulama Modu",
+        "Dudu Özkum Yavuz",
+        "K. Hüsnü Can Başer",
+        "Azmi Hanoğlu"
+      ],
+      "field": "Agricultural and Biological Sciences",
+      "topics": [
+        "Essential Oils and Antimicrobial Activity",
+        "Plant biochemistry and biosynthesis",
+        "Plant chemical constituents analysis"
+      ],
+      "abstract": "1,8-cineole-rich essential oils of Eucalyptus species have industrial importance. Eucalypts are heterophyllous, yet monthly chemical profiles of juvenile (J) and mature (M) leaves from the same individual have rarely been documented, and, to our knowledge, the oil composition of E. sargentii, a widely cultivated eucalypt in Cyprus, has not been previously reported from the island. This preliminary study describes monthly variation in essential oil yield and composition of J and M leaves collected from a single tree over one year to avoid confounding intraspecific genetic variation. Such data could be relevant to eucalypt essential oil quality and utilization. The oils were separately hydrodistilled and analyzed by GC-FID and GC/MS; hierarchical cluster analysis (HCA) and principal component analysis (PCA) were applied to visualize patterns. Oil yields were 0.9%–5.5% (M) and 1.9%–7.0% (J). Major constituents of M oils were 1,8-cineole (7.5%–68.9%), α-pinene (0.1%–25.2%), β-eudesmol (2.8%–32.3%), and trans-pinocarveol (2.2%–16.1%); J oils contained 1,8-cineole (7.4%–58.3%), α-pinene (7.3%–25.9%), p-cymene (0.4%–28.1%), and trans-pinocarveol (0.9%–13.2%). HCA yielded two clusters and two single-sample outliers (November-M, October-J), and PCA indicated that variation in the essential oil composition was driven by several constituents. The result set reveals that the essential oil’s not only content, but also yield changes significantly between mature and juvenile leaves, and two harvesting periods might be suggested for optimal commercial viability.",
+      "open_access": true,
+      "triage_score": 70.0,
+      "concepts": [],
+      "evidence_status": "abstract_available"
+    },
+    {
+      "id": "https://openalex.org/W7238019052",
+      "source": "OpenAlex",
+      "title": "Phenolic compounds from Bergenia purpurascens and their protective effects on ARPE-19 cells",
+      "date": "2027-11-22",
+      "url": "https://doi.org/10.25135/rnp.2610.4034",
+      "doi": "https://doi.org/10.25135/rnp.2610.4034",
+      "authors": [
+        "Ji-Ning-Meng Yan",
+        "Zhendong Liu",
+        "Yue Zhao",
+        "Chen Dai-long",
+        "Qing-Jing Guo",
+        "Yan-Long Zhang",
+        "Shuai Jiang"
+      ],
+      "field": "Pharmacology, Toxicology and Pharmaceutics",
+      "topics": [
+        "Phytochemistry and Bioactivity Studies",
+        "Phytochemistry and Biological Activities",
+        "Phytochemicals and Antioxidant Activities"
+      ],
+      "abstract": "Ten phenolics were isolated from Bergenia purpurascens. Their chemical structures were determined based on comprehensive analysis of HRESIMS and NMR data. Among them, compound 1 was identified as a new metabolite, and compounds 2 and 5 were isolated from B. purpurascens for the first time. Notably, compounds 1, 2, 4, 8 and 9 were found for the first time to effectively protect ARPE-19 cells from H2O2-induced oxidative damage at 25 and 50 μg/mL.",
+      "open_access": true,
+      "triage_score": 70.0,
+      "concepts": [],
+      "evidence_status": "abstract_available"
+    },
+    {
+      "id": "https://openalex.org/W7235566363",
+      "source": "OpenAlex",
+      "title": "Impact of using the axe in motor-manual felling on hand-arm vibrations",
+      "date": "2027-11-17",
+      "url": "https://doi.org/10.5552/crojfe.2027.4506",
+      "doi": "https://doi.org/10.5552/crojfe.2027.4506",
+      "authors": [
+        "Anton Poje",
+        "Luka Pajek"
+      ],
+      "field": "Medicine",
+      "topics": [
+        "Occupational Health and Safety in Workplaces",
+        "Effects of Vibration on Health",
+        "Occupational Health and Safety Research"
+      ],
+      "abstract": "Although the axe is the feller's main tool alongside the chainsaw, it has been neglected in previous studies from the point of view of occupational health and safety. The aim of the study was therefore to determine the share of axe use in the productive time of motor-manual felling and the contribution of the axe to the overall exposure of the feller to hand-arm vibration (HAV). The study was conducted during the felling of 43 spruce and fir trees with a diameter at breast height (DBH) of 11 to 90 cm using a Stihl 361 C BQ chainsaw and a conventional felling axe. The results showed that the proportion of productive time spent in axe-based operations (wedging and debarking the stump) was between 5 and 13% for spruce trees and between 2 and 7% for fir trees. The measured weighted HAV value (RMS VTV) for wedging was 6.99 m/s2 and 5.49 m/s2 for debarking the stump, which was 1.2 to 1.7 times higher than during chain-saw based operations. The contribution of the axe in the total HAV load was between 13% and 23% for spruce trees and between 6% and 18% for fir trees. The research results show that axe use contributes significantly to a feller's overall exposure to HAV, which means that the axe should be replaced by other tools or methods when felling, and research should be extended to different types of felling axes and alternatives.",
+      "open_access": true,
+      "triage_score": 70.0,
+      "concepts": [],
+      "evidence_status": "abstract_available"
+    },
+    {
+      "id": "https://openalex.org/W7233727157",
+      "source": "OpenAlex",
+      "title": "GC×GC–MS analysis of volatile components extracted by spinning cone column from Forsythia suspensa and its antimicrobial assessment",
+      "date": "2027-11-16",
+      "url": "https://doi.org/10.25135/rnp.2609.4018",
+      "doi": "https://doi.org/10.25135/rnp.2609.4018",
+      "authors": [
+        "Zheng-Guang Sun",
+        "Li He",
+        "Shuai Zhang",
+        "Haijian Su"
+      ],
+      "field": "Agricultural and Biological Sciences",
+      "topics": [
+        "Essential Oils and Antimicrobial Activity",
+        "Plant chemical constituents analysis",
+        "Phytochemistry and Biological Activities"
+      ],
+      "abstract": "Forsythia suspensa is a traditional medicinal plant rich in volatile bioactive compounds with important pharmacological and application value. In this study, volatile compounds from F. suspensa were extracted using spinning cone column (SCC) technology for the first time. The compounds were qualitatively characterized using gas chromatography–mass spectrometry (GC–MS) and comprehensive two-dimensional gas chromatography–mass spectrometry (GC×GC–MS), as well as quantified using the area normalization method. The antibacterial activity of the resulting essential oil against six pathogenic microorganisms was evaluated using the broth microdilution method. The essential oil yield obtained through SCC extraction reached 2.16%. A total of 38 compounds were identified from the essential oil, with β-pinene, 4-terpinenol, sabinene, and α-pinene as the major constituents. The GC×GC–MS analysis enabled the detection of 90 compounds, including those identified by GC–MS, and revealed additional bioactive compounds, such as guaiacol, myrtenal, citronellol, carvacrol, and α-bisabolol, that were not detected by GC–MS. The antimicrobial assays demonstrated that the essential oil exhibited antimicrobial activity against susceptible test microorganisms, with minimum inhibitory concentration values ranging from 31.3 μg/mL to 62.5 μg/mL. These findings highlighted the potential of SCC technology for extracting F. suspensa essential oil and demonstrated the value of GC×GC–MS for comprehensive characterization of its volatile constituents, providing a basis for further investigation of its antibacterial potential.",
+      "open_access": true,
+      "triage_score": 70.0,
+      "concepts": [],
+      "evidence_status": "abstract_available"
+    },
+    {
+      "id": "https://openalex.org/W7225660172",
+      "source": "OpenAlex",
+      "title": "A New 6-deoxy-talopyranoside derivative with antibacterial and radical-scavenging activities from Streptomyces sp. HDSJ4",
+      "date": "2027-11-09",
+      "url": "https://doi.org/10.25135/rnp.2610.4040",
+      "doi": "https://doi.org/10.25135/rnp.2610.4040",
+      "authors": [
+        "Dongfang Yuan",
+        "Fei Miao",
+        "Shuo Sun",
+        "Yinyin Feng",
+        "Xiao Li"
+      ],
+      "field": "Immunology and Microbiology",
+      "topics": [
+        "Microbial Natural Products and Biosynthesis",
+        "Marine Sponges and Natural Products",
+        "Phytochemistry and Biological Activities"
+      ],
+      "abstract": "Chemical investigation of the secondary metabolites from a Streptomyces sp. strain yielded two compounds (1 and 2), including an undescribed 6-deoxy-talopyranoside derivative, designated strepyranin A (1). The structure of strepyranin A was unambiguously established based on comprehensive spectroscopic analyses, including 1D and 2D NMR spectra, together with HRESIMS data. Compound 1 was assayed for its antibacterial and radical-scavenging activities. Bioassays revealed that strepyranin A (1) exhibited weak antibacterial activity against Pseudomonas aeruginosa and Streptococcus pneumoniae, with minimum inhibitory concentration (MIC) values of 64 μg/mL and 128 μg/mL, respectively, and moderate DPPH radical-scavenging activity with an RSA of 36.4%.",
+      "open_access": true,
+      "triage_score": 70.0,
+      "concepts": [],
+      "evidence_status": "abstract_available"
+    },
+    {
+      "id": "https://openalex.org/W7225385704",
+      "source": "OpenAlex",
+      "title": "Analysis of blood components and the mechanism of anti-pharyngitis and gut microbiota regulation in Ardisia crenata and its relatives",
+      "date": "2027-11-07",
+      "url": "https://doi.org/10.25135/rnp.2607.3975",
+      "doi": "https://doi.org/10.25135/rnp.2607.3975",
+      "authors": [
+        "Zhonghui Nie",
+        "Sha Liu",
+        "Faming Wu",
+        "Chao Deng",
+        "Nana Tang",
+        "Xinyue Ke",
+        "Bo Huang",
+        "Xiaoshuang Wang"
+      ],
+      "field": "Medicine",
+      "topics": [
+        "Traditional Chinese Medicine Analysis",
+        "Computational Drug Discovery Methods",
+        "Phytochemistry and Biological Activities"
+      ],
+      "abstract": "This study comprehensively integrated network pharmacology, molecular docking, and gut microbiota analysis to explore the anti-pharyngitis targets and pathways of Ardisia crenata Sims (ZSG), Ardisia crenata Sims var.bicolor (Walk) (HLS) and Ardisiacrispa (Thunb.) (BLJ), and to investigate their underlying mechanisms. PPI networks and “herb-component-target-disease” networks were constructed, followed by GO and KEGG enrichment analysis. Molecular docking demonstrated strong binding affinity between the active components and the core targets. Additionally, changes in gut microbiota and endogenous metabolites in rats were analyzed by combining 16S rDNA high-throughput sequencing and untargeted metabolomics. The results revealed that the central targets are SRC, TNF, PIK3CA, STAT3, JAK2. KEGG analysis highlighted notable involvement of the PI3K/AKT, Rap1, Ras, Estrogen signaling pathways. Moreover, all three herbs were found to modulate the gut microbiota to some extent, contributing to the alleviation of microbial dysbiosis. In conclusion, ZSG, HLS and BLJ exert anti-pharyngitis effects through multi-target and multi-pathway mechanisms.",
+      "open_access": true,
+      "triage_score": 70.0,
+      "concepts": [],
+      "evidence_status": "abstract_available"
+    },
+    {
+      "id": "https://openalex.org/W7238762117",
+      "source": "OpenAlex",
+      "title": "MAGNIFICA HUMANITAS E A REVOLUÇÃO DIGITAL: EM DIREÇÃO A UMA GOVERNANÇA GLOBAL DA INTELIGÊNCIA ARTIFICIAL E DOS SISTEMAS DE ARMAS AUTÔNOMAS LETAIS (LAWS)",
+      "date": "2027-11-05",
+      "url": "https://doi.org/10.5281/zenodo.24464143",
+      "doi": "https://doi.org/10.5281/zenodo.24464143",
+      "authors": [
+        "Juliana Miranda Martins"
+      ],
+      "field": "Computer Science",
+      "topics": [
+        "Ethics and Social Impacts of AI",
+        "Digitalization, Law, and Regulation",
+        "Catholicism, Bioethics, Media, Education"
+      ],
+      "abstract": "Assinada em 15 de maio de 2026, exatamente 135 anos após a histórica encíclica Rerum Novarum [1], do papa Leão XIII, que inaugurou a era da teologia social da Igreja Católica dedicada aos direitos dos trabalhadores, Magnifica humanitas foi publicada pelo papa Leão XIV como a primeira encíclica da Santa Sé voltada ao desafio de nosso tempo: os avanços econômicos e os limites éticos da inteligência artificial. A mensagem central de Magnifica humanitas [2] está contida no próprio título: exaltar a capacidade criativa do ser humano, não para negar as novas tecnologias como parte inerente da época em que vivemos, mas para reafirmar a centralidade da humanidade como criatura divina e criadora de novidades. O documento eclesiástico faz um contundente apelo ao \"desarme da inteligência artificial\", enfatiza a necessidade de uma regulação global, por meio de leis e comissões independentes, para supervisionar o avanço da IA e condena firmemente o uso de algoritmos em sistemas de armas autônomas letais (LAWS). Este policy brief apresenta os conceitos contidos em Magnifica humanitas , com destaque para o Capítulo V e para a novidade instituída pelo papa Leão XIV por meio da Comissão Interdicasterial sobre Inteligência Artificial, que coordena dicastérios e promove o diálogo ético com a comunidade internacional e o setor tecnológico. Entendemos que a Santa Sé pode constituir uma importante aliada de instituições e interlocutores internacionais, centros de pesquisa, think tanks e associações da sociedade civil no estabelecimento de linhas de ação e políticas públicas voltadas à proibição e à regulação das LAWS.",
+      "open_access": true,
+      "triage_score": 70.0,
+      "concepts": [],
+      "evidence_status": "abstract_available"
+    },
+    {
+      "id": "https://openalex.org/W7238792926",
+      "source": "OpenAlex",
+      "title": "MAGNIFICA HUMANITAS ET LA RÉVOLUTION NUMÉRIQUE : VERS UNE GOUVERNANCE MONDIALE DE L'INTELLIGENCE ARTIFICIELLE ET DES SYSTÈMES D'ARMES AUTONOMES LÉTALES (LAWS)",
+      "date": "2027-11-05",
+      "url": "https://doi.org/10.5281/zenodo.24464141",
+      "doi": "https://doi.org/10.5281/zenodo.24464141",
+      "authors": [
+        "Juliana Miranda Martins"
+      ],
+      "field": "Computer Science",
+      "topics": [
+        "Ethics and Social Impacts of AI",
+        "Digitalization, Law, and Regulation",
+        "Catholicism, Bioethics, Media, Education"
+      ],
+      "abstract": "Signée le 15 mai 2026, exactement 135 ans après l'encyclique historique Rerum Novarum [1], du pape Léon XIII, qui inaugura l'ère de la théologie sociale de l'Église catholique consacrée aux droits des travailleurs, Magnifica humanitas a été publiée par le pape Léon XIV comme la première encyclique du Saint-Siège consacrée au défi de notre temps : les avancées économiques et les limites éthiques de l'intelligence artificielle. Le message central de Magnifica humanitas [2] est contenu dans le titre lui-même : exalter la capacité créative de l'être humain, non pas pour nier les nouvelles technologies en tant que partie inhérente à l'époque dans laquelle nous vivons, mais pour réaffirmer la centralité de l'humanité en tant que créature divine et créatrice de nouveautés. Le document ecclésiastique lance un appel percutant au « désarmement de l'intelligence artificielle », souligne la nécessité d'une régulation mondiale, au moyen de lois et de commissions indépendantes, afin de superviser l'avancée de l'IA et condamne fermement l'utilisation d'algorithmes dans des systèmes d'armes autonomes létaux (LAWS). Cette note de politique publique présente les concepts contenus dans Magnifica humanitas , en mettant l'accent sur le Chapitre V et sur la nouveauté instituée par le pape Léon XIV au moyen de la Commission interdicastérielle sur l'intelligence artificielle, qui coordonne les dicastères et promeut le dialogue éthique avec la communauté internationale et le secteur technologique. Nous estimons que le Saint-Siège peut constituer un allié important des institutions et des interlocuteurs internationaux, des centres de recherche, des groupes de réflexion et des associations de la société civile dans l'établissement de lignes d'action et de politiques publiques visant l'interdiction et la régulation des LAWS.",
+      "open_access": true,
+      "triage_score": 70.0,
+      "concepts": [],
+      "evidence_status": "abstract_available"
+    },
+    {
+      "id": "https://openalex.org/W7238815913",
+      "source": "OpenAlex",
+      "title": "MAGNIFICA HUMANITAS AND THE DIGITAL REVOLUTION: TOWARD GLOBAL GOVERNANCE OF AI AND LETHAL AUTONOMOUS WEAPONS SYSTEMS (LAWS)",
+      "date": "2027-11-05",
+      "url": "https://doi.org/10.5281/zenodo.24464137",
+      "doi": "https://doi.org/10.5281/zenodo.24464137",
+      "authors": [
+        "Juliana Miranda Martins"
+      ],
+      "field": "Computer Science",
+      "topics": [
+        "Ethics and Social Impacts of AI",
+        "Digitalization, Law, and Regulation",
+        "Catholicism, Bioethics, Media, Education"
+      ],
+      "abstract": "The encyclical Magnifica humanitas , issued by Pope Leo XIV in 2025, addresses the social, ethical, political, and international consequences of the digital revolution. Its central message is that artificial intelligence must remain at the service of the human person, peace, justice, and the common good. It calls for the disarmament of artificial intelligence and for global regulation capable of preventing its use against human dignity and international peace.[1] The encyclical emphasizes human creativity and dignity as the foundations of any legitimate technological development. Artificial intelligence may extend human capacities, but it cannot replace the moral freedom, responsibility, and relational nature of human beings. It calls for global regulation of artificial intelligence and condemns lethal autonomous weapons systems (LAWS), whose operation could transfer decisions about life and death to machines. The encyclical insists that technological progress cannot justify the abandonment of human responsibility or the weakening of international humanitarian law.[2]",
+      "open_access": true,
+      "triage_score": 70.0,
+      "concepts": [],
+      "evidence_status": "abstract_available"
+    },
+    {
+      "id": "https://openalex.org/W7238825933",
+      "source": "OpenAlex",
+      "title": "MAGNIFICA HUMANITAS Y LA REVOLUCIÓN DIGITAL: HACIA UNA GOBERNANZA GLOBAL DE LA INTELIGENCIA ARTIFICIAL Y LAS ARMAS AUTÓNOMAS LETALES (LAWS)",
+      "date": "2027-11-05",
+      "url": "https://doi.org/10.5281/zenodo.24464139",
+      "doi": "https://doi.org/10.5281/zenodo.24464139",
+      "authors": [
+        "Juliana Miranda Martins"
+      ],
+      "field": "Computer Science",
+      "topics": [
+        "Ethics and Social Impacts of AI",
+        "Digitalization, Law, and Regulation",
+        "Catholicism, Bioethics, Media, Education"
+      ],
+      "abstract": "Firmada el 15 de mayo de 2026, exactamente 135 años después de la histórica encíclica Rerum Novarum [1], del papa León XIII, que inauguró la era de la teología social de la Iglesia Católica dedicada a los derechos de los trabajadores, Magnifica humanitas fue publicada por el papa León XIV como la primera encíclica de la Santa Sede orientada al desafío de nuestro tiempo: los avances económicos y los límites éticos de la inteligencia artificial. El mensaje central de Magnifica humanitas [2] está contenido en el propio título: exaltar la capacidad creativa del ser humano, no para negar las nuevas tecnologías como parte inherente de la época en que vivimos, sino para reafirmar la centralidad de la humanidad como criatura divina y creadora de novedades. El documento eclesiástico hace un contundente llamamiento al \"desarme de la inteligencia artificial\", enfatiza la necesidad de una regulación global, por medio de leyes y comisiones independientes, para supervisar el avance de la IA y condena firmemente el uso de algoritmos en sistemas de armas autónomas letales (LAWS). Este policy brief presenta los conceptos contenidos en Magnifica humanitas , con énfasis en el Capítulo V y en la novedad instituida por el papa León XIV por medio de la Comisión Interdicasterial sobre Inteligencia Artificial, que coordina dicasterios y promueve el diálogo ético con la comunidad internacional y el sector tecnológico. Entendemos que la Santa Sede puede constituir una importante aliada de instituciones e interlocutores internacionales, centros de investigación, think tanks y asociaciones de la sociedad civil en el establecimiento de líneas de acción y políticas públicas orientadas a la prohibición y a la regulación de las LAWS.",
+      "open_access": true,
+      "triage_score": 70.0,
+      "concepts": [],
+      "evidence_status": "abstract_available"
+    },
+    {
+      "id": "https://openalex.org/W7223128559",
+      "source": "OpenAlex",
+      "title": "الخصائص البيانيَّة في الخطب المنبريَّة في الديار النيجيريَّة ؛ خطبة شيخو أحمد سعيد غلادنتثي نموذجًا",
+      "date": "2027-11-01",
+      "url": "https://doi.org/10.57233/tjllc.2026.v05i03.018",
+      "doi": "https://doi.org/10.57233/tjllc.2026.v05i03.018",
+      "authors": [
+        "Umar Muhammad Lawal Al-Imam"
+      ],
+      "field": "Social Sciences",
+      "topics": [
+        "Linguistics and Discourse Analysis",
+        "Linguistic, Cultural, and Literary Studies",
+        "Islamic Thought and Society Studies"
+      ],
+      "abstract": "يتناول هذا البحث دراسة الخصائص البيانية في الخطب المنبرية في الديار النيجيرية، متخذًا من خطب البروفيسور شيخو أحمد سعيد غلادنثي نموذجًا تطبيقيًا. فيهدف إلى الكشف عن السمات اللغوية والبلاغية التي ميّزت خطابه المنبري، وأسهمت في تحقيق التأثير الوعظي والإصلاحي في المجتمع النيجيري. وقد اعتمد البحث على المنهج الوصفي في عرض السيرة العلمية للخطيب، والمنهج التحليلي البلاغي في دراسة نماذج مختارة من خطبه، مع التركيز على سلامة اللغة، والبناء الفني للخطبة، وتوظيف النَّص القرآني والنبوي، وأساليب الترغيب والترهيب، والتفاعل مع الجمهور، وربط الخطاب الديني بالواقع الاجتماعي. وتوصل البحث إلى أن خطب البروفيسور غلادنثي تمثل نموذجًا متميزًا للخطابة المنبرية المعاصرة، لما تتسم بها من فصاحة لغوية، وعمق بلاغي، ووعي اجتماعي، مما جعلها أداة فعَّالة في التوجيه والإصلاح، وأسهم في ترسيخ مكانة اللغة العربية والخطاب الديني في المجتمع النيجيري.",
+      "open_access": true,
+      "triage_score": 70.0,
+      "concepts": [],
+      "evidence_status": "abstract_available"
+    },
+    {
+      "id": "https://openalex.org/W7225061987",
+      "source": "OpenAlex",
+      "title": "Rotatiridoid, a rare iridoid from Phlomoides rotata (Benth. ex Hook.f.) Mathiesen and its anti-inflammatory activity",
+      "date": "2027-11-01",
+      "url": "https://doi.org/10.25135/rnp.2609.4028",
+      "doi": "https://doi.org/10.25135/rnp.2609.4028",
+      "authors": [
+        "Lingping Zhu",
+        "Da‐Le Guo",
+        "Yan-fang Ran",
+        "Li Huang",
+        "Jie Li",
+        "Jing Yang"
+      ],
+      "field": "Agricultural and Biological Sciences",
+      "topics": [
+        "Phytochemistry and Biological Activities",
+        "Bioactive Natural Diterpenoids Research",
+        "Natural product bioactivities and synthesis"
+      ],
+      "abstract": "A rare iridoid featuring an unusual 3-O-8 bridged ether bond, named rotatiridoid (1), was obtained from Phlomoides rotata (Benth. ex Hook.f.) Mathiesen, along with five known analogues. Its structure was established by means of HRESIMS, 1D and 2D NMR experiments, and ECD calculations. When evaluated in LPS-stimulated RAW 264.7 macrophages, compound 1 displayed anti-inflammatory activity, suppressing the production of pro-inflammatory mediators such as NO and ROS at 7.5 μM.",
+      "open_access": true,
+      "triage_score": 70.0,
+      "concepts": [],
+      "evidence_status": "abstract_available"
+    },
+    {
+      "id": "https://openalex.org/W7240260397",
+      "source": "OpenAlex",
+      "title": "Exploring LoRa technology for search and rescue operations in mountain environments",
+      "date": "2027-11-01",
+      "url": "https://doi.org/10.3301/rol.2026.49",
+      "doi": "https://doi.org/10.3301/rol.2026.49",
+      "authors": [
+        "Michele Girolami",
+        "Fabio Mavilia",
+        "Andrea Berton",
+        "Giulio Maria Bianco",
+        "Gaetano Marrocco"
+      ],
+      "field": "Engineering",
+      "topics": [
+        "IoT Networks and Protocols",
+        "Indoor and Outdoor Localization Technologies",
+        "Radio Wave Propagation Studies"
+      ],
+      "abstract": "Wireless communication systems play an increasingly important role in the effectiveness of Search and Rescue (SaR) missions. In avalanche environments, both snow depth and snowpack structure strongly affect the radio propagation of technologies used for victim localization, such as ARVA (avalanche transceiver) systems. This study investigates the performance of LoRa technology under realistic and challenging field conditions. For the first time, radio propagation measurements were collected with the transmitter buried within a wide area testing area representative of a typical human-triggered avalanche. The experimental campaign included three types of tests: cross, maximum distance, and drone flyover supported by precise ground-truth annotation. The collected data can be used to enable the evaluation of localization algorithms based on the Received Signal Strength Indicator (RSSI) and Signal-to-Noise Ratio (SNR) of LoRa devices. Experiments were carried out across varying snow conditions, from dry to wet snowpacks. The results confirm the robustness of the LoRa channel, maintaining reliable communication even at a burial depth of 1 m in snow with high liquid water content. Furthermore, the study quantifies the influence of two key attenuation factors affecting LoRa propagation: snow thickness and snowpack liquid water content.",
+      "open_access": false,
+      "triage_score": 70.0,
+      "concepts": [],
+      "evidence_status": "abstract_available"
+    },
+    {
+      "id": "https://openalex.org/W7240544370",
+      "source": "OpenAlex",
+      "title": "Morphological and ecological analysis of rivers supported by InfraRed Thermography Surveys",
+      "date": "2027-11-01",
+      "url": "https://doi.org/10.3301/rol.2026.50",
+      "doi": "https://doi.org/10.3301/rol.2026.50",
+      "authors": [
+        "Giordana Zocco",
+        "Salvatore Cambria",
+        "Giuseppe Luigi Cantarella",
+        "Simone Mineo",
+        "G. Pappalardo"
+      ],
+      "field": "Earth and Planetary Sciences",
+      "topics": [
+        "Hydrology and Sediment Transport Processes",
+        "Remote Sensing and Land Use",
+        "Thermography and Photoacoustic Techniques"
+      ],
+      "abstract": "Eco-morphological assessment plays a key role in land management, as it analyses fundamental aspects of a watercourse, including vegetation and morphological components. This study aims to investigate riverbanks through multisensor close-range surveys, specifically using digital and thermal imagery, to identify and map vegetation types and to indirectly derive morphological features for river analysis. The case study selected for this application is the Alcantara river (northeastern Sicily, Italy) flowing within a basin characterized by heterogeneous geology, morphology, and vegetation. The methodology is based on the analysis of airborne digital photos and infrared thermal imagery, to distinguish the main vegetation features along the riverbanks. Three classes of surface temperature were qualitatively identified, depending on specific vegetation types, highlighting a strong interaction between morphology and vegetation, demonstrating that the morphological and ecological quality of the watercourse is strongly influenced by these two parameters.",
+      "open_access": false,
+      "triage_score": 70.0,
+      "concepts": [],
+      "evidence_status": "abstract_available"
+    },
+    {
+      "id": "https://openalex.org/W7224847874",
+      "source": "OpenAlex",
+      "title": "Caracterización clínica y epidemiológica de la bronquitis aguda en pacientes pediátricos de 2 a 12 años durante 2023",
+      "date": "2027-10-29",
+      "url": "https://doi.org/10.63688/8knxk333",
+      "doi": "https://doi.org/10.63688/8knxk333",
+      "authors": [
+        "Melanie Michelle Torres Erazo",
+        "Laura Michelle Castro Chávez",
+        "Diana Carolina Llanos Cortez",
+        "Arelys Carolina Verdezoto Lino",
+        "Jeniffer Jimena Merchan Chancay"
+      ],
+      "field": "Medicine",
+      "topics": [
+        "Pediatric health and respiratory diseases",
+        "Pneumonia and Respiratory Infections",
+        "Respiratory viral infections research"
+      ],
+      "abstract": "Introducción: La bronquitis aguda es una de las infecciones respiratorias más frecuentes en la población pediátrica y representa una causa importante de consulta y hospitalización en América Latina. Metodología: Se realizó un estudio observacional, descriptivo, transversal y retrospectivo mediante revisión de historias clínicas electrónicas de 83 pacientes pediátricos de 2 a 12 años con diagnóstico de bronquitis aguda atendidos durante enero–diciembre de 2023. Resultados: Predominó el sexo masculino (61,4%) y el grupo de 2 a 4 años (44,6%). La tos fue la manifestación más frecuente (92,8%), seguida de fiebre (62,7%) y sibilancias (51,8%). Las complicaciones más frecuentes fueron la exacerbación del asma (10,8%) y la otitis media aguda (8,4%). Los broncodilatadores inhalados fueron el tratamiento más utilizado (75,9%), seguidos de antipiréticos (72,3%); los antibióticos se emplearon en 13,3%. Conclusiones: La bronquitis aguda presentó predominio masculino, mayor frecuencia en niños de 2 a 4 años y una presentación clínica caracterizada principalmente por tos. Las complicaciones graves fueron poco frecuentes y el uso de antibióticos fue limitado.",
+      "open_access": true,
+      "triage_score": 70.0,
+      "concepts": [],
+      "evidence_status": "abstract_available"
+    },
+    {
+      "id": "https://openalex.org/W7224431197",
+      "source": "OpenAlex",
+      "title": "Idiopathic Chondrolysis of the Hip in Two Adolescent Girls After Skeletal Maturity: A Report with Review of the Literature",
+      "date": "2027-10-27",
+      "url": "https://doi.org/10.33590/rheumatolamj/b9eszrb0",
+      "doi": "https://doi.org/10.33590/rheumatolamj/b9eszrb0",
+      "authors": [
+        "Balaji Zacharia"
+      ],
+      "field": "Medicine",
+      "topics": [
+        "Hip disorders and treatments",
+        "Osteoarthritis Treatment and Mechanisms",
+        "Bone and Joint Diseases"
+      ],
+      "abstract": "Idiopathic chondrolysis of the hip (ICH) joint is rare after skeletal maturity. This study aimed to describe two cases of ICH in adolescent girls after skeletal maturity. The authors conducted a retrospective analysis of the clinical features, investigations, and management of two adolescent girls with ICH: a 16-year-old with bilateral hip involvement and an 18-year-old with unilateral hip involvement. Both of them presented with pain and limitation of hip movement. There was apparent lengthening, pelvic obliquity, and muscle wasting. The X-ray showed severe narrowing of the joint space consistent with ICH. This was managed with traction, analgesics, and a short course of steroids. A subtotal capsulectomy was subsequently performed. Both patients experienced symptom relief and an increase in the range of movement. In conclusion, ICH is diagnosed by excluding other causes of painful hips in children. It has characteristic clinical and radiological features. Traction and analgesics can provide short-term pain relief. Subtotal capsulectomy can improve the range of movement.",
+      "open_access": true,
+      "triage_score": 70.0,
+      "concepts": [],
+      "evidence_status": "abstract_available"
+    },
+    {
+      "id": "https://openalex.org/W7223650089",
+      "source": "OpenAlex",
+      "title": "Asperpolyols A and B, two novel hydroxy polyunsaturated fatty acids, isolated from the marine-derived fungus Aspergillus versicolor M7",
+      "date": "2027-10-26",
+      "url": "https://doi.org/10.25135/rnp.2609.4019",
+      "doi": "https://doi.org/10.25135/rnp.2609.4019",
+      "authors": [
+        "Pei Xie",
+        "梁小蕊",
+        "Xiao Li",
+        "时振振"
+      ],
+      "field": "Immunology and Microbiology",
+      "topics": [
+        "Microbial Natural Products and Biosynthesis",
+        "Marine Sponges and Natural Products",
+        "Seaweed-derived Bioactive Compounds"
+      ],
+      "abstract": "Asperpolyols A ((4E,8E,12E,16E)-3,7,11,15-tetrahydroxy-4,6,8,10,12,14,16-heptamethyloctadeca-4,8,12,16-tetraenoic acid) and B ((4E,8E,12E,16E)-3,7,11,15-tetrahydroxy-4,6,8,10,12,14,16-heptamethyloctadeca-4,8,12,16-tetraen-oic acid), two new hydroxy polyunsaturated fatty acids, were acquired from the extract of Aspergillus versicolor M7 isolated from seawater. Their chemical structures were determined by interpretation of 1D/2D nuclear magnetic resonance (NMR) and high-resolution electrospray ionization mass spectrometry (HRESIMS) data. Compounds 1 and 2 were evaluated for inhibiting the growth of three marine phytoplankton species, including Prorocentrum donghaiense, Heterosigma akashiwo, and Prorocentrum micans, and compound 1 exhibited weak inhibitory activity with the half-maximal inhibitory concentration (IC50) values ranging from 62.8 to 86.9 μg/mL.",
+      "open_access": true,
+      "triage_score": 70.0,
+      "concepts": [],
+      "evidence_status": "abstract_available"
+    },
+    {
+      "id": "https://openalex.org/W7222918148",
+      "source": "OpenAlex",
+      "title": "Short-form video and microlearning in English language education: A bibliometric and science mapping review",
+      "date": "2027-10-18",
+      "url": "https://doi.org/10.33902/jpsp.202646584",
+      "doi": "https://doi.org/10.33902/jpsp.202646584",
+      "authors": [
+        "Thi My Linh Tran",
+        "Huy Hoang Doan"
+      ],
+      "field": "Social Sciences",
+      "topics": [
+        "English Language Learning and Teaching",
+        "EFL/ESL Teaching and Learning",
+        "E-Learning and COVID-19"
+      ],
+      "abstract": "Short-form video platforms, particularly TikTok, have altered how second language learners encounter and process linguistic input. Individual studies have examined specific aspects of microlearning in second language contexts, yet, to the authors' knowledge, no bibliometric analysis has mapped the intellectual structure of this emerging subfield. This study maps the publication landscape, thematic clusters, and research gaps characterizing microlearning research in English language education through short-form video platforms. We conducted a hybrid bibliometric analysis of 80 Scopus-indexed documents published between 2004 and 2026. Performance analysis was performed using Biblioshiny (R), and science mapping was executed through VOSviewer. The bibliometric outputs were then interpreted through a qualitative synthesis using the Theory, Context, Characteristics, and Methodology framework. Three principal patterns emerged. First, scholars from developing Asian economies, including Malaysia, Hong Kong, China, and Indonesia, contributed the largest share of publications, whereas traditional Western academic centers produced comparatively fewer studies. Second, the thematic clusters concentrated on phonological production and vocabulary acquisition, with limited attention to academic writing or reading comprehension. Third, qualitative and experimental designs together accounted for approximately two-thirds of the corpus, while computational learning analytics appeared only peripherally in the keyword co-occurrence network. This bibliometric review maps the knowledge structure of a rapidly expanding subfield at the intersection of educational technology and applied linguistics. The findings point to a need for longitudinal experimental designs, methodological diversification toward learning analytics, and empirical investigation of how algorithmic recommendation systems mediate L2 input delivery.",
+      "open_access": true,
+      "triage_score": 70.0,
+      "concepts": [],
+      "evidence_status": "abstract_available"
+    },
+    {
+      "id": "https://openalex.org/W7225250724",
+      "source": "OpenAlex",
+      "title": "Risk committees and corporate disclosure: Evidence on risk and sustainability reporting with governance moderation",
+      "date": "2027-10-04",
+      "url": "https://doi.org/10.22495/rgcv16i4p2",
+      "doi": "https://doi.org/10.22495/rgcv16i4p2",
+      "authors": [
+        "Ria Karina",
+        "Teddy Jurnali",
+        "Sheila Septiany",
+        "Meififanny Taniono"
+      ],
+      "field": "Business, Management and Accounting",
+      "topics": [
+        "Corporate Social Responsibility Reporting",
+        "Corporate Governance and Financial Management",
+        "Auditing, Earnings Management, Governance"
+      ],
+      "abstract": "Environmental and social concerns related to sustainability can represent non-financial risks requiring effective risk management (Wong, 2014). In this context, risk committees may play a role in overseeing such risks and their related corporate disclosures. This study investigates how risk committees impact both risk and sustainability disclosure, aiming to understand how corporate governance enhances transparency and investor confidence. It also examines whether board size, independence, and institutional ownership moderate these relationships, influencing the effectiveness of risk committees in corporate reporting. Using a quantitative approach, this study analyzed 807 samples from Indonesia Stock Exchange (IDX) companies that published sustainability reports between 2019 and 2023. The results show that risk committees positively influence risk disclosure but do not significantly affect sustainability disclosure. Moderation analysis indicates that board size and independence weaken the effect on risk disclosure. Conversely, institutional ownership strengthens the impact on sustainability disclosure, but not on risk disclosure. These findings suggest risk committees are more effective for traditional risk reporting than for sustainability transparency. This study provides new insights by testing the effectiveness of risk committees in enhancing both types of disclosures. It offers practical insights for regulators, investors, and corporate leaders, underscoring the importance of risk committees in improving disclosure quality to foster transparency and trust.",
+      "open_access": true,
+      "triage_score": 70.0,
+      "concepts": [],
+      "evidence_status": "abstract_available"
+    },
+    {
+      "id": "https://openalex.org/W7251594929",
+      "source": "OpenAlex",
+      "title": "Thermal and Mechanical Properties of Polyvinyl Chloride (PVC)-Based Composites Filled with Treated Filter Cake (TFC)",
+      "date": "2027-12-01",
+      "url": "https://doi.org/10.48309/chemm.2027.589886.2176",
+      "doi": "https://doi.org/10.48309/chemm.2027.589886.2176",
+      "authors": [
+        "Temurbek Sayfullaev",
+        "Sa’dulla Lutfullayev",
+        "Abdulakhat Djalilov",
+        "Feruz Ismailov",
+        "Feruzbek Murtazaev",
+        "Ganisher B. Rakhimov",
+        "Otabek Boytemirov",
+        "Bobojon Jumaboev"
+      ],
+      "field": "Materials Science",
+      "topics": [
+        "Polymer Science and PVC",
+        "Polymer Science and Applications",
+        "Recycling and utilization of industrial and municipal waste in materials production"
+      ],
+      "abstract": "",
+      "open_access": true,
+      "triage_score": 55.0,
+      "concepts": [
+        "materials"
+      ],
+      "evidence_status": "metadata_only"
+    },
+    {
+      "id": "https://openalex.org/W7252074471",
+      "source": "OpenAlex",
+      "title": "Magnetic Poly(carbazole-co-luminol)@GO@ZnO@Fe₃O₄ Nanocomposite for Synergistic Adsorption and Visible-Light Photocatalytic Degradation of Methylene Blue",
+      "date": "2027-12-01",
+      "url": "https://doi.org/10.48309/chemm.2027.592194.2190",
+      "doi": "https://doi.org/10.48309/chemm.2027.592194.2190",
+      "authors": [
+        "Ali Fahim Katran Kazaali",
+        "Moslem Mansour Lakouraj",
+        "Shahram Ghasemi"
+      ],
+      "field": "Energy",
+      "topics": [
+        "Advanced Photocatalysis Techniques",
+        "Adsorption and biosorption for pollutant removal",
+        "Advanced oxidation water treatment"
+      ],
+      "abstract": "",
+      "open_access": true,
+      "triage_score": 55.0,
+      "concepts": [
+        "materials"
+      ],
+      "evidence_status": "metadata_only"
+    },
+    {
+      "id": "https://openalex.org/W7204443721",
+      "source": "OpenAlex",
+      "title": "Immunological Association of Interleukin-41 and Neutrophil Extracellular Traps with Diabetic Foot Ulcer: A Case-Control Study",
+      "date": "2027-10-01",
+      "url": "https://doi.org/10.21608/ejmm.2026.504358.2609",
+      "doi": "https://doi.org/10.21608/ejmm.2026.504358.2609",
+      "authors": [
+        "Zahraa D. Miri",
+        "Sawsan M. Jabbar AL-Hasnawi",
+        "May M. Ali"
+      ],
+      "field": "Medicine",
+      "topics": [
+        "Diabetic Foot Ulcer Assessment and Management",
+        "Neutrophil, Myeloperoxidase and Oxidative Mechanisms",
+        "Wound Healing and Treatments"
+      ],
+      "abstract": "",
+      "open_access": false,
+      "triage_score": 55.0,
+      "concepts": [
+        "biology"
+      ],
+      "evidence_status": "metadata_only"
+    },
+    {
+      "id": "https://openalex.org/W7225248514",
+      "source": "OpenAlex",
+      "title": "【預刊】（39卷）Spatial Governance and Institutional Exclusion in the Energy Transition: The Case of Māori Geothermal Development in New Zealand",
+      "date": "2027-12-01",
+      "url": "https://doi.org/10.53106/1018189x202606001",
+      "doi": "https://doi.org/10.53106/1018189x202606001",
+      "authors": [
+        "Ayu Sasni Munte",
+        "鄭安廷 An-Ting Cheng",
+        "蕭恩昕 En-Hsin Hsiao"
+      ],
+      "field": "Social Sciences",
+      "topics": [
+        "Social Acceptance of Renewable Energy",
+        "Extractivism and Socioeconomic Issues",
+        "Sustainability and Climate Change Governance"
+      ],
+      "abstract": "",
+      "open_access": false,
+      "triage_score": 45.0,
+      "concepts": [],
+      "evidence_status": "metadata_only"
+    },
+    {
+      "id": "https://openalex.org/W7225275718",
+      "source": "OpenAlex",
+      "title": "【預刊】（39卷）最要好朋友成績比我好：貧窮學生能動性、親密向上參考情境與學業前段位置的雙路徑分析",
+      "date": "2027-12-01",
+      "url": "https://doi.org/10.53106/1018189x202608002",
+      "doi": "https://doi.org/10.53106/1018189x202608002",
+      "authors": [
+        "謝志龍 Chih-Lung Hsieh"
+      ],
+      "field": "Social Sciences",
+      "topics": [
+        "Cultural Capital and Social Class",
+        "School Choice and Performance",
+        "Higher Education Research Studies"
+      ],
+      "abstract": "",
+      "open_access": false,
+      "triage_score": 45.0,
+      "concepts": [],
+      "evidence_status": "metadata_only"
+    },
+    {
+      "id": "https://openalex.org/W7240032385",
+      "source": "OpenAlex",
+      "title": "Folia Pharmacotherapeutica december 2026",
+      "date": "2027-12-01",
+      "url": "https://doi.org/10.47671/tvg.82.26.118",
+      "doi": "https://doi.org/10.47671/tvg.82.26.118",
+      "authors": [
+        "BCFI"
+      ],
+      "field": "Unclassified",
+      "topics": [],
+      "abstract": "",
+      "open_access": false,
+      "triage_score": 45.0,
+      "concepts": [],
+      "evidence_status": "metadata_only"
+    },
+    {
+      "id": "https://openalex.org/W7240063943",
+      "source": "OpenAlex",
+      "title": "【預刊】（39卷）From Spatial Diagnosis to University–Community-Led Social Innovation: Co-Developing a Non-Emergency Medical Transportation Reservation System in Rural Taiwan",
+      "date": "2027-12-01",
+      "url": "https://doi.org/10.53106/1018189x202610001",
+      "doi": "https://doi.org/10.53106/1018189x202610001",
+      "authors": [
+        "林瑋璇 Weihsuan Lin",
+        "王忍成 Reen-Cheng Wang"
+      ],
+      "field": "Business, Management and Accounting",
+      "topics": [
+        "Innovative Approaches in Technology and Social Development",
+        "Community Health and Development",
+        "ICT in Developing Communities"
+      ],
+      "abstract": "",
+      "open_access": false,
+      "triage_score": 45.0,
+      "concepts": [],
+      "evidence_status": "metadata_only"
+    },
+    {
+      "id": "https://openalex.org/W7241952877",
+      "source": "OpenAlex",
+      "title": "Editor's Note",
+      "date": "2027-12-01",
+      "url": "https://doi.org/10.22059/jcountst.2027.109859",
+      "doi": "https://doi.org/10.22059/jcountst.2027.109859",
+      "authors": [
+        "Ehsan Rasoulinezhad"
+      ],
+      "field": "Unclassified",
+      "topics": [],
+      "abstract": "",
+      "open_access": true,
+      "triage_score": 45.0,
+      "concepts": [],
+      "evidence_status": "metadata_only"
+    },
+    {
+      "id": "https://openalex.org/W7249403118",
+      "source": "OpenAlex",
+      "title": "تحلیل و بررسی استصناع با رویکرد انتقادی بر مبانی آیت‌الله هاشمی شاهرودی و آیت‌الله مومن",
+      "date": "2027-12-01",
+      "url": "https://doi.org/10.22034/fvh.2026.24325.2326",
+      "doi": "https://doi.org/10.22034/fvh.2026.24325.2326",
+      "authors": [
+        "سعید احمدی فرد",
+        "سید متبی حسین نژاد",
+        "سیده ملیحه میرتبار"
+      ],
+      "field": "Arts and Humanities",
+      "topics": [
+        "Qur’anic Interpretation Studies",
+        "Islamic Studies and History",
+        "Islamic Thought and Society Studies"
+      ],
+      "abstract": "",
+      "open_access": true,
+      "triage_score": 45.0,
+      "concepts": [],
+      "evidence_status": "metadata_only"
+    },
+    {
+      "id": "https://openalex.org/W7249434265",
+      "source": "OpenAlex",
+      "title": "امنیت غذایی و مدیریت پایدار منابع آب در پس‌کرانه‌های ساحلی شمال خلیج‌فارس: در پرتو کنوانسیون کویت 19781",
+      "date": "2027-12-01",
+      "url": "https://doi.org/10.22059/jplsq.2025.402259.3842",
+      "doi": "https://doi.org/10.22059/jplsq.2025.402259.3842",
+      "authors": [
+        "واد رنبرزاده",
+        "عسکر لالیان",
+        "عباس برزگرزاده",
+        "زینت اسماعیلی"
+      ],
+      "field": "Social Sciences",
+      "topics": [
+        "Transboundary Water Resource Management",
+        "International Maritime Law Issues",
+        "Food Security and Socioeconomic Dynamics"
+      ],
+      "abstract": "",
+      "open_access": false,
+      "triage_score": 45.0,
+      "concepts": [],
+      "evidence_status": "metadata_only"
+    },
+    {
+      "id": "https://openalex.org/W7249462279",
+      "source": "OpenAlex",
+      "title": "ضابطه فقهی گناه کبیره و نقش آن در زوال و اعاده عدالت با تاکید بر امامت جماعت و شهادت در فقه امامیه",
+      "date": "2027-12-01",
+      "url": "https://doi.org/10.22034/fvh.2026.24523.2335",
+      "doi": "https://doi.org/10.22034/fvh.2026.24523.2335",
+      "authors": [
+        "مهری حای واحدی",
+        "سید عبدالله محمودی"
+      ],
+      "field": "Arts and Humanities",
+      "topics": [
+        "Qur’anic Interpretation Studies",
+        "Islamic Thought and Society Studies",
+        "Islamic Studies and History"
+      ],
+      "abstract": "",
+      "open_access": true,
+      "triage_score": 45.0,
+      "concepts": [],
+      "evidence_status": "metadata_only"
+    },
+    {
+      "id": "https://openalex.org/W7249515333",
+      "source": "OpenAlex",
+      "title": "دراسة مستوى القلق لدى طلاب قسم اللغة العربية وآدابها في المحادثة باللغة العربية كلغة ثانية امعة الشهيد مدني بأذربيان أنموذا",
+      "date": "2027-12-01",
+      "url": "https://doi.org/10.22108/rall.2026.146519.1616",
+      "doi": "https://doi.org/10.22108/rall.2026.146519.1616",
+      "authors": [
+        "میثم ایرانی",
+        "علی قهرمانی",
+        "مسعود باوان پوری"
+      ],
+      "field": "Social Sciences",
+      "topics": [
+        "Arabic Language Education Studies",
+        "Student Stress and Coping",
+        "Communication in Education and Healthcare"
+      ],
+      "abstract": "",
+      "open_access": false,
+      "triage_score": 45.0,
+      "concepts": [],
+      "evidence_status": "metadata_only"
+    },
+    {
+      "id": "https://openalex.org/W7249545049",
+      "source": "OpenAlex",
+      "title": "پالایش محتوای اینترنتی در نظام بینالمللی حقوق بشر و نظام حقوقی ایران",
+      "date": "2027-12-01",
+      "url": "https://doi.org/10.22059/jplsq.2025.378073.3553",
+      "doi": "https://doi.org/10.22059/jplsq.2025.378073.3553",
+      "authors": [
+        "امیر مقامی",
+        "حسین صیاد عبدی"
+      ],
+      "field": "Social Sciences",
+      "topics": [
+        "Freedom of Expression and Defamation",
+        "Conflict of Laws and Jurisdiction",
+        "Digitalization, Law, and Regulation"
+      ],
+      "abstract": "",
+      "open_access": false,
+      "triage_score": 45.0,
+      "concepts": [],
+      "evidence_status": "metadata_only"
+    },
+    {
+      "id": "https://openalex.org/W7249566342",
+      "source": "OpenAlex",
+      "title": "Effects of High-Intensity Interval Training and Ketone Ester Supplementation on miR-21-5p, miR-155-5p, and miR-133a-5p Expression in Subcutaneous Adipose Tissue of Western Diet-Fed Mice",
+      "date": "2027-12-01",
+      "url": "https://doi.org/10.22054/nass.2026.96578.1260",
+      "doi": "https://doi.org/10.22054/nass.2026.96578.1260",
+      "authors": [
+        "Elahe MalekyianFini",
+        "Hasan Ali Hedawi",
+        "Musa Khalafi"
+      ],
+      "field": "Medicine",
+      "topics": [
+        "Adipose Tissue and Metabolism",
+        "Adipokines, Inflammation, and Metabolic Diseases",
+        "MicroRNA in disease regulation"
+      ],
+      "abstract": "",
+      "open_access": false,
+      "triage_score": 45.0,
+      "concepts": [],
+      "evidence_status": "metadata_only"
+    },
+    {
+      "id": "https://openalex.org/W7249636574",
+      "source": "OpenAlex",
+      "title": "Evaluating the Effect of Exercise Training on Systolic and Diastolic Blood Pressure in Older Adults with Type 2 Diabetes Mellitus: A Systematic Review and Meta-Analysis",
+      "date": "2027-12-01",
+      "url": "https://doi.org/10.22054/nass.2026.94875.1250",
+      "doi": "https://doi.org/10.22054/nass.2026.94875.1250",
+      "authors": [
+        "Ahmad Ashour Abbas AlOmairi",
+        "Farnaz Seifi Asgshahr",
+        "Reza Farzizadeh"
+      ],
+      "field": "Medicine",
+      "topics": [
+        "Cardiovascular and exercise physiology",
+        "Physical Activity and Health",
+        "Blood Pressure and Hypertension Studies"
+      ],
+      "abstract": "",
+      "open_access": false,
+      "triage_score": 45.0,
+      "concepts": [],
+      "evidence_status": "metadata_only"
+    },
+    {
+      "id": "https://openalex.org/W7249713923",
+      "source": "OpenAlex",
+      "title": "ساليب الدعاء في شعر ابن الرومي",
+      "date": "2027-12-01",
+      "url": "https://doi.org/10.22108/rall.2026.147438.1631",
+      "doi": "https://doi.org/10.22108/rall.2026.147438.1631",
+      "authors": [
+        "علي اکبر مراديان قبادي"
+      ],
+      "field": "Arts and Humanities",
+      "topics": [
+        "Poetry Analysis and Criticism",
+        "Islamic Thought and Society Studies",
+        "Linguistic, Cultural, and Literary Studies"
+      ],
+      "abstract": "",
+      "open_access": false,
+      "triage_score": 45.0,
+      "concepts": [],
+      "evidence_status": "metadata_only"
+    },
+    {
+      "id": "https://openalex.org/W7249857110",
+      "source": "OpenAlex",
+      "title": "سيميائية الغربة في رواية الحي اللاتيني لسهيل إدريس",
+      "date": "2027-12-01",
+      "url": "https://doi.org/10.22108/rall.2026.148665.1656",
+      "doi": "https://doi.org/10.22108/rall.2026.148665.1656",
+      "authors": [
+        "رقیه پوربایرام الوارس",
+        "علی اکبر نورسیده",
+        "سید رضا میراحمدی"
+      ],
+      "field": "Arts and Humanities",
+      "topics": [
+        "Language, Linguistics, Cultural Analysis",
+        "North African History and Literature",
+        "Classical Studies and Philology"
+      ],
+      "abstract": "",
+      "open_access": false,
+      "triage_score": 45.0,
+      "concepts": [],
+      "evidence_status": "metadata_only"
+    },
+    {
+      "id": "https://openalex.org/W7249869729",
+      "source": "OpenAlex",
+      "title": "التماسك النصي في قصيدة زمن النائز الميلة لممدوح عدوان مقاربة هاليداي ـ حسن",
+      "date": "2027-12-01",
+      "url": "https://doi.org/10.22108/rall.2026.147309.1630",
+      "doi": "https://doi.org/10.22108/rall.2026.147309.1630",
+      "authors": [
+        "محمود مسلمي",
+        "حبيب كشاورز"
+      ],
+      "field": "Social Sciences",
+      "topics": [
+        "Linguistics and Discourse Analysis",
+        "Poetry Analysis and Criticism",
+        "Linguistic research and analysis"
+      ],
+      "abstract": "",
+      "open_access": false,
+      "triage_score": 45.0,
+      "concepts": [],
+      "evidence_status": "metadata_only"
+    },
+    {
+      "id": "https://openalex.org/W7249918687",
+      "source": "OpenAlex",
+      "title": "دراسة مكانة الماز المرسل في سورة التوبة",
+      "date": "2027-12-01",
+      "url": "https://doi.org/10.22108/rall.2025.146106.1607",
+      "doi": "https://doi.org/10.22108/rall.2025.146106.1607",
+      "authors": [
+        "قادر قادری"
+      ],
+      "field": "Arts and Humanities",
+      "topics": [
+        "Qur’anic Interpretation Studies",
+        "Language, Linguistics, Cultural Analysis",
+        "Classical Studies and Philology"
+      ],
+      "abstract": "",
+      "open_access": false,
+      "triage_score": 45.0,
+      "concepts": [],
+      "evidence_status": "metadata_only"
+    },
+    {
+      "id": "https://openalex.org/W7249984492",
+      "source": "OpenAlex",
+      "title": "تحليل القيود اليديولوجية ومكانتها في ترجمة النصوص الإعلامية العربية دراسة في نقل خبار الحرب اللبنانية نموذجا",
+      "date": "2027-12-01",
+      "url": "https://doi.org/10.22108/rall.2026.148679.1658",
+      "doi": "https://doi.org/10.22108/rall.2026.148679.1658",
+      "authors": [
+        "Fatemeh Khalifeh",
+        "علي اصغر شهبازي",
+        "عليرضا شيخي"
+      ],
+      "field": "Arts and Humanities",
+      "topics": [
+        "Translation Studies and Practices",
+        "Cultural and political discourse analysis",
+        "Linguistics and Discourse Analysis"
+      ],
+      "abstract": "",
+      "open_access": false,
+      "triage_score": 45.0,
+      "concepts": [],
+      "evidence_status": "metadata_only"
+    },
+    {
+      "id": "https://openalex.org/W7250044380",
+      "source": "OpenAlex",
+      "title": "سيميائية العنوان ووظائفه الدلالية في ديوان يتي العاشقون إليكِ لمحمّد الفيتوري",
+      "date": "2027-12-01",
+      "url": "https://doi.org/10.22108/rall.2025.146522.1617",
+      "doi": "https://doi.org/10.22108/rall.2025.146522.1617",
+      "authors": [
+        "نعيم عموري",
+        "هنا خضیری نیسی"
+      ],
+      "field": "Social Sciences",
+      "topics": [
+        "Linguistics and Discourse Analysis",
+        "Poetry Analysis and Criticism",
+        "Syntax, Semantics, Linguistic Variation"
+      ],
+      "abstract": "",
+      "open_access": false,
+      "triage_score": 45.0,
+      "concepts": [],
+      "evidence_status": "metadata_only"
+    },
+    {
+      "id": "https://openalex.org/W7250071136",
+      "source": "OpenAlex",
+      "title": "تکوین ایدۀ نگهبانی از اساس به‌عنوان بنیاد دولت در تاریخ معاصر جهان اسلام",
+      "date": "2027-12-01",
+      "url": "https://doi.org/10.22059/jplsq.2025.394605.3746",
+      "doi": "https://doi.org/10.22059/jplsq.2025.394605.3746",
+      "authors": [
+        "مهدی براتی احمدآبادی",
+        "محمد منصوری برونی"
+      ],
+      "field": "Social Sciences",
+      "topics": [
+        "Islamic Studies and History",
+        "Political Theology and Sovereignty",
+        "Administrative Law and Governance"
+      ],
+      "abstract": "",
+      "open_access": false,
+      "triage_score": 45.0,
+      "concepts": [],
+      "evidence_status": "metadata_only"
+    },
+    {
+      "id": "https://openalex.org/W7250118257",
+      "source": "OpenAlex",
+      "title": "مداقه‌ای در زمان تحقق خیار غبن و تاثیر شرط اسقاط آن در مبایعه‌نامه‌های معاملاتی از منظر فقه و حقوق ایران",
+      "date": "2027-12-01",
+      "url": "https://doi.org/10.22034/fvh.2025.21562.2182",
+      "doi": "https://doi.org/10.22034/fvh.2025.21562.2182",
+      "authors": [
+        "سید ابوالقاسم حسینی‌زیدی",
+        "محمد حسین گلیاری",
+        "سید محمد رضا موسوی لک‌زایی"
+      ],
+      "field": "Business, Management and Accounting",
+      "topics": [
+        "Islamic Finance and Banking Studies",
+        "Legal principles and applications",
+        "Comparative International Legal Studies"
+      ],
+      "abstract": "",
+      "open_access": true,
+      "triage_score": 45.0,
+      "concepts": [],
+      "evidence_status": "metadata_only"
+    },
+    {
+      "id": "https://openalex.org/W7250119161",
+      "source": "OpenAlex",
+      "title": "آلیات الإبداع الاستعاري في القصص المختارة من النظرات للمنفلوطي مقاربة سلوبیة معرفیة علی ضوء نظرية لايكوف وتورنر",
+      "date": "2027-12-01",
+      "url": "https://doi.org/10.22108/rall.2026.147432.1632",
+      "doi": "https://doi.org/10.22108/rall.2026.147432.1632",
+      "authors": [
+        "مرتضي قائمي",
+        "پروین یوسفی",
+        "سید مهدی مسبوق"
+      ],
+      "field": "Social Sciences",
+      "topics": [
+        "Language, Metaphor, and Cognition",
+        "Literary Theory and Cultural Hermeneutics",
+        "Narrative Theory and Analysis"
+      ],
+      "abstract": "",
+      "open_access": false,
+      "triage_score": 45.0,
+      "concepts": [],
+      "evidence_status": "metadata_only"
+    },
+    {
+      "id": "https://openalex.org/W7250136946",
+      "source": "OpenAlex",
+      "title": "ماليات الهندسة الصوتية والدلالية في أسماء يوم القيامة في القرآن الکریم",
+      "date": "2027-12-01",
+      "url": "https://doi.org/10.22108/rall.2026.144706.1580",
+      "doi": "https://doi.org/10.22108/rall.2026.144706.1580",
+      "authors": [
+        "منصوره طالبیان",
+        "روح الله صیادی نژاد",
+        "حسین ایمانیان"
+      ],
+      "field": "Arts and Humanities",
+      "topics": [
+        "Qur’anic Interpretation Studies",
+        "Islamic Thought and Society Studies",
+        "Linguistics and Discourse Analysis"
+      ],
+      "abstract": "",
+      "open_access": false,
+      "triage_score": 45.0,
+      "concepts": [],
+      "evidence_status": "metadata_only"
+    },
+    {
+      "id": "https://openalex.org/W7250141222",
+      "source": "OpenAlex",
+      "title": "مداخلۀ نظامیِ بنا بر دعوت در درگیری‌های داخلی در حقوق بین‌الملل؛ با نگاهی به نظام حقوقی ایران",
+      "date": "2027-12-01",
+      "url": "https://doi.org/10.22059/jplsq.2025.399508.3798",
+      "doi": "https://doi.org/10.22059/jplsq.2025.399508.3798",
+      "authors": [
+        "سیدمحسن حکمتی مقدم",
+        "امید شیرزاد"
+      ],
+      "field": "Social Sciences",
+      "topics": [
+        "International Law and Human Rights",
+        "Global Peace and Security Dynamics",
+        "War, Ethics, and Justification"
+      ],
+      "abstract": "",
+      "open_access": false,
+      "triage_score": 45.0,
+      "concepts": [],
+      "evidence_status": "metadata_only"
+    },
+    {
+      "id": "https://openalex.org/W7250204716",
+      "source": "OpenAlex",
+      "title": "From Lactate to Lac-Phe: Exploring the Exerciseand–Appetite Connectionand—A Systematic Review",
+      "date": "2027-12-01",
+      "url": "https://doi.org/10.22054/nass.2026.97165.1262",
+      "doi": "https://doi.org/10.22054/nass.2026.97165.1262",
+      "authors": [
+        "Saeed Mamli",
+        "Farhad Rahmaninia",
+        "Haniyeh Mardalizadeh"
+      ],
+      "field": "Neuroscience",
+      "topics": [
+        "Regulation of Appetite and Obesity",
+        "Muscle metabolism and nutrition",
+        "Cardiovascular and exercise physiology"
+      ],
+      "abstract": "",
+      "open_access": false,
+      "triage_score": 45.0,
+      "concepts": [],
+      "evidence_status": "metadata_only"
+    },
+    {
+      "id": "https://openalex.org/W7250217007",
+      "source": "OpenAlex",
+      "title": "Effects of 8-Week 16:8 Time-Restricted Eating on Fasting and Postprandial Blood Glucose, Body Composition, and Strength Performance in Resistance-Trained Men: A Randomized Controlled Trial",
+      "date": "2027-12-01",
+      "url": "https://doi.org/10.22054/nass.2026.97158.1263",
+      "doi": "https://doi.org/10.22054/nass.2026.97158.1263",
+      "authors": [
+        "Araz yahyaei",
+        "Mahdieh Ansari",
+        "Mohammad Amin Zareei"
+      ],
+      "field": "Medicine",
+      "topics": [
+        "Dietary Effects on Health",
+        "Muscle metabolism and nutrition",
+        "Diet and metabolism studies"
+      ],
+      "abstract": "",
+      "open_access": false,
+      "triage_score": 45.0,
+      "concepts": [],
+      "evidence_status": "metadata_only"
+    },
+    {
+      "id": "https://openalex.org/W7250243400",
+      "source": "OpenAlex",
+      "title": "Volume-Matched Traditional versus Microdosed Plyometric Jump Training in Young Football Players: Effects on Physical and Technical Performance",
+      "date": "2027-12-01",
+      "url": "https://doi.org/10.22054/nass.2026.97319.1265",
+      "doi": "https://doi.org/10.22054/nass.2026.97319.1265",
+      "authors": [
+        "Nabeel Abbas Lafta Alshukri",
+        "Pezhman Motamedi",
+        "Sadegh AmaniShalamzari"
+      ],
+      "field": "Medicine",
+      "topics": [
+        "Sports Performance and Training",
+        "Sports injuries and prevention",
+        "Physical Education and Training Studies"
+      ],
+      "abstract": "",
+      "open_access": false,
+      "triage_score": 45.0,
+      "concepts": [],
+      "evidence_status": "metadata_only"
+    },
+    {
+      "id": "https://openalex.org/W7250245826",
+      "source": "OpenAlex",
+      "title": "The Relationship Between Daily Average Heart Rate and Quality of Life in Elderly Participants Engaged in Light Physical Activities",
+      "date": "2027-12-01",
+      "url": "https://doi.org/10.22054/nass.2026.97493.1267",
+      "doi": "https://doi.org/10.22054/nass.2026.97493.1267",
+      "authors": [
+        "Araz yahyaei",
+        "Narges Masoumi Yakhdani",
+        "Alireza Saeidi",
+        "Seyedeh Saba Mohammadi Khas"
+      ],
+      "field": "Medicine",
+      "topics": [
+        "Physical Activity and Health",
+        "Cardiovascular and exercise physiology",
+        "Heart Rate Variability and Autonomic Control"
+      ],
+      "abstract": "",
+      "open_access": false,
+      "triage_score": 45.0,
+      "concepts": [],
+      "evidence_status": "metadata_only"
+    },
+    {
+      "id": "https://openalex.org/W7250248896",
+      "source": "OpenAlex",
+      "title": "The Impact of a Four-Week Light Walking Intervention on Fall Anxiety in Older Adults: A Comparative Study Using AI-Extracted Gait Parameters from Smartwatches",
+      "date": "2027-12-01",
+      "url": "https://doi.org/10.22054/nass.2026.97388.1266",
+      "doi": "https://doi.org/10.22054/nass.2026.97388.1266",
+      "authors": [
+        "Massoumeh Gholami"
+      ],
+      "field": "Health Professions",
+      "topics": [
+        "Balance, Gait, and Falls Prevention",
+        "Physical Activity and Health",
+        "Frailty in Older Adults"
+      ],
+      "abstract": "",
+      "open_access": false,
+      "triage_score": 45.0,
+      "concepts": [],
+      "evidence_status": "metadata_only"
+    },
+    {
+      "id": "https://openalex.org/W7250250821",
+      "source": "OpenAlex",
+      "title": "The Effect of Diaphragmatic Breathing Exercises on Endothelial Function and Systolic Blood Pressure in Elderly Women with Upper Extremity Musculoskeletal Disorders",
+      "date": "2027-12-01",
+      "url": "https://doi.org/10.22054/nass.2026.97199.1264",
+      "doi": "https://doi.org/10.22054/nass.2026.97199.1264",
+      "authors": [
+        "Atena Daneshi Alvandi"
+      ],
+      "field": "Medicine",
+      "topics": [
+        "Cardiovascular and exercise physiology",
+        "Cardiovascular Health and Disease Prevention",
+        "Blood Pressure and Hypertension Studies"
+      ],
+      "abstract": "",
+      "open_access": false,
+      "triage_score": 45.0,
+      "concepts": [],
+      "evidence_status": "metadata_only"
+    },
+    {
+      "id": "https://openalex.org/W7250262893",
+      "source": "OpenAlex",
+      "title": "Effects of External Versus Internal Attentional Focus During Neuromuscular Training on Dynamic Balance and Landing Mechanics in Adolescent Male Football Players",
+      "date": "2027-12-01",
+      "url": "https://doi.org/10.22054/nass.2026.97147.1261",
+      "doi": "https://doi.org/10.22054/nass.2026.97147.1261",
+      "authors": [
+        "mehdi Bayani Rad",
+        "Mehdi Dehghan Parchin"
+      ],
+      "field": "Psychology",
+      "topics": [
+        "Sport Psychology and Performance",
+        "Sports Performance and Training",
+        "Knee injuries and reconstruction techniques"
+      ],
+      "abstract": "",
+      "open_access": false,
+      "triage_score": 45.0,
+      "concepts": [],
+      "evidence_status": "metadata_only"
+    },
+    {
+      "id": "https://openalex.org/W7252262305",
+      "source": "OpenAlex",
+      "title": "Development of a Simple, Precise and Accurate Analytical Method for the Trace-Level Quantification of Nitrosamine Impurities in Irbesartan Drug Substance",
+      "date": "2027-12-01",
+      "url": "https://doi.org/10.48309/chemm.2027.589115.2175",
+      "doi": "https://doi.org/10.48309/chemm.2027.589115.2175",
+      "authors": [
+        "Alexandar Sekar",
+        "Manikandan Duraikannu",
+        "Maxcil Rajamanickam",
+        "Karthikeyan Chokkalingam",
+        "Krishnaraj Kaliyaperumal"
+      ],
+      "field": "Chemistry",
+      "topics": [
+        "Analytical Methods in Pharmaceuticals",
+        "Analytical chemistry methods development",
+        "Pesticide Residue Analysis and Safety"
+      ],
+      "abstract": "",
+      "open_access": true,
+      "triage_score": 45.0,
+      "concepts": [],
+      "evidence_status": "metadata_only"
+    },
+    {
+      "id": "https://openalex.org/W7241944138",
+      "source": "OpenAlex",
+      "title": "Gut microbiota under pressure: how human landscape disturbance, diet, and season shape the gut microbiota of two South American wild carnivores",
+      "date": "2027-11-20",
+      "url": "https://doi.org/10.5281/zenodo.24399267",
+      "doi": "https://doi.org/10.5281/zenodo.24399267",
+      "authors": [
+        "Rocío Paleo López",
+        "Camila J. Stuardo",
+        "Carolina S. Ugarte",
+        "Lía Ramírez-Fernández",
+        "Paola Navarrete",
+        "Gonzalez Gómez-González",
+        "Ezequiel Hidalgo‐Hermoso",
+        "Andrea X. Silva"
+      ],
+      "field": "Biochemistry, Genetics and Molecular Biology",
+      "topics": [
+        "Gut microbiota and health",
+        "Microbial Community Ecology and Physiology",
+        "Wildlife Ecology and Conservation"
+      ],
+      "abstract": "",
+      "open_access": true,
+      "triage_score": 45.0,
+      "concepts": [],
+      "evidence_status": "metadata_only"
+    },
+    {
+      "id": "https://openalex.org/W7224203792",
+      "source": "OpenAlex",
+      "title": "Vroeger of later",
+      "date": "2027-11-01",
+      "url": "https://doi.org/10.47671/tvg.82.26.102",
+      "doi": "https://doi.org/10.47671/tvg.82.26.102",
+      "authors": [
+        "P. Lacor"
+      ],
+      "field": "Arts and Humanities",
+      "topics": [
+        "History of Science and Medicine",
+        "General Medicine and Therapeutics",
+        "Medicine, History, and Philosophy"
+      ],
+      "abstract": "",
+      "open_access": false,
+      "triage_score": 45.0,
+      "concepts": [],
+      "evidence_status": "metadata_only"
+    },
+    {
+      "id": "https://openalex.org/W7250257707",
+      "source": "OpenAlex",
+      "title": "Phytochemical Evaluation and Antibacterial Screening of Methanolic Extract of Aerial Parts of the Scrophularia megalantha",
+      "date": "2027-11-01",
+      "url": "https://doi.org/10.22034/jmpb.2027.371326.2098",
+      "doi": "https://doi.org/10.22034/jmpb.2027.371326.2098",
+      "authors": [
+        "Saeedeh Rahmanimehr",
+        "Reza Mirnejad",
+        "Ebrahim SalimiSabour",
+        "Seyed Mohammad Zarei"
+      ],
+      "field": "Agricultural and Biological Sciences",
+      "topics": [
+        "Essential Oils and Antimicrobial Activity",
+        "Phytochemistry and Biological Activities",
+        "Medicinal Plant Research"
+      ],
+      "abstract": "",
+      "open_access": false,
+      "triage_score": 45.0,
+      "concepts": [],
+      "evidence_status": "metadata_only"
+    },
+    {
+      "id": "https://openalex.org/W7220961101",
+      "source": "OpenAlex",
+      "title": "Decomposing the Biogeophysical Effects of Vegetation GreeningonNear-Surface AirTemperature over the Tibetan Plateau",
+      "date": "2027-10-09",
+      "url": "https://doi.org/10.5281/zenodo.23250288",
+      "doi": "https://doi.org/10.5281/zenodo.23250288",
+      "authors": [
+        "Wang Chai"
+      ],
+      "field": "Environmental Science",
+      "topics": [
+        "Remote Sensing in Agriculture",
+        "Urban Heat Island Mitigation",
+        "Climate variability and models"
+      ],
+      "abstract": "",
+      "open_access": true,
+      "triage_score": 45.0,
+      "concepts": [],
+      "evidence_status": "metadata_only"
+    }
+  ],
+  "candidate_connections": [
+    {
+      "paper_a": "Body Form and Architectural Elements for Conservation-Led Daylight Optimization in Cultural Museum: A Case Study of Ikom, Cross River State, Nigeria",
+      "url_a": "https://doi.org/10.64488/kwmij.v2i2.63",
+      "field_a": "Arts and Humanities",
+      "paper_b": "Dynamic Deformation of Polycrystalline Alloys",
+      "url_b": "https://doi.org/10.15407/ufm.27.04.840",
+      "field_b": "Engineering",
+      "shared_concepts": [
+        "materials"
+      ],
+      "connection_type": "cross_field_candidate",
+      "interpretation": "Shared mapped concepts suggest a lead to inspect; not proof of novelty, causation or a validated discovery."
+    },
+    {
+      "paper_a": "Body Form and Architectural Elements for Conservation-Led Daylight Optimization in Cultural Museum: A Case Study of Ikom, Cross River State, Nigeria",
+      "url_a": "https://doi.org/10.64488/kwmij.v2i2.63",
+      "field_a": "Arts and Humanities",
+      "paper_b": "Evolution of Approaches to the Formation and Functionalization of Porous Cast Aluminium: from Defectoscopy to Programmable Metamaterials",
+      "url_b": "https://doi.org/10.15407/ufm.27.04.743",
+      "field_b": "Engineering",
+      "shared_concepts": [
+        "materials"
+      ],
+      "connection_type": "cross_field_candidate",
+      "interpretation": "Shared mapped concepts suggest a lead to inspect; not proof of novelty, causation or a validated discovery."
+    },
+    {
+      "paper_a": "Body Form and Architectural Elements for Conservation-Led Daylight Optimization in Cultural Museum: A Case Study of Ikom, Cross River State, Nigeria",
+      "url_a": "https://doi.org/10.64488/kwmij.v2i2.63",
+      "field_a": "Arts and Humanities",
+      "paper_b": "Descriptive Approaches to Crystallization and Recrystallization Front Transformations",
+      "url_b": "https://doi.org/10.15407/ufm.27.04.767",
+      "field_b": "Materials Science",
+      "shared_concepts": [
+        "materials"
+      ],
+      "connection_type": "cross_field_candidate",
+      "interpretation": "Shared mapped concepts suggest a lead to inspect; not proof of novelty, causation or a validated discovery."
+    },
+    {
+      "paper_a": "Body Form and Architectural Elements for Conservation-Led Daylight Optimization in Cultural Museum: A Case Study of Ikom, Cross River State, Nigeria",
+      "url_a": "https://doi.org/10.64488/kwmij.v2i2.63",
+      "field_a": "Arts and Humanities",
+      "paper_b": "Phytochemical analysis by UPLC-MS/MS, in silico molecular docking, and evaluation of the antimicrobial, antioxidant, and enzyme inhibitory effects of Thymus leucotrichus var. leucotrichus Hal.",
+      "url_b": "https://doi.org/10.25135/rnp.2607.3986",
+      "field_b": "Agricultural and Biological Sciences",
+      "shared_concepts": [
+        "climate"
+      ],
+      "connection_type": "cross_field_candidate",
+      "interpretation": "Shared mapped concepts suggest a lead to inspect; not proof of novelty, causation or a validated discovery."
+    },
+    {
+      "paper_a": "Body Form and Architectural Elements for Conservation-Led Daylight Optimization in Cultural Museum: A Case Study of Ikom, Cross River State, Nigeria",
+      "url_a": "https://doi.org/10.64488/kwmij.v2i2.63",
+      "field_a": "Arts and Humanities",
+      "paper_b": "The Role of Nuclear Energy in Sustainable Development and Energy Security: A Review",
+      "url_b": "https://doi.org/10.51244/ijrsi.2026.1311000203",
+      "field_b": "Energy",
+      "shared_concepts": [
+        "climate"
+      ],
+      "connection_type": "cross_field_candidate",
+      "interpretation": "Shared mapped concepts suggest a lead to inspect; not proof of novelty, causation or a validated discovery."
+    },
+    {
+      "paper_a": "Body Form and Architectural Elements for Conservation-Led Daylight Optimization in Cultural Museum: A Case Study of Ikom, Cross River State, Nigeria",
+      "url_a": "https://doi.org/10.64488/kwmij.v2i2.63",
+      "field_a": "Arts and Humanities",
+      "paper_b": "Clinical Spectrum and Outcome in Children Presenting with Empyema Thoracis in Tertiary Care Hospital: Role of Intrapleural Streptokinase",
+      "url_b": "https://doi.org/10.53350/pjmhs20231711458",
+      "field_b": "Medicine",
+      "shared_concepts": [
+        "materials"
+      ],
+      "connection_type": "cross_field_candidate",
+      "interpretation": "Shared mapped concepts suggest a lead to inspect; not proof of novelty, causation or a validated discovery."
+    },
+    {
+      "paper_a": "Body Form and Architectural Elements for Conservation-Led Daylight Optimization in Cultural Museum: A Case Study of Ikom, Cross River State, Nigeria",
+      "url_a": "https://doi.org/10.64488/kwmij.v2i2.63",
+      "field_a": "Arts and Humanities",
+      "paper_b": "Integrating Vertical Green Façades to Enhance Energy Efficiency in Mixed-Use Buildings in a Highland Tropical Climate: A Mixed-Methods Study of Jos, Nigeria",
+      "url_b": "https://doi.org/10.64488/kwmij.v2i2.62",
+      "field_b": "Environmental Science",
+      "shared_concepts": [
+        "climate"
+      ],
+      "connection_type": "cross_field_candidate",
+      "interpretation": "Shared mapped concepts suggest a lead to inspect; not proof of novelty, causation or a validated discovery."
+    },
+    {
+      "paper_a": "Body Form and Architectural Elements for Conservation-Led Daylight Optimization in Cultural Museum: A Case Study of Ikom, Cross River State, Nigeria",
+      "url_a": "https://doi.org/10.64488/kwmij.v2i2.63",
+      "field_a": "Arts and Humanities",
+      "paper_b": "Mn-Based Antiferromagnetic Thin Films: Diffusion-Controlled Ordering, Thermal Stability, and Exchange Coupling in Multilayer Systems",
+      "url_b": "https://doi.org/10.15407/ufm.27.04.698",
+      "field_b": "Physics and Astronomy",
+      "shared_concepts": [
+        "materials"
+      ],
+      "connection_type": "cross_field_candidate",
+      "interpretation": "Shared mapped concepts suggest a lead to inspect; not proof of novelty, causation or a validated discovery."
+    },
+    {
+      "paper_a": "Body Form and Architectural Elements for Conservation-Led Daylight Optimization in Cultural Museum: A Case Study of Ikom, Cross River State, Nigeria",
+      "url_a": "https://doi.org/10.64488/kwmij.v2i2.63",
+      "field_a": "Arts and Humanities",
+      "paper_b": "Surface Hardening Technologies for Hot Forming Dies",
+      "url_b": "https://doi.org/10.15407/ufm.27.04.868",
+      "field_b": "Materials Science",
+      "shared_concepts": [
+        "materials"
+      ],
+      "connection_type": "cross_field_candidate",
+      "interpretation": "Shared mapped concepts suggest a lead to inspect; not proof of novelty, causation or a validated discovery."
+    },
+    {
+      "paper_a": "Body Form and Architectural Elements for Conservation-Led Daylight Optimization in Cultural Museum: A Case Study of Ikom, Cross River State, Nigeria",
+      "url_a": "https://doi.org/10.64488/kwmij.v2i2.63",
+      "field_a": "Arts and Humanities",
+      "paper_b": "Critical Current in Superconductors with Strong Pinning of Abrikosov’s Vortice",
+      "url_b": "https://doi.org/10.15407/ufm.27.04.673",
+      "field_b": "Physics and Astronomy",
+      "shared_concepts": [
+        "materials"
+      ],
+      "connection_type": "cross_field_candidate",
+      "interpretation": "Shared mapped concepts suggest a lead to inspect; not proof of novelty, causation or a validated discovery."
+    },
+    {
+      "paper_a": "Body Form and Architectural Elements for Conservation-Led Daylight Optimization in Cultural Museum: A Case Study of Ikom, Cross River State, Nigeria",
+      "url_a": "https://doi.org/10.64488/kwmij.v2i2.63",
+      "field_a": "Arts and Humanities",
+      "paper_b": "High-Entropy Alloys Fabricated by Mechanical Alloying and Spark Plasma Sintering: Microstructure and Mechanical Properties",
+      "url_b": "https://doi.org/10.15407/ufm.27.04.795",
+      "field_b": "Engineering",
+      "shared_concepts": [
+        "materials"
+      ],
+      "connection_type": "cross_field_candidate",
+      "interpretation": "Shared mapped concepts suggest a lead to inspect; not proof of novelty, causation or a validated discovery."
+    },
+    {
+      "paper_a": "Body Form and Architectural Elements for Conservation-Led Daylight Optimization in Cultural Museum: A Case Study of Ikom, Cross River State, Nigeria",
+      "url_a": "https://doi.org/10.64488/kwmij.v2i2.63",
+      "field_a": "Arts and Humanities",
+      "paper_b": "Simulating hydrothermal CO2 transport and seawater acidification: a case study at Panarea (Aeolian Islands, Central Mediterranean)",
+      "url_b": "https://doi.org/10.3301/rol.2026.51",
+      "field_b": "Earth and Planetary Sciences",
+      "shared_concepts": [
+        "climate"
+      ],
+      "connection_type": "cross_field_candidate",
+      "interpretation": "Shared mapped concepts suggest a lead to inspect; not proof of novelty, causation or a validated discovery."
+    },
+    {
+      "paper_a": "Body Form and Architectural Elements for Conservation-Led Daylight Optimization in Cultural Museum: A Case Study of Ikom, Cross River State, Nigeria",
+      "url_a": "https://doi.org/10.64488/kwmij.v2i2.63",
+      "field_a": "Arts and Humanities",
+      "paper_b": "Bionavigator Personalized Learning Package In General Biology 2",
+      "url_b": "https://doi.org/10.5281/zenodo.23679561",
+      "field_b": "Social Sciences",
+      "shared_concepts": [
+        "materials"
+      ],
+      "connection_type": "cross_field_candidate",
+      "interpretation": "Shared mapped concepts suggest a lead to inspect; not proof of novelty, causation or a validated discovery."
+    },
+    {
+      "paper_a": "Body Form and Architectural Elements for Conservation-Led Daylight Optimization in Cultural Museum: A Case Study of Ikom, Cross River State, Nigeria",
+      "url_a": "https://doi.org/10.64488/kwmij.v2i2.63",
+      "field_a": "Arts and Humanities",
+      "paper_b": "Assessing Biophilic Design Integration in Rehabilitation Architecture: A Case Study of Amazing Healthcare and Rehabilitation Centre, Abuja",
+      "url_b": "https://doi.org/10.64488/kwmij.v2i2.45",
+      "field_b": "Engineering",
+      "shared_concepts": [
+        "materials"
+      ],
+      "connection_type": "cross_field_candidate",
+      "interpretation": "Shared mapped concepts suggest a lead to inspect; not proof of novelty, causation or a validated discovery."
+    },
+    {
+      "paper_a": "Body Form and Architectural Elements for Conservation-Led Daylight Optimization in Cultural Museum: A Case Study of Ikom, Cross River State, Nigeria",
+      "url_a": "https://doi.org/10.64488/kwmij.v2i2.63",
+      "field_a": "Arts and Humanities",
+      "paper_b": "Thermal and Mechanical Properties of Polyvinyl Chloride (PVC)-Based Composites Filled with Treated Filter Cake (TFC)",
+      "url_b": "https://doi.org/10.48309/chemm.2027.589886.2176",
+      "field_b": "Materials Science",
+      "shared_concepts": [
+        "materials"
+      ],
+      "connection_type": "cross_field_candidate",
+      "interpretation": "Shared mapped concepts suggest a lead to inspect; not proof of novelty, causation or a validated discovery."
+    },
+    {
+      "paper_a": "Body Form and Architectural Elements for Conservation-Led Daylight Optimization in Cultural Museum: A Case Study of Ikom, Cross River State, Nigeria",
+      "url_a": "https://doi.org/10.64488/kwmij.v2i2.63",
+      "field_a": "Arts and Humanities",
+      "paper_b": "Magnetic Poly(carbazole-co-luminol)@GO@ZnO@Fe₃O₄ Nanocomposite for Synergistic Adsorption and Visible-Light Photocatalytic Degradation of Methylene Blue",
+      "url_b": "https://doi.org/10.48309/chemm.2027.592194.2190",
+      "field_b": "Energy",
+      "shared_concepts": [
+        "materials"
+      ],
+      "connection_type": "cross_field_candidate",
+      "interpretation": "Shared mapped concepts suggest a lead to inspect; not proof of novelty, causation or a validated discovery."
+    },
+    {
+      "paper_a": "Dynamic Deformation of Polycrystalline Alloys",
+      "url_a": "https://doi.org/10.15407/ufm.27.04.840",
+      "field_a": "Engineering",
+      "paper_b": "Descriptive Approaches to Crystallization and Recrystallization Front Transformations",
+      "url_b": "https://doi.org/10.15407/ufm.27.04.767",
+      "field_b": "Materials Science",
+      "shared_concepts": [
+        "materials"
+      ],
+      "connection_type": "cross_field_candidate",
+      "interpretation": "Shared mapped concepts suggest a lead to inspect; not proof of novelty, causation or a validated discovery."
+    },
+    {
+      "paper_a": "Dynamic Deformation of Polycrystalline Alloys",
+      "url_a": "https://doi.org/10.15407/ufm.27.04.840",
+      "field_a": "Engineering",
+      "paper_b": "The West Asian center of pottery origin",
+      "url_b": "https://doi.org/10.20874/2071-0437-2026-75-4-1",
+      "field_b": "Arts and Humanities",
+      "shared_concepts": [
+        "materials"
+      ],
+      "connection_type": "cross_field_candidate",
+      "interpretation": "Shared mapped concepts suggest a lead to inspect; not proof of novelty, causation or a validated discovery."
+    },
+    {
+      "paper_a": "Dynamic Deformation of Polycrystalline Alloys",
+      "url_a": "https://doi.org/10.15407/ufm.27.04.840",
+      "field_a": "Engineering",
+      "paper_b": "Clinical Spectrum and Outcome in Children Presenting with Empyema Thoracis in Tertiary Care Hospital: Role of Intrapleural Streptokinase",
+      "url_b": "https://doi.org/10.53350/pjmhs20231711458",
+      "field_b": "Medicine",
+      "shared_concepts": [
+        "materials"
+      ],
+      "connection_type": "cross_field_candidate",
+      "interpretation": "Shared mapped concepts suggest a lead to inspect; not proof of novelty, causation or a validated discovery."
+    },
+    {
+      "paper_a": "Dynamic Deformation of Polycrystalline Alloys",
+      "url_a": "https://doi.org/10.15407/ufm.27.04.840",
+      "field_a": "Engineering",
+      "paper_b": "Mn-Based Antiferromagnetic Thin Films: Diffusion-Controlled Ordering, Thermal Stability, and Exchange Coupling in Multilayer Systems",
+      "url_b": "https://doi.org/10.15407/ufm.27.04.698",
+      "field_b": "Physics and Astronomy",
+      "shared_concepts": [
+        "materials"
+      ],
+      "connection_type": "cross_field_candidate",
+      "interpretation": "Shared mapped concepts suggest a lead to inspect; not proof of novelty, causation or a validated discovery."
+    }
+  ],
+  "verification": {
+    "warnings": [
+      "38 records have metadata only; do not draw abstract-level conclusions from them.",
+      "Cross-field links are concept matches and require full-text and domain-expert validation.",
+      "This scan cannot establish that any candidate is novel or scientifically correct."
+    ],
+    "metadata_only_count": 38,
+    "novelty_verified": false,
+    "claims_verified": false
+  },
+  "source_errors": [
+    {
+      "source": "arXiv",
+      "error": "HTTPError: HTTP Error 500: Internal Server Error"
+    }
+  ],
+  "status": "partial",
+  "method": "OpenAlex/arXiv metadata + transparent recency/concept triage; novelty is not verified"
 }
