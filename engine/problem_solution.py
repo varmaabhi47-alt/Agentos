@@ -63,6 +63,46 @@ def find_problem_solution_candidates(papers,limit=30):
         if key not in seen: seen.add(key); unique.append(x)
     return rank_candidates(unique,papers)[:max(1,limit)]
 
+def candidate_generation_diagnostics(papers):
+    """Expose where the deterministic retrieval funnel gains or loses candidates."""
+    problem_total=method_total=bridge_statement_pairs=cross_field_paper_pairs=0
+    problem_counts=Counter(); method_counts=Counter()
+    extracted=[(p,extract_statements(p)) for p in papers]
+    for paper,data in extracted:
+        for statement in data["problems"]:
+            problem_total+=1
+            problem_counts.update(concepts(statement).keys())
+        for statement in data["methods"]:
+            method_total+=1
+            method_counts.update(concepts(statement).keys())
+    for pa,da in extracted:
+        if not da["problems"]: continue
+        for pb,db in extracted:
+            if pa is pb: continue
+            fa=(pa.get("field") or "Unclassified").casefold()
+            fb=(pb.get("field") or "Unclassified").casefold()
+            if fa==fb or "unclassified" in (fa,fb) or not db["methods"]: continue
+            cross_field_paper_pairs+=1
+            found=False
+            for problem in da["problems"]:
+                pc=concepts(problem)
+                for method in db["methods"]:
+                    if transfer_bridges(pc,concepts(method)):
+                        found=True
+                        break
+                if found: break
+            if found: bridge_statement_pairs+=1
+    return {
+      "problem_statements_checked":problem_total,
+      "method_statements_checked":method_total,
+      "cross_field_paper_pairs_considered":cross_field_paper_pairs,
+      "cross_field_pairs_with_phrase_grounded_bridge":bridge_statement_pairs,
+      "problem_concept_frequency":dict(problem_counts.most_common(12)),
+      "method_concept_frequency":dict(method_counts.most_common(12)),
+      "interpretation":"Counts diagnose retrieval coverage; they are not measures of scientific quality."
+    }
+
+
 def build_problem_solution_report(papers,errors,days,opportunity=None):
     candidates=rank_candidates(find_problem_solution_candidates(papers),papers)
     candidates,ai_status=analyse(candidates,papers,max_pairs=4)
@@ -74,7 +114,8 @@ def build_problem_solution_report(papers,errors,days,opportunity=None):
       "papers_with_problem_statements":sum(bool(x["problems"]) for x in extracted),
       "papers_with_method_statements":sum(bool(x["methods"]) for x in extracted),
       "candidate_count":len(candidates),"problem_solution_candidates":candidates,"ai_reasoning":ai_status,
-      "opportunity_screening":opportunity or {},"source_counts":dict(Counter(p.get("source","Unknown") for p in papers)),
+      "opportunity_screening":opportunity or {},
+      "candidate_generation_diagnostics":candidate_generation_diagnostics(papers),"source_counts":dict(Counter(p.get("source","Unknown") for p in papers)),
       "source_errors":errors,"status":"complete" if papers and not errors else ("partial" if papers else "no_data"),
       "method":"Metadata-first opportunity triage, explicit cross-field problem-to-method evidence, then a bounded open-access PDF stage and optional free-model reasoning.",
       "evidence_policy":"Paper snippets are source text; heuristic scores rank retrieval opportunities only; AI analysis is separately labeled as a hypothesis.",
