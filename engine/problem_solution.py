@@ -62,7 +62,8 @@ def _readable_english_evidence(text):
     if len(letters) < 12 or len(words) < 8:
         return False
     # PDF extraction can leave sentence fragments such as "vidual ... for E."
-    if re.search(r"\\b[A-Z]\\.$", value.strip()):
+    last_token = value.strip().split()[-1] if value.strip().split() else ""
+    if len(last_token.rstrip(".")) == 1 and last_token.endswith(".") and last_token[0].isupper():
         return False
     ascii_letters = sum(ch.isascii() for ch in letters)
     return ascii_letters / len(letters) >= 0.85 and "\ufffd" not in value
