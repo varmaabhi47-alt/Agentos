@@ -3,7 +3,7 @@ from __future__ import annotations
 import re
 from collections import Counter
 from datetime import datetime,timezone
-from engine.discovery import concepts, CONCEPTS, ONTOLOGY_VERSION
+from engine.discovery import concepts, transfer_bridges, CONCEPTS, ONTOLOGY_VERSION
 from engine.free_ai import analyse
 from engine.opportunity import rank_candidates
 
@@ -45,12 +45,14 @@ def find_problem_solution_candidates(papers,limit=30):
                 fa=pa.get("field") or "Unclassified"; fb=pb.get("field") or "Unclassified"
                 if fa.casefold()==fb.casefold() or "unclassified" in (fa.casefold(),fb.casefold()): continue
                 for method in db["methods"]:
-                    score,shared=_similarity(problem,method); bridge=sorted(set(pconcepts)&set(concepts(method)))
-                    if not bridge: continue
+                    score,shared=_similarity(problem,method); mconcepts=concepts(method)
+                    bridges=transfer_bridges(pconcepts,mconcepts)
+                    if not bridges: continue
+                    bridge=sorted({x["problem_concept"]+" → "+x["method_concept"] for x in bridges})
                     output.append({"problem_paper":pa.get("title","Untitled"),"problem_url":pa.get("url",""),
                       "problem_field":fa,"problem_statement":problem,"method_paper":pb.get("title","Untitled"),
                       "method_url":pb.get("url",""),"method_field":fb,"candidate_method_statement":method,
-                      "shared_terms":shared,"mapped_bridges":bridge,"lexical_overlap":round(score,4),
+                      "shared_terms":shared,"mapped_bridges":bridge,"transfer_paths":bridges,"problem_concepts":sorted(pconcepts),"method_concepts":sorted(mconcepts),"lexical_overlap":round(score,4),
                       "evidence_scope":da["evidence_scope"] if da["evidence_scope"]==db["evidence_scope"] else "mixed_full_text_and_abstract",
                       "interpretation":"Unverified cross-field hypothesis. This method has not been shown to solve the target problem.",
                       "validation_needed":["Verify claims and assumptions in both papers.","Compare against the target paper's baseline.",
