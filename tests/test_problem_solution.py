@@ -1,5 +1,6 @@
 import unittest
-from engine.problem_solution import extract_statements,find_problem_solution_candidates,build_problem_solution_report\nfrom engine.discovery import ONTOLOGY_VERSION, CONCEPTS
+from engine.problem_solution import extract_statements,find_problem_solution_candidates,build_problem_solution_report
+from engine.discovery import ONTOLOGY_VERSION, CONCEPTS
 
 class ProblemSolutionTests(unittest.TestCase):
     def test_extracts_problem_and_method(self):
