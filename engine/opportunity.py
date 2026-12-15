@@ -32,13 +32,25 @@ def score_candidate(candidate, papers_by_url):
     direct_related=bool((aid and aid in brelated) or (bid and bid in arelated))
     shared_references=arefs & brefs
     shared_related=arelated & brelated
+    prior_art_link=bool(bid and bid in arefs)
+    parent_titles={x.get("title","").casefold() for x in (b.get("citation_parent_papers") or [])}
+    parent_urls={x.get("url","") for x in (b.get("citation_parent_papers") or [])}
+    parent_link=bool(candidate.get("problem_url") and candidate.get("problem_url") in parent_urls) or bool(
+      candidate.get("problem_paper","").casefold() in parent_titles)
     candidate["citation_context"]={
-      "problem_paper_cites_method_paper":bool(bid and bid in arefs),
+      "problem_paper_cites_method_paper":prior_art_link,
       "method_paper_cites_problem_paper":bool(aid and aid in brefs),
       "direct_related_work_link":direct_related,
       "shared_reference_count":len(shared_references),
       "shared_related_work_count":len(shared_related),
       "support_is_context_not_proof":True}
+    candidate["novelty_audit"]={
+      "status":"possible_prior_art_or_known_connection" if prior_art_link or parent_link or direct_related
+        else "no_direct_link_detected_in_bounded_graph",
+      "problem_paper_cites_method_paper":prior_art_link,
+      "citation_expansion_parent_match":parent_link,
+      "related_work_link":direct_related,
+      "caveat":"This is a citation-screening warning only. No direct link does not establish novelty; the search is incomplete."}
     if direct_citation or direct_related or shared_references or shared_related:
         score_parts["citation_neighbour_support"]=12
     at,bt=_topic_ids(a),_topic_ids(b)
