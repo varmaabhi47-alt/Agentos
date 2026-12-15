@@ -13,7 +13,7 @@ from datetime import datetime, timezone
 # Versioned, phrase-based ontology. Keep entries specific enough to avoid
 # generic word collisions. Add synonyms only when they refer to the same
 # technical concept; do not infer concepts from isolated broad words.
-ONTOLOGY_VERSION = "2.1"
+ONTOLOGY_VERSION = "2.2"
 CONCEPTS = {
     "robotics": (
         "robotics", "robotic manipulation", "robot manipulation",
@@ -177,6 +177,11 @@ CONCEPTS = {
         "formal verification", "model checking", "theorem proving",
         "formal methods", "runtime verification",
     ),
+    "sensor fusion": (
+        "sensor fusion", "multi-sensor fusion", "multisensor fusion",
+        "thermal-inertial fusion", "visual-inertial odometry",
+        "inertial-visual odometry", "inertial navigation",
+    ),
     # Additional domains and methods added in response to observed retrieval gaps.
     "nuclear energy systems": (
         "nuclear energy", "nuclear power", "nuclear reactor", "small modular reactor",
@@ -229,7 +234,7 @@ CONCEPTS = {
 # from a method family developed elsewhere. These are retrieval bridges, not
 # claims that the method is proven to solve the target problem.
 TRANSFER_COMPATIBILITY = {
-    "robotics": ("optimal control","reinforcement learning","computer vision","graph learning","bayesian inference","formal verification"),
+    "robotics": ("optimal control","reinforcement learning","computer vision","graph learning","bayesian inference","formal verification","sensor fusion"),
     "remote sensing": ("computer vision","graph learning","signal processing","bayesian inference","causal inference","topological data analysis"),
     "geospatial analysis": ("graph learning","causal inference","bayesian inference","remote sensing","optimization","network science"),
     "climate science": ("remote sensing","bayesian inference","causal inference","graph learning","optimization","signal processing"),
@@ -238,7 +243,7 @@ TRANSFER_COMPATIBILITY = {
     "fluid dynamics": ("optimal control","signal processing","graph learning","finite element analysis","digital twins","bayesian inference"),
     "epidemiological modelling": ("causal inference","bayesian inference","network science","optimization","graph learning"),
     "ecological modelling": ("remote sensing","geospatial analysis","network science","bayesian inference","graph learning"),
-    "aerospace": ("optimal control","reinforcement learning","formal verification","signal processing","digital twins","bayesian inference"),
+    "aerospace": ("optimal control","reinforcement learning","formal verification","signal processing","digital twins","bayesian inference","sensor fusion"),
     "medical imaging": ("computer vision","signal processing","bayesian inference","topological data analysis","graph learning"),
     "astrophysics": ("signal processing","bayesian inference","computer vision","topological data analysis","machine learning"),
     "molecular biology": ("graph learning","bayesian inference","causal inference","computational chemistry","optimization"),
