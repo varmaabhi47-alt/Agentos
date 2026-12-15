@@ -32,7 +32,9 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - name: Install free PDF text extractor\n        run: pip install --disable-pip-version-check pymupdf\n      - name: Run automated tests
+      - name: Install free PDF text extractor
+        run: pip install --disable-pip-version-check pymupdf
+      - name: Run automated tests
         run: python -m unittest discover -s tests -v
       - name: Fetch and analyse real research
         run: |
