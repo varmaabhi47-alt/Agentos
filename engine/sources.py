@@ -1,6 +1,6 @@
 """Free public research-source adapters with bounded open-access PDF extraction."""
 from __future__ import annotations
-import json, time, urllib.parse, urllib.request, xml.etree.ElementTree as ET
+import json, time, urllib.error, urllib.parse, urllib.request, xml.etree.ElementTree as ET
 from datetime import date, timedelta
 
 OPENALEX="https://api.openalex.org/works"
@@ -8,11 +8,24 @@ ARXIV="https://export.arxiv.org/api/query"
 USER_AGENT="ScientificDiscoveryEngine/0.2 (open research metadata client)"
 
 def _get(url, timeout=25, max_bytes=8_000_000):
+    """Fetch a public source with bounded backoff for transient throttling."""
     req=urllib.request.Request(url,headers={"User-Agent":USER_AGENT,"Accept":"application/json, application/atom+xml"})
-    with urllib.request.urlopen(req,timeout=timeout) as response:
-        data=response.read(max_bytes+1)
-    if len(data)>max_bytes: raise ValueError("Response exceeded size limit")
-    return data
+    for attempt in range(4):
+        try:
+            with urllib.request.urlopen(req,timeout=timeout) as response:
+                data=response.read(max_bytes+1)
+            if len(data)>max_bytes: raise ValueError("Response exceeded size limit")
+            return data
+        except urllib.error.HTTPError as exc:
+            if exc.code not in (429,500,502,503,504) or attempt==3:
+                raise
+            retry_after=(exc.headers.get("Retry-After") if exc.headers else None)
+            try:
+                delay=float(retry_after) if retry_after else 2**attempt
+            except (TypeError,ValueError):
+                delay=2**attempt
+            time.sleep(min(max(delay,1),30))
+    raise RuntimeError("Source retry loop ended unexpectedly")
 
 def _abstract(index):
     if not index: return ""
@@ -76,7 +89,7 @@ def fetch_all(days=7,limit=100):
     for name,fn in (("OpenAlex",fetch_openalex),("arXiv",fetch_arxiv)):
         try: papers.extend(fn(days=days,limit=limit))
         except Exception as exc: errors.append({"source":name,"error":f"{type(exc).__name__}: {exc}"})
-        time.sleep(1)
+        time.sleep(3)
     unique={}
     for p in papers:
         key=p.get("doi") or p.get("id") or p.get("url")
