@@ -179,6 +179,44 @@ CONCEPTS = {
     ),
 }
 
+# Directional, curated transfer hypotheses: a problem-domain concept may benefit
+# from a method family developed elsewhere. These are retrieval bridges, not
+# claims that the method is proven to solve the target problem.
+TRANSFER_COMPATIBILITY = {
+    "robotics": ("optimal control","reinforcement learning","computer vision","graph learning","bayesian inference","formal verification"),
+    "remote sensing": ("computer vision","graph learning","signal processing","bayesian inference","causal inference","topological data analysis"),
+    "geospatial analysis": ("graph learning","causal inference","bayesian inference","remote sensing","optimization","network science"),
+    "climate science": ("remote sensing","bayesian inference","causal inference","graph learning","optimization","signal processing"),
+    "materials engineering": ("computational chemistry","graph learning","bayesian inference","optimization","finite element analysis"),
+    "energy storage": ("materials engineering","computational chemistry","bayesian inference","optimization","graph learning"),
+    "fluid dynamics": ("optimal control","signal processing","graph learning","finite element analysis","digital twins","bayesian inference"),
+    "epidemiological modelling": ("causal inference","bayesian inference","network science","optimization","graph learning"),
+    "ecological modelling": ("remote sensing","geospatial analysis","network science","bayesian inference","graph learning"),
+    "aerospace": ("optimal control","reinforcement learning","formal verification","signal processing","digital twins","bayesian inference"),
+    "medical imaging": ("computer vision","signal processing","bayesian inference","topological data analysis","graph learning"),
+    "astrophysics": ("signal processing","bayesian inference","computer vision","topological data analysis","machine learning"),
+    "molecular biology": ("graph learning","bayesian inference","causal inference","computational chemistry","optimization"),
+    "multi-agent systems": ("reinforcement learning","optimal control","formal verification","optimization","network science"),
+    "quantum technology": ("optimization","bayesian inference","formal verification","machine learning"),
+}
+
+def transfer_bridges(problem_concepts: dict[str, list[str]], method_concepts: dict[str, list[str]]) -> list[dict]:
+    """Return explicit phrase-grounded direct or curated directional bridges."""
+    found = []
+    for problem_concept, problem_phrases in problem_concepts.items():
+        for method_concept, method_phrases in method_concepts.items():
+            if problem_concept == method_concept:
+                found.append({"problem_concept": problem_concept, "method_concept": method_concept,
+                    "bridge_type": "shared_concept", "problem_phrases": problem_phrases,
+                    "method_phrases": method_phrases,
+                    "rationale": "Both statements explicitly mention the same mapped technical concept."})
+            elif method_concept in TRANSFER_COMPATIBILITY.get(problem_concept, ()):
+                found.append({"problem_concept": problem_concept, "method_concept": method_concept,
+                    "bridge_type": "curated_method_transfer", "problem_phrases": problem_phrases,
+                    "method_phrases": method_phrases,
+                    "rationale": f"{method_concept} is a curated candidate method family for problems involving {problem_concept}; applicability requires scientific review."})
+    return found
+
 def _contains(text: str, phrase: str) -> bool:
     pattern = r"(?<![a-z0-9])" + re.escape(phrase.lower()) + r"(?![a-z0-9])"
     return re.search(pattern, text.lower()) is not None
