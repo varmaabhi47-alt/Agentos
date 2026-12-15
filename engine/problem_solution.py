@@ -24,11 +24,22 @@ def _sentences(text):
 def _terms(text):
     return {w for w in re.findall(r"[a-z][a-z0-9-]{2,}",(text or "").lower()) if w not in STOP}
 
+def _readable_english_evidence(text):
+    """Reject visibly corrupted PDF text before treating it as a method/problem cue."""
+    value = text or ""
+    if any(ord(ch) < 32 and ch not in "\\n\\t\\r" for ch in value):
+        return False
+    letters = [ch for ch in value if ch.isalpha()]
+    if len(letters) < 12:
+        return False
+    ascii_letters = sum(ch.isascii() for ch in letters)
+    return ascii_letters / len(letters) >= 0.85 and "\\ufffd" not in value
+
 def extract_statements(paper):
     abstract=paper.get("abstract") or ""; full=paper.get("full_text") or ""
     text=full if len(full)>=100 else abstract; sentences=_sentences(text)
-    return {"problems":[s for s in sentences if any(c in s.casefold() for c in PROBLEM_CUES)][:6],
-      "methods":[s for s in sentences if any(c in s.casefold() for c in METHOD_CUES)][:6],
+    return {"problems":[s for s in sentences if _readable_english_evidence(s) and any(c in s.casefold() for c in PROBLEM_CUES)][:6],
+      "methods":[s for s in sentences if _readable_english_evidence(s) and any(c in s.casefold() for c in METHOD_CUES) and concepts(s)][:6],
       "abstract":abstract,"context_text":text,
       "evidence_scope":"open_access_full_text" if full and text is full else "abstract"}
 
@@ -49,7 +60,7 @@ def find_problem_solution_candidates(papers,limit=30):
                 if fa.casefold()==fb.casefold() or "unclassified" in (fa.casefold(),fb.casefold()): continue
                 for method in db["methods"]:
                     score,shared=_similarity(problem,method)
-                    mconcepts=concepts(db["context_text"])
+                    mconcepts=concepts(method)
                     bridges=transfer_bridges(pconcepts,mconcepts)
                     if not bridges: continue
                     bridge=sorted({x["problem_concept"]+" → "+x["method_concept"] for x in bridges})
@@ -66,11 +77,17 @@ def find_problem_solution_candidates(papers,limit=30):
                       "interpretation":"Unverified cross-field hypothesis. This method has not been shown to solve the target problem.",
                       "validation_needed":["Verify claims and assumptions in both papers.","Compare against the target paper's baseline.",
                         "Run a controlled experiment and report negative results too."]})
-    unique=[]; seen=set()
-    for x in output:
-        key=(x["problem_url"],x["problem_statement"],x["method_url"],x["candidate_method_statement"])
-        if key not in seen: seen.add(key); unique.append(x)
-    return rank_candidates(unique,papers)[:max(1,limit)]
+    # One discovery per distinct source-paper pair. Multiple cue sentences from
+    # the same two papers must not consume the candidate or AI-analysis budget.
+    ranked=rank_candidates(output,papers)
+    unique=[]; seen_pairs=set()
+    for item in ranked:
+        key=(item["problem_url"] or item["problem_paper"],item["method_url"] or item["method_paper"])
+        if key in seen_pairs:
+            continue
+        seen_pairs.add(key)
+        unique.append(item)
+    return unique[:max(1,limit)]
 
 def candidate_generation_diagnostics(papers):
     """Expose where the deterministic retrieval funnel gains or loses candidates."""
@@ -95,7 +112,7 @@ def candidate_generation_diagnostics(papers):
                 })
         for statement in data["methods"]:
             method_total+=1
-            method_counts.update(concepts(data["context_text"]).keys())
+            method_counts.update(concepts(statement).keys())
     for pa,da in extracted:
         if not da["problems"]: continue
         for pb,db in extracted:
@@ -108,7 +125,7 @@ def candidate_generation_diagnostics(papers):
             for problem in da["problems"]:
                 pc=concepts(da["context_text"])
                 for method in db["methods"]:
-                    if transfer_bridges(pc,concepts(db["context_text"])):
+                    if transfer_bridges(pc,concepts(method)):
                         found=True
                         break
                 if found: break
