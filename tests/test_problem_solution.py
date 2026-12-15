@@ -1,6 +1,6 @@
 import unittest
 from engine.problem_solution import extract_statements,find_problem_solution_candidates,build_problem_solution_report,candidate_generation_diagnostics
-from engine.discovery import ONTOLOGY_VERSION, CONCEPTS
+from engine.discovery import ONTOLOGY_VERSION, CONCEPTS, concepts as concepts_for_test
 
 class ProblemSolutionTests(unittest.TestCase):
     def test_extracts_problem_and_method(self):
@@ -71,6 +71,25 @@ class ProblemSolutionTests(unittest.TestCase):
           {"title":"Archaeological pottery study","url":"https://example.org/pottery","field":"Arts and Humanities",
            "abstract":"Drawing on archaeological materials, the study identifies early experimental approaches to clay recycling and ceramic traditions."}]
         self.assertEqual(find_problem_solution_candidates(papers),[])
+
+    def test_simulation_method_evidence_is_recognized_and_bridged(self):
+        papers=[
+          {"title":"Nuclear energy problem","url":"https://example.org/nuclear-sim","field":"Energy",
+           "abstract":"Nuclear energy systems face challenges in radioactive waste management and reactor safety."},
+          {"title":"Simulation method","url":"https://example.org/simulation","field":"Computer Science",
+           "abstract":"A Monte Carlo simulation was conducted to estimate uncertainty across a large set of operating conditions."}]
+        extracted=extract_statements(papers[1])
+        self.assertEqual(len(extracted["methods"]),1)
+        self.assertIn("simulation methods",concepts_for_test(extracted["methods"][0]))
+        candidates=find_problem_solution_candidates(papers)
+        self.assertTrue(candidates)
+        self.assertIn("nuclear energy systems → simulation methods",candidates[0]["mapped_bridges"])
+
+    def test_method_cue_diagnostics_explain_rejected_generic_sentences(self):
+        papers=[{"field":"Computer Science","abstract":"We propose a generic framework for future work in several broad application areas."}]
+        diag=candidate_generation_diagnostics(papers)
+        self.assertGreaterEqual(diag["method_cue_sentences_seen"],1)
+        self.assertGreaterEqual(diag["method_cues_rejected_without_mapped_method_family"],1)
 
     def test_corrupted_pdf_cue_is_rejected(self):
         p={"abstract":"§ñî2 b4 .>66B/4 Metodologia bada psychologicznych and a garbled method statement."}
