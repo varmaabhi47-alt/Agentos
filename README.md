@@ -6,7 +6,9 @@ A lean, evidence-first scientific research network. This repository replaces the
 - Discover recent research from OpenAlex and arXiv public APIs.
 - Normalise papers with source URLs, authors, dates, abstracts and disciplines.
 - Rank papers using transparent recency and concept-coverage triage (not scientific quality).
-- Find candidate cross-field connections from mapped concepts.
+- Extract problem/limitation statements and methods, then identify cross-field problem-to-method hypotheses.
+- Read a bounded number of openly linked PDFs per scan where possible; fall back to abstracts when full text is unavailable.
+- Optionally assess candidate mechanisms, risks and experiments with free-tier AI providers.
 - Run a sceptic pass that flags weak evidence and missing abstracts.
 - Publish a source-linked dashboard snapshot.
 - Run daily on GitHub Actions, on code changes, or manually.
@@ -33,11 +35,19 @@ The GitHub connection can push code but does not have permission to create the P
 ## Automated research
 The `.github/workflows/research.yml` workflow runs on relevant code changes, daily at 02:17 UTC, and manually. It commits `data/latest.json` only when the snapshot changes.
 
+### Optional zero-cost AI providers
+Add any available keys under repository **Settings → Secrets and variables → Actions → New repository secret**:
+- `GEMINI_API_KEY` — tried first (Gemini free tier).
+- `GROQ_API_KEY` — tried second (Groq free plan). The default model is `openai/gpt-oss-120b`; the code allowlists only `openai/gpt-oss-120b`, `openai/gpt-oss-20b`, and `qwen/qwen3.8-27b`.
+- `OPENROUTER_API_KEY` — tried third, using `openrouter/free`.
+
+Providers are attempted in that order. If one fails or reaches its quota, the next configured free provider is tried. No paid model IDs, paid fallback, automatic billing, or plan upgrades are used. Provider free-tier availability and quotas can change; confirm the account remains on its free plan. AI output is always labelled as a hypothesis, never as a verified scientific result.
+
 ## Sources
 - OpenAlex Works API: https://api.openalex.org/works
 - arXiv API: https://export.arxiv.org/api/query
 
-Only metadata and abstracts are retrieved. No publisher PDFs are copied. Respect source terms, rate limits and copyright. Missing data is never fabricated.
+The scan may retrieve up to five openly linked PDFs per run for text extraction; it does not bypass paywalls or copy PDFs into the repository. Abstracts are used when full text is unavailable. Respect source terms, rate limits and copyright. Missing data is never fabricated.
 
 ## Scientific integrity
 - Candidate connections are leads, not discoveries or proof of causation.
@@ -57,4 +67,4 @@ Only metadata and abstracts are retrieved. No publisher PDFs are copied. Respect
 8. A critic must give evidence-based reasons for downgrades; no forced consensus.
 
 ## Limitations
-This first build is a real-source literature ingestion and candidate-connection foundation. It does not yet read full publisher papers, run domain-specific simulations, or establish scientific novelty. Those require accessible full texts, validated datasets and specialist tools.
+This build is a real-source literature ingestion and hypothesis-generation foundation. PDF extraction is bounded and may fail for scanned or malformed documents. It does not run domain-specific simulations or establish scientific novelty. Those require validated datasets, experiments and specialist tools.
