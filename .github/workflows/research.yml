@@ -37,6 +37,8 @@ jobs:
       - name: Run automated tests
         run: python -m unittest discover -s tests -v
       - name: Fetch and analyse real research
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
         run: |
           DAYS="${{ github.event.inputs.days || '7' }}"
           LIMIT="${{ github.event.inputs.limit || '100' }}"
