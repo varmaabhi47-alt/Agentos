@@ -18,6 +18,8 @@ class ProblemSolutionTests(unittest.TestCase):
         p={"abstract":"Short abstract.","full_text":"The limitation of current methods remains challenging in difficult operating conditions. We propose a new framework to address this challenge."}
         self.assertEqual(extract_statements(p)["evidence_scope"],"open_access_full_text")
     def test_report_labels_ai_optional(self):
-        r=build_problem_solution_report([],[],7); self.assertFalse(r["ai_reasoning"]["enabled"])\n        self.assertEqual(r["ontology_version"],ONTOLOGY_VERSION)\n        self.assertEqual(r["concept_count"],len(CONCEPTS))
+        r=build_problem_solution_report([],[],7); self.assertFalse(r["ai_reasoning"]["enabled"])
+        self.assertEqual(r["ontology_version"],ONTOLOGY_VERSION)
+        self.assertEqual(r["concept_count"],len(CONCEPTS))
 
 if __name__=="__main__": unittest.main()
