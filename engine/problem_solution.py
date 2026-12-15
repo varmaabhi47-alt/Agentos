@@ -29,7 +29,8 @@ def extract_statements(paper):
     text=full if len(full)>=100 else abstract; sentences=_sentences(text)
     return {"problems":[s for s in sentences if any(c in s.casefold() for c in PROBLEM_CUES)][:6],
       "methods":[s for s in sentences if any(c in s.casefold() for c in METHOD_CUES)][:6],
-      "abstract":abstract,"evidence_scope":"open_access_full_text" if full and text is full else "abstract"}
+      "abstract":abstract,"context_text":text,
+      "evidence_scope":"open_access_full_text" if full and text is full else "abstract"}
 
 def _similarity(a,b):
     x,y=_terms(a),_terms(b); shared=sorted(x&y)
@@ -39,20 +40,28 @@ def find_problem_solution_candidates(papers,limit=30):
     extracted=[(p,extract_statements(p)) for p in papers]; output=[]
     for pa,da in extracted:
         for problem in da["problems"]:
-            pconcepts=concepts(problem)
+            # Cue sentences often describe a limitation generically. Map the technical
+            # domain from the same paper's abstract/full text, retaining the cue sentence.
+            pconcepts=concepts(da["context_text"])
             for pb,db in extracted:
                 if pa is pb or (pa.get("doi") and pa.get("doi")==pb.get("doi")): continue
                 fa=pa.get("field") or "Unclassified"; fb=pb.get("field") or "Unclassified"
                 if fa.casefold()==fb.casefold() or "unclassified" in (fa.casefold(),fb.casefold()): continue
                 for method in db["methods"]:
-                    score,shared=_similarity(problem,method); mconcepts=concepts(method)
+                    score,shared=_similarity(problem,method)
+                    mconcepts=concepts(db["context_text"])
                     bridges=transfer_bridges(pconcepts,mconcepts)
                     if not bridges: continue
                     bridge=sorted({x["problem_concept"]+" → "+x["method_concept"] for x in bridges})
                     output.append({"problem_paper":pa.get("title","Untitled"),"problem_url":pa.get("url",""),
                       "problem_field":fa,"problem_statement":problem,"method_paper":pb.get("title","Untitled"),
                       "method_url":pb.get("url",""),"method_field":fb,"candidate_method_statement":method,
-                      "shared_terms":shared,"mapped_bridges":bridge,"transfer_paths":bridges,"problem_concepts":sorted(pconcepts),"method_concepts":sorted(mconcepts),"lexical_overlap":round(score,4),
+                      "shared_terms":shared,"mapped_bridges":bridge,"transfer_paths":bridges,
+                      "problem_concepts":sorted(pconcepts),"method_concepts":sorted(mconcepts),
+                      "problem_concept_evidence":{k:v for k,v in pconcepts.items()},
+                      "method_concept_evidence":{k:v for k,v in mconcepts.items()},
+                      "concept_evidence_scope":"same_paper_abstract_or_extracted_full_text",
+                      "lexical_overlap":round(score,4),
                       "evidence_scope":da["evidence_scope"] if da["evidence_scope"]==db["evidence_scope"] else "mixed_full_text_and_abstract",
                       "interpretation":"Unverified cross-field hypothesis. This method has not been shown to solve the target problem.",
                       "validation_needed":["Verify claims and assumptions in both papers.","Compare against the target paper's baseline.",
@@ -71,10 +80,10 @@ def candidate_generation_diagnostics(papers):
     for paper,data in extracted:
         for statement in data["problems"]:
             problem_total+=1
-            problem_counts.update(concepts(statement).keys())
+            problem_counts.update(concepts(data["context_text"]).keys())
         for statement in data["methods"]:
             method_total+=1
-            method_counts.update(concepts(statement).keys())
+            method_counts.update(concepts(data["context_text"]).keys())
     for pa,da in extracted:
         if not da["problems"]: continue
         for pb,db in extracted:
@@ -85,9 +94,9 @@ def candidate_generation_diagnostics(papers):
             cross_field_paper_pairs+=1
             found=False
             for problem in da["problems"]:
-                pc=concepts(problem)
+                pc=concepts(da["context_text"])
                 for method in db["methods"]:
-                    if transfer_bridges(pc,concepts(method)):
+                    if transfer_bridges(pc,concepts(db["context_text"])):
                         found=True
                         break
                 if found: break
@@ -99,6 +108,7 @@ def candidate_generation_diagnostics(papers):
       "cross_field_pairs_with_phrase_grounded_bridge":bridge_statement_pairs,
       "problem_concept_frequency":dict(problem_counts.most_common(12)),
       "method_concept_frequency":dict(method_counts.most_common(12)),
+      "concept_mapping_scope":"Same-paper abstract or extracted full text; exact cue sentences remain separately displayed.",
       "interpretation":"Counts diagnose retrieval coverage; they are not measures of scientific quality."
     }
 
