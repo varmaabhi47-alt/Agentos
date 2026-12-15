@@ -35,6 +35,24 @@ class GroqProviderTests(unittest.TestCase):
 
     @patch.dict(os.environ, {"GEMINI_API_KEY": "test-key", "GROQ_API_KEY": "", "OPENROUTER_API_KEY": ""})
     @patch("engine.free_ai._gemini")
+    def test_ai_budget_uses_distinct_method_papers(self, mocked):
+        mocked.return_value=json.dumps({"analyses":[
+          {"id":0,"verdict":"investigate","confidence":"low"},
+          {"id":1,"verdict":"reject","confidence":"low"}]})
+        candidates=[
+          {"problem_paper":"Problem A","problem_url":"a","method_paper":"Same method","method_url":"m1"},
+          {"problem_paper":"Problem B","problem_url":"b","method_paper":"Same method","method_url":"m1"},
+          {"problem_paper":"Problem C","problem_url":"Other method","method_url":"m2"}]
+        papers=[{"url":u,"abstract":"Paper evidence text"} for u in ("a","b","m1","m2")]
+        got,status=free_ai.analyse(candidates,papers,max_pairs=2)
+        prompt=mocked.call_args.args[0]
+        sent=json.loads(prompt.split("\\n")[-1])
+        self.assertEqual([x["method_paper"] for x in sent],["Same method","Other method"])
+        self.assertEqual(status["skipped_reused_method_paper_pairs"],1)
+        self.assertEqual(status["analysed_pairs"],2)
+
+    @patch.dict(os.environ, {"GEMINI_API_KEY": "test-key", "GROQ_API_KEY": "", "OPENROUTER_API_KEY": ""})
+    @patch("engine.free_ai._gemini")
     def test_ai_review_keeps_adversarial_counterargument_and_kill_condition(self, mocked):
         mocked.return_value=json.dumps({"analyses":[{
           "id":0,"verdict":"reject","verdict_reason":"The method does not target the measured outcome.",
