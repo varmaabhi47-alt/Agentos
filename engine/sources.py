@@ -61,6 +61,9 @@ def fetch_openalex(days=7,limit=100):
     payload=json.loads(_get(OPENALEX+"?"+urllib.parse.urlencode(params)).decode())
     output=[]
     for item in payload.get("results",[]):
+        published=item.get("publication_date") or ""
+        if published and published>date.today().isoformat():
+            continue
         authors=[(a.get("author") or {}).get("display_name") for a in item.get("authorships",[])]
         topic=item.get("primary_topic") or {}; topic_rows=[_topic_record(t) for t in (item.get("topics") or [])]
         primary=_topic_record(topic)
