@@ -1,47 +1,238 @@
 {
-  "generated_at": "2026-12-15T18:10:56.443583+00:00",
+  "generated_at": "2026-12-15T18:13:29.135865+00:00",
   "window_days": 7,
   "paper_count": 100,
   "ontology_version": "2.3",
   "concept_count": 50,
   "mapped_paper_count": 19,
-  "full_text_paper_count": 0,
-  "papers_with_problem_statements": 10,
-  "papers_with_method_statements": 0,
-  "candidate_count": 0,
-  "problem_solution_candidates": [],
+  "full_text_paper_count": 5,
+  "papers_with_problem_statements": 12,
+  "papers_with_method_statements": 3,
+  "candidate_count": 2,
+  "problem_solution_candidates": [
+    {
+      "problem_paper": "Service Quality Priorities in Culinary Booth Customer Satisfaction",
+      "problem_url": "https://doi.org/10.21070/acopen.12.2027.14318",
+      "problem_field": "Business, Management and Accounting",
+      "problem_statement": "GAP Analysis, and Importance Performance Analysis (IPA) techniques.",
+      "method_paper": "Bionavigator Personalized Learning Package In General Biology 2",
+      "method_url": "https://doi.org/10.5281/zenodo.23679561",
+      "method_field": "Social Sciences",
+      "candidate_method_statement": "Using thematic analysis in psychology.",
+      "shared_terms": [
+        "analysis"
+      ],
+      "mapped_bridges": [
+        "service quality → qualitative analysis"
+      ],
+      "transfer_paths": [
+        {
+          "problem_concept": "service quality",
+          "method_concept": "qualitative analysis",
+          "bridge_type": "curated_method_transfer",
+          "problem_phrases": [
+            "service quality",
+            "customer satisfaction",
+            "importance performance analysis",
+            "customer satisfaction index"
+          ],
+          "method_phrases": [
+            "thematic analysis"
+          ],
+          "rationale": "qualitative analysis is a curated candidate method family for problems involving service quality; applicability requires scientific review."
+        }
+      ],
+      "problem_concepts": [
+        "service quality"
+      ],
+      "method_concepts": [
+        "qualitative analysis"
+      ],
+      "problem_concept_evidence": {
+        "service quality": [
+          "service quality",
+          "customer satisfaction",
+          "importance performance analysis",
+          "customer satisfaction index"
+        ]
+      },
+      "method_concept_evidence": {
+        "qualitative analysis": [
+          "thematic analysis"
+        ]
+      },
+      "concept_evidence_scope": "same_paper_abstract_or_extracted_full_text",
+      "lexical_overlap": 0.125,
+      "evidence_scope": "open_access_full_text",
+      "interpretation": "Unverified cross-field hypothesis. This method has not been shown to solve the target problem.",
+      "validation_needed": [
+        "Verify claims and assumptions in both papers.",
+        "Compare against the target paper's baseline.",
+        "Run a controlled experiment and report negative results too."
+      ],
+      "opportunity_score": 59,
+      "score_components": {
+        "explicit_phrase_grounded_transfer_bridge": 20,
+        "problem_method_text_alignment": 9,
+        "cross_field_transfer": 15,
+        "problem_and_method_cues": 10,
+        "open_access_full_text_potential": 5,
+        "citation_neighbour_support": 0,
+        "topic_context": 0
+      },
+      "score_reasons": [
+        "1 phrase-grounded concept/transfer bridge(s)",
+        "1 curated directional method-transfer path(s); expert validation required",
+        "both papers expose an open PDF link"
+      ],
+      "score_type": "heuristic_retrieval_score_not_probability",
+      "ai_analysis": {
+        "mechanism": "Adapting qualitative thematic analysis of user experiences to evaluate customer feedback regarding service quality in culinary booths.",
+        "compatibility_checks": [
+          "Both approaches utilize qualitative data collection to gauge user perception, satisfaction, or experiences."
+        ],
+        "risks": [
+          "The problem paper focuses on quantitative service gaps and Importance Performance Analysis (IPA), whereas thematic analysis is strictly qualitative and non-numerical.",
+          "Thematic analysis cannot directly compute numerical performance or importance scores required by IPA matrices."
+        ],
+        "experiment": "Gather open-ended qualitative feedback from culinary booth customers and apply thematic analysis to identify recurring themes in service quality and customer satisfaction.",
+        "confidence": "low",
+        "label": "AI-generated hypothesis; independently verify against both papers."
+      }
+    },
+    {
+      "problem_paper": "Evaluation of the chemical composition of Eucalyptus sargentii maiden leaf essential oil variations from Cyprus",
+      "problem_url": "https://doi.org/10.25135/rnp.2610.4054",
+      "problem_field": "Agricultural and Biological Sciences",
+      "problem_statement": "on the island, however, there are several reports in the",
+      "method_paper": "Aromatic polyketides from the marine-derived fungus Aspergillus unguis PM03: α-glucosidase inhibitory activity, structure-activity relationship, molecular docking and ADMET evaluation",
+      "method_url": "https://doi.org/10.25135/rnp.2609.4014",
+      "method_field": "Immunology and Microbiology",
+      "candidate_method_statement": "Molecular docking of compounds 1–7 and four aromatic polyketides previously isolated in our studies was performed against penicillin-binding protein 2a (PBP2a; PDB ID: 1MWT), together with in silico ADMET prediction to assess their pharmacokinetic properties.",
+      "shared_terms": [],
+      "mapped_bridges": [
+        "phytochemistry → computational chemistry"
+      ],
+      "transfer_paths": [
+        {
+          "problem_concept": "phytochemistry",
+          "method_concept": "computational chemistry",
+          "bridge_type": "curated_method_transfer",
+          "problem_phrases": [
+            "phytochemistry",
+            "medicinal plants"
+          ],
+          "method_phrases": [
+            "molecular docking"
+          ],
+          "rationale": "computational chemistry is a curated candidate method family for problems involving phytochemistry; applicability requires scientific review."
+        }
+      ],
+      "problem_concepts": [
+        "phytochemistry",
+        "statistical modelling"
+      ],
+      "method_concepts": [
+        "computational chemistry"
+      ],
+      "problem_concept_evidence": {
+        "phytochemistry": [
+          "phytochemistry",
+          "medicinal plants"
+        ],
+        "statistical modelling": [
+          "principal component analysis"
+        ]
+      },
+      "method_concept_evidence": {
+        "computational chemistry": [
+          "molecular docking"
+        ]
+      },
+      "concept_evidence_scope": "same_paper_abstract_or_extracted_full_text",
+      "lexical_overlap": 0.0,
+      "evidence_scope": "mixed_full_text_and_abstract",
+      "interpretation": "Unverified cross-field hypothesis. This method has not been shown to solve the target problem.",
+      "validation_needed": [
+        "Verify claims and assumptions in both papers.",
+        "Compare against the target paper's baseline.",
+        "Run a controlled experiment and report negative results too."
+      ],
+      "opportunity_score": 50,
+      "score_components": {
+        "explicit_phrase_grounded_transfer_bridge": 20,
+        "problem_method_text_alignment": 0,
+        "cross_field_transfer": 15,
+        "problem_and_method_cues": 10,
+        "open_access_full_text_potential": 5,
+        "citation_neighbour_support": 0,
+        "topic_context": 0
+      },
+      "score_reasons": [
+        "1 phrase-grounded concept/transfer bridge(s)",
+        "1 curated directional method-transfer path(s); expert validation required",
+        "both papers expose an open PDF link"
+      ],
+      "score_type": "heuristic_retrieval_score_not_probability",
+      "ai_analysis": {
+        "mechanism": "Applying molecular docking and in silico ADMET predictions to evaluate interactions between essential oil components and target proteins.",
+        "compatibility_checks": [
+          "Both fields deal with chemical compounds, active constituents, and bioactive property evaluation."
+        ],
+        "risks": [
+          "The problem paper evaluates the natural chemical composition and yield variations of plant essential oils from leaves, which is analytical chemistry and botany.",
+          "Molecular docking requires specific 3D structural data of isolated compounds and protein targets, which does not address the geographical, seasonal, or foliar (juvenile vs. mature) yield variations of whole essential oil mixtures."
+        ],
+        "experiment": "Perform molecular docking simulations of identified major essential oil constituents (e.g., 1,8-cineole, alpha-pinene) against relevant biological target proteins, followed by ADMET profiling.",
+        "confidence": "low",
+        "label": "AI-generated hypothesis; independently verify against both papers."
+      }
+    }
+  ],
   "ai_reasoning": {
     "enabled": true,
-    "provider": "None",
-    "model": "none",
-    "status": "no_candidates",
+    "provider": "Gemini free tier",
+    "model": "gemini-3.5-flash-lite",
+    "status": "success",
     "fallback_order": [
       "Gemini free tier",
       "Groq free plan",
       "OpenRouter free router"
     ],
-    "paid_fallback": false
+    "paid_fallback": false,
+    "analysed_pairs": 2
   },
   "opportunity_screening": {
     "metadata_screened_papers": 100,
-    "candidate_pairs_before_full_text": 0,
-    "full_text_papers_selected": 0,
+    "candidate_pairs_before_full_text": 5,
+    "full_text_papers_selected": 5,
     "full_text_document_budget": 5,
     "ranking_method": "Deterministic heuristic: mapped concept bridge, lexical alignment, cross-field status, open-PDF availability, citation-neighbour and OpenAlex topic context.",
     "scores_are_probabilities": false
   },
   "candidate_generation_diagnostics": {
-    "problem_statements_checked": 20,
-    "method_statements_checked": 0,
-    "cross_field_paper_pairs_considered": 0,
-    "cross_field_pairs_with_phrase_grounded_bridge": 0,
+    "problem_statements_checked": 33,
+    "method_statements_checked": 4,
+    "method_cue_sentences_seen": 202,
+    "method_cues_rejected_without_mapped_method_family": 198,
+    "cross_field_paper_pairs_considered": 33,
+    "cross_field_pairs_with_phrase_grounded_bridge": 2,
     "problem_concept_frequency": {
+      "statistical modelling": 11,
+      "climate science": 6,
+      "astrophysics": 6,
+      "nuclear energy systems": 6,
       "service quality": 6,
-      "nuclear energy systems": 4,
-      "survey methods": 1,
-      "statistical modelling": 1
+      "sustainability assessment": 6,
+      "survey methods": 6,
+      "phytochemistry": 4,
+      "experimental design": 2,
+      "qualitative analysis": 2
     },
-    "method_concept_frequency": {},
+    "method_concept_frequency": {
+      "computational chemistry": 2,
+      "qualitative analysis": 2
+    },
     "top_openalex_topics": {
       "Phytochemistry and Biological Activities": 10,
       "Microbial Natural Products and Biosynthesis": 5,
@@ -118,7 +309,7 @@
   "source_errors": [
     {
       "source": "arXiv",
-      "error": "TimeoutError: The read operation timed out"
+      "error": "HTTPError: HTTP Error 429: Too Many Requests"
     }
   ],
   "status": "partial",
