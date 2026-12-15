@@ -1,43 +1,2844 @@
 {
-  "generated_at": "2026-12-15T17:41:20.960792+00:00",
+  "generated_at": "2026-12-15T17:50:03.432900+00:00",
   "window_days": 7,
   "paper_count": 100,
-  "ontology_version": "2.0",
-  "concept_count": 35,
-  "mapped_paper_count": 6,
-  "full_text_paper_count": 0,
-  "papers_with_problem_statements": 10,
+  "ontology_version": "2.1",
+  "concept_count": 45,
+  "mapped_paper_count": 17,
+  "full_text_paper_count": 4,
+  "papers_with_problem_statements": 11,
   "papers_with_method_statements": 23,
-  "candidate_count": 0,
-  "problem_solution_candidates": [],
+  "candidate_count": 30,
+  "problem_solution_candidates": [
+    {
+      "problem_paper": "Service Quality Priorities in Culinary Booth Customer Satisfaction",
+      "problem_url": "https://doi.org/10.21070/acopen.12.2027.14318",
+      "problem_field": "Business, Management and Accounting",
+      "problem_statement": "Knowledge Gap: Previous studies generally used",
+      "method_paper": "The Polish adaptation of the engagement in meaningful activities survey (EMAS)",
+      "method_url": "https://doi.org/10.18290/rpsych.2017.20.4-6en",
+      "method_field": "Psychology",
+      "candidate_method_statement": "§ñî2 b4 .>66B/4 Metodologia bada\u0005 psychologicznych ÄThe methodology of psychological",
+      "shared_terms": [],
+      "mapped_bridges": [
+        "service quality → psychometrics",
+        "service quality → statistical modelling"
+      ],
+      "transfer_paths": [
+        {
+          "problem_concept": "service quality",
+          "method_concept": "psychometrics",
+          "bridge_type": "curated_method_transfer",
+          "problem_phrases": [
+            "service quality",
+            "customer satisfaction",
+            "importance performance analysis",
+            "customer satisfaction index"
+          ],
+          "method_phrases": [
+            "psychometric"
+          ],
+          "rationale": "psychometrics is a curated candidate method family for problems involving service quality; applicability requires scientific review."
+        },
+        {
+          "problem_concept": "service quality",
+          "method_concept": "statistical modelling",
+          "bridge_type": "curated_method_transfer",
+          "problem_phrases": [
+            "service quality",
+            "customer satisfaction",
+            "importance performance analysis",
+            "customer satisfaction index"
+          ],
+          "method_phrases": [
+            "factor analysis"
+          ],
+          "rationale": "statistical modelling is a curated candidate method family for problems involving service quality; applicability requires scientific review."
+        }
+      ],
+      "problem_concepts": [
+        "service quality"
+      ],
+      "method_concepts": [
+        "psychometrics",
+        "statistical modelling"
+      ],
+      "problem_concept_evidence": {
+        "service quality": [
+          "service quality",
+          "customer satisfaction",
+          "importance performance analysis",
+          "customer satisfaction index"
+        ]
+      },
+      "method_concept_evidence": {
+        "psychometrics": [
+          "psychometric"
+        ],
+        "statistical modelling": [
+          "factor analysis"
+        ]
+      },
+      "concept_evidence_scope": "same_paper_abstract_or_extracted_full_text",
+      "lexical_overlap": 0.0,
+      "evidence_scope": "open_access_full_text",
+      "interpretation": "Unverified cross-field hypothesis. This method has not been shown to solve the target problem.",
+      "validation_needed": [
+        "Verify claims and assumptions in both papers.",
+        "Compare against the target paper's baseline.",
+        "Run a controlled experiment and report negative results too."
+      ],
+      "opportunity_score": 65,
+      "score_components": {
+        "explicit_phrase_grounded_transfer_bridge": 35,
+        "problem_method_text_alignment": 0,
+        "cross_field_transfer": 15,
+        "problem_and_method_cues": 10,
+        "open_access_full_text_potential": 5,
+        "citation_neighbour_support": 0,
+        "topic_context": 0
+      },
+      "score_reasons": [
+        "2 phrase-grounded concept/transfer bridge(s)",
+        "2 curated directional method-transfer path(s); expert validation required",
+        "both papers expose an open PDF link"
+      ],
+      "score_type": "heuristic_retrieval_score_not_probability",
+      "ai_analysis": {
+        "mechanism": "Applying psychological scale adaptation and validation methodologies (such as the EMAS) to construct multi-item psychometric instruments for customer service evaluation.",
+        "compatibility_checks": [
+          "Both fields rely on survey instruments and psychometric or attitudinal scaling.",
+          "The method paper establishes translation and cross-cultural validation standards which could conceptually apply to adapting customer satisfaction questionnaires."
+        ],
+        "risks": [
+          "The EMAS measures occupational engagement and meaningfulness, which maps poorly to transactional retail or culinary booth customer satisfaction.",
+          "Psychometric validation methods test internal consistency and construct validity of psychological traits, whereas service quality priorities often require operational gap analysis models like SERVQUAL."
+        ],
+        "experiment": "Adapt the Polish validation protocol to translate and test a multi-item culinary booth satisfaction survey across diverse linguistic consumer cohorts.",
+        "confidence": "low",
+        "label": "AI-generated hypothesis; independently verify against both papers."
+      }
+    },
+    {
+      "problem_paper": "Service Quality Priorities in Culinary Booth Customer Satisfaction",
+      "problem_url": "https://doi.org/10.21070/acopen.12.2027.14318",
+      "problem_field": "Business, Management and Accounting",
+      "problem_statement": "only a single method to measure customer satisfaction, resulting in a lack of comprehensive analysis",
+      "method_paper": "The Polish adaptation of the engagement in meaningful activities survey (EMAS)",
+      "method_url": "https://doi.org/10.18290/rpsych.2017.20.4-6en",
+      "method_field": "Psychology",
+      "candidate_method_statement": "§ñî2 b4 .>66B/4 Metodologia bada\u0005 psychologicznych ÄThe methodology of psychological",
+      "shared_terms": [],
+      "mapped_bridges": [
+        "service quality → psychometrics",
+        "service quality → statistical modelling"
+      ],
+      "transfer_paths": [
+        {
+          "problem_concept": "service quality",
+          "method_concept": "psychometrics",
+          "bridge_type": "curated_method_transfer",
+          "problem_phrases": [
+            "service quality",
+            "customer satisfaction",
+            "importance performance analysis",
+            "customer satisfaction index"
+          ],
+          "method_phrases": [
+            "psychometric"
+          ],
+          "rationale": "psychometrics is a curated candidate method family for problems involving service quality; applicability requires scientific review."
+        },
+        {
+          "problem_concept": "service quality",
+          "method_concept": "statistical modelling",
+          "bridge_type": "curated_method_transfer",
+          "problem_phrases": [
+            "service quality",
+            "customer satisfaction",
+            "importance performance analysis",
+            "customer satisfaction index"
+          ],
+          "method_phrases": [
+            "factor analysis"
+          ],
+          "rationale": "statistical modelling is a curated candidate method family for problems involving service quality; applicability requires scientific review."
+        }
+      ],
+      "problem_concepts": [
+        "service quality"
+      ],
+      "method_concepts": [
+        "psychometrics",
+        "statistical modelling"
+      ],
+      "problem_concept_evidence": {
+        "service quality": [
+          "service quality",
+          "customer satisfaction",
+          "importance performance analysis",
+          "customer satisfaction index"
+        ]
+      },
+      "method_concept_evidence": {
+        "psychometrics": [
+          "psychometric"
+        ],
+        "statistical modelling": [
+          "factor analysis"
+        ]
+      },
+      "concept_evidence_scope": "same_paper_abstract_or_extracted_full_text",
+      "lexical_overlap": 0.0,
+      "evidence_scope": "open_access_full_text",
+      "interpretation": "Unverified cross-field hypothesis. This method has not been shown to solve the target problem.",
+      "validation_needed": [
+        "Verify claims and assumptions in both papers.",
+        "Compare against the target paper's baseline.",
+        "Run a controlled experiment and report negative results too."
+      ],
+      "opportunity_score": 65,
+      "score_components": {
+        "explicit_phrase_grounded_transfer_bridge": 35,
+        "problem_method_text_alignment": 0,
+        "cross_field_transfer": 15,
+        "problem_and_method_cues": 10,
+        "open_access_full_text_potential": 5,
+        "citation_neighbour_support": 0,
+        "topic_context": 0
+      },
+      "score_reasons": [
+        "2 phrase-grounded concept/transfer bridge(s)",
+        "2 curated directional method-transfer path(s); expert validation required",
+        "both papers expose an open PDF link"
+      ],
+      "score_type": "heuristic_retrieval_score_not_probability",
+      "ai_analysis": {
+        "mechanism": "Using multi-dimensional psychometric assessment inventories to expand single-method satisfaction measures into comprehensive psychological profile evaluations.",
+        "compatibility_checks": [
+          "Addresses the stated limitation of relying on a single method by introducing structured psychometric subscales."
+        ],
+        "risks": [
+          "Engagement in meaningful activities is conceptually distinct from retail service quality or food booth satisfaction.",
+          "Multiplying psychological survey items does not inherently resolve the business management need for operational service gap metrics (e.g., service quality dimensions like tangibles and reliability)."
+        ],
+        "experiment": "Combine a standard service quality scale with validated psychological engagement inventories to test if consumer satisfaction correlates with perceived activity meaningfulness.",
+        "confidence": "low",
+        "label": "AI-generated hypothesis; independently verify against both papers."
+      }
+    },
+    {
+      "problem_paper": "Service Quality Priorities in Culinary Booth Customer Satisfaction",
+      "problem_url": "https://doi.org/10.21070/acopen.12.2027.14318",
+      "problem_field": "Business, Management and Accounting",
+      "problem_statement": "regarding satisfaction levels, service gaps, and priority service improvements specifically for each booth.",
+      "method_paper": "The Polish adaptation of the engagement in meaningful activities survey (EMAS)",
+      "method_url": "https://doi.org/10.18290/rpsych.2017.20.4-6en",
+      "method_field": "Psychology",
+      "candidate_method_statement": "§ñî2 b4 .>66B/4 Metodologia bada\u0005 psychologicznych ÄThe methodology of psychological",
+      "shared_terms": [],
+      "mapped_bridges": [
+        "service quality → psychometrics",
+        "service quality → statistical modelling"
+      ],
+      "transfer_paths": [
+        {
+          "problem_concept": "service quality",
+          "method_concept": "psychometrics",
+          "bridge_type": "curated_method_transfer",
+          "problem_phrases": [
+            "service quality",
+            "customer satisfaction",
+            "importance performance analysis",
+            "customer satisfaction index"
+          ],
+          "method_phrases": [
+            "psychometric"
+          ],
+          "rationale": "psychometrics is a curated candidate method family for problems involving service quality; applicability requires scientific review."
+        },
+        {
+          "problem_concept": "service quality",
+          "method_concept": "statistical modelling",
+          "bridge_type": "curated_method_transfer",
+          "problem_phrases": [
+            "service quality",
+            "customer satisfaction",
+            "importance performance analysis",
+            "customer satisfaction index"
+          ],
+          "method_phrases": [
+            "factor analysis"
+          ],
+          "rationale": "statistical modelling is a curated candidate method family for problems involving service quality; applicability requires scientific review."
+        }
+      ],
+      "problem_concepts": [
+        "service quality"
+      ],
+      "method_concepts": [
+        "psychometrics",
+        "statistical modelling"
+      ],
+      "problem_concept_evidence": {
+        "service quality": [
+          "service quality",
+          "customer satisfaction",
+          "importance performance analysis",
+          "customer satisfaction index"
+        ]
+      },
+      "method_concept_evidence": {
+        "psychometrics": [
+          "psychometric"
+        ],
+        "statistical modelling": [
+          "factor analysis"
+        ]
+      },
+      "concept_evidence_scope": "same_paper_abstract_or_extracted_full_text",
+      "lexical_overlap": 0.0,
+      "evidence_scope": "open_access_full_text",
+      "interpretation": "Unverified cross-field hypothesis. This method has not been shown to solve the target problem.",
+      "validation_needed": [
+        "Verify claims and assumptions in both papers.",
+        "Compare against the target paper's baseline.",
+        "Run a controlled experiment and report negative results too."
+      ],
+      "opportunity_score": 65,
+      "score_components": {
+        "explicit_phrase_grounded_transfer_bridge": 35,
+        "problem_method_text_alignment": 0,
+        "cross_field_transfer": 15,
+        "problem_and_method_cues": 10,
+        "open_access_full_text_potential": 5,
+        "citation_neighbour_support": 0,
+        "topic_context": 0
+      },
+      "score_reasons": [
+        "2 phrase-grounded concept/transfer bridge(s)",
+        "2 curated directional method-transfer path(s); expert validation required",
+        "both papers expose an open PDF link"
+      ],
+      "score_type": "heuristic_retrieval_score_not_probability",
+      "ai_analysis": {
+        "mechanism": "Adapting standardized survey scoring and factor analysis from psychological instrument adaptation to evaluate booth-specific service gaps.",
+        "compatibility_checks": [
+          "Both domains utilize quantitative survey data analyzed via statistical software."
+        ],
+        "risks": [
+          "The EMAS validation framework focuses on individual health and occupational therapy outcomes, lacking the comparative benchmarking required for individual commercial booth service gaps.",
+          "Factor structures derived from psychological tests do not capture operational logistics or food service attributes."
+        ],
+        "experiment": "Apply confirmatory factor analysis procedures used in the EMAS adaptation to evaluate the dimensionality of customer feedback specific to individual culinary booths.",
+        "confidence": "low",
+        "label": "AI-generated hypothesis; independently verify against both papers."
+      }
+    },
+    {
+      "problem_paper": "Service Quality Priorities in Culinary Booth Customer Satisfaction",
+      "problem_url": "https://doi.org/10.21070/acopen.12.2027.14318",
+      "problem_field": "Business, Management and Accounting",
+      "problem_statement": "Aims: This research intends to evaluate the satisfaction levels of customers, identify the gaps between",
+      "method_paper": "The Polish adaptation of the engagement in meaningful activities survey (EMAS)",
+      "method_url": "https://doi.org/10.18290/rpsych.2017.20.4-6en",
+      "method_field": "Psychology",
+      "candidate_method_statement": "§ñî2 b4 .>66B/4 Metodologia bada\u0005 psychologicznych ÄThe methodology of psychological",
+      "shared_terms": [],
+      "mapped_bridges": [
+        "service quality → psychometrics",
+        "service quality → statistical modelling"
+      ],
+      "transfer_paths": [
+        {
+          "problem_concept": "service quality",
+          "method_concept": "psychometrics",
+          "bridge_type": "curated_method_transfer",
+          "problem_phrases": [
+            "service quality",
+            "customer satisfaction",
+            "importance performance analysis",
+            "customer satisfaction index"
+          ],
+          "method_phrases": [
+            "psychometric"
+          ],
+          "rationale": "psychometrics is a curated candidate method family for problems involving service quality; applicability requires scientific review."
+        },
+        {
+          "problem_concept": "service quality",
+          "method_concept": "statistical modelling",
+          "bridge_type": "curated_method_transfer",
+          "problem_phrases": [
+            "service quality",
+            "customer satisfaction",
+            "importance performance analysis",
+            "customer satisfaction index"
+          ],
+          "method_phrases": [
+            "factor analysis"
+          ],
+          "rationale": "statistical modelling is a curated candidate method family for problems involving service quality; applicability requires scientific review."
+        }
+      ],
+      "problem_concepts": [
+        "service quality"
+      ],
+      "method_concepts": [
+        "psychometrics",
+        "statistical modelling"
+      ],
+      "problem_concept_evidence": {
+        "service quality": [
+          "service quality",
+          "customer satisfaction",
+          "importance performance analysis",
+          "customer satisfaction index"
+        ]
+      },
+      "method_concept_evidence": {
+        "psychometrics": [
+          "psychometric"
+        ],
+        "statistical modelling": [
+          "factor analysis"
+        ]
+      },
+      "concept_evidence_scope": "same_paper_abstract_or_extracted_full_text",
+      "lexical_overlap": 0.0,
+      "evidence_scope": "open_access_full_text",
+      "interpretation": "Unverified cross-field hypothesis. This method has not been shown to solve the target problem.",
+      "validation_needed": [
+        "Verify claims and assumptions in both papers.",
+        "Compare against the target paper's baseline.",
+        "Run a controlled experiment and report negative results too."
+      ],
+      "opportunity_score": 65,
+      "score_components": {
+        "explicit_phrase_grounded_transfer_bridge": 35,
+        "problem_method_text_alignment": 0,
+        "cross_field_transfer": 15,
+        "problem_and_method_cues": 10,
+        "open_access_full_text_potential": 5,
+        "citation_neighbour_support": 0,
+        "topic_context": 0
+      },
+      "score_reasons": [
+        "2 phrase-grounded concept/transfer bridge(s)",
+        "2 curated directional method-transfer path(s); expert validation required",
+        "both papers expose an open PDF link"
+      ],
+      "score_type": "heuristic_retrieval_score_not_probability",
+      "ai_analysis": {
+        "mechanism": "Employing comprehensive survey validation and item reduction techniques to structure evaluation tools for customer satisfaction and service gaps.",
+        "compatibility_checks": [
+          "Both papers utilize structured questionnaires to assess subjective human experiences (meaningful activity vs. service satisfaction)."
+        ],
+        "risks": [
+          "An instrument designed for measuring engagement in meaningful activities fails to capture the core dimensions of commercial service quality evaluation.",
+          "The theoretical frameworks underlying occupational therapy bear little relevance to commercial culinary patronage motivations."
+        ],
+        "experiment": "Test whether item-total correlations and reliability metrics from the EMAS adaptation process can be used to refine a multi-item customer satisfaction questionnaire.",
+        "confidence": "low",
+        "label": "AI-generated hypothesis; independently verify against both papers."
+      }
+    },
+    {
+      "problem_paper": "Service Quality Priorities in Culinary Booth Customer Satisfaction",
+      "problem_url": "https://doi.org/10.21070/acopen.12.2027.14318",
+      "problem_field": "Business, Management and Accounting",
+      "problem_statement": "GAP Analysis, and Importance Performance Analysis (IPA) techniques.",
+      "method_paper": "The Polish adaptation of the engagement in meaningful activities survey (EMAS)",
+      "method_url": "https://doi.org/10.18290/rpsych.2017.20.4-6en",
+      "method_field": "Psychology",
+      "candidate_method_statement": "§ñî2 b4 .>66B/4 Metodologia bada\u0005 psychologicznych ÄThe methodology of psychological",
+      "shared_terms": [],
+      "mapped_bridges": [
+        "service quality → psychometrics",
+        "service quality → statistical modelling"
+      ],
+      "transfer_paths": [
+        {
+          "problem_concept": "service quality",
+          "method_concept": "psychometrics",
+          "bridge_type": "curated_method_transfer",
+          "problem_phrases": [
+            "service quality",
+            "customer satisfaction",
+            "importance performance analysis",
+            "customer satisfaction index"
+          ],
+          "method_phrases": [
+            "psychometric"
+          ],
+          "rationale": "psychometrics is a curated candidate method family for problems involving service quality; applicability requires scientific review."
+        },
+        {
+          "problem_concept": "service quality",
+          "method_concept": "statistical modelling",
+          "bridge_type": "curated_method_transfer",
+          "problem_phrases": [
+            "service quality",
+            "customer satisfaction",
+            "importance performance analysis",
+            "customer satisfaction index"
+          ],
+          "method_phrases": [
+            "factor analysis"
+          ],
+          "rationale": "statistical modelling is a curated candidate method family for problems involving service quality; applicability requires scientific review."
+        }
+      ],
+      "problem_concepts": [
+        "service quality"
+      ],
+      "method_concepts": [
+        "psychometrics",
+        "statistical modelling"
+      ],
+      "problem_concept_evidence": {
+        "service quality": [
+          "service quality",
+          "customer satisfaction",
+          "importance performance analysis",
+          "customer satisfaction index"
+        ]
+      },
+      "method_concept_evidence": {
+        "psychometrics": [
+          "psychometric"
+        ],
+        "statistical modelling": [
+          "factor analysis"
+        ]
+      },
+      "concept_evidence_scope": "same_paper_abstract_or_extracted_full_text",
+      "lexical_overlap": 0.0,
+      "evidence_scope": "open_access_full_text",
+      "interpretation": "Unverified cross-field hypothesis. This method has not been shown to solve the target problem.",
+      "validation_needed": [
+        "Verify claims and assumptions in both papers.",
+        "Compare against the target paper's baseline.",
+        "Run a controlled experiment and report negative results too."
+      ],
+      "opportunity_score": 65,
+      "score_components": {
+        "explicit_phrase_grounded_transfer_bridge": 35,
+        "problem_method_text_alignment": 0,
+        "cross_field_transfer": 15,
+        "problem_and_method_cues": 10,
+        "open_access_full_text_potential": 5,
+        "citation_neighbour_support": 0,
+        "topic_context": 0
+      },
+      "score_reasons": [
+        "2 phrase-grounded concept/transfer bridge(s)",
+        "2 curated directional method-transfer path(s); expert validation required",
+        "both papers expose an open PDF link"
+      ],
+      "score_type": "heuristic_retrieval_score_not_probability"
+    },
+    {
+      "problem_paper": "Service Quality Priorities in Culinary Booth Customer Satisfaction",
+      "problem_url": "https://doi.org/10.21070/acopen.12.2027.14318",
+      "problem_field": "Business, Management and Accounting",
+      "problem_statement": "general customers satisfaction, GAP Analysis to identify service gaps, and Importance Performance",
+      "method_paper": "The Polish adaptation of the engagement in meaningful activities survey (EMAS)",
+      "method_url": "https://doi.org/10.18290/rpsych.2017.20.4-6en",
+      "method_field": "Psychology",
+      "candidate_method_statement": "§ñî2 b4 .>66B/4 Metodologia bada\u0005 psychologicznych ÄThe methodology of psychological",
+      "shared_terms": [],
+      "mapped_bridges": [
+        "service quality → psychometrics",
+        "service quality → statistical modelling"
+      ],
+      "transfer_paths": [
+        {
+          "problem_concept": "service quality",
+          "method_concept": "psychometrics",
+          "bridge_type": "curated_method_transfer",
+          "problem_phrases": [
+            "service quality",
+            "customer satisfaction",
+            "importance performance analysis",
+            "customer satisfaction index"
+          ],
+          "method_phrases": [
+            "psychometric"
+          ],
+          "rationale": "psychometrics is a curated candidate method family for problems involving service quality; applicability requires scientific review."
+        },
+        {
+          "problem_concept": "service quality",
+          "method_concept": "statistical modelling",
+          "bridge_type": "curated_method_transfer",
+          "problem_phrases": [
+            "service quality",
+            "customer satisfaction",
+            "importance performance analysis",
+            "customer satisfaction index"
+          ],
+          "method_phrases": [
+            "factor analysis"
+          ],
+          "rationale": "statistical modelling is a curated candidate method family for problems involving service quality; applicability requires scientific review."
+        }
+      ],
+      "problem_concepts": [
+        "service quality"
+      ],
+      "method_concepts": [
+        "psychometrics",
+        "statistical modelling"
+      ],
+      "problem_concept_evidence": {
+        "service quality": [
+          "service quality",
+          "customer satisfaction",
+          "importance performance analysis",
+          "customer satisfaction index"
+        ]
+      },
+      "method_concept_evidence": {
+        "psychometrics": [
+          "psychometric"
+        ],
+        "statistical modelling": [
+          "factor analysis"
+        ]
+      },
+      "concept_evidence_scope": "same_paper_abstract_or_extracted_full_text",
+      "lexical_overlap": 0.0,
+      "evidence_scope": "open_access_full_text",
+      "interpretation": "Unverified cross-field hypothesis. This method has not been shown to solve the target problem.",
+      "validation_needed": [
+        "Verify claims and assumptions in both papers.",
+        "Compare against the target paper's baseline.",
+        "Run a controlled experiment and report negative results too."
+      ],
+      "opportunity_score": 65,
+      "score_components": {
+        "explicit_phrase_grounded_transfer_bridge": 35,
+        "problem_method_text_alignment": 0,
+        "cross_field_transfer": 15,
+        "problem_and_method_cues": 10,
+        "open_access_full_text_potential": 5,
+        "citation_neighbour_support": 0,
+        "topic_context": 0
+      },
+      "score_reasons": [
+        "2 phrase-grounded concept/transfer bridge(s)",
+        "2 curated directional method-transfer path(s); expert validation required",
+        "both papers expose an open PDF link"
+      ],
+      "score_type": "heuristic_retrieval_score_not_probability"
+    },
+    {
+      "problem_paper": "Service Quality Priorities in Culinary Booth Customer Satisfaction",
+      "problem_url": "https://doi.org/10.21070/acopen.12.2027.14318",
+      "problem_field": "Business, Management and Accounting",
+      "problem_statement": "Knowledge Gap: Previous studies generally used",
+      "method_paper": "The Role of Nuclear Energy in Sustainable Development and Energy Security: A Review",
+      "method_url": "https://doi.org/10.51244/ijrsi.2026.1311000203",
+      "method_field": "Energy",
+      "candidate_method_statement": "Methodological and bibliometric studies without a direct connection to the review objectives were also",
+      "shared_terms": [
+        "studies"
+      ],
+      "mapped_bridges": [
+        "service quality → statistical modelling"
+      ],
+      "transfer_paths": [
+        {
+          "problem_concept": "service quality",
+          "method_concept": "statistical modelling",
+          "bridge_type": "curated_method_transfer",
+          "problem_phrases": [
+            "service quality",
+            "customer satisfaction",
+            "importance performance analysis",
+            "customer satisfaction index"
+          ],
+          "method_phrases": [
+            "systematic review"
+          ],
+          "rationale": "statistical modelling is a curated candidate method family for problems involving service quality; applicability requires scientific review."
+        }
+      ],
+      "problem_concepts": [
+        "service quality"
+      ],
+      "method_concepts": [
+        "astrophysics",
+        "climate science",
+        "nuclear energy systems",
+        "statistical modelling"
+      ],
+      "problem_concept_evidence": {
+        "service quality": [
+          "service quality",
+          "customer satisfaction",
+          "importance performance analysis",
+          "customer satisfaction index"
+        ]
+      },
+      "method_concept_evidence": {
+        "climate science": [
+          "climate change",
+          "greenhouse gas"
+        ],
+        "astrophysics": [
+          "astrophysics"
+        ],
+        "nuclear energy systems": [
+          "nuclear energy",
+          "nuclear power",
+          "nuclear reactor",
+          "small modular reactor",
+          "radioactive waste management"
+        ],
+        "statistical modelling": [
+          "systematic review"
+        ]
+      },
+      "concept_evidence_scope": "same_paper_abstract_or_extracted_full_text",
+      "lexical_overlap": 0.0833,
+      "evidence_scope": "open_access_full_text",
+      "interpretation": "Unverified cross-field hypothesis. This method has not been shown to solve the target problem.",
+      "validation_needed": [
+        "Verify claims and assumptions in both papers.",
+        "Compare against the target paper's baseline.",
+        "Run a controlled experiment and report negative results too."
+      ],
+      "opportunity_score": 56,
+      "score_components": {
+        "explicit_phrase_grounded_transfer_bridge": 20,
+        "problem_method_text_alignment": 6,
+        "cross_field_transfer": 15,
+        "problem_and_method_cues": 10,
+        "open_access_full_text_potential": 5,
+        "citation_neighbour_support": 0,
+        "topic_context": 0
+      },
+      "score_reasons": [
+        "1 phrase-grounded concept/transfer bridge(s)",
+        "1 curated directional method-transfer path(s); expert validation required",
+        "both papers expose an open PDF link"
+      ],
+      "score_type": "heuristic_retrieval_score_not_probability"
+    },
+    {
+      "problem_paper": "The Role of Nuclear Energy in Sustainable Development and Energy Security: A Review",
+      "problem_url": "https://doi.org/10.51244/ijrsi.2026.1311000203",
+      "problem_field": "Energy",
+      "problem_statement": "Future research should address integrated energy systems, waste management, public",
+      "method_paper": "Dynamic Deformation of Polycrystalline Alloys",
+      "method_url": "https://doi.org/10.15407/ufm.27.04.840",
+      "method_field": "Engineering",
+      "candidate_method_statement": "It synthesizes current literature regarding both empirical observations and theoretical frameworks, focusing on the fundamental mechanisms of dynamic deformation, energy dissipation, and fracture evolution in modern polycrystalline systems.",
+      "shared_terms": [
+        "energy",
+        "systems"
+      ],
+      "mapped_bridges": [
+        "statistical modelling → statistical modelling"
+      ],
+      "transfer_paths": [
+        {
+          "problem_concept": "statistical modelling",
+          "method_concept": "statistical modelling",
+          "bridge_type": "shared_concept",
+          "problem_phrases": [
+            "systematic review"
+          ],
+          "method_phrases": [
+            "systematic review"
+          ],
+          "rationale": "Both statements explicitly mention the same mapped technical concept."
+        }
+      ],
+      "problem_concepts": [
+        "astrophysics",
+        "climate science",
+        "nuclear energy systems",
+        "statistical modelling"
+      ],
+      "method_concepts": [
+        "statistical modelling"
+      ],
+      "problem_concept_evidence": {
+        "climate science": [
+          "climate change",
+          "greenhouse gas"
+        ],
+        "astrophysics": [
+          "astrophysics"
+        ],
+        "nuclear energy systems": [
+          "nuclear energy",
+          "nuclear power",
+          "nuclear reactor",
+          "small modular reactor",
+          "radioactive waste management"
+        ],
+        "statistical modelling": [
+          "systematic review"
+        ]
+      },
+      "method_concept_evidence": {
+        "statistical modelling": [
+          "systematic review"
+        ]
+      },
+      "concept_evidence_scope": "same_paper_abstract_or_extracted_full_text",
+      "lexical_overlap": 0.0714,
+      "evidence_scope": "mixed_full_text_and_abstract",
+      "interpretation": "Unverified cross-field hypothesis. This method has not been shown to solve the target problem.",
+      "validation_needed": [
+        "Verify claims and assumptions in both papers.",
+        "Compare against the target paper's baseline.",
+        "Run a controlled experiment and report negative results too."
+      ],
+      "opportunity_score": 55,
+      "score_components": {
+        "explicit_phrase_grounded_transfer_bridge": 20,
+        "problem_method_text_alignment": 5,
+        "cross_field_transfer": 15,
+        "problem_and_method_cues": 10,
+        "open_access_full_text_potential": 5,
+        "citation_neighbour_support": 0,
+        "topic_context": 0
+      },
+      "score_reasons": [
+        "1 phrase-grounded concept/transfer bridge(s)",
+        "both papers expose an open PDF link"
+      ],
+      "score_type": "heuristic_retrieval_score_not_probability"
+    },
+    {
+      "problem_paper": "Service Quality Priorities in Culinary Booth Customer Satisfaction",
+      "problem_url": "https://doi.org/10.21070/acopen.12.2027.14318",
+      "problem_field": "Business, Management and Accounting",
+      "problem_statement": "GAP Analysis, and Importance Performance Analysis (IPA) techniques.",
+      "method_paper": "Dynamic Deformation of Polycrystalline Alloys",
+      "method_url": "https://doi.org/10.15407/ufm.27.04.840",
+      "method_field": "Engineering",
+      "candidate_method_statement": "To address these challenges, researchers are globally leveraging a synergistic approach, combining sophisticated experimental techniques with advanced computational constitutive modelling.",
+      "shared_terms": [
+        "techniques"
+      ],
+      "mapped_bridges": [
+        "service quality → statistical modelling"
+      ],
+      "transfer_paths": [
+        {
+          "problem_concept": "service quality",
+          "method_concept": "statistical modelling",
+          "bridge_type": "curated_method_transfer",
+          "problem_phrases": [
+            "service quality",
+            "customer satisfaction",
+            "importance performance analysis",
+            "customer satisfaction index"
+          ],
+          "method_phrases": [
+            "systematic review"
+          ],
+          "rationale": "statistical modelling is a curated candidate method family for problems involving service quality; applicability requires scientific review."
+        }
+      ],
+      "problem_concepts": [
+        "service quality"
+      ],
+      "method_concepts": [
+        "statistical modelling"
+      ],
+      "problem_concept_evidence": {
+        "service quality": [
+          "service quality",
+          "customer satisfaction",
+          "importance performance analysis",
+          "customer satisfaction index"
+        ]
+      },
+      "method_concept_evidence": {
+        "statistical modelling": [
+          "systematic review"
+        ]
+      },
+      "concept_evidence_scope": "same_paper_abstract_or_extracted_full_text",
+      "lexical_overlap": 0.0526,
+      "evidence_scope": "mixed_full_text_and_abstract",
+      "interpretation": "Unverified cross-field hypothesis. This method has not been shown to solve the target problem.",
+      "validation_needed": [
+        "Verify claims and assumptions in both papers.",
+        "Compare against the target paper's baseline.",
+        "Run a controlled experiment and report negative results too."
+      ],
+      "opportunity_score": 54,
+      "score_components": {
+        "explicit_phrase_grounded_transfer_bridge": 20,
+        "problem_method_text_alignment": 4,
+        "cross_field_transfer": 15,
+        "problem_and_method_cues": 10,
+        "open_access_full_text_potential": 5,
+        "citation_neighbour_support": 0,
+        "topic_context": 0
+      },
+      "score_reasons": [
+        "1 phrase-grounded concept/transfer bridge(s)",
+        "1 curated directional method-transfer path(s); expert validation required",
+        "both papers expose an open PDF link"
+      ],
+      "score_type": "heuristic_retrieval_score_not_probability"
+    },
+    {
+      "problem_paper": "The Role of Nuclear Energy in Sustainable Development and Energy Security: A Review",
+      "problem_url": "https://doi.org/10.51244/ijrsi.2026.1311000203",
+      "problem_field": "Energy",
+      "problem_statement": "acceptance, and high investment requirements continue to pose challenges.",
+      "method_paper": "Dynamic Deformation of Polycrystalline Alloys",
+      "method_url": "https://doi.org/10.15407/ufm.27.04.840",
+      "method_field": "Engineering",
+      "candidate_method_statement": "To address these challenges, researchers are globally leveraging a synergistic approach, combining sophisticated experimental techniques with advanced computational constitutive modelling.",
+      "shared_terms": [
+        "challenges"
+      ],
+      "mapped_bridges": [
+        "statistical modelling → statistical modelling"
+      ],
+      "transfer_paths": [
+        {
+          "problem_concept": "statistical modelling",
+          "method_concept": "statistical modelling",
+          "bridge_type": "shared_concept",
+          "problem_phrases": [
+            "systematic review"
+          ],
+          "method_phrases": [
+            "systematic review"
+          ],
+          "rationale": "Both statements explicitly mention the same mapped technical concept."
+        }
+      ],
+      "problem_concepts": [
+        "astrophysics",
+        "climate science",
+        "nuclear energy systems",
+        "statistical modelling"
+      ],
+      "method_concepts": [
+        "statistical modelling"
+      ],
+      "problem_concept_evidence": {
+        "climate science": [
+          "climate change",
+          "greenhouse gas"
+        ],
+        "astrophysics": [
+          "astrophysics"
+        ],
+        "nuclear energy systems": [
+          "nuclear energy",
+          "nuclear power",
+          "nuclear reactor",
+          "small modular reactor",
+          "radioactive waste management"
+        ],
+        "statistical modelling": [
+          "systematic review"
+        ]
+      },
+      "method_concept_evidence": {
+        "statistical modelling": [
+          "systematic review"
+        ]
+      },
+      "concept_evidence_scope": "same_paper_abstract_or_extracted_full_text",
+      "lexical_overlap": 0.05,
+      "evidence_scope": "mixed_full_text_and_abstract",
+      "interpretation": "Unverified cross-field hypothesis. This method has not been shown to solve the target problem.",
+      "validation_needed": [
+        "Verify claims and assumptions in both papers.",
+        "Compare against the target paper's baseline.",
+        "Run a controlled experiment and report negative results too."
+      ],
+      "opportunity_score": 54,
+      "score_components": {
+        "explicit_phrase_grounded_transfer_bridge": 20,
+        "problem_method_text_alignment": 4,
+        "cross_field_transfer": 15,
+        "problem_and_method_cues": 10,
+        "open_access_full_text_potential": 5,
+        "citation_neighbour_support": 0,
+        "topic_context": 0
+      },
+      "score_reasons": [
+        "1 phrase-grounded concept/transfer bridge(s)",
+        "both papers expose an open PDF link"
+      ],
+      "score_type": "heuristic_retrieval_score_not_probability"
+    },
+    {
+      "problem_paper": "The Role of Nuclear Energy in Sustainable Development and Energy Security: A Review",
+      "problem_url": "https://doi.org/10.51244/ijrsi.2026.1311000203",
+      "problem_field": "Energy",
+      "problem_statement": "Future research should address integrated energy systems, waste management, public",
+      "method_paper": "Dynamic Deformation of Polycrystalline Alloys",
+      "method_url": "https://doi.org/10.15407/ufm.27.04.840",
+      "method_field": "Engineering",
+      "candidate_method_statement": "To address these challenges, researchers are globally leveraging a synergistic approach, combining sophisticated experimental techniques with advanced computational constitutive modelling.",
+      "shared_terms": [
+        "address"
+      ],
+      "mapped_bridges": [
+        "statistical modelling → statistical modelling"
+      ],
+      "transfer_paths": [
+        {
+          "problem_concept": "statistical modelling",
+          "method_concept": "statistical modelling",
+          "bridge_type": "shared_concept",
+          "problem_phrases": [
+            "systematic review"
+          ],
+          "method_phrases": [
+            "systematic review"
+          ],
+          "rationale": "Both statements explicitly mention the same mapped technical concept."
+        }
+      ],
+      "problem_concepts": [
+        "astrophysics",
+        "climate science",
+        "nuclear energy systems",
+        "statistical modelling"
+      ],
+      "method_concepts": [
+        "statistical modelling"
+      ],
+      "problem_concept_evidence": {
+        "climate science": [
+          "climate change",
+          "greenhouse gas"
+        ],
+        "astrophysics": [
+          "astrophysics"
+        ],
+        "nuclear energy systems": [
+          "nuclear energy",
+          "nuclear power",
+          "nuclear reactor",
+          "small modular reactor",
+          "radioactive waste management"
+        ],
+        "statistical modelling": [
+          "systematic review"
+        ]
+      },
+      "method_concept_evidence": {
+        "statistical modelling": [
+          "systematic review"
+        ]
+      },
+      "concept_evidence_scope": "same_paper_abstract_or_extracted_full_text",
+      "lexical_overlap": 0.0455,
+      "evidence_scope": "mixed_full_text_and_abstract",
+      "interpretation": "Unverified cross-field hypothesis. This method has not been shown to solve the target problem.",
+      "validation_needed": [
+        "Verify claims and assumptions in both papers.",
+        "Compare against the target paper's baseline.",
+        "Run a controlled experiment and report negative results too."
+      ],
+      "opportunity_score": 53,
+      "score_components": {
+        "explicit_phrase_grounded_transfer_bridge": 20,
+        "problem_method_text_alignment": 3,
+        "cross_field_transfer": 15,
+        "problem_and_method_cues": 10,
+        "open_access_full_text_potential": 5,
+        "citation_neighbour_support": 0,
+        "topic_context": 0
+      },
+      "score_reasons": [
+        "1 phrase-grounded concept/transfer bridge(s)",
+        "both papers expose an open PDF link"
+      ],
+      "score_type": "heuristic_retrieval_score_not_probability"
+    },
+    {
+      "problem_paper": "The Role of Nuclear Energy in Sustainable Development and Energy Security: A Review",
+      "problem_url": "https://doi.org/10.51244/ijrsi.2026.1311000203",
+      "problem_field": "Energy",
+      "problem_statement": "However, these potential benefits must be considered alongside concerns about nuclear safety, accidents,",
+      "method_paper": "Evolution of Approaches to the Formation and Functionalization of Porous Cast Aluminium: from Defectoscopy to Programmable Metamaterials",
+      "method_url": "https://doi.org/10.15407/ufm.27.04.743",
+      "method_field": "Engineering",
+      "candidate_method_statement": "The fundamental bifilm theory is considered, explaining the defectometric advantages of the quiescent-infiltration method over traditional stochastic gas-foaming processes.",
+      "shared_terms": [
+        "considered"
+      ],
+      "mapped_bridges": [
+        "nuclear energy systems → materials engineering"
+      ],
+      "transfer_paths": [
+        {
+          "problem_concept": "nuclear energy systems",
+          "method_concept": "materials engineering",
+          "bridge_type": "curated_method_transfer",
+          "problem_phrases": [
+            "nuclear energy",
+            "nuclear power",
+            "nuclear reactor",
+            "small modular reactor",
+            "radioactive waste management"
+          ],
+          "method_phrases": [
+            "metamaterial"
+          ],
+          "rationale": "materials engineering is a curated candidate method family for problems involving nuclear energy systems; applicability requires scientific review."
+        }
+      ],
+      "problem_concepts": [
+        "astrophysics",
+        "climate science",
+        "nuclear energy systems",
+        "statistical modelling"
+      ],
+      "method_concepts": [
+        "materials engineering"
+      ],
+      "problem_concept_evidence": {
+        "climate science": [
+          "climate change",
+          "greenhouse gas"
+        ],
+        "astrophysics": [
+          "astrophysics"
+        ],
+        "nuclear energy systems": [
+          "nuclear energy",
+          "nuclear power",
+          "nuclear reactor",
+          "small modular reactor",
+          "radioactive waste management"
+        ],
+        "statistical modelling": [
+          "systematic review"
+        ]
+      },
+      "method_concept_evidence": {
+        "materials engineering": [
+          "metamaterial"
+        ]
+      },
+      "concept_evidence_scope": "same_paper_abstract_or_extracted_full_text",
+      "lexical_overlap": 0.0435,
+      "evidence_scope": "mixed_full_text_and_abstract",
+      "interpretation": "Unverified cross-field hypothesis. This method has not been shown to solve the target problem.",
+      "validation_needed": [
+        "Verify claims and assumptions in both papers.",
+        "Compare against the target paper's baseline.",
+        "Run a controlled experiment and report negative results too."
+      ],
+      "opportunity_score": 53,
+      "score_components": {
+        "explicit_phrase_grounded_transfer_bridge": 20,
+        "problem_method_text_alignment": 3,
+        "cross_field_transfer": 15,
+        "problem_and_method_cues": 10,
+        "open_access_full_text_potential": 5,
+        "citation_neighbour_support": 0,
+        "topic_context": 0
+      },
+      "score_reasons": [
+        "1 phrase-grounded concept/transfer bridge(s)",
+        "1 curated directional method-transfer path(s); expert validation required",
+        "both papers expose an open PDF link"
+      ],
+      "score_type": "heuristic_retrieval_score_not_probability"
+    },
+    {
+      "problem_paper": "Service Quality Priorities in Culinary Booth Customer Satisfaction",
+      "problem_url": "https://doi.org/10.21070/acopen.12.2027.14318",
+      "problem_field": "Business, Management and Accounting",
+      "problem_statement": "regarding satisfaction levels, service gaps, and priority service improvements specifically for each booth.",
+      "method_paper": "Dynamic Deformation of Polycrystalline Alloys",
+      "method_url": "https://doi.org/10.15407/ufm.27.04.840",
+      "method_field": "Engineering",
+      "candidate_method_statement": "It synthesizes current literature regarding both empirical observations and theoretical frameworks, focusing on the fundamental mechanisms of dynamic deformation, energy dissipation, and fracture evolution in modern polycrystalline systems.",
+      "shared_terms": [
+        "regarding"
+      ],
+      "mapped_bridges": [
+        "service quality → statistical modelling"
+      ],
+      "transfer_paths": [
+        {
+          "problem_concept": "service quality",
+          "method_concept": "statistical modelling",
+          "bridge_type": "curated_method_transfer",
+          "problem_phrases": [
+            "service quality",
+            "customer satisfaction",
+            "importance performance analysis",
+            "customer satisfaction index"
+          ],
+          "method_phrases": [
+            "systematic review"
+          ],
+          "rationale": "statistical modelling is a curated candidate method family for problems involving service quality; applicability requires scientific review."
+        }
+      ],
+      "problem_concepts": [
+        "service quality"
+      ],
+      "method_concepts": [
+        "statistical modelling"
+      ],
+      "problem_concept_evidence": {
+        "service quality": [
+          "service quality",
+          "customer satisfaction",
+          "importance performance analysis",
+          "customer satisfaction index"
+        ]
+      },
+      "method_concept_evidence": {
+        "statistical modelling": [
+          "systematic review"
+        ]
+      },
+      "concept_evidence_scope": "same_paper_abstract_or_extracted_full_text",
+      "lexical_overlap": 0.0333,
+      "evidence_scope": "mixed_full_text_and_abstract",
+      "interpretation": "Unverified cross-field hypothesis. This method has not been shown to solve the target problem.",
+      "validation_needed": [
+        "Verify claims and assumptions in both papers.",
+        "Compare against the target paper's baseline.",
+        "Run a controlled experiment and report negative results too."
+      ],
+      "opportunity_score": 52,
+      "score_components": {
+        "explicit_phrase_grounded_transfer_bridge": 20,
+        "problem_method_text_alignment": 2,
+        "cross_field_transfer": 15,
+        "problem_and_method_cues": 10,
+        "open_access_full_text_potential": 5,
+        "citation_neighbour_support": 0,
+        "topic_context": 0
+      },
+      "score_reasons": [
+        "1 phrase-grounded concept/transfer bridge(s)",
+        "1 curated directional method-transfer path(s); expert validation required",
+        "both papers expose an open PDF link"
+      ],
+      "score_type": "heuristic_retrieval_score_not_probability"
+    },
+    {
+      "problem_paper": "The Role of Nuclear Energy in Sustainable Development and Energy Security: A Review",
+      "problem_url": "https://doi.org/10.51244/ijrsi.2026.1311000203",
+      "problem_field": "Energy",
+      "problem_statement": "However, concerns about safety, radioactive waste, accidents, public",
+      "method_paper": "The West Asian center of pottery origin",
+      "method_url": "https://doi.org/10.20874/2071-0437-2026-75-4-1",
+      "method_field": "Arts and Humanities",
+      "candidate_method_statement": "Drawing on archaeological materials from sites in Central Anatolia, the Zagros Mountains, the Northern Levant, and Upper Mesopotamia, the study identifies early experimental approaches to clay recy-cling and the transition to stable ceramic traditions.",
+      "shared_terms": [],
+      "mapped_bridges": [
+        "nuclear energy systems → materials engineering"
+      ],
+      "transfer_paths": [
+        {
+          "problem_concept": "nuclear energy systems",
+          "method_concept": "materials engineering",
+          "bridge_type": "curated_method_transfer",
+          "problem_phrases": [
+            "nuclear energy",
+            "nuclear power",
+            "nuclear reactor",
+            "small modular reactor",
+            "radioactive waste management"
+          ],
+          "method_phrases": [
+            "ceramic"
+          ],
+          "rationale": "materials engineering is a curated candidate method family for problems involving nuclear energy systems; applicability requires scientific review."
+        }
+      ],
+      "problem_concepts": [
+        "astrophysics",
+        "climate science",
+        "nuclear energy systems",
+        "statistical modelling"
+      ],
+      "method_concepts": [
+        "materials engineering"
+      ],
+      "problem_concept_evidence": {
+        "climate science": [
+          "climate change",
+          "greenhouse gas"
+        ],
+        "astrophysics": [
+          "astrophysics"
+        ],
+        "nuclear energy systems": [
+          "nuclear energy",
+          "nuclear power",
+          "nuclear reactor",
+          "small modular reactor",
+          "radioactive waste management"
+        ],
+        "statistical modelling": [
+          "systematic review"
+        ]
+      },
+      "method_concept_evidence": {
+        "materials engineering": [
+          "ceramic"
+        ]
+      },
+      "concept_evidence_scope": "same_paper_abstract_or_extracted_full_text",
+      "lexical_overlap": 0.0,
+      "evidence_scope": "mixed_full_text_and_abstract",
+      "interpretation": "Unverified cross-field hypothesis. This method has not been shown to solve the target problem.",
+      "validation_needed": [
+        "Verify claims and assumptions in both papers.",
+        "Compare against the target paper's baseline.",
+        "Run a controlled experiment and report negative results too."
+      ],
+      "opportunity_score": 50,
+      "score_components": {
+        "explicit_phrase_grounded_transfer_bridge": 20,
+        "problem_method_text_alignment": 0,
+        "cross_field_transfer": 15,
+        "problem_and_method_cues": 10,
+        "open_access_full_text_potential": 5,
+        "citation_neighbour_support": 0,
+        "topic_context": 0
+      },
+      "score_reasons": [
+        "1 phrase-grounded concept/transfer bridge(s)",
+        "1 curated directional method-transfer path(s); expert validation required",
+        "both papers expose an open PDF link"
+      ],
+      "score_type": "heuristic_retrieval_score_not_probability"
+    },
+    {
+      "problem_paper": "The Role of Nuclear Energy in Sustainable Development and Energy Security: A Review",
+      "problem_url": "https://doi.org/10.51244/ijrsi.2026.1311000203",
+      "problem_field": "Energy",
+      "problem_statement": "However, concerns about safety, radioactive waste, accidents, public",
+      "method_paper": "The Polish adaptation of the engagement in meaningful activities survey (EMAS)",
+      "method_url": "https://doi.org/10.18290/rpsych.2017.20.4-6en",
+      "method_field": "Psychology",
+      "candidate_method_statement": "§ñî2 b4 .>66B/4 Metodologia bada\u0005 psychologicznych ÄThe methodology of psychological",
+      "shared_terms": [],
+      "mapped_bridges": [
+        "statistical modelling → statistical modelling"
+      ],
+      "transfer_paths": [
+        {
+          "problem_concept": "statistical modelling",
+          "method_concept": "statistical modelling",
+          "bridge_type": "shared_concept",
+          "problem_phrases": [
+            "systematic review"
+          ],
+          "method_phrases": [
+            "factor analysis"
+          ],
+          "rationale": "Both statements explicitly mention the same mapped technical concept."
+        }
+      ],
+      "problem_concepts": [
+        "astrophysics",
+        "climate science",
+        "nuclear energy systems",
+        "statistical modelling"
+      ],
+      "method_concepts": [
+        "psychometrics",
+        "statistical modelling"
+      ],
+      "problem_concept_evidence": {
+        "climate science": [
+          "climate change",
+          "greenhouse gas"
+        ],
+        "astrophysics": [
+          "astrophysics"
+        ],
+        "nuclear energy systems": [
+          "nuclear energy",
+          "nuclear power",
+          "nuclear reactor",
+          "small modular reactor",
+          "radioactive waste management"
+        ],
+        "statistical modelling": [
+          "systematic review"
+        ]
+      },
+      "method_concept_evidence": {
+        "psychometrics": [
+          "psychometric"
+        ],
+        "statistical modelling": [
+          "factor analysis"
+        ]
+      },
+      "concept_evidence_scope": "same_paper_abstract_or_extracted_full_text",
+      "lexical_overlap": 0.0,
+      "evidence_scope": "open_access_full_text",
+      "interpretation": "Unverified cross-field hypothesis. This method has not been shown to solve the target problem.",
+      "validation_needed": [
+        "Verify claims and assumptions in both papers.",
+        "Compare against the target paper's baseline.",
+        "Run a controlled experiment and report negative results too."
+      ],
+      "opportunity_score": 50,
+      "score_components": {
+        "explicit_phrase_grounded_transfer_bridge": 20,
+        "problem_method_text_alignment": 0,
+        "cross_field_transfer": 15,
+        "problem_and_method_cues": 10,
+        "open_access_full_text_potential": 5,
+        "citation_neighbour_support": 0,
+        "topic_context": 0
+      },
+      "score_reasons": [
+        "1 phrase-grounded concept/transfer bridge(s)",
+        "both papers expose an open PDF link"
+      ],
+      "score_type": "heuristic_retrieval_score_not_probability"
+    },
+    {
+      "problem_paper": "The Role of Nuclear Energy in Sustainable Development and Energy Security: A Review",
+      "problem_url": "https://doi.org/10.51244/ijrsi.2026.1311000203",
+      "problem_field": "Energy",
+      "problem_statement": "However, concerns about safety, radioactive waste, accidents, public",
+      "method_paper": "Body Form and Architectural Elements for Conservation-Led Daylight Optimization in Cultural Museum: A Case Study of Ikom, Cross River State, Nigeria",
+      "method_url": "https://doi.org/10.64488/kwmij.v2i2.63",
+      "method_field": "Arts and Humanities",
+      "candidate_method_statement": "Using an exploratory, mixed-methods, design-based approach, and the study",
+      "shared_terms": [],
+      "mapped_bridges": [
+        "nuclear energy systems → materials engineering"
+      ],
+      "transfer_paths": [
+        {
+          "problem_concept": "nuclear energy systems",
+          "method_concept": "materials engineering",
+          "bridge_type": "curated_method_transfer",
+          "problem_phrases": [
+            "nuclear energy",
+            "nuclear power",
+            "nuclear reactor",
+            "small modular reactor",
+            "radioactive waste management"
+          ],
+          "method_phrases": [
+            "ceramic"
+          ],
+          "rationale": "materials engineering is a curated candidate method family for problems involving nuclear energy systems; applicability requires scientific review."
+        }
+      ],
+      "problem_concepts": [
+        "astrophysics",
+        "climate science",
+        "nuclear energy systems",
+        "statistical modelling"
+      ],
+      "method_concepts": [
+        "control theory",
+        "materials engineering"
+      ],
+      "problem_concept_evidence": {
+        "climate science": [
+          "climate change",
+          "greenhouse gas"
+        ],
+        "astrophysics": [
+          "astrophysics"
+        ],
+        "nuclear energy systems": [
+          "nuclear energy",
+          "nuclear power",
+          "nuclear reactor",
+          "small modular reactor",
+          "radioactive waste management"
+        ],
+        "statistical modelling": [
+          "systematic review"
+        ]
+      },
+      "method_concept_evidence": {
+        "control theory": [
+          "adaptive control"
+        ],
+        "materials engineering": [
+          "ceramic"
+        ]
+      },
+      "concept_evidence_scope": "same_paper_abstract_or_extracted_full_text",
+      "lexical_overlap": 0.0,
+      "evidence_scope": "open_access_full_text",
+      "interpretation": "Unverified cross-field hypothesis. This method has not been shown to solve the target problem.",
+      "validation_needed": [
+        "Verify claims and assumptions in both papers.",
+        "Compare against the target paper's baseline.",
+        "Run a controlled experiment and report negative results too."
+      ],
+      "opportunity_score": 50,
+      "score_components": {
+        "explicit_phrase_grounded_transfer_bridge": 20,
+        "problem_method_text_alignment": 0,
+        "cross_field_transfer": 15,
+        "problem_and_method_cues": 10,
+        "open_access_full_text_potential": 5,
+        "citation_neighbour_support": 0,
+        "topic_context": 0
+      },
+      "score_reasons": [
+        "1 phrase-grounded concept/transfer bridge(s)",
+        "1 curated directional method-transfer path(s); expert validation required",
+        "both papers expose an open PDF link"
+      ],
+      "score_type": "heuristic_retrieval_score_not_probability"
+    },
+    {
+      "problem_paper": "The Role of Nuclear Energy in Sustainable Development and Energy Security: A Review",
+      "problem_url": "https://doi.org/10.51244/ijrsi.2026.1311000203",
+      "problem_field": "Energy",
+      "problem_statement": "However, concerns about safety, radioactive waste, accidents, public",
+      "method_paper": "Body Form and Architectural Elements for Conservation-Led Daylight Optimization in Cultural Museum: A Case Study of Ikom, Cross River State, Nigeria",
+      "method_url": "https://doi.org/10.64488/kwmij.v2i2.63",
+      "method_field": "Arts and Humanities",
+      "candidate_method_statement": "The proposed strategy uses deep-plan gallery cores,",
+      "shared_terms": [],
+      "mapped_bridges": [
+        "nuclear energy systems → materials engineering"
+      ],
+      "transfer_paths": [
+        {
+          "problem_concept": "nuclear energy systems",
+          "method_concept": "materials engineering",
+          "bridge_type": "curated_method_transfer",
+          "problem_phrases": [
+            "nuclear energy",
+            "nuclear power",
+            "nuclear reactor",
+            "small modular reactor",
+            "radioactive waste management"
+          ],
+          "method_phrases": [
+            "ceramic"
+          ],
+          "rationale": "materials engineering is a curated candidate method family for problems involving nuclear energy systems; applicability requires scientific review."
+        }
+      ],
+      "problem_concepts": [
+        "astrophysics",
+        "climate science",
+        "nuclear energy systems",
+        "statistical modelling"
+      ],
+      "method_concepts": [
+        "control theory",
+        "materials engineering"
+      ],
+      "problem_concept_evidence": {
+        "climate science": [
+          "climate change",
+          "greenhouse gas"
+        ],
+        "astrophysics": [
+          "astrophysics"
+        ],
+        "nuclear energy systems": [
+          "nuclear energy",
+          "nuclear power",
+          "nuclear reactor",
+          "small modular reactor",
+          "radioactive waste management"
+        ],
+        "statistical modelling": [
+          "systematic review"
+        ]
+      },
+      "method_concept_evidence": {
+        "control theory": [
+          "adaptive control"
+        ],
+        "materials engineering": [
+          "ceramic"
+        ]
+      },
+      "concept_evidence_scope": "same_paper_abstract_or_extracted_full_text",
+      "lexical_overlap": 0.0,
+      "evidence_scope": "open_access_full_text",
+      "interpretation": "Unverified cross-field hypothesis. This method has not been shown to solve the target problem.",
+      "validation_needed": [
+        "Verify claims and assumptions in both papers.",
+        "Compare against the target paper's baseline.",
+        "Run a controlled experiment and report negative results too."
+      ],
+      "opportunity_score": 50,
+      "score_components": {
+        "explicit_phrase_grounded_transfer_bridge": 20,
+        "problem_method_text_alignment": 0,
+        "cross_field_transfer": 15,
+        "problem_and_method_cues": 10,
+        "open_access_full_text_potential": 5,
+        "citation_neighbour_support": 0,
+        "topic_context": 0
+      },
+      "score_reasons": [
+        "1 phrase-grounded concept/transfer bridge(s)",
+        "1 curated directional method-transfer path(s); expert validation required",
+        "both papers expose an open PDF link"
+      ],
+      "score_type": "heuristic_retrieval_score_not_probability"
+    },
+    {
+      "problem_paper": "The Role of Nuclear Energy in Sustainable Development and Energy Security: A Review",
+      "problem_url": "https://doi.org/10.51244/ijrsi.2026.1311000203",
+      "problem_field": "Energy",
+      "problem_statement": "However, concerns about safety, radioactive waste, accidents, public",
+      "method_paper": "Body Form and Architectural Elements for Conservation-Led Daylight Optimization in Cultural Museum: A Case Study of Ikom, Cross River State, Nigeria",
+      "method_url": "https://doi.org/10.64488/kwmij.v2i2.63",
+      "method_field": "Arts and Humanities",
+      "candidate_method_statement": "inspiration for the proposed museum’s monumental form,",
+      "shared_terms": [],
+      "mapped_bridges": [
+        "nuclear energy systems → materials engineering"
+      ],
+      "transfer_paths": [
+        {
+          "problem_concept": "nuclear energy systems",
+          "method_concept": "materials engineering",
+          "bridge_type": "curated_method_transfer",
+          "problem_phrases": [
+            "nuclear energy",
+            "nuclear power",
+            "nuclear reactor",
+            "small modular reactor",
+            "radioactive waste management"
+          ],
+          "method_phrases": [
+            "ceramic"
+          ],
+          "rationale": "materials engineering is a curated candidate method family for problems involving nuclear energy systems; applicability requires scientific review."
+        }
+      ],
+      "problem_concepts": [
+        "astrophysics",
+        "climate science",
+        "nuclear energy systems",
+        "statistical modelling"
+      ],
+      "method_concepts": [
+        "control theory",
+        "materials engineering"
+      ],
+      "problem_concept_evidence": {
+        "climate science": [
+          "climate change",
+          "greenhouse gas"
+        ],
+        "astrophysics": [
+          "astrophysics"
+        ],
+        "nuclear energy systems": [
+          "nuclear energy",
+          "nuclear power",
+          "nuclear reactor",
+          "small modular reactor",
+          "radioactive waste management"
+        ],
+        "statistical modelling": [
+          "systematic review"
+        ]
+      },
+      "method_concept_evidence": {
+        "control theory": [
+          "adaptive control"
+        ],
+        "materials engineering": [
+          "ceramic"
+        ]
+      },
+      "concept_evidence_scope": "same_paper_abstract_or_extracted_full_text",
+      "lexical_overlap": 0.0,
+      "evidence_scope": "open_access_full_text",
+      "interpretation": "Unverified cross-field hypothesis. This method has not been shown to solve the target problem.",
+      "validation_needed": [
+        "Verify claims and assumptions in both papers.",
+        "Compare against the target paper's baseline.",
+        "Run a controlled experiment and report negative results too."
+      ],
+      "opportunity_score": 50,
+      "score_components": {
+        "explicit_phrase_grounded_transfer_bridge": 20,
+        "problem_method_text_alignment": 0,
+        "cross_field_transfer": 15,
+        "problem_and_method_cues": 10,
+        "open_access_full_text_potential": 5,
+        "citation_neighbour_support": 0,
+        "topic_context": 0
+      },
+      "score_reasons": [
+        "1 phrase-grounded concept/transfer bridge(s)",
+        "1 curated directional method-transfer path(s); expert validation required",
+        "both papers expose an open PDF link"
+      ],
+      "score_type": "heuristic_retrieval_score_not_probability"
+    },
+    {
+      "problem_paper": "The Role of Nuclear Energy in Sustainable Development and Energy Security: A Review",
+      "problem_url": "https://doi.org/10.51244/ijrsi.2026.1311000203",
+      "problem_field": "Energy",
+      "problem_statement": "However, concerns about safety, radioactive waste, accidents, public",
+      "method_paper": "Body Form and Architectural Elements for Conservation-Led Daylight Optimization in Cultural Museum: A Case Study of Ikom, Cross River State, Nigeria",
+      "method_url": "https://doi.org/10.64488/kwmij.v2i2.63",
+      "method_field": "Arts and Humanities",
+      "candidate_method_statement": "rather, it develops and interrogates a design framework intended for",
+      "shared_terms": [],
+      "mapped_bridges": [
+        "nuclear energy systems → materials engineering"
+      ],
+      "transfer_paths": [
+        {
+          "problem_concept": "nuclear energy systems",
+          "method_concept": "materials engineering",
+          "bridge_type": "curated_method_transfer",
+          "problem_phrases": [
+            "nuclear energy",
+            "nuclear power",
+            "nuclear reactor",
+            "small modular reactor",
+            "radioactive waste management"
+          ],
+          "method_phrases": [
+            "ceramic"
+          ],
+          "rationale": "materials engineering is a curated candidate method family for problems involving nuclear energy systems; applicability requires scientific review."
+        }
+      ],
+      "problem_concepts": [
+        "astrophysics",
+        "climate science",
+        "nuclear energy systems",
+        "statistical modelling"
+      ],
+      "method_concepts": [
+        "control theory",
+        "materials engineering"
+      ],
+      "problem_concept_evidence": {
+        "climate science": [
+          "climate change",
+          "greenhouse gas"
+        ],
+        "astrophysics": [
+          "astrophysics"
+        ],
+        "nuclear energy systems": [
+          "nuclear energy",
+          "nuclear power",
+          "nuclear reactor",
+          "small modular reactor",
+          "radioactive waste management"
+        ],
+        "statistical modelling": [
+          "systematic review"
+        ]
+      },
+      "method_concept_evidence": {
+        "control theory": [
+          "adaptive control"
+        ],
+        "materials engineering": [
+          "ceramic"
+        ]
+      },
+      "concept_evidence_scope": "same_paper_abstract_or_extracted_full_text",
+      "lexical_overlap": 0.0,
+      "evidence_scope": "open_access_full_text",
+      "interpretation": "Unverified cross-field hypothesis. This method has not been shown to solve the target problem.",
+      "validation_needed": [
+        "Verify claims and assumptions in both papers.",
+        "Compare against the target paper's baseline.",
+        "Run a controlled experiment and report negative results too."
+      ],
+      "opportunity_score": 50,
+      "score_components": {
+        "explicit_phrase_grounded_transfer_bridge": 20,
+        "problem_method_text_alignment": 0,
+        "cross_field_transfer": 15,
+        "problem_and_method_cues": 10,
+        "open_access_full_text_potential": 5,
+        "citation_neighbour_support": 0,
+        "topic_context": 0
+      },
+      "score_reasons": [
+        "1 phrase-grounded concept/transfer bridge(s)",
+        "1 curated directional method-transfer path(s); expert validation required",
+        "both papers expose an open PDF link"
+      ],
+      "score_type": "heuristic_retrieval_score_not_probability"
+    },
+    {
+      "problem_paper": "The Role of Nuclear Energy in Sustainable Development and Energy Security: A Review",
+      "problem_url": "https://doi.org/10.51244/ijrsi.2026.1311000203",
+      "problem_field": "Energy",
+      "problem_statement": "However, concerns about safety, radioactive waste, accidents, public",
+      "method_paper": "Body Form and Architectural Elements for Conservation-Led Daylight Optimization in Cultural Museum: A Case Study of Ikom, Cross River State, Nigeria",
+      "method_url": "https://doi.org/10.64488/kwmij.v2i2.63",
+      "method_field": "Arts and Humanities",
+      "candidate_method_statement": "construction decision framework; and culturally, it centers the",
+      "shared_terms": [],
+      "mapped_bridges": [
+        "nuclear energy systems → materials engineering"
+      ],
+      "transfer_paths": [
+        {
+          "problem_concept": "nuclear energy systems",
+          "method_concept": "materials engineering",
+          "bridge_type": "curated_method_transfer",
+          "problem_phrases": [
+            "nuclear energy",
+            "nuclear power",
+            "nuclear reactor",
+            "small modular reactor",
+            "radioactive waste management"
+          ],
+          "method_phrases": [
+            "ceramic"
+          ],
+          "rationale": "materials engineering is a curated candidate method family for problems involving nuclear energy systems; applicability requires scientific review."
+        }
+      ],
+      "problem_concepts": [
+        "astrophysics",
+        "climate science",
+        "nuclear energy systems",
+        "statistical modelling"
+      ],
+      "method_concepts": [
+        "control theory",
+        "materials engineering"
+      ],
+      "problem_concept_evidence": {
+        "climate science": [
+          "climate change",
+          "greenhouse gas"
+        ],
+        "astrophysics": [
+          "astrophysics"
+        ],
+        "nuclear energy systems": [
+          "nuclear energy",
+          "nuclear power",
+          "nuclear reactor",
+          "small modular reactor",
+          "radioactive waste management"
+        ],
+        "statistical modelling": [
+          "systematic review"
+        ]
+      },
+      "method_concept_evidence": {
+        "control theory": [
+          "adaptive control"
+        ],
+        "materials engineering": [
+          "ceramic"
+        ]
+      },
+      "concept_evidence_scope": "same_paper_abstract_or_extracted_full_text",
+      "lexical_overlap": 0.0,
+      "evidence_scope": "open_access_full_text",
+      "interpretation": "Unverified cross-field hypothesis. This method has not been shown to solve the target problem.",
+      "validation_needed": [
+        "Verify claims and assumptions in both papers.",
+        "Compare against the target paper's baseline.",
+        "Run a controlled experiment and report negative results too."
+      ],
+      "opportunity_score": 50,
+      "score_components": {
+        "explicit_phrase_grounded_transfer_bridge": 20,
+        "problem_method_text_alignment": 0,
+        "cross_field_transfer": 15,
+        "problem_and_method_cues": 10,
+        "open_access_full_text_potential": 5,
+        "citation_neighbour_support": 0,
+        "topic_context": 0
+      },
+      "score_reasons": [
+        "1 phrase-grounded concept/transfer bridge(s)",
+        "1 curated directional method-transfer path(s); expert validation required",
+        "both papers expose an open PDF link"
+      ],
+      "score_type": "heuristic_retrieval_score_not_probability"
+    },
+    {
+      "problem_paper": "The Role of Nuclear Energy in Sustainable Development and Energy Security: A Review",
+      "problem_url": "https://doi.org/10.51244/ijrsi.2026.1311000203",
+      "problem_field": "Energy",
+      "problem_statement": "However, concerns about safety, radioactive waste, accidents, public",
+      "method_paper": "Body Form and Architectural Elements for Conservation-Led Daylight Optimization in Cultural Museum: A Case Study of Ikom, Cross River State, Nigeria",
+      "method_url": "https://doi.org/10.64488/kwmij.v2i2.63",
+      "method_field": "Arts and Humanities",
+      "candidate_method_statement": "theoretical framework, a comparative analysis of selected museums",
+      "shared_terms": [],
+      "mapped_bridges": [
+        "nuclear energy systems → materials engineering"
+      ],
+      "transfer_paths": [
+        {
+          "problem_concept": "nuclear energy systems",
+          "method_concept": "materials engineering",
+          "bridge_type": "curated_method_transfer",
+          "problem_phrases": [
+            "nuclear energy",
+            "nuclear power",
+            "nuclear reactor",
+            "small modular reactor",
+            "radioactive waste management"
+          ],
+          "method_phrases": [
+            "ceramic"
+          ],
+          "rationale": "materials engineering is a curated candidate method family for problems involving nuclear energy systems; applicability requires scientific review."
+        }
+      ],
+      "problem_concepts": [
+        "astrophysics",
+        "climate science",
+        "nuclear energy systems",
+        "statistical modelling"
+      ],
+      "method_concepts": [
+        "control theory",
+        "materials engineering"
+      ],
+      "problem_concept_evidence": {
+        "climate science": [
+          "climate change",
+          "greenhouse gas"
+        ],
+        "astrophysics": [
+          "astrophysics"
+        ],
+        "nuclear energy systems": [
+          "nuclear energy",
+          "nuclear power",
+          "nuclear reactor",
+          "small modular reactor",
+          "radioactive waste management"
+        ],
+        "statistical modelling": [
+          "systematic review"
+        ]
+      },
+      "method_concept_evidence": {
+        "control theory": [
+          "adaptive control"
+        ],
+        "materials engineering": [
+          "ceramic"
+        ]
+      },
+      "concept_evidence_scope": "same_paper_abstract_or_extracted_full_text",
+      "lexical_overlap": 0.0,
+      "evidence_scope": "open_access_full_text",
+      "interpretation": "Unverified cross-field hypothesis. This method has not been shown to solve the target problem.",
+      "validation_needed": [
+        "Verify claims and assumptions in both papers.",
+        "Compare against the target paper's baseline.",
+        "Run a controlled experiment and report negative results too."
+      ],
+      "opportunity_score": 50,
+      "score_components": {
+        "explicit_phrase_grounded_transfer_bridge": 20,
+        "problem_method_text_alignment": 0,
+        "cross_field_transfer": 15,
+        "problem_and_method_cues": 10,
+        "open_access_full_text_potential": 5,
+        "citation_neighbour_support": 0,
+        "topic_context": 0
+      },
+      "score_reasons": [
+        "1 phrase-grounded concept/transfer bridge(s)",
+        "1 curated directional method-transfer path(s); expert validation required",
+        "both papers expose an open PDF link"
+      ],
+      "score_type": "heuristic_retrieval_score_not_probability"
+    },
+    {
+      "problem_paper": "The Role of Nuclear Energy in Sustainable Development and Energy Security: A Review",
+      "problem_url": "https://doi.org/10.51244/ijrsi.2026.1311000203",
+      "problem_field": "Energy",
+      "problem_statement": "However, concerns about safety, radioactive waste, accidents, public",
+      "method_paper": "Dynamic Deformation of Polycrystalline Alloys",
+      "method_url": "https://doi.org/10.15407/ufm.27.04.840",
+      "method_field": "Engineering",
+      "candidate_method_statement": "To address these challenges, researchers are globally leveraging a synergistic approach, combining sophisticated experimental techniques with advanced computational constitutive modelling.",
+      "shared_terms": [],
+      "mapped_bridges": [
+        "statistical modelling → statistical modelling"
+      ],
+      "transfer_paths": [
+        {
+          "problem_concept": "statistical modelling",
+          "method_concept": "statistical modelling",
+          "bridge_type": "shared_concept",
+          "problem_phrases": [
+            "systematic review"
+          ],
+          "method_phrases": [
+            "systematic review"
+          ],
+          "rationale": "Both statements explicitly mention the same mapped technical concept."
+        }
+      ],
+      "problem_concepts": [
+        "astrophysics",
+        "climate science",
+        "nuclear energy systems",
+        "statistical modelling"
+      ],
+      "method_concepts": [
+        "statistical modelling"
+      ],
+      "problem_concept_evidence": {
+        "climate science": [
+          "climate change",
+          "greenhouse gas"
+        ],
+        "astrophysics": [
+          "astrophysics"
+        ],
+        "nuclear energy systems": [
+          "nuclear energy",
+          "nuclear power",
+          "nuclear reactor",
+          "small modular reactor",
+          "radioactive waste management"
+        ],
+        "statistical modelling": [
+          "systematic review"
+        ]
+      },
+      "method_concept_evidence": {
+        "statistical modelling": [
+          "systematic review"
+        ]
+      },
+      "concept_evidence_scope": "same_paper_abstract_or_extracted_full_text",
+      "lexical_overlap": 0.0,
+      "evidence_scope": "mixed_full_text_and_abstract",
+      "interpretation": "Unverified cross-field hypothesis. This method has not been shown to solve the target problem.",
+      "validation_needed": [
+        "Verify claims and assumptions in both papers.",
+        "Compare against the target paper's baseline.",
+        "Run a controlled experiment and report negative results too."
+      ],
+      "opportunity_score": 50,
+      "score_components": {
+        "explicit_phrase_grounded_transfer_bridge": 20,
+        "problem_method_text_alignment": 0,
+        "cross_field_transfer": 15,
+        "problem_and_method_cues": 10,
+        "open_access_full_text_potential": 5,
+        "citation_neighbour_support": 0,
+        "topic_context": 0
+      },
+      "score_reasons": [
+        "1 phrase-grounded concept/transfer bridge(s)",
+        "both papers expose an open PDF link"
+      ],
+      "score_type": "heuristic_retrieval_score_not_probability"
+    },
+    {
+      "problem_paper": "The Role of Nuclear Energy in Sustainable Development and Energy Security: A Review",
+      "problem_url": "https://doi.org/10.51244/ijrsi.2026.1311000203",
+      "problem_field": "Energy",
+      "problem_statement": "However, concerns about safety, radioactive waste, accidents, public",
+      "method_paper": "Dynamic Deformation of Polycrystalline Alloys",
+      "method_url": "https://doi.org/10.15407/ufm.27.04.840",
+      "method_field": "Engineering",
+      "candidate_method_statement": "It synthesizes current literature regarding both empirical observations and theoretical frameworks, focusing on the fundamental mechanisms of dynamic deformation, energy dissipation, and fracture evolution in modern polycrystalline systems.",
+      "shared_terms": [],
+      "mapped_bridges": [
+        "statistical modelling → statistical modelling"
+      ],
+      "transfer_paths": [
+        {
+          "problem_concept": "statistical modelling",
+          "method_concept": "statistical modelling",
+          "bridge_type": "shared_concept",
+          "problem_phrases": [
+            "systematic review"
+          ],
+          "method_phrases": [
+            "systematic review"
+          ],
+          "rationale": "Both statements explicitly mention the same mapped technical concept."
+        }
+      ],
+      "problem_concepts": [
+        "astrophysics",
+        "climate science",
+        "nuclear energy systems",
+        "statistical modelling"
+      ],
+      "method_concepts": [
+        "statistical modelling"
+      ],
+      "problem_concept_evidence": {
+        "climate science": [
+          "climate change",
+          "greenhouse gas"
+        ],
+        "astrophysics": [
+          "astrophysics"
+        ],
+        "nuclear energy systems": [
+          "nuclear energy",
+          "nuclear power",
+          "nuclear reactor",
+          "small modular reactor",
+          "radioactive waste management"
+        ],
+        "statistical modelling": [
+          "systematic review"
+        ]
+      },
+      "method_concept_evidence": {
+        "statistical modelling": [
+          "systematic review"
+        ]
+      },
+      "concept_evidence_scope": "same_paper_abstract_or_extracted_full_text",
+      "lexical_overlap": 0.0,
+      "evidence_scope": "mixed_full_text_and_abstract",
+      "interpretation": "Unverified cross-field hypothesis. This method has not been shown to solve the target problem.",
+      "validation_needed": [
+        "Verify claims and assumptions in both papers.",
+        "Compare against the target paper's baseline.",
+        "Run a controlled experiment and report negative results too."
+      ],
+      "opportunity_score": 50,
+      "score_components": {
+        "explicit_phrase_grounded_transfer_bridge": 20,
+        "problem_method_text_alignment": 0,
+        "cross_field_transfer": 15,
+        "problem_and_method_cues": 10,
+        "open_access_full_text_potential": 5,
+        "citation_neighbour_support": 0,
+        "topic_context": 0
+      },
+      "score_reasons": [
+        "1 phrase-grounded concept/transfer bridge(s)",
+        "both papers expose an open PDF link"
+      ],
+      "score_type": "heuristic_retrieval_score_not_probability"
+    },
+    {
+      "problem_paper": "The Role of Nuclear Energy in Sustainable Development and Energy Security: A Review",
+      "problem_url": "https://doi.org/10.51244/ijrsi.2026.1311000203",
+      "problem_field": "Energy",
+      "problem_statement": "However, concerns about safety, radioactive waste, accidents, public",
+      "method_paper": "Evolution of Approaches to the Formation and Functionalization of Porous Cast Aluminium: from Defectoscopy to Programmable Metamaterials",
+      "method_url": "https://doi.org/10.15407/ufm.27.04.743",
+      "method_field": "Engineering",
+      "candidate_method_statement": "The fundamental bifilm theory is considered, explaining the defectometric advantages of the quiescent-infiltration method over traditional stochastic gas-foaming processes.",
+      "shared_terms": [],
+      "mapped_bridges": [
+        "nuclear energy systems → materials engineering"
+      ],
+      "transfer_paths": [
+        {
+          "problem_concept": "nuclear energy systems",
+          "method_concept": "materials engineering",
+          "bridge_type": "curated_method_transfer",
+          "problem_phrases": [
+            "nuclear energy",
+            "nuclear power",
+            "nuclear reactor",
+            "small modular reactor",
+            "radioactive waste management"
+          ],
+          "method_phrases": [
+            "metamaterial"
+          ],
+          "rationale": "materials engineering is a curated candidate method family for problems involving nuclear energy systems; applicability requires scientific review."
+        }
+      ],
+      "problem_concepts": [
+        "astrophysics",
+        "climate science",
+        "nuclear energy systems",
+        "statistical modelling"
+      ],
+      "method_concepts": [
+        "materials engineering"
+      ],
+      "problem_concept_evidence": {
+        "climate science": [
+          "climate change",
+          "greenhouse gas"
+        ],
+        "astrophysics": [
+          "astrophysics"
+        ],
+        "nuclear energy systems": [
+          "nuclear energy",
+          "nuclear power",
+          "nuclear reactor",
+          "small modular reactor",
+          "radioactive waste management"
+        ],
+        "statistical modelling": [
+          "systematic review"
+        ]
+      },
+      "method_concept_evidence": {
+        "materials engineering": [
+          "metamaterial"
+        ]
+      },
+      "concept_evidence_scope": "same_paper_abstract_or_extracted_full_text",
+      "lexical_overlap": 0.0,
+      "evidence_scope": "mixed_full_text_and_abstract",
+      "interpretation": "Unverified cross-field hypothesis. This method has not been shown to solve the target problem.",
+      "validation_needed": [
+        "Verify claims and assumptions in both papers.",
+        "Compare against the target paper's baseline.",
+        "Run a controlled experiment and report negative results too."
+      ],
+      "opportunity_score": 50,
+      "score_components": {
+        "explicit_phrase_grounded_transfer_bridge": 20,
+        "problem_method_text_alignment": 0,
+        "cross_field_transfer": 15,
+        "problem_and_method_cues": 10,
+        "open_access_full_text_potential": 5,
+        "citation_neighbour_support": 0,
+        "topic_context": 0
+      },
+      "score_reasons": [
+        "1 phrase-grounded concept/transfer bridge(s)",
+        "1 curated directional method-transfer path(s); expert validation required",
+        "both papers expose an open PDF link"
+      ],
+      "score_type": "heuristic_retrieval_score_not_probability"
+    },
+    {
+      "problem_paper": "The Role of Nuclear Energy in Sustainable Development and Energy Security: A Review",
+      "problem_url": "https://doi.org/10.51244/ijrsi.2026.1311000203",
+      "problem_field": "Energy",
+      "problem_statement": "However, safety, waste management, public",
+      "method_paper": "The West Asian center of pottery origin",
+      "method_url": "https://doi.org/10.20874/2071-0437-2026-75-4-1",
+      "method_field": "Arts and Humanities",
+      "candidate_method_statement": "Drawing on archaeological materials from sites in Central Anatolia, the Zagros Mountains, the Northern Levant, and Upper Mesopotamia, the study identifies early experimental approaches to clay recy-cling and the transition to stable ceramic traditions.",
+      "shared_terms": [],
+      "mapped_bridges": [
+        "nuclear energy systems → materials engineering"
+      ],
+      "transfer_paths": [
+        {
+          "problem_concept": "nuclear energy systems",
+          "method_concept": "materials engineering",
+          "bridge_type": "curated_method_transfer",
+          "problem_phrases": [
+            "nuclear energy",
+            "nuclear power",
+            "nuclear reactor",
+            "small modular reactor",
+            "radioactive waste management"
+          ],
+          "method_phrases": [
+            "ceramic"
+          ],
+          "rationale": "materials engineering is a curated candidate method family for problems involving nuclear energy systems; applicability requires scientific review."
+        }
+      ],
+      "problem_concepts": [
+        "astrophysics",
+        "climate science",
+        "nuclear energy systems",
+        "statistical modelling"
+      ],
+      "method_concepts": [
+        "materials engineering"
+      ],
+      "problem_concept_evidence": {
+        "climate science": [
+          "climate change",
+          "greenhouse gas"
+        ],
+        "astrophysics": [
+          "astrophysics"
+        ],
+        "nuclear energy systems": [
+          "nuclear energy",
+          "nuclear power",
+          "nuclear reactor",
+          "small modular reactor",
+          "radioactive waste management"
+        ],
+        "statistical modelling": [
+          "systematic review"
+        ]
+      },
+      "method_concept_evidence": {
+        "materials engineering": [
+          "ceramic"
+        ]
+      },
+      "concept_evidence_scope": "same_paper_abstract_or_extracted_full_text",
+      "lexical_overlap": 0.0,
+      "evidence_scope": "mixed_full_text_and_abstract",
+      "interpretation": "Unverified cross-field hypothesis. This method has not been shown to solve the target problem.",
+      "validation_needed": [
+        "Verify claims and assumptions in both papers.",
+        "Compare against the target paper's baseline.",
+        "Run a controlled experiment and report negative results too."
+      ],
+      "opportunity_score": 50,
+      "score_components": {
+        "explicit_phrase_grounded_transfer_bridge": 20,
+        "problem_method_text_alignment": 0,
+        "cross_field_transfer": 15,
+        "problem_and_method_cues": 10,
+        "open_access_full_text_potential": 5,
+        "citation_neighbour_support": 0,
+        "topic_context": 0
+      },
+      "score_reasons": [
+        "1 phrase-grounded concept/transfer bridge(s)",
+        "1 curated directional method-transfer path(s); expert validation required",
+        "both papers expose an open PDF link"
+      ],
+      "score_type": "heuristic_retrieval_score_not_probability"
+    },
+    {
+      "problem_paper": "The Role of Nuclear Energy in Sustainable Development and Energy Security: A Review",
+      "problem_url": "https://doi.org/10.51244/ijrsi.2026.1311000203",
+      "problem_field": "Energy",
+      "problem_statement": "However, safety, waste management, public",
+      "method_paper": "The Polish adaptation of the engagement in meaningful activities survey (EMAS)",
+      "method_url": "https://doi.org/10.18290/rpsych.2017.20.4-6en",
+      "method_field": "Psychology",
+      "candidate_method_statement": "§ñî2 b4 .>66B/4 Metodologia bada\u0005 psychologicznych ÄThe methodology of psychological",
+      "shared_terms": [],
+      "mapped_bridges": [
+        "statistical modelling → statistical modelling"
+      ],
+      "transfer_paths": [
+        {
+          "problem_concept": "statistical modelling",
+          "method_concept": "statistical modelling",
+          "bridge_type": "shared_concept",
+          "problem_phrases": [
+            "systematic review"
+          ],
+          "method_phrases": [
+            "factor analysis"
+          ],
+          "rationale": "Both statements explicitly mention the same mapped technical concept."
+        }
+      ],
+      "problem_concepts": [
+        "astrophysics",
+        "climate science",
+        "nuclear energy systems",
+        "statistical modelling"
+      ],
+      "method_concepts": [
+        "psychometrics",
+        "statistical modelling"
+      ],
+      "problem_concept_evidence": {
+        "climate science": [
+          "climate change",
+          "greenhouse gas"
+        ],
+        "astrophysics": [
+          "astrophysics"
+        ],
+        "nuclear energy systems": [
+          "nuclear energy",
+          "nuclear power",
+          "nuclear reactor",
+          "small modular reactor",
+          "radioactive waste management"
+        ],
+        "statistical modelling": [
+          "systematic review"
+        ]
+      },
+      "method_concept_evidence": {
+        "psychometrics": [
+          "psychometric"
+        ],
+        "statistical modelling": [
+          "factor analysis"
+        ]
+      },
+      "concept_evidence_scope": "same_paper_abstract_or_extracted_full_text",
+      "lexical_overlap": 0.0,
+      "evidence_scope": "open_access_full_text",
+      "interpretation": "Unverified cross-field hypothesis. This method has not been shown to solve the target problem.",
+      "validation_needed": [
+        "Verify claims and assumptions in both papers.",
+        "Compare against the target paper's baseline.",
+        "Run a controlled experiment and report negative results too."
+      ],
+      "opportunity_score": 50,
+      "score_components": {
+        "explicit_phrase_grounded_transfer_bridge": 20,
+        "problem_method_text_alignment": 0,
+        "cross_field_transfer": 15,
+        "problem_and_method_cues": 10,
+        "open_access_full_text_potential": 5,
+        "citation_neighbour_support": 0,
+        "topic_context": 0
+      },
+      "score_reasons": [
+        "1 phrase-grounded concept/transfer bridge(s)",
+        "both papers expose an open PDF link"
+      ],
+      "score_type": "heuristic_retrieval_score_not_probability"
+    },
+    {
+      "problem_paper": "The Role of Nuclear Energy in Sustainable Development and Energy Security: A Review",
+      "problem_url": "https://doi.org/10.51244/ijrsi.2026.1311000203",
+      "problem_field": "Energy",
+      "problem_statement": "However, safety, waste management, public",
+      "method_paper": "Body Form and Architectural Elements for Conservation-Led Daylight Optimization in Cultural Museum: A Case Study of Ikom, Cross River State, Nigeria",
+      "method_url": "https://doi.org/10.64488/kwmij.v2i2.63",
+      "method_field": "Arts and Humanities",
+      "candidate_method_statement": "Using an exploratory, mixed-methods, design-based approach, and the study",
+      "shared_terms": [],
+      "mapped_bridges": [
+        "nuclear energy systems → materials engineering"
+      ],
+      "transfer_paths": [
+        {
+          "problem_concept": "nuclear energy systems",
+          "method_concept": "materials engineering",
+          "bridge_type": "curated_method_transfer",
+          "problem_phrases": [
+            "nuclear energy",
+            "nuclear power",
+            "nuclear reactor",
+            "small modular reactor",
+            "radioactive waste management"
+          ],
+          "method_phrases": [
+            "ceramic"
+          ],
+          "rationale": "materials engineering is a curated candidate method family for problems involving nuclear energy systems; applicability requires scientific review."
+        }
+      ],
+      "problem_concepts": [
+        "astrophysics",
+        "climate science",
+        "nuclear energy systems",
+        "statistical modelling"
+      ],
+      "method_concepts": [
+        "control theory",
+        "materials engineering"
+      ],
+      "problem_concept_evidence": {
+        "climate science": [
+          "climate change",
+          "greenhouse gas"
+        ],
+        "astrophysics": [
+          "astrophysics"
+        ],
+        "nuclear energy systems": [
+          "nuclear energy",
+          "nuclear power",
+          "nuclear reactor",
+          "small modular reactor",
+          "radioactive waste management"
+        ],
+        "statistical modelling": [
+          "systematic review"
+        ]
+      },
+      "method_concept_evidence": {
+        "control theory": [
+          "adaptive control"
+        ],
+        "materials engineering": [
+          "ceramic"
+        ]
+      },
+      "concept_evidence_scope": "same_paper_abstract_or_extracted_full_text",
+      "lexical_overlap": 0.0,
+      "evidence_scope": "open_access_full_text",
+      "interpretation": "Unverified cross-field hypothesis. This method has not been shown to solve the target problem.",
+      "validation_needed": [
+        "Verify claims and assumptions in both papers.",
+        "Compare against the target paper's baseline.",
+        "Run a controlled experiment and report negative results too."
+      ],
+      "opportunity_score": 50,
+      "score_components": {
+        "explicit_phrase_grounded_transfer_bridge": 20,
+        "problem_method_text_alignment": 0,
+        "cross_field_transfer": 15,
+        "problem_and_method_cues": 10,
+        "open_access_full_text_potential": 5,
+        "citation_neighbour_support": 0,
+        "topic_context": 0
+      },
+      "score_reasons": [
+        "1 phrase-grounded concept/transfer bridge(s)",
+        "1 curated directional method-transfer path(s); expert validation required",
+        "both papers expose an open PDF link"
+      ],
+      "score_type": "heuristic_retrieval_score_not_probability"
+    },
+    {
+      "problem_paper": "The Role of Nuclear Energy in Sustainable Development and Energy Security: A Review",
+      "problem_url": "https://doi.org/10.51244/ijrsi.2026.1311000203",
+      "problem_field": "Energy",
+      "problem_statement": "However, safety, waste management, public",
+      "method_paper": "Body Form and Architectural Elements for Conservation-Led Daylight Optimization in Cultural Museum: A Case Study of Ikom, Cross River State, Nigeria",
+      "method_url": "https://doi.org/10.64488/kwmij.v2i2.63",
+      "method_field": "Arts and Humanities",
+      "candidate_method_statement": "The proposed strategy uses deep-plan gallery cores,",
+      "shared_terms": [],
+      "mapped_bridges": [
+        "nuclear energy systems → materials engineering"
+      ],
+      "transfer_paths": [
+        {
+          "problem_concept": "nuclear energy systems",
+          "method_concept": "materials engineering",
+          "bridge_type": "curated_method_transfer",
+          "problem_phrases": [
+            "nuclear energy",
+            "nuclear power",
+            "nuclear reactor",
+            "small modular reactor",
+            "radioactive waste management"
+          ],
+          "method_phrases": [
+            "ceramic"
+          ],
+          "rationale": "materials engineering is a curated candidate method family for problems involving nuclear energy systems; applicability requires scientific review."
+        }
+      ],
+      "problem_concepts": [
+        "astrophysics",
+        "climate science",
+        "nuclear energy systems",
+        "statistical modelling"
+      ],
+      "method_concepts": [
+        "control theory",
+        "materials engineering"
+      ],
+      "problem_concept_evidence": {
+        "climate science": [
+          "climate change",
+          "greenhouse gas"
+        ],
+        "astrophysics": [
+          "astrophysics"
+        ],
+        "nuclear energy systems": [
+          "nuclear energy",
+          "nuclear power",
+          "nuclear reactor",
+          "small modular reactor",
+          "radioactive waste management"
+        ],
+        "statistical modelling": [
+          "systematic review"
+        ]
+      },
+      "method_concept_evidence": {
+        "control theory": [
+          "adaptive control"
+        ],
+        "materials engineering": [
+          "ceramic"
+        ]
+      },
+      "concept_evidence_scope": "same_paper_abstract_or_extracted_full_text",
+      "lexical_overlap": 0.0,
+      "evidence_scope": "open_access_full_text",
+      "interpretation": "Unverified cross-field hypothesis. This method has not been shown to solve the target problem.",
+      "validation_needed": [
+        "Verify claims and assumptions in both papers.",
+        "Compare against the target paper's baseline.",
+        "Run a controlled experiment and report negative results too."
+      ],
+      "opportunity_score": 50,
+      "score_components": {
+        "explicit_phrase_grounded_transfer_bridge": 20,
+        "problem_method_text_alignment": 0,
+        "cross_field_transfer": 15,
+        "problem_and_method_cues": 10,
+        "open_access_full_text_potential": 5,
+        "citation_neighbour_support": 0,
+        "topic_context": 0
+      },
+      "score_reasons": [
+        "1 phrase-grounded concept/transfer bridge(s)",
+        "1 curated directional method-transfer path(s); expert validation required",
+        "both papers expose an open PDF link"
+      ],
+      "score_type": "heuristic_retrieval_score_not_probability"
+    },
+    {
+      "problem_paper": "The Role of Nuclear Energy in Sustainable Development and Energy Security: A Review",
+      "problem_url": "https://doi.org/10.51244/ijrsi.2026.1311000203",
+      "problem_field": "Energy",
+      "problem_statement": "However, safety, waste management, public",
+      "method_paper": "Body Form and Architectural Elements for Conservation-Led Daylight Optimization in Cultural Museum: A Case Study of Ikom, Cross River State, Nigeria",
+      "method_url": "https://doi.org/10.64488/kwmij.v2i2.63",
+      "method_field": "Arts and Humanities",
+      "candidate_method_statement": "inspiration for the proposed museum’s monumental form,",
+      "shared_terms": [],
+      "mapped_bridges": [
+        "nuclear energy systems → materials engineering"
+      ],
+      "transfer_paths": [
+        {
+          "problem_concept": "nuclear energy systems",
+          "method_concept": "materials engineering",
+          "bridge_type": "curated_method_transfer",
+          "problem_phrases": [
+            "nuclear energy",
+            "nuclear power",
+            "nuclear reactor",
+            "small modular reactor",
+            "radioactive waste management"
+          ],
+          "method_phrases": [
+            "ceramic"
+          ],
+          "rationale": "materials engineering is a curated candidate method family for problems involving nuclear energy systems; applicability requires scientific review."
+        }
+      ],
+      "problem_concepts": [
+        "astrophysics",
+        "climate science",
+        "nuclear energy systems",
+        "statistical modelling"
+      ],
+      "method_concepts": [
+        "control theory",
+        "materials engineering"
+      ],
+      "problem_concept_evidence": {
+        "climate science": [
+          "climate change",
+          "greenhouse gas"
+        ],
+        "astrophysics": [
+          "astrophysics"
+        ],
+        "nuclear energy systems": [
+          "nuclear energy",
+          "nuclear power",
+          "nuclear reactor",
+          "small modular reactor",
+          "radioactive waste management"
+        ],
+        "statistical modelling": [
+          "systematic review"
+        ]
+      },
+      "method_concept_evidence": {
+        "control theory": [
+          "adaptive control"
+        ],
+        "materials engineering": [
+          "ceramic"
+        ]
+      },
+      "concept_evidence_scope": "same_paper_abstract_or_extracted_full_text",
+      "lexical_overlap": 0.0,
+      "evidence_scope": "open_access_full_text",
+      "interpretation": "Unverified cross-field hypothesis. This method has not been shown to solve the target problem.",
+      "validation_needed": [
+        "Verify claims and assumptions in both papers.",
+        "Compare against the target paper's baseline.",
+        "Run a controlled experiment and report negative results too."
+      ],
+      "opportunity_score": 50,
+      "score_components": {
+        "explicit_phrase_grounded_transfer_bridge": 20,
+        "problem_method_text_alignment": 0,
+        "cross_field_transfer": 15,
+        "problem_and_method_cues": 10,
+        "open_access_full_text_potential": 5,
+        "citation_neighbour_support": 0,
+        "topic_context": 0
+      },
+      "score_reasons": [
+        "1 phrase-grounded concept/transfer bridge(s)",
+        "1 curated directional method-transfer path(s); expert validation required",
+        "both papers expose an open PDF link"
+      ],
+      "score_type": "heuristic_retrieval_score_not_probability"
+    },
+    {
+      "problem_paper": "The Role of Nuclear Energy in Sustainable Development and Energy Security: A Review",
+      "problem_url": "https://doi.org/10.51244/ijrsi.2026.1311000203",
+      "problem_field": "Energy",
+      "problem_statement": "However, safety, waste management, public",
+      "method_paper": "Body Form and Architectural Elements for Conservation-Led Daylight Optimization in Cultural Museum: A Case Study of Ikom, Cross River State, Nigeria",
+      "method_url": "https://doi.org/10.64488/kwmij.v2i2.63",
+      "method_field": "Arts and Humanities",
+      "candidate_method_statement": "rather, it develops and interrogates a design framework intended for",
+      "shared_terms": [],
+      "mapped_bridges": [
+        "nuclear energy systems → materials engineering"
+      ],
+      "transfer_paths": [
+        {
+          "problem_concept": "nuclear energy systems",
+          "method_concept": "materials engineering",
+          "bridge_type": "curated_method_transfer",
+          "problem_phrases": [
+            "nuclear energy",
+            "nuclear power",
+            "nuclear reactor",
+            "small modular reactor",
+            "radioactive waste management"
+          ],
+          "method_phrases": [
+            "ceramic"
+          ],
+          "rationale": "materials engineering is a curated candidate method family for problems involving nuclear energy systems; applicability requires scientific review."
+        }
+      ],
+      "problem_concepts": [
+        "astrophysics",
+        "climate science",
+        "nuclear energy systems",
+        "statistical modelling"
+      ],
+      "method_concepts": [
+        "control theory",
+        "materials engineering"
+      ],
+      "problem_concept_evidence": {
+        "climate science": [
+          "climate change",
+          "greenhouse gas"
+        ],
+        "astrophysics": [
+          "astrophysics"
+        ],
+        "nuclear energy systems": [
+          "nuclear energy",
+          "nuclear power",
+          "nuclear reactor",
+          "small modular reactor",
+          "radioactive waste management"
+        ],
+        "statistical modelling": [
+          "systematic review"
+        ]
+      },
+      "method_concept_evidence": {
+        "control theory": [
+          "adaptive control"
+        ],
+        "materials engineering": [
+          "ceramic"
+        ]
+      },
+      "concept_evidence_scope": "same_paper_abstract_or_extracted_full_text",
+      "lexical_overlap": 0.0,
+      "evidence_scope": "open_access_full_text",
+      "interpretation": "Unverified cross-field hypothesis. This method has not been shown to solve the target problem.",
+      "validation_needed": [
+        "Verify claims and assumptions in both papers.",
+        "Compare against the target paper's baseline.",
+        "Run a controlled experiment and report negative results too."
+      ],
+      "opportunity_score": 50,
+      "score_components": {
+        "explicit_phrase_grounded_transfer_bridge": 20,
+        "problem_method_text_alignment": 0,
+        "cross_field_transfer": 15,
+        "problem_and_method_cues": 10,
+        "open_access_full_text_potential": 5,
+        "citation_neighbour_support": 0,
+        "topic_context": 0
+      },
+      "score_reasons": [
+        "1 phrase-grounded concept/transfer bridge(s)",
+        "1 curated directional method-transfer path(s); expert validation required",
+        "both papers expose an open PDF link"
+      ],
+      "score_type": "heuristic_retrieval_score_not_probability"
+    }
+  ],
   "ai_reasoning": {
     "enabled": true,
-    "provider": "None",
-    "model": "none",
-    "status": "no_candidates",
+    "provider": "Gemini free tier",
+    "model": "gemini-3.5-flash-lite",
+    "status": "success",
     "fallback_order": [
       "Gemini free tier",
       "Groq free plan",
       "OpenRouter free router"
     ],
-    "paid_fallback": false
+    "paid_fallback": false,
+    "analysed_pairs": 4
   },
   "opportunity_screening": {
     "metadata_screened_papers": 100,
-    "candidate_pairs_before_full_text": 0,
-    "full_text_papers_selected": 0,
+    "candidate_pairs_before_full_text": 30,
+    "full_text_papers_selected": 5,
     "full_text_document_budget": 5,
     "ranking_method": "Deterministic heuristic: mapped concept bridge, lexical alignment, cross-field status, open-PDF availability, citation-neighbour and OpenAlex topic context.",
     "scores_are_probabilities": false
   },
   "candidate_generation_diagnostics": {
-    "problem_statements_checked": 20,
-    "method_statements_checked": 35,
-    "cross_field_paper_pairs_considered": 213,
-    "cross_field_pairs_with_phrase_grounded_bridge": 0,
-    "problem_concept_frequency": {},
+    "problem_statements_checked": 28,
+    "method_statements_checked": 44,
+    "cross_field_paper_pairs_considered": 234,
+    "cross_field_pairs_with_phrase_grounded_bridge": 11,
+    "problem_concept_frequency": {
+      "statistical modelling": 7,
+      "climate science": 6,
+      "astrophysics": 6,
+      "nuclear energy systems": 6,
+      "service quality": 6,
+      "control theory": 6,
+      "materials engineering": 6
+    },
     "method_concept_frequency": {
-      "materials engineering": 4
+      "statistical modelling": 9,
+      "materials engineering": 8,
+      "climate science": 6,
+      "astrophysics": 6,
+      "nuclear energy systems": 6,
+      "control theory": 6,
+      "service quality": 4,
+      "psychometrics": 2,
+      "phytochemistry": 2
     },
     "top_openalex_topics": {
       "Phytochemistry and Biological Activities": 10,
@@ -58,52 +2859,52 @@
     },
     "unmapped_problem_examples": [
       {
-        "paper": "The Role of Nuclear Energy in Sustainable Development and Energy Security: A Review",
-        "field": "Energy",
-        "statement": "However, concerns about safety, radioactive waste, accidents, public acceptance, and long-term management remain significant.",
-        "abstract_context": "Nuclear energy is increasingly discussed as a source of low-carbon electricity and a contributor to sustainable development and energy security. However, concerns about safety, radioactive waste, accidents, public acceptance, and long-term management remain significant. This study conducted a systematic literature review guided by the Preferred Reporting Items for Systematic Reviews and Meta-Analyses (PRISMA) framework. Literature was collected from Scopus in August 2026, covering English-language research articles and book chapters. Of the 82 references examined, 43 were classified as core studies, 22 as supporting studies, and 17 were excluded based on predefined inclusion and exclusion criteria. Data were extracted on publication year, study focus, nuclear-energy themes, sustainability and energy-security dimensions, methods, and major findings. The selected literature was synthesised"
+        "paper": "Integrating Vertical Green Façades to Enhance Energy Efficiency in Mixed-Use Buildings in a Highland Tropical Climate: A Mixed-Methods Study of Jos, Nigeria",
+        "field": "Environmental Science",
+        "statement": "A mixed-methods design was adopted, combining a structured literature review, field observation and microclimate measurement at a 0.42-hectare site on Rayfield Road (Jos South), a questionnaire survey of 27 architects and allied professionals, the analysis of five case studies (World Trade Center Abuja; One Central Park, Sydney; Bosco Verticale, Milan; Parkroyal on Pickering, Singapore; and Oasia Hotel Downtown, Singapore), and whole-building energy simulation in DesignBuilder/EnergyPlus of a ba",
+        "abstract_context": "Mixed-use buildings in Nigeria are among the most energy-intensive building typologies because their reinforced-concrete and glazed envelopes admit large quantities of solar heat, while unreliable grid supply forces dependence on fossil-fuelled standby generators. In Jos, a highland tropical city where an urban heat island has been documented, façade-based passive strategies remain largely unexplored. This study investigated the integration of vertical green façades (VGF) to enhance energy efficiency in the design of a mixed-use building in Jos. A mixed-methods design was adopted, combining a structured literature review, field observation and microclimate measurement at a 0.42-hectare site on Rayfield Road (Jos South), a questionnaire survey of 27 architects and allied professionals, the analysis of five case studies (World Trade Center Abuja; One Central Park, Sydney; Bosco Verticale, "
       },
       {
-        "paper": "The Role of Nuclear Energy in Sustainable Development and Energy Security: A Review",
-        "field": "Energy",
-        "statement": "However, safety, waste management, public acceptance, and high investment requirements continue to pose challenges.",
-        "abstract_context": "Nuclear energy is increasingly discussed as a source of low-carbon electricity and a contributor to sustainable development and energy security. However, concerns about safety, radioactive waste, accidents, public acceptance, and long-term management remain significant. This study conducted a systematic literature review guided by the Preferred Reporting Items for Systematic Reviews and Meta-Analyses (PRISMA) framework. Literature was collected from Scopus in August 2026, covering English-language research articles and book chapters. Of the 82 references examined, 43 were classified as core studies, 22 as supporting studies, and 17 were excluded based on predefined inclusion and exclusion criteria. Data were extracted on publication year, study focus, nuclear-energy themes, sustainability and energy-security dimensions, methods, and major findings. The selected literature was synthesised"
+        "paper": "MAGNIFICA HUMANITAS AND THE DIGITAL REVOLUTION: TOWARD GLOBAL GOVERNANCE OF AI AND LETHAL AUTONOMOUS WEAPONS SYSTEMS (LAWS)",
+        "field": "Computer Science",
+        "statement": "Artificial intelligence may extend human capacities, but it cannot replace the moral freedom, responsibility, and relational nature of human beings.",
+        "abstract_context": "The encyclical Magnifica humanitas , issued by Pope Leo XIV in 2025, addresses the social, ethical, political, and international consequences of the digital revolution. Its central message is that artificial intelligence must remain at the service of the human person, peace, justice, and the common good. It calls for the disarmament of artificial intelligence and for global regulation capable of preventing its use against human dignity and international peace.[1] The encyclical emphasizes human creativity and dignity as the foundations of any legitimate technological development. Artificial intelligence may extend human capacities, but it cannot replace the moral freedom, responsibility, and relational nature of human beings. It calls for global regulation of artificial intelligence and condemns lethal autonomous weapons systems (LAWS), whose operation could transfer decisions about life"
       },
       {
-        "paper": "The Role of Nuclear Energy in Sustainable Development and Energy Security: A Review",
-        "field": "Energy",
-        "statement": "The review identifies limited integration of environmental, technological, economic, and social dimensions as a key research gap.",
-        "abstract_context": "Nuclear energy is increasingly discussed as a source of low-carbon electricity and a contributor to sustainable development and energy security. However, concerns about safety, radioactive waste, accidents, public acceptance, and long-term management remain significant. This study conducted a systematic literature review guided by the Preferred Reporting Items for Systematic Reviews and Meta-Analyses (PRISMA) framework. Literature was collected from Scopus in August 2026, covering English-language research articles and book chapters. Of the 82 references examined, 43 were classified as core studies, 22 as supporting studies, and 17 were excluded based on predefined inclusion and exclusion criteria. Data were extracted on publication year, study focus, nuclear-energy themes, sustainability and energy-security dimensions, methods, and major findings. The selected literature was synthesised"
+        "paper": "MAGNIFICA HUMANITAS AND THE DIGITAL REVOLUTION: TOWARD GLOBAL GOVERNANCE OF AI AND LETHAL AUTONOMOUS WEAPONS SYSTEMS (LAWS)",
+        "field": "Computer Science",
+        "statement": "The encyclical insists that technological progress cannot justify the abandonment of human responsibility or the weakening of international humanitarian law.[2]",
+        "abstract_context": "The encyclical Magnifica humanitas , issued by Pope Leo XIV in 2025, addresses the social, ethical, political, and international consequences of the digital revolution. Its central message is that artificial intelligence must remain at the service of the human person, peace, justice, and the common good. It calls for the disarmament of artificial intelligence and for global regulation capable of preventing its use against human dignity and international peace.[1] The encyclical emphasizes human creativity and dignity as the foundations of any legitimate technological development. Artificial intelligence may extend human capacities, but it cannot replace the moral freedom, responsibility, and relational nature of human beings. It calls for global regulation of artificial intelligence and condemns lethal autonomous weapons systems (LAWS), whose operation could transfer decisions about life"
       },
       {
-        "paper": "The Role of Nuclear Energy in Sustainable Development and Energy Security: A Review",
-        "field": "Energy",
-        "statement": "Future research should address integrated energy systems, waste management, public participation, advanced technologies, and nuclear–renewable energy integration",
-        "abstract_context": "Nuclear energy is increasingly discussed as a source of low-carbon electricity and a contributor to sustainable development and energy security. However, concerns about safety, radioactive waste, accidents, public acceptance, and long-term management remain significant. This study conducted a systematic literature review guided by the Preferred Reporting Items for Systematic Reviews and Meta-Analyses (PRISMA) framework. Literature was collected from Scopus in August 2026, covering English-language research articles and book chapters. Of the 82 references examined, 43 were classified as core studies, 22 as supporting studies, and 17 were excluded based on predefined inclusion and exclusion criteria. Data were extracted on publication year, study focus, nuclear-energy themes, sustainability and energy-security dimensions, methods, and major findings. The selected literature was synthesised"
+        "paper": "Mn-Based Antiferromagnetic Thin Films: Diffusion-Controlled Ordering, Thermal Stability, and Exchange Coupling in Multilayer Systems",
+        "field": "Physics and Astronomy",
+        "statement": "Key challenges and prospects regarding the integration of Mn-based AFM films into spintronic devices are summarized.",
+        "abstract_context": "This review examines the role of thin-film antiferromagnetic (AFM) materials and AFM/FM compositions in the development of modern antiferromagnetic-spintronics technologies. Information regarding the crystalline and electronic structures, as well as the magnetic ordering of L 1 0 - and L 1 2 -type Mn– Me intermetallic phases, is systematized. The specific features of forming Mn-containing AFM films via magnetron sputtering and molecular-beam epitaxy are described, along with the influence of various deposition parameters on microstructure and magnetic properties. The problems related to diffusion, phase metastability, and microstructure control in thin films of Mn-based (Mn–Pd, Mn–Pt, Mn–Ir) systems are analysed from the perspectives of lattice symmetry, magnetic configuration, and phase stability. The properties of bulk materials and thin films are compared. Mechanisms of exchange bias "
       },
       {
-        "paper": "Service Quality Priorities in Culinary Booth Customer Satisfaction",
-        "field": "Business, Management and Accounting",
-        "statement": "Knowledge Gap: Previous studies generally used only a single method to measure customer satisfaction, resulting in a lack of comprehensive analysis regarding satisfaction levels, service gaps, and priority service improvements specifically for each booth.",
-        "abstract_context": "General Background: Competition in the culinary industry requires businesses to enhance the quality of their services to uphold client contentment and business sustainability. Es Puter Soerabaja has experienced a decline in sales, which is suspected to be influenced by service quality that has not fully met customer expectations. Specific Background: An evaluation of the quality of service is needed to gauge the level of client satisfaction and pinpoint the service features that ought to be prioritized for enhancement at the Rungkut and Gayungsari booths. Knowledge Gap: Previous studies generally used only a single method to measure customer satisfaction, resulting in a lack of comprehensive analysis regarding satisfaction levels, service gaps, and priority service improvements specifically for each booth. Aims: This research intends to evaluate the satisfaction levels of customers, iden"
+        "paper": "Mn-Based Antiferromagnetic Thin Films: Diffusion-Controlled Ordering, Thermal Stability, and Exchange Coupling in Multilayer Systems",
+        "field": "Physics and Astronomy",
+        "statement": "Promising directions for future research, such as the control of spin–orbit torques, spin pumping, the spin Hall effect, and the spin Seebeck effect, are being formulated.",
+        "abstract_context": "This review examines the role of thin-film antiferromagnetic (AFM) materials and AFM/FM compositions in the development of modern antiferromagnetic-spintronics technologies. Information regarding the crystalline and electronic structures, as well as the magnetic ordering of L 1 0 - and L 1 2 -type Mn– Me intermetallic phases, is systematized. The specific features of forming Mn-containing AFM films via magnetron sputtering and molecular-beam epitaxy are described, along with the influence of various deposition parameters on microstructure and magnetic properties. The problems related to diffusion, phase metastability, and microstructure control in thin films of Mn-based (Mn–Pd, Mn–Pt, Mn–Ir) systems are analysed from the perspectives of lattice symmetry, magnetic configuration, and phase stability. The properties of bulk materials and thin films are compared. Mechanisms of exchange bias "
       },
       {
-        "paper": "Service Quality Priorities in Culinary Booth Customer Satisfaction",
-        "field": "Business, Management and Accounting",
-        "statement": "Aims: This research intends to evaluate the satisfaction levels of customers, identify the gaps between customer expectations and perceived performance, and ascertain which service features should take precedence for enhancement at Es Puter Soerabaja by utilizing the Customer Satisfaction Index (CSI), GAP Analysis, and Importance Performance Analysis (IPA) techniques.",
-        "abstract_context": "General Background: Competition in the culinary industry requires businesses to enhance the quality of their services to uphold client contentment and business sustainability. Es Puter Soerabaja has experienced a decline in sales, which is suspected to be influenced by service quality that has not fully met customer expectations. Specific Background: An evaluation of the quality of service is needed to gauge the level of client satisfaction and pinpoint the service features that ought to be prioritized for enhancement at the Rungkut and Gayungsari booths. Knowledge Gap: Previous studies generally used only a single method to measure customer satisfaction, resulting in a lack of comprehensive analysis regarding satisfaction levels, service gaps, and priority service improvements specifically for each booth. Aims: This research intends to evaluate the satisfaction levels of customers, iden"
+        "paper": "Surface Hardening Technologies for Hot Forming Dies",
+        "field": "Materials Science",
+        "statement": "Therefore, the search for methods to improve surface properties and extend the service life of hot-stamping tools is an important challenge in the modern system of studies within the field of condensed matter physics.",
+        "abstract_context": "With the development of economic globalisation and industry restructuring, it has become clear that the level of development of forging and stamping production has become an important indicator of the level of industrial development in the world. Stamping is a basic manufacturing industry, and the level of development of forging and stamping production has become a key indicator of the level of development of the manufacturing base. In recent years, with the rapid development of production, the demand for stamped products has grown, and the requirements for the performance of stamping tools and their working life have increased significantly. Common types of failures in hot stamping of steels and alloys are represented by surface wear of dies and thermal fatigue, which cause the appearance of intergranular cracks. Therefore, the search for methods to improve surface properties and extend"
       },
       {
-        "paper": "Service Quality Priorities in Culinary Booth Customer Satisfaction",
-        "field": "Business, Management and Accounting",
-        "statement": "The information was examined using the Customer Satisfaction Index (CSI) to assess general customers satisfaction, GAP Analysis to identify service gaps, and Importance Performance Analysis (IPA) to determine priority service attributes for improvement.",
-        "abstract_context": "General Background: Competition in the culinary industry requires businesses to enhance the quality of their services to uphold client contentment and business sustainability. Es Puter Soerabaja has experienced a decline in sales, which is suspected to be influenced by service quality that has not fully met customer expectations. Specific Background: An evaluation of the quality of service is needed to gauge the level of client satisfaction and pinpoint the service features that ought to be prioritized for enhancement at the Rungkut and Gayungsari booths. Knowledge Gap: Previous studies generally used only a single method to measure customer satisfaction, resulting in a lack of comprehensive analysis regarding satisfaction levels, service gaps, and priority service improvements specifically for each booth. Aims: This research intends to evaluate the satisfaction levels of customers, iden"
+        "paper": "Critical Current in Superconductors with Strong Pinning of Abrikosov’s Vortice",
+        "field": "Physics and Astronomy",
+        "statement": "One of the most important challenges in applied superconductivity is increasing the current-carrying capacity and, accordingly, the critical current of superconducting materials used in modern electrical engineering and electronics.",
+        "abstract_context": "One of the most important challenges in applied superconductivity is increasing the current-carrying capacity and, accordingly, the critical current of superconducting materials used in modern electrical engineering and electronics. To solve this problem, it is necessary to create conditions for the effective pinning of Abrikosov’s vortices and impede their movement under the influence of the Lorentz force generated by the transport current. Numerous research groups try to solve it in an optimal way by choosing the relevant artificial defect nanostructure implanted inside the superconductor material in order to prevent magnetic-fluxons’ motion and the corresponding resistive state of the superconductor caused by this motion. In the present work, we review mechanisms of effective vortexes’ pinning in moderately anisotropic 3 D superconductors produced by nanosize structural defects of dif"
       },
       {
-        "paper": "Service Quality Priorities in Culinary Booth Customer Satisfaction",
-        "field": "Business, Management and Accounting",
-        "statement": "However, all service attributes showed negative gap values with a median of -0.32, indicating that service performance had not fully met customer expectations.",
-        "abstract_context": "General Background: Competition in the culinary industry requires businesses to enhance the quality of their services to uphold client contentment and business sustainability. Es Puter Soerabaja has experienced a decline in sales, which is suspected to be influenced by service quality that has not fully met customer expectations. Specific Background: An evaluation of the quality of service is needed to gauge the level of client satisfaction and pinpoint the service features that ought to be prioritized for enhancement at the Rungkut and Gayungsari booths. Knowledge Gap: Previous studies generally used only a single method to measure customer satisfaction, resulting in a lack of comprehensive analysis regarding satisfaction levels, service gaps, and priority service improvements specifically for each booth. Aims: This research intends to evaluate the satisfaction levels of customers, iden"
+        "paper": "Idiopathic Chondrolysis of the Hip in Two Adolescent Girls After Skeletal Maturity: A Report with Review of the Literature",
+        "field": "Medicine",
+        "statement": "Both of them presented with pain and limitation of hip movement.",
+        "abstract_context": "Idiopathic chondrolysis of the hip (ICH) joint is rare after skeletal maturity. This study aimed to describe two cases of ICH in adolescent girls after skeletal maturity. The authors conducted a retrospective analysis of the clinical features, investigations, and management of two adolescent girls with ICH: a 16-year-old with bilateral hip involvement and an 18-year-old with unilateral hip involvement. Both of them presented with pain and limitation of hip movement. There was apparent lengthening, pelvic obliquity, and muscle wasting. The X-ray showed severe narrowing of the joint space consistent with ICH. This was managed with traction, analgesics, and a short course of steroids. A subtotal capsulectomy was subsequently performed. Both patients experienced symptom relief and an increase in the range of movement. In conclusion, ICH is diagnosed by excluding other causes of painful hips "
       }
     ],
     "concept_mapping_scope": "Same-paper abstract or extracted full text; exact cue sentences remain separately displayed.",
@@ -116,6 +2917,11 @@
     {
       "source": "arXiv",
       "error": "HTTPError: HTTP Error 500: Internal Server Error"
+    },
+    {
+      "source": "full_text",
+      "paper": "The West Asian center of pottery origin",
+      "error": "URLError: <urlopen error [Errno 101] Network is unreachable>"
     }
   ],
   "status": "partial",
