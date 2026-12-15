@@ -26,7 +26,7 @@ def _terms(text):
 def extract_statements(paper):
     abstract=paper.get("abstract") or ""
     full=paper.get("full_text") or ""
-    text=full if len(full)>=500 else abstract
+    text=full if len(full)>=100 else abstract
     sentences=_sentences(text)
     return {"problems":[s for s in sentences if any(c in s.casefold() for c in PROBLEM_CUES)][:6],
       "methods":[s for s in sentences if any(c in s.casefold() for c in METHOD_CUES)][:6],
