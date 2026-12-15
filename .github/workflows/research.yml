@@ -46,6 +46,7 @@ jobs:
           git add data/latest.json
           if ! git diff --cached --quiet; then
             git commit -m "chore: update scientific research snapshot"
+            git pull --rebase origin main
             git push
           else
             echo "No snapshot changes."
