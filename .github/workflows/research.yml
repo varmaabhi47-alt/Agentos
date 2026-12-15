@@ -5,7 +5,6 @@ on:
     paths:
       - "engine/**"
       - "run.py"
-      - ".github/workflows/research.yml"
   workflow_dispatch:
     inputs:
       days:
@@ -53,33 +52,7 @@ jobs:
           git add data/latest.json
           if ! git diff --cached --quiet; then
             git commit -m "chore: update scientific research snapshot"
-            cp data/latest.json /tmp/local_latest.json
-            if ! git pull --rebase origin main; then
-              UNMERGED="$(git diff --name-only --diff-filter=U)"
-              if [ "$UNMERGED" = "data/latest.json" ]; then
-                git show origin/main:data/latest.json > /tmp/upstream_latest.json
-                python - <<'PY'
-import json
-from datetime import datetime
-from pathlib import Path
-
-local = json.loads(Path("/tmp/local_latest.json").read_text())
-upstream = json.loads(Path("/tmp/upstream_latest.json").read_text())
-def stamp(report):
-    try:
-        return datetime.fromisoformat(report.get("generated_at", ""))
-    except (TypeError, ValueError):
-        return datetime.min
-chosen = local if stamp(local) >= stamp(upstream) else upstream
-Path("data/latest.json").write_text(json.dumps(chosen, ensure_ascii=False, indent=2) + "\\n")
-PY
-                git add data/latest.json
-                GIT_EDITOR=true git rebase --continue
-              else
-                echo "Rebase conflict outside the generated snapshot; stopping safely."
-                exit 1
-              fi
-            fi
+            git pull --rebase -X theirs origin main
             git push
           else
             echo "No snapshot changes."
