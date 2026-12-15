@@ -19,7 +19,7 @@ propose proposed present presented develop developed demonstrate demonstrated ap
 models algorithm algorithms""".split())
 
 def _sentences(text):
-    return [s.strip() for s in re.split(r"(?<=[.!?])\\s+|\\n+",text or "") if len(s.strip())>=35]
+    return [s.strip() for s in re.split(r"(?<=[.!?])\s+|\n+",text or "") if len(s.strip())>=35]
 
 def _terms(text):
     return {w for w in re.findall(r"[a-z][a-z0-9-]{2,}",(text or "").lower()) if w not in STOP}
