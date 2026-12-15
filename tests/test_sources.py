@@ -27,5 +27,12 @@ class SourceRetryTests(unittest.TestCase):
         opened.assert_called_once()
         sleep.assert_not_called()
 
+    def test_retries_timeout_with_bounded_backoff(self):
+        with mock.patch("urllib.request.urlopen", side_effect=[TimeoutError("timed out"), io.BytesIO(b"ok")]) as opened, \
+             mock.patch("engine.sources.time.sleep") as sleep:
+            self.assertEqual(_get("https://example.org/data"), b"ok")
+        self.assertEqual(opened.call_count, 2)
+        sleep.assert_called_once_with(1)
+
 if __name__ == "__main__":
     unittest.main()
