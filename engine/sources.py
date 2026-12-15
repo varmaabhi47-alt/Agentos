@@ -22,6 +22,9 @@ def _get(url, timeout=25, max_bytes=8_000_000):
             try: delay=float(retry_after) if retry_after else 2**attempt
             except (TypeError,ValueError): delay=2**attempt
             time.sleep(min(max(delay,1),30))
+        except (TimeoutError, urllib.error.URLError):
+            if attempt==3: raise
+            time.sleep(min(2**attempt,30))
     raise RuntimeError("Source retry loop ended unexpectedly")
 
 def _abstract(index):
