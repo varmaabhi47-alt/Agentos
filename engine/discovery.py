@@ -13,7 +13,7 @@ from datetime import datetime, timezone
 # Versioned, phrase-based ontology. Keep entries specific enough to avoid
 # generic word collisions. Add synonyms only when they refer to the same
 # technical concept; do not infer concepts from isolated broad words.
-ONTOLOGY_VERSION = "2.3"
+ONTOLOGY_VERSION = "2.4"
 CONCEPTS = {
     "robotics": (
         "robotics", "robotic manipulation", "robot manipulation",
@@ -230,7 +230,19 @@ CONCEPTS = {
         "logistic regression", "mixed-effects model", "mixed effects model",
         "analysis of variance", "anova", "survival analysis",
         "time-series analysis", "time series analysis", "sensitivity analysis",
-        "uncertainty quantification",
+        "uncertainty quantification", "mann-whitney u test", "mann whitney u test",
+        "wilcoxon signed-rank test", "wilcoxon signed rank test", "student's t-test",
+        "t-test", "chi-square test", "chi squared test", "kruskal-wallis test",
+        "friedman test", "spearman correlation", "pearson correlation",
+        "nonparametric test", "non-parametric test",
+    ),
+    "analytical chemistry": (
+        "mass spectrometry", "liquid chromatography-mass spectrometry",
+        "liquid chromatography mass spectrometry", "gas chromatography-mass spectrometry",
+        "gas chromatography mass spectrometry", "ultra-performance liquid chromatography tandem mass spectrometry",
+        "ultra performance liquid chromatography tandem mass spectrometry",
+        "uplc-ms/ms", "lc-ms/ms", "gc-ms", "high-performance liquid chromatography",
+        "high performance liquid chromatography", "hplc",
     ),
     "simulation methods": (
         "monte carlo simulation", "discrete-event simulation",
@@ -261,7 +273,7 @@ TRANSFER_COMPATIBILITY = {
     "remote sensing": ("computer vision","graph learning","signal processing","bayesian inference","causal inference","topological data analysis","statistical modelling","simulation methods"),
     "geospatial analysis": ("graph learning","causal inference","bayesian inference","remote sensing","optimization","network science","statistical modelling","simulation methods"),
     "climate science": ("remote sensing","bayesian inference","causal inference","graph learning","optimization","signal processing","simulation methods","statistical modelling"),
-    "materials engineering": ("computational chemistry","graph learning","bayesian inference","optimization","finite element analysis"),
+    "materials engineering": ("computational chemistry","analytical chemistry","graph learning","bayesian inference","optimization","finite element analysis"),
     "energy storage": ("materials engineering","computational chemistry","bayesian inference","optimization","graph learning"),
     "fluid dynamics": ("optimal control","signal processing","graph learning","finite element analysis","digital twins","bayesian inference","simulation methods","experimental design"),
     "epidemiological modelling": ("causal inference","bayesian inference","network science","optimization","graph learning","simulation methods","experimental design","statistical modelling"),
@@ -269,14 +281,14 @@ TRANSFER_COMPATIBILITY = {
     "aerospace": ("optimal control","reinforcement learning","formal verification","signal processing","digital twins","bayesian inference","sensor fusion","simulation methods","experimental design","statistical modelling"),
     "medical imaging": ("computer vision","signal processing","bayesian inference","topological data analysis","graph learning"),
     "astrophysics": ("signal processing","bayesian inference","computer vision","topological data analysis","machine learning"),
-    "molecular biology": ("graph learning","bayesian inference","causal inference","computational chemistry","optimization"),
+    "molecular biology": ("graph learning","bayesian inference","causal inference","computational chemistry","analytical chemistry","optimization"),
     "multi-agent systems": ("reinforcement learning","optimal control","formal verification","optimization","network science"),
     "quantum technology": ("optimization","bayesian inference","formal verification","machine learning"),
     "nuclear energy systems": ("sustainability assessment","materials engineering","optimization","bayesian inference","remote sensing","causal inference","simulation methods","experimental design","statistical modelling"),
     "sustainability assessment": ("optimization","causal inference","bayesian inference","remote sensing","geospatial analysis","simulation methods","experimental design","statistical modelling"),
     "service quality": ("psychometrics","decision analysis","statistical modelling","causal inference","operations research","optimization","survey methods","qualitative analysis","experimental design"),
-    "phytochemistry": ("computational chemistry","machine learning","bayesian inference","causal inference","graph learning","experimental design","statistical modelling","simulation methods"),
-    "microbial natural products": ("computational chemistry","machine learning","graph learning","bayesian inference","optimization","experimental design","statistical modelling"),
+    "phytochemistry": ("computational chemistry","analytical chemistry","machine learning","bayesian inference","causal inference","graph learning","experimental design","statistical modelling","simulation methods"),
+    "microbial natural products": ("computational chemistry","analytical chemistry","machine learning","graph learning","bayesian inference","optimization","experimental design","statistical modelling"),
     "cardiovascular physiology": ("signal processing","causal inference","bayesian inference","machine learning","optimization","experimental design","statistical modelling","simulation methods"),
     "psychometrics": ("bayesian inference","causal inference","optimization","statistical modelling","machine learning","survey methods","qualitative analysis","experimental design"),
     "marine ecology": ("remote sensing","geospatial analysis","network science","bayesian inference","machine learning","simulation methods","experimental design","statistical modelling"),
