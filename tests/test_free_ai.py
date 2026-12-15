@@ -42,8 +42,8 @@ class GroqProviderTests(unittest.TestCase):
         candidates=[
           {"problem_paper":"Problem A","problem_url":"a","method_paper":"Same method","method_url":"m1"},
           {"problem_paper":"Problem B","problem_url":"b","method_paper":"Same method","method_url":"m1"},
-          {"problem_paper":"Problem C","problem_url":"Other method","method_url":"m2"}]
-        papers=[{"url":u,"abstract":"Paper evidence text"} for u in ("a","b","m1","m2")]
+          {"problem_paper":"Problem C","problem_url":"c","method_paper":"Other method","method_url":"m2"}]
+        papers=[{"url":u,"abstract":"Paper evidence text"} for u in ("a","b","c","m1","m2")]
         got,status=free_ai.analyse(candidates,papers,max_pairs=2)
         prompt=mocked.call_args.args[0]
         sent=json.loads(prompt.rsplit("\n",1)[-1])
