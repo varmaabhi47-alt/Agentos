@@ -5,7 +5,7 @@ from datetime import date, timedelta
 
 OPENALEX="https://api.openalex.org/works"
 ARXIV="https://export.arxiv.org/api/query"
-USER_AGENT="ScientificDiscoveryEngine/0.2 (open research metadata client)"
+USER_AGENT="ScientificDiscoveryEngine/0.3 (open research metadata client)"
 
 def _get(url, timeout=25, max_bytes=8_000_000):
     """Fetch a public source with bounded backoff for transient throttling."""
@@ -17,13 +17,10 @@ def _get(url, timeout=25, max_bytes=8_000_000):
             if len(data)>max_bytes: raise ValueError("Response exceeded size limit")
             return data
         except urllib.error.HTTPError as exc:
-            if exc.code not in (429,500,502,503,504) or attempt==3:
-                raise
-            retry_after=(exc.headers.get("Retry-After") if exc.headers else None)
-            try:
-                delay=float(retry_after) if retry_after else 2**attempt
-            except (TypeError,ValueError):
-                delay=2**attempt
+            if exc.code not in (429,500,502,503,504) or attempt==3: raise
+            retry_after=exc.headers.get("Retry-After") if exc.headers else None
+            try: delay=float(retry_after) if retry_after else 2**attempt
+            except (TypeError,ValueError): delay=2**attempt
             time.sleep(min(max(delay,1),30))
     raise RuntimeError("Source retry loop ended unexpectedly")
 
@@ -42,24 +39,40 @@ def _pdf_url(item):
         if url.startswith(("https://","http://")): return url
     return ""
 
+def _topic_record(topic):
+    if not isinstance(topic,dict): return {}
+    def name(key):
+        value=topic.get(key) or {}
+        return value.get("display_name","") if isinstance(value,dict) else ""
+    return {"id":topic.get("id",""),"name":topic.get("display_name",""),
+      "score":topic.get("score"),"subfield_id":(topic.get("subfield") or {}).get("id",""),
+      "subfield":name("subfield"),"field_id":(topic.get("field") or {}).get("id",""),
+      "field":name("field"),"domain_id":(topic.get("domain") or {}).get("id",""),
+      "domain":name("domain")}
+
 def fetch_openalex(days=7,limit=100):
     since=(date.today()-timedelta(days=days)).isoformat()
     params={"filter":f"from_publication_date:{since},type:article|preprint",
       "sort":"publication_date:desc","per-page":str(min(max(limit,1),100)),
-      "select":"id,doi,title,publication_date,authorships,primary_topic,topics,abstract_inverted_index,ids,open_access,best_oa_location,primary_location,locations"}
+      "select":"id,doi,title,publication_date,authorships,primary_topic,topics,abstract_inverted_index,ids,open_access,best_oa_location,primary_location,locations,referenced_works,related_works,cited_by_count"}
     payload=json.loads(_get(OPENALEX+"?"+urllib.parse.urlencode(params)).decode())
     output=[]
     for item in payload.get("results",[]):
         authors=[(a.get("author") or {}).get("display_name") for a in item.get("authorships",[])]
-        topic=item.get("primary_topic") or {}
+        topic=item.get("primary_topic") or {}; topic_rows=[_topic_record(t) for t in (item.get("topics") or [])]
+        primary=_topic_record(topic)
         output.append({"id":item.get("id",""),"source":"OpenAlex","title":(item.get("title") or "").strip(),
           "date":item.get("publication_date") or "","url":(item.get("ids") or {}).get("doi") or item.get("id",""),
           "doi":item.get("doi") or "","authors":[a for a in authors[:8] if a],
           "field":(topic.get("field") or {}).get("display_name","Unclassified"),
-          "topics":[t.get("display_name") for t in (item.get("topics") or [])[:8] if t.get("display_name")],
+          "primary_topic":primary,"topics":topic_rows,
+          "topic_names":[t["name"] for t in topic_rows if t.get("name")],
           "abstract":_abstract(item.get("abstract_inverted_index")),
           "open_access":(item.get("open_access") or {}).get("is_oa"),
-          "full_text_pdf_url":_pdf_url(item),"full_text":"","full_text_status":"not_attempted"})
+          "full_text_pdf_url":_pdf_url(item),"full_text":"","full_text_status":"not_attempted",
+          "referenced_works":(item.get("referenced_works") or [])[:30],
+          "related_works":(item.get("related_works") or [])[:10],
+          "cited_by_count":item.get("cited_by_count",0)})
     return output
 
 def fetch_arxiv(days=7,limit=100):
@@ -78,10 +91,10 @@ def fetch_arxiv(days=7,limit=100):
         cats=[c.attrib.get("term","") for c in entry.findall("a:category",ns)]
         output.append({"id":ident,"source":"arXiv","title":" ".join((entry.findtext("a:title",default="",namespaces=ns) or "").split()),
           "date":published,"url":ident,"doi":"","authors":[a for a in authors[:8] if a],
-          "field":cats[0] if cats else "Unclassified","topics":cats[:8],
-          "abstract":" ".join((entry.findtext("a:summary",default="",namespaces=ns) or "").split()),
+          "field":cats[0] if cats else "Unclassified","topics":[],"topic_names":cats[:8],
+          "primary_topic":{},"abstract":" ".join((entry.findtext("a:summary",default="",namespaces=ns) or "").split()),
           "open_access":True,"full_text_pdf_url":"https://arxiv.org/pdf/"+ident.rsplit("/",1)[-1],
-          "full_text":"","full_text_status":"not_attempted"})
+          "full_text":"","full_text_status":"not_attempted","referenced_works":[],"related_works":[],"cited_by_count":0})
     return output
 
 def fetch_all(days=7,limit=100):
