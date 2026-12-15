@@ -6,6 +6,7 @@ from datetime import datetime,timezone
 from engine.discovery import concepts, transfer_bridges, CONCEPTS, ONTOLOGY_VERSION
 from engine.free_ai import analyse
 from engine.opportunity import rank_candidates
+from engine.citation_graph import build_citation_graph
 
 PROBLEM_CUES=("however","remain challenging","remains challenging","remains difficult","challenge",
  "limitation","limitations","gap","lack of","cannot","unable to","poor performance","still difficult",
@@ -89,8 +90,12 @@ def find_problem_solution_candidates(papers,limit=30):
                     if not bridges: continue
                     bridge=sorted({x["problem_concept"]+" → "+x["method_concept"] for x in bridges})
                     output.append({"problem_paper":pa.get("title","Untitled"),"problem_url":pa.get("url",""),
-                      "problem_field":fa,"problem_statement":problem,"method_paper":pb.get("title","Untitled"),
-                      "method_url":pb.get("url",""),"method_field":fb,"candidate_method_statement":method,
+                      "problem_field":fa,"problem_date":pa.get("date",""),"problem_source":pa.get("source","Unknown"),
+                      "problem_statement":problem,"method_paper":pb.get("title","Untitled"),
+                      "method_url":pb.get("url",""),"method_field":fb,"method_date":pb.get("date",""),
+                      "method_source":pb.get("source","Unknown"),
+                      "method_citation_parents":pb.get("citation_parent_papers",[]),
+                      "candidate_method_statement":method,
                       "shared_terms":shared,"mapped_bridges":bridge,"transfer_paths":bridges,
                       "problem_concepts":sorted(pconcepts),"method_concepts":sorted(mconcepts),
                       "problem_concept_evidence":{k:v for k,v in pconcepts.items()},
@@ -185,7 +190,9 @@ def build_problem_solution_report(papers,errors,days,opportunity=None):
       "papers_with_method_statements":sum(bool(x["methods"]) for x in extracted),
       "candidate_count":len(candidates),"problem_solution_candidates":candidates,"ai_reasoning":ai_status,
       "opportunity_screening":opportunity or {},
-      "candidate_generation_diagnostics":candidate_generation_diagnostics(papers),"source_counts":dict(Counter(p.get("source","Unknown") for p in papers)),
+      "candidate_generation_diagnostics":candidate_generation_diagnostics(papers),
+      "citation_graph":build_citation_graph(papers),
+      "source_counts":dict(Counter(p.get("source","Unknown") for p in papers)),
       "source_errors":errors,"status":"complete" if papers and not errors else ("partial" if papers else "no_data"),
       "method":"Metadata-first opportunity triage, explicit cross-field problem-to-method evidence, then a bounded open-access PDF stage and optional free-model reasoning.",
       "evidence_policy":"Paper snippets are source text; heuristic scores rank retrieval opportunities only; AI analysis is separately labeled as a hypothesis.",
