@@ -13,7 +13,7 @@ from datetime import datetime, timezone
 # Versioned, phrase-based ontology. Keep entries specific enough to avoid
 # generic word collisions. Add synonyms only when they refer to the same
 # technical concept; do not infer concepts from isolated broad words.
-ONTOLOGY_VERSION = "2.2"
+ONTOLOGY_VERSION = "2.3"
 CONCEPTS = {
     "robotics": (
         "robotics", "robotic manipulation", "robot manipulation",
@@ -226,7 +226,30 @@ CONCEPTS = {
         "structural equation modeling", "structural equation modelling",
         "principal component analysis", "factor analysis", "meta-analysis",
         "systematic review", "randomized controlled trial",
-        "randomised controlled trial",
+        "randomised controlled trial", "regression analysis", "linear regression",
+        "logistic regression", "mixed-effects model", "mixed effects model",
+        "analysis of variance", "anova", "survival analysis",
+        "time-series analysis", "time series analysis", "sensitivity analysis",
+        "uncertainty quantification",
+    ),
+    "simulation methods": (
+        "monte carlo simulation", "discrete-event simulation",
+        "agent-based simulation", "system dynamics model",
+        "system dynamics modelling", "system dynamics modeling",
+        "computational simulation", "numerical simulation",
+    ),
+    "experimental design": (
+        "design of experiments", "factorial design", "quasi-experimental design",
+        "response surface methodology", "controlled experiment", "field experiment",
+        "randomized controlled trial", "randomised controlled trial",
+    ),
+    "qualitative analysis": (
+        "thematic analysis", "qualitative content analysis", "content analysis",
+        "grounded theory", "semi-structured interview", "semi structured interview",
+    ),
+    "survey methods": (
+        "questionnaire survey", "structured questionnaire", "cross-sectional survey",
+        "delphi method", "survey instrument", "likert scale",
     ),
 }
 
@@ -235,28 +258,28 @@ CONCEPTS = {
 # claims that the method is proven to solve the target problem.
 TRANSFER_COMPATIBILITY = {
     "robotics": ("optimal control","reinforcement learning","computer vision","graph learning","bayesian inference","formal verification","sensor fusion"),
-    "remote sensing": ("computer vision","graph learning","signal processing","bayesian inference","causal inference","topological data analysis"),
-    "geospatial analysis": ("graph learning","causal inference","bayesian inference","remote sensing","optimization","network science"),
-    "climate science": ("remote sensing","bayesian inference","causal inference","graph learning","optimization","signal processing"),
+    "remote sensing": ("computer vision","graph learning","signal processing","bayesian inference","causal inference","topological data analysis","statistical modelling","simulation methods"),
+    "geospatial analysis": ("graph learning","causal inference","bayesian inference","remote sensing","optimization","network science","statistical modelling","simulation methods"),
+    "climate science": ("remote sensing","bayesian inference","causal inference","graph learning","optimization","signal processing","simulation methods","statistical modelling"),
     "materials engineering": ("computational chemistry","graph learning","bayesian inference","optimization","finite element analysis"),
     "energy storage": ("materials engineering","computational chemistry","bayesian inference","optimization","graph learning"),
-    "fluid dynamics": ("optimal control","signal processing","graph learning","finite element analysis","digital twins","bayesian inference"),
-    "epidemiological modelling": ("causal inference","bayesian inference","network science","optimization","graph learning"),
-    "ecological modelling": ("remote sensing","geospatial analysis","network science","bayesian inference","graph learning"),
-    "aerospace": ("optimal control","reinforcement learning","formal verification","signal processing","digital twins","bayesian inference","sensor fusion"),
+    "fluid dynamics": ("optimal control","signal processing","graph learning","finite element analysis","digital twins","bayesian inference","simulation methods","experimental design"),
+    "epidemiological modelling": ("causal inference","bayesian inference","network science","optimization","graph learning","simulation methods","experimental design","statistical modelling"),
+    "ecological modelling": ("remote sensing","geospatial analysis","network science","bayesian inference","graph learning","simulation methods","statistical modelling"),
+    "aerospace": ("optimal control","reinforcement learning","formal verification","signal processing","digital twins","bayesian inference","sensor fusion","simulation methods","experimental design","statistical modelling"),
     "medical imaging": ("computer vision","signal processing","bayesian inference","topological data analysis","graph learning"),
     "astrophysics": ("signal processing","bayesian inference","computer vision","topological data analysis","machine learning"),
     "molecular biology": ("graph learning","bayesian inference","causal inference","computational chemistry","optimization"),
     "multi-agent systems": ("reinforcement learning","optimal control","formal verification","optimization","network science"),
     "quantum technology": ("optimization","bayesian inference","formal verification","machine learning"),
-    "nuclear energy systems": ("sustainability assessment","materials engineering","optimization","bayesian inference","remote sensing","causal inference"),
-    "sustainability assessment": ("optimization","causal inference","bayesian inference","remote sensing","geospatial analysis"),
-    "service quality": ("psychometrics","decision analysis","statistical modelling","causal inference","operations research","optimization"),
-    "phytochemistry": ("computational chemistry","machine learning","bayesian inference","causal inference","graph learning"),
-    "microbial natural products": ("computational chemistry","machine learning","graph learning","bayesian inference","optimization"),
-    "cardiovascular physiology": ("signal processing","causal inference","bayesian inference","machine learning","optimization"),
-    "psychometrics": ("bayesian inference","causal inference","optimization","statistical modelling","machine learning"),
-    "marine ecology": ("remote sensing","geospatial analysis","network science","bayesian inference","machine learning"),
+    "nuclear energy systems": ("sustainability assessment","materials engineering","optimization","bayesian inference","remote sensing","causal inference","simulation methods","experimental design","statistical modelling"),
+    "sustainability assessment": ("optimization","causal inference","bayesian inference","remote sensing","geospatial analysis","simulation methods","experimental design","statistical modelling"),
+    "service quality": ("psychometrics","decision analysis","statistical modelling","causal inference","operations research","optimization","survey methods","qualitative analysis","experimental design"),
+    "phytochemistry": ("computational chemistry","machine learning","bayesian inference","causal inference","graph learning","experimental design","statistical modelling","simulation methods"),
+    "microbial natural products": ("computational chemistry","machine learning","graph learning","bayesian inference","optimization","experimental design","statistical modelling"),
+    "cardiovascular physiology": ("signal processing","causal inference","bayesian inference","machine learning","optimization","experimental design","statistical modelling","simulation methods"),
+    "psychometrics": ("bayesian inference","causal inference","optimization","statistical modelling","machine learning","survey methods","qualitative analysis","experimental design"),
+    "marine ecology": ("remote sensing","geospatial analysis","network science","bayesian inference","machine learning","simulation methods","experimental design","statistical modelling"),
 }
 
 def transfer_bridges(problem_concepts: dict[str, list[str]], method_concepts: dict[str, list[str]]) -> list[dict]:
