@@ -28,8 +28,18 @@ def score_candidate(candidate, papers_by_url):
     aid=a.get("id",""); bid=b.get("id","")
     arefs=set(a.get("referenced_works") or []); brefs=set(b.get("referenced_works") or [])
     arelated=set(a.get("related_works") or []); brelated=set(b.get("related_works") or [])
-    if ((aid and (aid in brefs or aid in brelated)) or
-        (bid and (bid in arefs or bid in arelated)) or (arefs & brefs) or (arelated & brelated)):
+    direct_citation=bool((aid and aid in brefs) or (bid and bid in arefs))
+    direct_related=bool((aid and aid in brelated) or (bid and bid in arelated))
+    shared_references=arefs & brefs
+    shared_related=arelated & brelated
+    candidate["citation_context"]={
+      "problem_paper_cites_method_paper":bool(bid and bid in arefs),
+      "method_paper_cites_problem_paper":bool(aid and aid in brefs),
+      "direct_related_work_link":direct_related,
+      "shared_reference_count":len(shared_references),
+      "shared_related_work_count":len(shared_related),
+      "support_is_context_not_proof":True}
+    if direct_citation or direct_related or shared_references or shared_related:
         score_parts["citation_neighbour_support"]=12
     at,bt=_topic_ids(a),_topic_ids(b)
     an,bn=_topic_names(a),_topic_names(b)
@@ -39,7 +49,9 @@ def score_candidate(candidate, papers_by_url):
     if bridge_count: reasons.append(f"{bridge_count} phrase-grounded concept/transfer bridge(s)")
     transfer_count=sum(1 for path in candidate.get("transfer_paths",[]) if path.get("bridge_type")=="curated_method_transfer")
     if transfer_count: reasons.append(f"{transfer_count} curated directional method-transfer path(s); expert validation required")
-    if score_parts["citation_neighbour_support"]: reasons.append("citation-neighbour relationship in source metadata")
+    if direct_citation: reasons.append("direct citation link between the papers")
+    elif shared_references: reasons.append(f"{len(shared_references)} shared cited references")
+    elif direct_related or shared_related: reasons.append("OpenAlex related-work neighbourhood support (context only)")
     if score_parts["topic_context"]: reasons.append("shared OpenAlex topic context")
     if score_parts["open_access_full_text_potential"]: reasons.append("both papers expose an open PDF link")
     if not reasons: reasons.append("abstract cue and cross-field match only")
