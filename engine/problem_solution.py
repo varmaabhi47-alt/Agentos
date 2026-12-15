@@ -76,11 +76,23 @@ def candidate_generation_diagnostics(papers):
     """Expose where the deterministic retrieval funnel gains or loses candidates."""
     problem_total=method_total=bridge_statement_pairs=cross_field_paper_pairs=0
     problem_counts=Counter(); method_counts=Counter()
+    topic_counts=Counter(); unmapped_problem_examples=[]
     extracted=[(p,extract_statements(p)) for p in papers]
     for paper,data in extracted:
+        for topic in (paper.get("topics") or []):
+            if isinstance(topic,dict) and topic.get("name"):
+                topic_counts[topic["name"]]+=1
         for statement in data["problems"]:
             problem_total+=1
-            problem_counts.update(concepts(data["context_text"]).keys())
+            mapped=concepts(data["context_text"])
+            problem_counts.update(mapped.keys())
+            if not mapped and len(unmapped_problem_examples)<8:
+                unmapped_problem_examples.append({
+                  "paper":paper.get("title","Untitled"),
+                  "field":paper.get("field","Unclassified"),
+                  "statement":statement[:500],
+                  "abstract_context":data["context_text"][:900]
+                })
         for statement in data["methods"]:
             method_total+=1
             method_counts.update(concepts(data["context_text"]).keys())
@@ -108,6 +120,8 @@ def candidate_generation_diagnostics(papers):
       "cross_field_pairs_with_phrase_grounded_bridge":bridge_statement_pairs,
       "problem_concept_frequency":dict(problem_counts.most_common(12)),
       "method_concept_frequency":dict(method_counts.most_common(12)),
+      "top_openalex_topics":dict(topic_counts.most_common(15)),
+      "unmapped_problem_examples":unmapped_problem_examples,
       "concept_mapping_scope":"Same-paper abstract or extracted full text; exact cue sentences remain separately displayed.",
       "interpretation":"Counts diagnose retrieval coverage; they are not measures of scientific quality."
     }
