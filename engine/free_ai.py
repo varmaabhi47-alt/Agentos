@@ -44,8 +44,10 @@ def _groq(prompt,key):
       {"role":"user","content":prompt}],"temperature":0.1,"max_completion_tokens":1800}
     req=urllib.request.Request(GROQ_URL,data=json.dumps(payload).encode(),method="POST",
       headers={"Authorization":"Bearer "+key,"Content-Type":"application/json"})
-    with urllib.request.urlopen(req,timeout=65) as response: result=json.loads(response.read().decode())
-    return result["choices"][0]["message"]["content"],model
+    result=_post_json(req)
+    content=result.get("choices",[{}])[0].get("message",{}).get("content")
+    if not isinstance(content,str) or not content.strip(): raise ValueError("Groq returned no text content")
+    return content,model
 
 def _openrouter(prompt,key):
     url="https://openrouter.ai/api/v1/chat/completions"
@@ -55,8 +57,10 @@ def _openrouter(prompt,key):
     req=urllib.request.Request(url,data=json.dumps(payload).encode(),method="POST",headers={
       "Authorization":"Bearer "+key,"Content-Type":"application/json",
       "HTTP-Referer":"https://varmaabhi47-alt.github.io/Agentos/","X-Title":"Agentos Scientific Discovery"})
-    with urllib.request.urlopen(req,timeout=65) as response: result=json.loads(response.read().decode())
-    return result["choices"][0]["message"]["content"]
+    result=_post_json(req)
+    content=result.get("choices",[{}])[0].get("message",{}).get("content")
+    if not isinstance(content,str) or not content.strip(): raise ValueError("OpenRouter returned no text content")
+    return content
 
 def analyse(candidates,papers,max_pairs=6):
     credentials=[
