@@ -8,7 +8,8 @@ from __future__ import annotations
 import re
 from collections import Counter
 from datetime import datetime, timezone
-from engine.discovery import concepts\nfrom engine.free_ai import analyse
+from engine.discovery import concepts
+from engine.free_ai import analyse
 
 PROBLEM_CUES = (
     "however", "remain challenging", "remains challenging", "remains difficult",
@@ -50,7 +51,8 @@ def extract_statements(paper: dict) -> dict:
     return {
         "problems": problems[:4],
         "methods": methods[:4],
-        "abstract": abstract,\n        "evidence_scope": "open_access_full_text" if text is full_text and full_text else "abstract",
+        "abstract": abstract,
+        "evidence_scope": "open_access_full_text" if text is full_text and full_text else "abstract",
     }
 
 def _similarity(problem: str, method: str) -> tuple[float, list[str]]:
@@ -112,7 +114,8 @@ def find_problem_solution_candidates(papers: list[dict], limit: int = 30) -> lis
     return unique[:max(1, limit)]
 
 def build_problem_solution_report(papers: list[dict], errors: list[dict], days: int) -> dict:
-    candidates = find_problem_solution_candidates(papers)\n    candidates, ai_status = analyse(candidates, papers)
+    candidates = find_problem_solution_candidates(papers)
+    candidates, ai_status = analyse(candidates, papers)
     extracted = [extract_statements(p) for p in papers]
     problem_count = sum(bool(x["problems"]) for x in extracted)
     method_count = sum(bool(x["methods"]) for x in extracted)
@@ -122,7 +125,9 @@ def build_problem_solution_report(papers: list[dict], errors: list[dict], days: 
         "paper_count": len(papers),
         "papers_with_problem_statements": problem_count,
         "papers_with_method_statements": method_count,
-        "candidate_count": len(candidates),\n        "full_text_paper_count": sum(p.get("full_text_status") == "extracted" for p in papers),\n        "ai_reasoning": ai_status,
+        "candidate_count": len(candidates),
+        "full_text_paper_count": sum(p.get("full_text_status") == "extracted" for p in papers),
+        "ai_reasoning": ai_status,
         "problem_solution_candidates": candidates,
         "source_counts": dict(Counter(p.get("source", "Unknown") for p in papers)),
         "source_errors": errors,
@@ -130,7 +135,9 @@ def build_problem_solution_report(papers: list[dict], errors: list[dict], days: 
         "method": "Open-access PDF extraction when available, abstract fallback, transparent candidate matching, and optional free-model AI reasoning.",
         "evidence_policy": "No generated claims are presented as paper findings. Extracted sentences are verbatim snippets from source abstracts.",
         "limitations": [
-            "Only openly linked PDFs are retrieved; paywalled papers are not bypassed. Abstracts remain fallback evidence.",\n            "PDF extraction can fail for scanned or malformed documents.",\n            "AI reasoning requires an optional free-provider API key and is quota-limited; there is no paid fallback.",
+            "Only openly linked PDFs are retrieved; paywalled papers are not bypassed. Abstracts remain fallback evidence.",
+            "PDF extraction can fail for scanned or malformed documents.",
+            "AI reasoning requires an optional free-provider API key and is quota-limited; there is no paid fallback.",
             "Problem and method extraction uses transparent phrase cues and will miss implicit statements or paraphrases.",
             "Lexical overlap is a retrieval hint, not proof of technical compatibility or a solution.",
             "No candidate is a validated scientific discovery; full-text review and experiments are required.",
