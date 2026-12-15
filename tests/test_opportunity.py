@@ -11,7 +11,7 @@ class OpportunityTests(unittest.TestCase):
         ranked=rank_candidates([candidate],papers)
         self.assertGreaterEqual(ranked[0]["opportunity_score"],70)
         self.assertEqual(ranked[0]["score_components"]["citation_neighbour_support"],12)
-        self.assertFalse(ranked[0]["score_type"].endswith("probability"))
+        self.assertEqual(ranked[0]["score_type"],"heuristic_retrieval_score_not_probability")
 
     def test_pdf_selection_is_bounded_and_deduplicated(self):
         papers=[{"url":x,"full_text_pdf_url":"https://x/"+x+".pdf"} for x in "abcdef"]
