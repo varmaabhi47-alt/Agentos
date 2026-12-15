@@ -1,24 +1,145 @@
 {
-  "generated_at": "2026-12-15T18:13:29.135865+00:00",
+  "generated_at": "2026-12-15T18:16:26.951195+00:00",
   "window_days": 7,
-  "paper_count": 100,
+  "paper_count": 120,
   "ontology_version": "2.3",
   "concept_count": 50,
-  "mapped_paper_count": 19,
-  "full_text_paper_count": 5,
-  "papers_with_problem_statements": 12,
+  "mapped_paper_count": 25,
+  "full_text_paper_count": 4,
+  "papers_with_problem_statements": 18,
   "papers_with_method_statements": 3,
-  "candidate_count": 2,
+  "candidate_count": 6,
   "problem_solution_candidates": [
+    {
+      "problem_paper": "Analysis of Visitors’ Satisfaction on the Quality of Omah Salak Agro Tourism Services",
+      "problem_url": "https://doi.org/10.24843/soca.2021.v15.i01.p08",
+      "problem_field": "Business, Management and Accounting",
+      "problem_date": "2021-01-30",
+      "problem_source": "OpenAlex citation expansion",
+      "problem_statement": "The results of the gap analysis showed the",
+      "method_paper": "Bionavigator Personalized Learning Package In General Biology 2",
+      "method_url": "https://doi.org/10.5281/zenodo.23679561",
+      "method_field": "Social Sciences",
+      "method_date": "2027-10-27",
+      "method_source": "OpenAlex",
+      "method_citation_parents": [],
+      "candidate_method_statement": "Descriptive statistics, Mann-Whitney U tests, Wilcoxon signed-rank tests, and thematic analysis were used.",
+      "shared_terms": [
+        "analysis"
+      ],
+      "mapped_bridges": [
+        "service quality → qualitative analysis"
+      ],
+      "transfer_paths": [
+        {
+          "problem_concept": "service quality",
+          "method_concept": "qualitative analysis",
+          "bridge_type": "curated_method_transfer",
+          "problem_phrases": [
+            "service quality",
+            "customer satisfaction",
+            "service performance",
+            "importance performance analysis",
+            "customer satisfaction index"
+          ],
+          "method_phrases": [
+            "thematic analysis"
+          ],
+          "rationale": "qualitative analysis is a curated candidate method family for problems involving service quality; applicability requires scientific review."
+        }
+      ],
+      "problem_concepts": [
+        "service quality",
+        "survey methods"
+      ],
+      "method_concepts": [
+        "qualitative analysis"
+      ],
+      "problem_concept_evidence": {
+        "service quality": [
+          "service quality",
+          "customer satisfaction",
+          "service performance",
+          "importance performance analysis",
+          "customer satisfaction index"
+        ],
+        "survey methods": [
+          "likert scale"
+        ]
+      },
+      "method_concept_evidence": {
+        "qualitative analysis": [
+          "thematic analysis"
+        ]
+      },
+      "concept_evidence_scope": "same_paper_abstract_or_extracted_full_text",
+      "lexical_overlap": 0.1,
+      "evidence_scope": "mixed_full_text_and_abstract",
+      "interpretation": "Unverified cross-field hypothesis. This method has not been shown to solve the target problem.",
+      "validation_needed": [
+        "Verify claims and assumptions in both papers.",
+        "Compare against the target paper's baseline.",
+        "Run a controlled experiment and report negative results too."
+      ],
+      "citation_context": {
+        "problem_paper_cites_method_paper": false,
+        "method_paper_cites_problem_paper": false,
+        "direct_related_work_link": false,
+        "shared_reference_count": 0,
+        "shared_related_work_count": 0,
+        "support_is_context_not_proof": true
+      },
+      "opportunity_score": 58,
+      "score_components": {
+        "explicit_phrase_grounded_transfer_bridge": 20,
+        "problem_method_text_alignment": 8,
+        "cross_field_transfer": 15,
+        "problem_and_method_cues": 10,
+        "open_access_full_text_potential": 5,
+        "citation_neighbour_support": 0,
+        "topic_context": 0
+      },
+      "score_reasons": [
+        "1 phrase-grounded concept/transfer bridge(s)",
+        "1 curated directional method-transfer path(s); expert validation required",
+        "both papers expose an open PDF link"
+      ],
+      "score_type": "heuristic_retrieval_score_not_probability",
+      "ai_analysis": {
+        "mechanism": "Applying educational quasi-experimental testing and statistical comparison (Mann-Whitney U, Wilcoxon signed-rank tests) to measure the impact of a structured learning/service package versus standard delivery.",
+        "compatibility_checks": [
+          "Both papers deal with evaluative frameworks of quality or performance outcomes in targeted groups.",
+          "The problem paper evaluates service satisfaction using survey scales, whereas the method paper evaluates cognitive understanding using a pre-test/post-test experimental design."
+        ],
+        "strongest_counterargument": "Visitor satisfaction in an agro-tourism setting is driven by physical service encounters, tangible amenities, and immediate hospitality factors rather than academic content mastery or pedagogical packages.",
+        "hidden_assumptions": [
+          "Assumes that visitor satisfaction operates on learning curves and knowledge acquisition metrics.",
+          "Assumes tourists can be subjected to controlled quasi-experimental intervention and pre-post testing akin to students in a classroom."
+        ],
+        "risks": [
+          "Inability to map educational assessment items (such as biology test scores) to tourist satisfaction metrics (such as CSI or IPA dimensions).",
+          "High attrition or refusal rates when attempting to subject leisure tourists to rigorous experimental interventions."
+        ],
+        "experiment": "Split agro-tourism visitors into a control group receiving standard tour services and an experimental group receiving an enhanced 'personalized tour package' with structured educational modules, then measure differences using satisfaction surveys and non-parametric tests.",
+        "kill_condition": "If between-group satisfaction scores show no statistically significant improvement or if visitors reject structured educational constraints during leisure activities, the method fails.",
+        "confidence": "low",
+        "label": "AI-generated hypothesis and adversarial review; independently verify against both papers."
+      }
+    },
     {
       "problem_paper": "Service Quality Priorities in Culinary Booth Customer Satisfaction",
       "problem_url": "https://doi.org/10.21070/acopen.12.2027.14318",
       "problem_field": "Business, Management and Accounting",
+      "problem_date": "2027-11-30",
+      "problem_source": "OpenAlex",
       "problem_statement": "GAP Analysis, and Importance Performance Analysis (IPA) techniques.",
       "method_paper": "Bionavigator Personalized Learning Package In General Biology 2",
       "method_url": "https://doi.org/10.5281/zenodo.23679561",
       "method_field": "Social Sciences",
-      "candidate_method_statement": "Using thematic analysis in psychology.",
+      "method_date": "2027-10-27",
+      "method_source": "OpenAlex",
+      "method_citation_parents": [],
+      "candidate_method_statement": "Descriptive statistics, Mann-Whitney U tests, Wilcoxon signed-rank tests, and thematic analysis were used.",
       "shared_terms": [
         "analysis"
       ],
@@ -62,18 +183,26 @@
         ]
       },
       "concept_evidence_scope": "same_paper_abstract_or_extracted_full_text",
-      "lexical_overlap": 0.125,
-      "evidence_scope": "open_access_full_text",
+      "lexical_overlap": 0.0769,
+      "evidence_scope": "mixed_full_text_and_abstract",
       "interpretation": "Unverified cross-field hypothesis. This method has not been shown to solve the target problem.",
       "validation_needed": [
         "Verify claims and assumptions in both papers.",
         "Compare against the target paper's baseline.",
         "Run a controlled experiment and report negative results too."
       ],
-      "opportunity_score": 59,
+      "citation_context": {
+        "problem_paper_cites_method_paper": false,
+        "method_paper_cites_problem_paper": false,
+        "direct_related_work_link": false,
+        "shared_reference_count": 0,
+        "shared_related_work_count": 0,
+        "support_is_context_not_proof": true
+      },
+      "opportunity_score": 56,
       "score_components": {
         "explicit_phrase_grounded_transfer_bridge": 20,
-        "problem_method_text_alignment": 9,
+        "problem_method_text_alignment": 6,
         "cross_field_transfer": 15,
         "problem_and_method_cues": 10,
         "open_access_full_text_potential": 5,
@@ -87,27 +216,39 @@
       ],
       "score_type": "heuristic_retrieval_score_not_probability",
       "ai_analysis": {
-        "mechanism": "Adapting qualitative thematic analysis of user experiences to evaluate customer feedback regarding service quality in culinary booths.",
+        "mechanism": "Adapting quasi-experimental group comparisons and non-parametric statistical testing to assess the efficacy of service interventions on customer satisfaction outcomes.",
         "compatibility_checks": [
-          "Both approaches utilize qualitative data collection to gauge user perception, satisfaction, or experiences."
+          "Both contexts involve evaluating participant experiences with specific packages or service offerings.",
+          "The problem domain focuses on service quality and customer satisfaction priorities for culinary booths, whereas the method focuses on biology learning outcomes."
+        ],
+        "strongest_counterargument": "Culinary booth customer satisfaction is typically evaluated via immediate service quality frameworks (like SERVQUAL, GAP analysis, and IPA) rather than longitudinal educational intervention designs.",
+        "hidden_assumptions": [
+          "Assumes that culinary booth patrons have prolonged, structured engagement periods comparable to semester-long student cohorts.",
+          "Assumes cognitive testing and pre-post achievement metrics translate meaningfully to food service preferences."
         ],
         "risks": [
-          "The problem paper focuses on quantitative service gaps and Importance Performance Analysis (IPA), whereas thematic analysis is strictly qualitative and non-numerical.",
-          "Thematic analysis cannot directly compute numerical performance or importance scores required by IPA matrices."
+          "Lack of baseline control over transient culinary booth customers who visit sporadically compared to enrolled students.",
+          "Mismatch between the qualitative thematic analysis of learning experiences and the operational metrics of food service delivery."
         ],
-        "experiment": "Gather open-ended qualitative feedback from culinary booth customers and apply thematic analysis to identify recurring themes in service quality and customer satisfaction.",
+        "experiment": "Implement a structured, personalized ordering or tasting package at culinary booths for an experimental group versus standard service for a control group, followed by comparative satisfaction evaluations.",
+        "kill_condition": "If customers do not engage with the structured package due to the fast-paced nature of culinary booths, rendering pre- and post-intervention data collection impossible, the transfer fails.",
         "confidence": "low",
-        "label": "AI-generated hypothesis; independently verify against both papers."
+        "label": "AI-generated hypothesis and adversarial review; independently verify against both papers."
       }
     },
     {
       "problem_paper": "Evaluation of the chemical composition of Eucalyptus sargentii maiden leaf essential oil variations from Cyprus",
       "problem_url": "https://doi.org/10.25135/rnp.2610.4054",
       "problem_field": "Agricultural and Biological Sciences",
+      "problem_date": "2027-11-26",
+      "problem_source": "OpenAlex",
       "problem_statement": "on the island, however, there are several reports in the",
       "method_paper": "Aromatic polyketides from the marine-derived fungus Aspergillus unguis PM03: α-glucosidase inhibitory activity, structure-activity relationship, molecular docking and ADMET evaluation",
       "method_url": "https://doi.org/10.25135/rnp.2609.4014",
       "method_field": "Immunology and Microbiology",
+      "method_date": "2027-11-09",
+      "method_source": "OpenAlex",
+      "method_citation_parents": [],
       "candidate_method_statement": "Molecular docking of compounds 1–7 and four aromatic polyketides previously isolated in our studies was performed against penicillin-binding protein 2a (PBP2a; PDB ID: 1MWT), together with in silico ADMET prediction to assess their pharmacokinetic properties.",
       "shared_terms": [],
       "mapped_bridges": [
@@ -158,6 +299,14 @@
         "Compare against the target paper's baseline.",
         "Run a controlled experiment and report negative results too."
       ],
+      "citation_context": {
+        "problem_paper_cites_method_paper": false,
+        "method_paper_cites_problem_paper": false,
+        "direct_related_work_link": false,
+        "shared_reference_count": 0,
+        "shared_related_work_count": 0,
+        "support_is_context_not_proof": true
+      },
       "opportunity_score": 50,
       "score_components": {
         "explicit_phrase_grounded_transfer_bridge": 20,
@@ -173,20 +322,255 @@
         "1 curated directional method-transfer path(s); expert validation required",
         "both papers expose an open PDF link"
       ],
-      "score_type": "heuristic_retrieval_score_not_probability",
-      "ai_analysis": {
-        "mechanism": "Applying molecular docking and in silico ADMET predictions to evaluate interactions between essential oil components and target proteins.",
-        "compatibility_checks": [
-          "Both fields deal with chemical compounds, active constituents, and bioactive property evaluation."
-        ],
-        "risks": [
-          "The problem paper evaluates the natural chemical composition and yield variations of plant essential oils from leaves, which is analytical chemistry and botany.",
-          "Molecular docking requires specific 3D structural data of isolated compounds and protein targets, which does not address the geographical, seasonal, or foliar (juvenile vs. mature) yield variations of whole essential oil mixtures."
-        ],
-        "experiment": "Perform molecular docking simulations of identified major essential oil constituents (e.g., 1,8-cineole, alpha-pinene) against relevant biological target proteins, followed by ADMET profiling.",
-        "confidence": "low",
-        "label": "AI-generated hypothesis; independently verify against both papers."
-      }
+      "score_type": "heuristic_retrieval_score_not_probability"
+    },
+    {
+      "problem_paper": "Tingkat Kepuasan Pelayanan Obat di Masa Pandemi pada Pasien BPJS Rawat Jalan RSUD Undata",
+      "problem_url": "https://doi.org/10.56338/mppki.v5i6.2286",
+      "problem_field": "Health Professions",
+      "problem_date": "2022-06-05",
+      "problem_source": "OpenAlex citation expansion",
+      "problem_statement": "Hasil: Hasil penelitian menunjukkan nilai gap tiap dimensi, yaitu tangible (saran fisik)-0,7), reliability (kehandalan)-0,92, responsiveness (daya tanggap)-1,15, assurance (jaminan)-0,71, empathy (kepedulian)-1,02.",
+      "method_paper": "Bionavigator Personalized Learning Package In General Biology 2",
+      "method_url": "https://doi.org/10.5281/zenodo.23679561",
+      "method_field": "Social Sciences",
+      "method_date": "2027-10-27",
+      "method_source": "OpenAlex",
+      "method_citation_parents": [],
+      "candidate_method_statement": "Descriptive statistics, Mann-Whitney U tests, Wilcoxon signed-rank tests, and thematic analysis were used.",
+      "shared_terms": [],
+      "mapped_bridges": [
+        "service quality → qualitative analysis"
+      ],
+      "transfer_paths": [
+        {
+          "problem_concept": "service quality",
+          "method_concept": "qualitative analysis",
+          "bridge_type": "curated_method_transfer",
+          "problem_phrases": [
+            "customer satisfaction",
+            "customer satisfaction index"
+          ],
+          "method_phrases": [
+            "thematic analysis"
+          ],
+          "rationale": "qualitative analysis is a curated candidate method family for problems involving service quality; applicability requires scientific review."
+        }
+      ],
+      "problem_concepts": [
+        "service quality"
+      ],
+      "method_concepts": [
+        "qualitative analysis"
+      ],
+      "problem_concept_evidence": {
+        "service quality": [
+          "customer satisfaction",
+          "customer satisfaction index"
+        ]
+      },
+      "method_concept_evidence": {
+        "qualitative analysis": [
+          "thematic analysis"
+        ]
+      },
+      "concept_evidence_scope": "same_paper_abstract_or_extracted_full_text",
+      "lexical_overlap": 0.0,
+      "evidence_scope": "abstract",
+      "interpretation": "Unverified cross-field hypothesis. This method has not been shown to solve the target problem.",
+      "validation_needed": [
+        "Verify claims and assumptions in both papers.",
+        "Compare against the target paper's baseline.",
+        "Run a controlled experiment and report negative results too."
+      ],
+      "citation_context": {
+        "problem_paper_cites_method_paper": false,
+        "method_paper_cites_problem_paper": false,
+        "direct_related_work_link": false,
+        "shared_reference_count": 0,
+        "shared_related_work_count": 0,
+        "support_is_context_not_proof": true
+      },
+      "opportunity_score": 50,
+      "score_components": {
+        "explicit_phrase_grounded_transfer_bridge": 20,
+        "problem_method_text_alignment": 0,
+        "cross_field_transfer": 15,
+        "problem_and_method_cues": 10,
+        "open_access_full_text_potential": 5,
+        "citation_neighbour_support": 0,
+        "topic_context": 0
+      },
+      "score_reasons": [
+        "1 phrase-grounded concept/transfer bridge(s)",
+        "1 curated directional method-transfer path(s); expert validation required",
+        "both papers expose an open PDF link"
+      ],
+      "score_type": "heuristic_retrieval_score_not_probability"
+    },
+    {
+      "problem_paper": "Recent Trends in Producing Ultrafine Grained Steels",
+      "problem_url": "https://doi.org/10.4236/jmmce.2014.25047",
+      "problem_field": "Engineering",
+      "problem_date": "2014-01-01",
+      "problem_source": "OpenAlex citation expansion",
+      "problem_statement": "However, the alloying content of steel does not fully determine the mechanical properties, but manufacturing procedure, hot rolling and cooling parameters, heat treatment parameters etc.",
+      "method_paper": "Aromatic polyketides from the marine-derived fungus Aspergillus unguis PM03: α-glucosidase inhibitory activity, structure-activity relationship, molecular docking and ADMET evaluation",
+      "method_url": "https://doi.org/10.25135/rnp.2609.4014",
+      "method_field": "Immunology and Microbiology",
+      "method_date": "2027-11-09",
+      "method_source": "OpenAlex",
+      "method_citation_parents": [],
+      "candidate_method_statement": "Molecular docking of compounds 1–7 and four aromatic polyketides previously isolated in our studies was performed against penicillin-binding protein 2a (PBP2a; PDB ID: 1MWT), together with in silico ADMET prediction to assess their pharmacokinetic properties.",
+      "shared_terms": [
+        "properties"
+      ],
+      "mapped_bridges": [
+        "materials engineering → computational chemistry"
+      ],
+      "transfer_paths": [
+        {
+          "problem_concept": "materials engineering",
+          "method_concept": "computational chemistry",
+          "bridge_type": "curated_method_transfer",
+          "problem_phrases": [
+            "alloy"
+          ],
+          "method_phrases": [
+            "molecular docking"
+          ],
+          "rationale": "computational chemistry is a curated candidate method family for problems involving materials engineering; applicability requires scientific review."
+        }
+      ],
+      "problem_concepts": [
+        "materials engineering"
+      ],
+      "method_concepts": [
+        "computational chemistry"
+      ],
+      "problem_concept_evidence": {
+        "materials engineering": [
+          "alloy"
+        ]
+      },
+      "method_concept_evidence": {
+        "computational chemistry": [
+          "molecular docking"
+        ]
+      },
+      "concept_evidence_scope": "same_paper_abstract_or_extracted_full_text",
+      "lexical_overlap": 0.025,
+      "evidence_scope": "abstract",
+      "interpretation": "Unverified cross-field hypothesis. This method has not been shown to solve the target problem.",
+      "validation_needed": [
+        "Verify claims and assumptions in both papers.",
+        "Compare against the target paper's baseline.",
+        "Run a controlled experiment and report negative results too."
+      ],
+      "citation_context": {
+        "problem_paper_cites_method_paper": false,
+        "method_paper_cites_problem_paper": false,
+        "direct_related_work_link": false,
+        "shared_reference_count": 0,
+        "shared_related_work_count": 0,
+        "support_is_context_not_proof": true
+      },
+      "opportunity_score": 47,
+      "score_components": {
+        "explicit_phrase_grounded_transfer_bridge": 20,
+        "problem_method_text_alignment": 2,
+        "cross_field_transfer": 15,
+        "problem_and_method_cues": 10,
+        "open_access_full_text_potential": 0,
+        "citation_neighbour_support": 0,
+        "topic_context": 0
+      },
+      "score_reasons": [
+        "1 phrase-grounded concept/transfer bridge(s)",
+        "1 curated directional method-transfer path(s); expert validation required"
+      ],
+      "score_type": "heuristic_retrieval_score_not_probability"
+    },
+    {
+      "problem_paper": "Recent Trends in Producing Ultrafine Grained Steels",
+      "problem_url": "https://doi.org/10.4236/jmmce.2014.25047",
+      "problem_field": "Engineering",
+      "problem_date": "2014-01-01",
+      "problem_source": "OpenAlex citation expansion",
+      "problem_statement": "However, the alloying content of steel does not fully determine the mechanical properties, but manufacturing procedure, hot rolling and cooling parameters, heat treatment parameters etc.",
+      "method_paper": "Phytochemical analysis by UPLC-MS/MS, in silico molecular docking, and evaluation of the antimicrobial, antioxidant, and enzyme inhibitory effects of Thymus leucotrichus var. leucotrichus Hal.",
+      "method_url": "https://doi.org/10.25135/rnp.2607.3986",
+      "method_field": "Agricultural and Biological Sciences",
+      "method_date": "2027-10-05",
+      "method_source": "OpenAlex",
+      "method_citation_parents": [],
+      "candidate_method_statement": "The correlation between RA and enzymes was then investigated using molecular docking analysis.",
+      "shared_terms": [],
+      "mapped_bridges": [
+        "materials engineering → computational chemistry"
+      ],
+      "transfer_paths": [
+        {
+          "problem_concept": "materials engineering",
+          "method_concept": "computational chemistry",
+          "bridge_type": "curated_method_transfer",
+          "problem_phrases": [
+            "alloy"
+          ],
+          "method_phrases": [
+            "molecular docking"
+          ],
+          "rationale": "computational chemistry is a curated candidate method family for problems involving materials engineering; applicability requires scientific review."
+        }
+      ],
+      "problem_concepts": [
+        "materials engineering"
+      ],
+      "method_concepts": [
+        "computational chemistry"
+      ],
+      "problem_concept_evidence": {
+        "materials engineering": [
+          "alloy"
+        ]
+      },
+      "method_concept_evidence": {
+        "computational chemistry": [
+          "molecular docking"
+        ]
+      },
+      "concept_evidence_scope": "same_paper_abstract_or_extracted_full_text",
+      "lexical_overlap": 0.0,
+      "evidence_scope": "abstract",
+      "interpretation": "Unverified cross-field hypothesis. This method has not been shown to solve the target problem.",
+      "validation_needed": [
+        "Verify claims and assumptions in both papers.",
+        "Compare against the target paper's baseline.",
+        "Run a controlled experiment and report negative results too."
+      ],
+      "citation_context": {
+        "problem_paper_cites_method_paper": false,
+        "method_paper_cites_problem_paper": false,
+        "direct_related_work_link": false,
+        "shared_reference_count": 0,
+        "shared_related_work_count": 0,
+        "support_is_context_not_proof": true
+      },
+      "opportunity_score": 45,
+      "score_components": {
+        "explicit_phrase_grounded_transfer_bridge": 20,
+        "problem_method_text_alignment": 0,
+        "cross_field_transfer": 15,
+        "problem_and_method_cues": 10,
+        "open_access_full_text_potential": 0,
+        "citation_neighbour_support": 0,
+        "topic_context": 0
+      },
+      "score_reasons": [
+        "1 phrase-grounded concept/transfer bridge(s)",
+        "1 curated directional method-transfer path(s); expert validation required"
+      ],
+      "score_type": "heuristic_retrieval_score_not_probability"
     }
   ],
   "ai_reasoning": {
@@ -203,35 +587,32 @@
     "analysed_pairs": 2
   },
   "opportunity_screening": {
-    "metadata_screened_papers": 100,
-    "candidate_pairs_before_full_text": 5,
+    "metadata_screened_papers": 120,
+    "candidate_pairs_before_full_text": 15,
     "full_text_papers_selected": 5,
     "full_text_document_budget": 5,
     "ranking_method": "Deterministic heuristic: mapped concept bridge, lexical alignment, cross-field status, open-PDF availability, citation-neighbour and OpenAlex topic context.",
     "scores_are_probabilities": false
   },
   "candidate_generation_diagnostics": {
-    "problem_statements_checked": 33,
-    "method_statements_checked": 4,
-    "method_cue_sentences_seen": 202,
-    "method_cues_rejected_without_mapped_method_family": 198,
-    "cross_field_paper_pairs_considered": 33,
-    "cross_field_pairs_with_phrase_grounded_bridge": 2,
+    "problem_statements_checked": 43,
+    "method_statements_checked": 3,
+    "method_cue_sentences_seen": 192,
+    "method_cues_rejected_without_mapped_method_family": 189,
+    "cross_field_paper_pairs_considered": 51,
+    "cross_field_pairs_with_phrase_grounded_bridge": 6,
     "problem_concept_frequency": {
-      "statistical modelling": 11,
-      "climate science": 6,
-      "astrophysics": 6,
-      "nuclear energy systems": 6,
-      "service quality": 6,
+      "service quality": 16,
+      "survey methods": 12,
       "sustainability assessment": 6,
-      "survey methods": 6,
+      "statistical modelling": 5,
+      "nuclear energy systems": 4,
       "phytochemistry": 4,
-      "experimental design": 2,
-      "qualitative analysis": 2
+      "materials engineering": 1
     },
     "method_concept_frequency": {
       "computational chemistry": 2,
-      "qualitative analysis": 2
+      "qualitative analysis": 1
     },
     "top_openalex_topics": {
       "Phytochemistry and Biological Activities": 10,
@@ -239,6 +620,7 @@
       "Islamic Thought and Society Studies": 5,
       "Digitalization, Law, and Regulation": 5,
       "Linguistics and Discourse Analysis": 5,
+      "Microstructure and mechanical properties": 5,
       "Qur’anic Interpretation Studies": 4,
       "Cardiovascular and exercise physiology": 4,
       "Psychological Well-being and Life Satisfaction": 4,
@@ -247,8 +629,7 @@
       "Essential Oils and Antimicrobial Activity": 4,
       "Ethics and Social Impacts of AI": 4,
       "Catholicism, Bioethics, Media, Education": 4,
-      "Islamic Studies and History": 3,
-      "Physical Activity and Health": 3
+      "Magnetic Properties of Alloys": 4
     },
     "unmapped_problem_examples": [
       {
@@ -303,13 +684,1183 @@
     "concept_mapping_scope": "Same-paper abstract or extracted full text; exact cue sentences remain separately displayed.",
     "interpretation": "Counts diagnose retrieval coverage; they are not measures of scientific quality."
   },
+  "citation_graph": {
+    "nodes": [
+      {
+        "id": "https://openalex.org/W7239873358",
+        "title": "The West Asian center of pottery origin",
+        "field": "Arts and Humanities",
+        "date": "2027-12-15",
+        "source": "OpenAlex"
+      },
+      {
+        "id": "https://openalex.org/W7225864059",
+        "title": "Longitudinal paired abTCR-sequencing reveals clonal succession from conserved to de novo spike-specific T cell responses during repeated COVID-19 mRNA vaccinations.",
+        "field": "Medicine",
+        "date": "2027-12-11",
+        "source": "OpenAlex"
+      },
+      {
+        "id": "https://openalex.org/W7250208147",
+        "title": "The Role of Nuclear Energy in Sustainable Development and Energy Security: A Review",
+        "field": "Energy",
+        "date": "2027-12-10",
+        "source": "OpenAlex"
+      },
+      {
+        "id": "https://openalex.org/W7250266056",
+        "title": "Synthesis of noncanonical PtdInsP3 by Streptomyces inositol phosphate kinase triggers cell death",
+        "field": "Biochemistry, Genetics and Molecular Biology",
+        "date": "2027-12-10",
+        "source": "OpenAlex"
+      },
+      {
+        "id": "https://openalex.org/W7220860426",
+        "title": "【預刊】（39卷）Authority-Seeking Partisanship and the Fragile Foundations of Japanese Democracy",
+        "field": "Social Sciences",
+        "date": "2027-12-01",
+        "source": "OpenAlex"
+      },
+      {
+        "id": "https://openalex.org/W7222281793",
+        "title": "【預刊】（39卷）擬制所得如何影響社會救助？基於模式家庭與行政數據分析的政策模擬研究",
+        "field": "Social Sciences",
+        "date": "2027-12-01",
+        "source": "OpenAlex"
+      },
+      {
+        "id": "https://openalex.org/W7225248514",
+        "title": "【預刊】（39卷）Spatial Governance and Institutional Exclusion in the Energy Transition: The Case of Māori Geothermal Development in New Zealand",
+        "field": "Social Sciences",
+        "date": "2027-12-01",
+        "source": "OpenAlex"
+      },
+      {
+        "id": "https://openalex.org/W7225275718",
+        "title": "【預刊】（39卷）最要好朋友成績比我好：貧窮學生能動性、親密向上參考情境與學業前段位置的雙路徑分析",
+        "field": "Social Sciences",
+        "date": "2027-12-01",
+        "source": "OpenAlex"
+      },
+      {
+        "id": "https://openalex.org/W7239831837",
+        "title": "【預刊】（39卷）The Relationship between Homeownership and Unemployment Rates: An Empirical Analysis of County-Level Panel Data in Taiwan",
+        "field": "Economics, Econometrics and Finance",
+        "date": "2027-12-01",
+        "source": "OpenAlex"
+      },
+      {
+        "id": "https://openalex.org/W7240032385",
+        "title": "Folia Pharmacotherapeutica december 2026",
+        "field": "Unclassified",
+        "date": "2027-12-01",
+        "source": "OpenAlex"
+      },
+      {
+        "id": "https://openalex.org/W7240063943",
+        "title": "【預刊】（39卷）From Spatial Diagnosis to University–Community-Led Social Innovation: Co-Developing a Non-Emergency Medical Transportation Reservation System in Rural Taiwan",
+        "field": "Business, Management and Accounting",
+        "date": "2027-12-01",
+        "source": "OpenAlex"
+      },
+      {
+        "id": "https://openalex.org/W7241952877",
+        "title": "Editor's Note",
+        "field": "Unclassified",
+        "date": "2027-12-01",
+        "source": "OpenAlex"
+      },
+      {
+        "id": "https://openalex.org/W7249403118",
+        "title": "تحلیل و بررسی استصناع با رویکرد انتقادی بر مبانی آیت‌الله هاشمی شاهرودی و آیت‌الله مومن",
+        "field": "Arts and Humanities",
+        "date": "2027-12-01",
+        "source": "OpenAlex"
+      },
+      {
+        "id": "https://openalex.org/W7249434265",
+        "title": "امنیت غذایی و مدیریت پایدار منابع آب در پس‌کرانه‌های ساحلی شمال خلیج‌فارس: در پرتو کنوانسیون کویت 19781",
+        "field": "Social Sciences",
+        "date": "2027-12-01",
+        "source": "OpenAlex"
+      },
+      {
+        "id": "https://openalex.org/W7249462279",
+        "title": "ضابطه فقهی گناه کبیره و نقش آن در زوال و اعاده عدالت با تاکید بر امامت جماعت و شهادت در فقه امامیه",
+        "field": "Arts and Humanities",
+        "date": "2027-12-01",
+        "source": "OpenAlex"
+      },
+      {
+        "id": "https://openalex.org/W7249515333",
+        "title": "دراسة مستوى القلق لدى طلاب قسم اللغة العربية وآدابها في المحادثة باللغة العربية كلغة ثانية امعة الشهيد مدني بأذربيان أنموذا",
+        "field": "Social Sciences",
+        "date": "2027-12-01",
+        "source": "OpenAlex"
+      },
+      {
+        "id": "https://openalex.org/W7249545049",
+        "title": "پالایش محتوای اینترنتی در نظام بینالمللی حقوق بشر و نظام حقوقی ایران",
+        "field": "Social Sciences",
+        "date": "2027-12-01",
+        "source": "OpenAlex"
+      },
+      {
+        "id": "https://openalex.org/W7249566342",
+        "title": "Effects of High-Intensity Interval Training and Ketone Ester Supplementation on miR-21-5p, miR-155-5p, and miR-133a-5p Expression in Subcutaneous Adipose Tissue of Western Diet-Fed Mice",
+        "field": "Medicine",
+        "date": "2027-12-01",
+        "source": "OpenAlex"
+      },
+      {
+        "id": "https://openalex.org/W7249636574",
+        "title": "Evaluating the Effect of Exercise Training on Systolic and Diastolic Blood Pressure in Older Adults with Type 2 Diabetes Mellitus: A Systematic Review and Meta-Analysis",
+        "field": "Medicine",
+        "date": "2027-12-01",
+        "source": "OpenAlex"
+      },
+      {
+        "id": "https://openalex.org/W7249713923",
+        "title": "ساليب الدعاء في شعر ابن الرومي",
+        "field": "Arts and Humanities",
+        "date": "2027-12-01",
+        "source": "OpenAlex"
+      },
+      {
+        "id": "https://openalex.org/W7249857110",
+        "title": "سيميائية الغربة في رواية الحي اللاتيني لسهيل إدريس",
+        "field": "Arts and Humanities",
+        "date": "2027-12-01",
+        "source": "OpenAlex"
+      },
+      {
+        "id": "https://openalex.org/W7249869729",
+        "title": "التماسك النصي في قصيدة زمن النائز الميلة لممدوح عدوان مقاربة هاليداي ـ حسن",
+        "field": "Social Sciences",
+        "date": "2027-12-01",
+        "source": "OpenAlex"
+      },
+      {
+        "id": "https://openalex.org/W7249918687",
+        "title": "دراسة مكانة الماز المرسل في سورة التوبة",
+        "field": "Arts and Humanities",
+        "date": "2027-12-01",
+        "source": "OpenAlex"
+      },
+      {
+        "id": "https://openalex.org/W7249984492",
+        "title": "تحليل القيود اليديولوجية ومكانتها في ترجمة النصوص الإعلامية العربية دراسة في نقل خبار الحرب اللبنانية نموذجا",
+        "field": "Arts and Humanities",
+        "date": "2027-12-01",
+        "source": "OpenAlex"
+      },
+      {
+        "id": "https://openalex.org/W7250044380",
+        "title": "سيميائية العنوان ووظائفه الدلالية في ديوان يتي العاشقون إليكِ لمحمّد الفيتوري",
+        "field": "Social Sciences",
+        "date": "2027-12-01",
+        "source": "OpenAlex"
+      },
+      {
+        "id": "https://openalex.org/W7250071136",
+        "title": "تکوین ایدۀ نگهبانی از اساس به‌عنوان بنیاد دولت در تاریخ معاصر جهان اسلام",
+        "field": "Social Sciences",
+        "date": "2027-12-01",
+        "source": "OpenAlex"
+      },
+      {
+        "id": "https://openalex.org/W7250118257",
+        "title": "مداقه‌ای در زمان تحقق خیار غبن و تاثیر شرط اسقاط آن در مبایعه‌نامه‌های معاملاتی از منظر فقه و حقوق ایران",
+        "field": "Business, Management and Accounting",
+        "date": "2027-12-01",
+        "source": "OpenAlex"
+      },
+      {
+        "id": "https://openalex.org/W7250119161",
+        "title": "آلیات الإبداع الاستعاري في القصص المختارة من النظرات للمنفلوطي مقاربة سلوبیة معرفیة علی ضوء نظرية لايكوف وتورنر",
+        "field": "Social Sciences",
+        "date": "2027-12-01",
+        "source": "OpenAlex"
+      },
+      {
+        "id": "https://openalex.org/W7250136946",
+        "title": "ماليات الهندسة الصوتية والدلالية في أسماء يوم القيامة في القرآن الکریم",
+        "field": "Arts and Humanities",
+        "date": "2027-12-01",
+        "source": "OpenAlex"
+      },
+      {
+        "id": "https://openalex.org/W7250141222",
+        "title": "مداخلۀ نظامیِ بنا بر دعوت در درگیری‌های داخلی در حقوق بین‌الملل؛ با نگاهی به نظام حقوقی ایران",
+        "field": "Social Sciences",
+        "date": "2027-12-01",
+        "source": "OpenAlex"
+      },
+      {
+        "id": "https://openalex.org/W7250204716",
+        "title": "From Lactate to Lac-Phe: Exploring the Exerciseand–Appetite Connectionand—A Systematic Review",
+        "field": "Neuroscience",
+        "date": "2027-12-01",
+        "source": "OpenAlex"
+      },
+      {
+        "id": "https://openalex.org/W7250217007",
+        "title": "Effects of 8-Week 16:8 Time-Restricted Eating on Fasting and Postprandial Blood Glucose, Body Composition, and Strength Performance in Resistance-Trained Men: A Randomized Controlled Trial",
+        "field": "Medicine",
+        "date": "2027-12-01",
+        "source": "OpenAlex"
+      },
+      {
+        "id": "https://openalex.org/W7250243400",
+        "title": "Volume-Matched Traditional versus Microdosed Plyometric Jump Training in Young Football Players: Effects on Physical and Technical Performance",
+        "field": "Medicine",
+        "date": "2027-12-01",
+        "source": "OpenAlex"
+      },
+      {
+        "id": "https://openalex.org/W7250245826",
+        "title": "The Relationship Between Daily Average Heart Rate and Quality of Life in Elderly Participants Engaged in Light Physical Activities",
+        "field": "Medicine",
+        "date": "2027-12-01",
+        "source": "OpenAlex"
+      },
+      {
+        "id": "https://openalex.org/W7250248896",
+        "title": "The Impact of a Four-Week Light Walking Intervention on Fall Anxiety in Older Adults: A Comparative Study Using AI-Extracted Gait Parameters from Smartwatches",
+        "field": "Health Professions",
+        "date": "2027-12-01",
+        "source": "OpenAlex"
+      },
+      {
+        "id": "https://openalex.org/W7250250821",
+        "title": "The Effect of Diaphragmatic Breathing Exercises on Endothelial Function and Systolic Blood Pressure in Elderly Women with Upper Extremity Musculoskeletal Disorders",
+        "field": "Medicine",
+        "date": "2027-12-01",
+        "source": "OpenAlex"
+      },
+      {
+        "id": "https://openalex.org/W7250262893",
+        "title": "Effects of External Versus Internal Attentional Focus During Neuromuscular Training on Dynamic Balance and Landing Mechanics in Adolescent Male Football Players",
+        "field": "Psychology",
+        "date": "2027-12-01",
+        "source": "OpenAlex"
+      },
+      {
+        "id": "https://openalex.org/W7250364112",
+        "title": "【預刊】（39卷）Same Form, Different Substance: Provident Fund and Individual Retirement Account Schemes through the Lenses of the Developmental State and Neoliberalism",
+        "field": "Social Sciences",
+        "date": "2027-12-01",
+        "source": "OpenAlex"
+      },
+      {
+        "id": "https://openalex.org/W7251594929",
+        "title": "Thermal and Mechanical Properties of Polyvinyl Chloride (PVC)-Based Composites Filled with Treated Filter Cake (TFC)",
+        "field": "Materials Science",
+        "date": "2027-12-01",
+        "source": "OpenAlex"
+      },
+      {
+        "id": "https://openalex.org/W7252074471",
+        "title": "Magnetic Poly(carbazole-co-luminol)@GO@ZnO@Fe₃O₄ Nanocomposite for Synergistic Adsorption and Visible-Light Photocatalytic Degradation of Methylene Blue",
+        "field": "Energy",
+        "date": "2027-12-01",
+        "source": "OpenAlex"
+      },
+      {
+        "id": "https://openalex.org/W7252262305",
+        "title": "Development of a Simple, Precise and Accurate Analytical Method for the Trace-Level Quantification of Nitrosamine Impurities in Irbesartan Drug Substance",
+        "field": "Chemistry",
+        "date": "2027-12-01",
+        "source": "OpenAlex"
+      },
+      {
+        "id": "https://openalex.org/W2883057125",
+        "title": "Kwestionariusz Zaangażowania w Diałania Znaczące (KZDZ) B. Goldberg, E. S. Brintnell i J. Goldberga. Adaptacja Polska",
+        "field": "Business, Management and Accounting",
+        "date": "2027-11-30",
+        "source": "OpenAlex"
+      },
+      {
+        "id": "https://openalex.org/W2883186907",
+        "title": "Metapoznanie nasila depresję poprzez cechę lęku: badania w populacji osób zdrowych psychicznie",
+        "field": "Psychology",
+        "date": "2027-11-30",
+        "source": "OpenAlex"
+      },
+      {
+        "id": "https://openalex.org/W2883612394",
+        "title": "The Polish adaptation of the engagement in meaningful activities survey (EMAS)",
+        "field": "Psychology",
+        "date": "2027-11-30",
+        "source": "OpenAlex"
+      },
+      {
+        "id": "https://openalex.org/W2883728054",
+        "title": "The results of the preliminary validation of the Polish version of the Multiple Stimulus Types Ambiguity Tolerance Scale",
+        "field": "Decision Sciences",
+        "date": "2027-11-30",
+        "source": "OpenAlex"
+      },
+      {
+        "id": "https://openalex.org/W2883820093",
+        "title": "Polish adaptation of Carol Ryff’s Psychological Well-Being Scales",
+        "field": "Psychology",
+        "date": "2027-11-30",
+        "source": "OpenAlex"
+      },
+      {
+        "id": "https://openalex.org/W2883832002",
+        "title": "Grandparental social support and communication with peers as predictores of resilience in adolescents from single-mother families",
+        "field": "Psychology",
+        "date": "2027-11-30",
+        "source": "OpenAlex"
+      },
+      {
+        "id": "https://openalex.org/W2883837113",
+        "title": "Rekursja jako wspólna podstawa procesów umysłowych, komunikacyjnych i językowych",
+        "field": "Arts and Humanities",
+        "date": "2027-11-30",
+        "source": "OpenAlex"
+      },
+      {
+        "id": "https://openalex.org/W2883905625",
+        "title": "Metacognition increases the severity of depression through trait anxiety in a nonclinical population",
+        "field": "Psychology",
+        "date": "2027-11-30",
+        "source": "OpenAlex"
+      },
+      {
+        "id": "https://openalex.org/W2884019784",
+        "title": "Wsparcie społeczne dziadków i komunikowanie się z rówieśnikami jako predyktory prężności u adolescentów z rodzin samotnych matek",
+        "field": "Psychology",
+        "date": "2027-11-30",
+        "source": "OpenAlex"
+      },
+      {
+        "id": "https://openalex.org/W2884761504",
+        "title": "Recursion as a common groung of mental, communicative, and linguistic processes",
+        "field": "Arts and Humanities",
+        "date": "2027-11-30",
+        "source": "OpenAlex"
+      },
+      {
+        "id": "https://openalex.org/W2884789465",
+        "title": "Wyniki wstępnej walidacji polskiej wersji Skali Tolerancji Niejednoznaczności Wielorakich Typów Bodźców",
+        "field": "Decision Sciences",
+        "date": "2027-11-30",
+        "source": "OpenAlex"
+      },
+      {
+        "id": "https://openalex.org/W2942374723",
+        "title": "Polska adaptacja Kwestionariusza Dobrostanu (Psychological Well-Being Scales) Caroll Ryff",
+        "field": "Psychology",
+        "date": "2027-11-30",
+        "source": "OpenAlex"
+      },
+      {
+        "id": "https://openalex.org/W7214040991",
+        "title": "ASSESSMENT OF CAMP, ACTH, CORTISOL, AND MAGNESIUM IN MIGRAINE DURING ICTAL AND INTERICTAL PERIODS",
+        "field": "Medicine",
+        "date": "2027-11-30",
+        "source": "OpenAlex"
+      },
+      {
+        "id": "https://openalex.org/W7247647563",
+        "title": "Service Quality Priorities in Culinary Booth Customer Satisfaction",
+        "field": "Business, Management and Accounting",
+        "date": "2027-11-30",
+        "source": "OpenAlex"
+      },
+      {
+        "id": "https://openalex.org/W7240260464",
+        "title": "A new cytochalasin from the marine-derived fungus Diaporthe sp. P-L3",
+        "field": "Immunology and Microbiology",
+        "date": "2027-11-27",
+        "source": "OpenAlex"
+      },
+      {
+        "id": "https://openalex.org/W7213460057",
+        "title": "New spirostane-type steroidal saponins from Aletris spicata and pancreatic lipase inhibitory activity",
+        "field": "Chemistry",
+        "date": "2027-11-26",
+        "source": "OpenAlex"
+      },
+      {
+        "id": "https://openalex.org/W7240037998",
+        "title": "Evaluation of the chemical composition of Eucalyptus sargentii maiden leaf essential oil variations from Cyprus",
+        "field": "Agricultural and Biological Sciences",
+        "date": "2027-11-26",
+        "source": "OpenAlex"
+      },
+      {
+        "id": "https://openalex.org/W4414909651",
+        "title": "Clinical Spectrum and Outcome in Children Presenting with Empyema Thoracis in Tertiary Care Hospital: Role of Intrapleural Streptokinase",
+        "field": "Medicine",
+        "date": "2027-11-23",
+        "source": "OpenAlex"
+      },
+      {
+        "id": "https://openalex.org/W7238019052",
+        "title": "Phenolic compounds from Bergenia purpurascens and their protective effects on ARPE-19 cells",
+        "field": "Pharmacology, Toxicology and Pharmaceutics",
+        "date": "2027-11-22",
+        "source": "OpenAlex"
+      },
+      {
+        "id": "https://openalex.org/W7241944138",
+        "title": "Gut microbiota under pressure: how human landscape disturbance, diet, and season shape the gut microbiota of two South American wild carnivores",
+        "field": "Biochemistry, Genetics and Molecular Biology",
+        "date": "2027-11-20",
+        "source": "OpenAlex"
+      },
+      {
+        "id": "https://openalex.org/W7235566363",
+        "title": "Impact of using the axe in motor-manual felling on hand-arm vibrations",
+        "field": "Medicine",
+        "date": "2027-11-17",
+        "source": "OpenAlex"
+      },
+      {
+        "id": "https://openalex.org/W7233727157",
+        "title": "GC×GC–MS analysis of volatile components extracted by spinning cone column from Forsythia suspensa and its antimicrobial assessment",
+        "field": "Agricultural and Biological Sciences",
+        "date": "2027-11-16",
+        "source": "OpenAlex"
+      },
+      {
+        "id": "https://openalex.org/W7230894695",
+        "title": "Integrating Vertical Green Façades to Enhance Energy Efficiency in Mixed-Use Buildings in a Highland Tropical Climate: A Mixed-Methods Study of Jos, Nigeria",
+        "field": "Environmental Science",
+        "date": "2027-11-14",
+        "source": "OpenAlex"
+      },
+      {
+        "id": "https://openalex.org/W7233225145",
+        "title": "Body Form and Architectural Elements for Conservation-Led Daylight Optimization in Cultural Museum: A Case Study of Ikom, Cross River State, Nigeria",
+        "field": "Arts and Humanities",
+        "date": "2027-11-14",
+        "source": "OpenAlex"
+      },
+      {
+        "id": "https://openalex.org/W7225623747",
+        "title": "Aromatic polyketides from the marine-derived fungus Aspergillus unguis PM03: α-glucosidase inhibitory activity, structure-activity relationship, molecular docking and ADMET evaluation",
+        "field": "Immunology and Microbiology",
+        "date": "2027-11-09",
+        "source": "OpenAlex"
+      },
+      {
+        "id": "https://openalex.org/W7225660172",
+        "title": "A New 6-deoxy-talopyranoside derivative with antibacterial and radical-scavenging activities from Streptomyces sp. HDSJ4",
+        "field": "Immunology and Microbiology",
+        "date": "2027-11-09",
+        "source": "OpenAlex"
+      },
+      {
+        "id": "https://openalex.org/W7225385704",
+        "title": "Analysis of blood components and the mechanism of anti-pharyngitis and gut microbiota regulation in Ardisia crenata and its relatives",
+        "field": "Medicine",
+        "date": "2027-11-07",
+        "source": "OpenAlex"
+      },
+      {
+        "id": "https://openalex.org/W7238762117",
+        "title": "MAGNIFICA HUMANITAS E A REVOLUÇÃO DIGITAL: EM DIREÇÃO A UMA GOVERNANÇA GLOBAL DA INTELIGÊNCIA ARTIFICIAL E DOS SISTEMAS DE ARMAS AUTÔNOMAS LETAIS (LAWS)",
+        "field": "Computer Science",
+        "date": "2027-11-05",
+        "source": "OpenAlex"
+      },
+      {
+        "id": "https://openalex.org/W7238792926",
+        "title": "MAGNIFICA HUMANITAS ET LA RÉVOLUTION NUMÉRIQUE : VERS UNE GOUVERNANCE MONDIALE DE L'INTELLIGENCE ARTIFICIELLE ET DES SYSTÈMES D'ARMES AUTONOMES LÉTALES (LAWS)",
+        "field": "Computer Science",
+        "date": "2027-11-05",
+        "source": "OpenAlex"
+      },
+      {
+        "id": "https://openalex.org/W7238815913",
+        "title": "MAGNIFICA HUMANITAS AND THE DIGITAL REVOLUTION: TOWARD GLOBAL GOVERNANCE OF AI AND LETHAL AUTONOMOUS WEAPONS SYSTEMS (LAWS)",
+        "field": "Computer Science",
+        "date": "2027-11-05",
+        "source": "OpenAlex"
+      },
+      {
+        "id": "https://openalex.org/W7238825933",
+        "title": "MAGNIFICA HUMANITAS Y LA REVOLUCIÓN DIGITAL: HACIA UNA GOBERNANZA GLOBAL DE LA INTELIGENCIA ARTIFICIAL Y LAS ARMAS AUTÓNOMAS LETALES (LAWS)",
+        "field": "Computer Science",
+        "date": "2027-11-05",
+        "source": "OpenAlex"
+      },
+      {
+        "id": "https://openalex.org/W7223128559",
+        "title": "الخصائص البيانيَّة في الخطب المنبريَّة في الديار النيجيريَّة ؛ خطبة شيخو أحمد سعيد غلادنتثي نموذجًا",
+        "field": "Social Sciences",
+        "date": "2027-11-01",
+        "source": "OpenAlex"
+      },
+      {
+        "id": "https://openalex.org/W7224203792",
+        "title": "Vroeger of later",
+        "field": "Arts and Humanities",
+        "date": "2027-11-01",
+        "source": "OpenAlex"
+      },
+      {
+        "id": "https://openalex.org/W7225061987",
+        "title": "Rotatiridoid, a rare iridoid from Phlomoides rotata (Benth. ex Hook.f.) Mathiesen and its anti-inflammatory activity",
+        "field": "Agricultural and Biological Sciences",
+        "date": "2027-11-01",
+        "source": "OpenAlex"
+      },
+      {
+        "id": "https://openalex.org/W7236652412",
+        "title": "Dynamic Deformation of Polycrystalline Alloys",
+        "field": "Engineering",
+        "date": "2027-11-01",
+        "source": "OpenAlex"
+      },
+      {
+        "id": "https://openalex.org/W7236670451",
+        "title": "Mn-Based Antiferromagnetic Thin Films: Diffusion-Controlled Ordering, Thermal Stability, and Exchange Coupling in Multilayer Systems",
+        "field": "Physics and Astronomy",
+        "date": "2027-11-01",
+        "source": "OpenAlex"
+      },
+      {
+        "id": "https://openalex.org/W7236676737",
+        "title": "Evolution of Approaches to the Formation and Functionalization of Porous Cast Aluminium: from Defectoscopy to Programmable Metamaterials",
+        "field": "Engineering",
+        "date": "2027-11-01",
+        "source": "OpenAlex"
+      },
+      {
+        "id": "https://openalex.org/W7236720448",
+        "title": "Surface Hardening Technologies for Hot Forming Dies",
+        "field": "Materials Science",
+        "date": "2027-11-01",
+        "source": "OpenAlex"
+      },
+      {
+        "id": "https://openalex.org/W7236767649",
+        "title": "Critical Current in Superconductors with Strong Pinning of Abrikosov’s Vortice",
+        "field": "Physics and Astronomy",
+        "date": "2027-11-01",
+        "source": "OpenAlex"
+      },
+      {
+        "id": "https://openalex.org/W7236812235",
+        "title": "Descriptive Approaches to Crystallization and Recrystallization Front Transformations",
+        "field": "Materials Science",
+        "date": "2027-11-01",
+        "source": "OpenAlex"
+      },
+      {
+        "id": "https://openalex.org/W7236838774",
+        "title": "High-Entropy Alloys Fabricated by Mechanical Alloying and Spark Plasma Sintering: Microstructure and Mechanical Properties",
+        "field": "Engineering",
+        "date": "2027-11-01",
+        "source": "OpenAlex"
+      },
+      {
+        "id": "https://openalex.org/W7240260397",
+        "title": "Exploring LoRa technology for search and rescue operations in mountain environments",
+        "field": "Engineering",
+        "date": "2027-11-01",
+        "source": "OpenAlex"
+      },
+      {
+        "id": "https://openalex.org/W7240544370",
+        "title": "Morphological and ecological analysis of rivers supported by InfraRed Thermography Surveys",
+        "field": "Earth and Planetary Sciences",
+        "date": "2027-11-01",
+        "source": "OpenAlex"
+      },
+      {
+        "id": "https://openalex.org/W7242018362",
+        "title": "Simulating hydrothermal CO2 transport and seawater acidification: a case study at Panarea (Aeolian Islands, Central Mediterranean)",
+        "field": "Earth and Planetary Sciences",
+        "date": "2027-11-01",
+        "source": "OpenAlex"
+      },
+      {
+        "id": "https://openalex.org/W7250257707",
+        "title": "Phytochemical Evaluation and Antibacterial Screening of Methanolic Extract of Aerial Parts of the Scrophularia megalantha",
+        "field": "Agricultural and Biological Sciences",
+        "date": "2027-11-01",
+        "source": "OpenAlex"
+      },
+      {
+        "id": "https://openalex.org/W7224847874",
+        "title": "Caracterización clínica y epidemiológica de la bronquitis aguda en pacientes pediátricos de 2 a 12 años durante 2023",
+        "field": "Medicine",
+        "date": "2027-10-29",
+        "source": "OpenAlex"
+      },
+      {
+        "id": "https://openalex.org/W7223887922",
+        "title": "Bionavigator Personalized Learning Package In General Biology 2",
+        "field": "Social Sciences",
+        "date": "2027-10-27",
+        "source": "OpenAlex"
+      },
+      {
+        "id": "https://openalex.org/W7224431197",
+        "title": "Idiopathic Chondrolysis of the Hip in Two Adolescent Girls After Skeletal Maturity: A Report with Review of the Literature",
+        "field": "Medicine",
+        "date": "2027-10-27",
+        "source": "OpenAlex"
+      },
+      {
+        "id": "https://openalex.org/W7223650089",
+        "title": "Asperpolyols A and B, two novel hydroxy polyunsaturated fatty acids, isolated from the marine-derived fungus Aspergillus versicolor M7",
+        "field": "Immunology and Microbiology",
+        "date": "2027-10-26",
+        "source": "OpenAlex"
+      },
+      {
+        "id": "https://openalex.org/W7223701423",
+        "title": "Phenolic profile and biological activities of ultrasound-assisted aqueous-ethanolic extracts of Tamarix hispida Willd",
+        "field": "Agricultural and Biological Sciences",
+        "date": "2027-10-26",
+        "source": "OpenAlex"
+      },
+      {
+        "id": "https://openalex.org/W7224958315",
+        "title": "Effect Of Thiamine Pyrophosphate as an Adjunct to Metformin in Type 2 Diabetes: A Randomized, Controlled Pilot Clinical Trial",
+        "field": "Biochemistry, Genetics and Molecular Biology",
+        "date": "2027-10-22",
+        "source": "OpenAlex"
+      },
+      {
+        "id": "https://openalex.org/W7223049554",
+        "title": "Integrated multi-omics reveals the multidimensional mechanisms of Niuhuang Shangqing capsule against internal excess-heat pattern constipation",
+        "field": "Medicine",
+        "date": "2027-10-20",
+        "source": "OpenAlex"
+      },
+      {
+        "id": "https://openalex.org/W7222918148",
+        "title": "Short-form video and microlearning in English language education: A bibliometric and science mapping review",
+        "field": "Social Sciences",
+        "date": "2027-10-18",
+        "source": "OpenAlex"
+      },
+      {
+        "id": "https://openalex.org/W7220961101",
+        "title": "Decomposing the Biogeophysical Effects of Vegetation GreeningonNear-Surface AirTemperature over the Tibetan Plateau",
+        "field": "Environmental Science",
+        "date": "2027-10-09",
+        "source": "OpenAlex"
+      },
+      {
+        "id": "https://openalex.org/W7220904423",
+        "title": "Extraction and purification, pharmacological effects, and product development of oridonin: a review",
+        "field": "Agricultural and Biological Sciences",
+        "date": "2027-10-08",
+        "source": "OpenAlex"
+      },
+      {
+        "id": "https://openalex.org/W7223185300",
+        "title": "Assessing Biophilic Design Integration in Rehabilitation Architecture: A Case Study of Amazing Healthcare and Rehabilitation Centre, Abuja",
+        "field": "Engineering",
+        "date": "2027-10-07",
+        "source": "OpenAlex"
+      },
+      {
+        "id": "https://openalex.org/W7220390255",
+        "title": "Phytochemical analysis by UPLC-MS/MS, in silico molecular docking, and evaluation of the antimicrobial, antioxidant, and enzyme inhibitory effects of Thymus leucotrichus var. leucotrichus Hal.",
+        "field": "Agricultural and Biological Sciences",
+        "date": "2027-10-05",
+        "source": "OpenAlex"
+      },
+      {
+        "id": "https://openalex.org/W7225250724",
+        "title": "Risk committees and corporate disclosure: Evidence on risk and sustainability reporting with governance moderation",
+        "field": "Business, Management and Accounting",
+        "date": "2027-10-04",
+        "source": "OpenAlex"
+      },
+      {
+        "id": "https://openalex.org/W7204443721",
+        "title": "Immunological Association of Interleukin-41 and Neutrophil Extracellular Traps with Diabetic Foot Ulcer: A Case-Control Study",
+        "field": "Medicine",
+        "date": "2027-10-01",
+        "source": "OpenAlex"
+      },
+      {
+        "id": "https://openalex.org/W593212797",
+        "title": "Dynamic Behavior of Materials",
+        "field": "Engineering",
+        "date": "1994-09-27",
+        "source": "OpenAlex citation expansion"
+      },
+      {
+        "id": "https://openalex.org/W1542965392",
+        "title": "Origin of high critical currents in YBa2Cu3O7−δ superconducting thin films",
+        "field": "Physics and Astronomy",
+        "date": "1999-06-01",
+        "source": "OpenAlex citation expansion"
+      },
+      {
+        "id": "https://openalex.org/W180881807",
+        "title": "Determination of stress-strain characteristics at very high strain rates",
+        "field": "Engineering",
+        "date": "1970-06-01",
+        "source": "OpenAlex citation expansion"
+      },
+      {
+        "id": "https://openalex.org/W1598157298",
+        "title": "Magnetic Structures and Phase Transformations in Mn-Based CuAu-I Type Alloys",
+        "field": "Materials Science",
+        "date": "1968-02-01",
+        "source": "OpenAlex citation expansion"
+      },
+      {
+        "id": "https://openalex.org/W4285684133",
+        "title": "GAP Analysis Untuk Mengetahui Kinerja Implementasi Program Merdeka Belajar Kampus Merdeka",
+        "field": "Social Sciences",
+        "date": "2022-03-24",
+        "source": "OpenAlex citation expansion"
+      },
+      {
+        "id": "https://openalex.org/W1530693028",
+        "title": "Supercurrent transport in YBa2Cu3O7−δ epitaxial thin films in a dc magnetic field",
+        "field": "Physics and Astronomy",
+        "date": "2006-02-16",
+        "source": "OpenAlex citation expansion"
+      },
+      {
+        "id": "https://openalex.org/W1985910968",
+        "title": "Recent Trends in Producing Ultrafine Grained Steels",
+        "field": "Engineering",
+        "date": "2014-01-01",
+        "source": "OpenAlex citation expansion"
+      },
+      {
+        "id": "https://openalex.org/W1664638124",
+        "title": "Magnetic anisotropy energy of antiferromagnetic L1-type equiatomic Mn alloys",
+        "field": "Materials Science",
+        "date": "2006-07-31",
+        "source": "OpenAlex citation expansion"
+      },
+      {
+        "id": "https://openalex.org/W16382849",
+        "title": "Observation of viscous flux flow in YBa2Cu3O7−δ low-angle grain boundaries",
+        "field": "Physics and Astronomy",
+        "date": "1998-08-01",
+        "source": "OpenAlex citation expansion"
+      },
+      {
+        "id": "https://openalex.org/W146593012",
+        "title": "Idiopathic chondrolysis of the hip.",
+        "field": "Medicine",
+        "date": "1979-10-01",
+        "source": "OpenAlex citation expansion"
+      },
+      {
+        "id": "https://openalex.org/W1986495349",
+        "title": "Optimization of process parameters of boro-carburized low carbon steel for tensile strength by Taquchi method with grey relational analysis",
+        "field": "Engineering",
+        "date": "2011-02-07",
+        "source": "OpenAlex citation expansion"
+      },
+      {
+        "id": "https://openalex.org/W2019181115",
+        "title": "Ultra-fast boriding of nickel aluminide",
+        "field": "Engineering",
+        "date": "2011-08-29",
+        "source": "OpenAlex citation expansion"
+      },
+      {
+        "id": "https://openalex.org/W2109235443",
+        "title": "Public participation processes related to nuclear research installations: What are the driving factors behind participation intention?",
+        "field": "Social Sciences",
+        "date": "2013-02-24",
+        "source": "OpenAlex citation expansion"
+      },
+      {
+        "id": "https://openalex.org/W1625668757",
+        "title": "Practices of incident reporting in a nuclear research center: A question of solidarity",
+        "field": "Social Sciences",
+        "date": "2015-08-12",
+        "source": "OpenAlex citation expansion"
+      },
+      {
+        "id": "https://openalex.org/W110578582",
+        "title": "Driving force and nucleation of supersonic dislocations",
+        "field": "Materials Science",
+        "date": "1999-05-01",
+        "source": "OpenAlex citation expansion"
+      },
+      {
+        "id": "https://openalex.org/W1497766283",
+        "title": "Interdiffusion and exchange bias in the MnxPt1−x/Co system",
+        "field": "Physics and Astronomy",
+        "date": "2003-04-03",
+        "source": "OpenAlex citation expansion"
+      },
+      {
+        "id": "https://openalex.org/W258586140",
+        "title": "An exploratory analysis of occupational accidents and risks from nuclear reactors in India",
+        "field": "Social Sciences",
+        "date": "2015-05-14",
+        "source": "OpenAlex citation expansion"
+      },
+      {
+        "id": "https://openalex.org/W1501128794",
+        "title": "Idiopathic chondrolysis of hip: a case report",
+        "field": "Medicine",
+        "date": "2015-01-01",
+        "source": "OpenAlex citation expansion"
+      },
+      {
+        "id": "https://openalex.org/W4292813782",
+        "title": "Analysis of Visitors’ Satisfaction on the Quality of Omah Salak Agro Tourism Services",
+        "field": "Business, Management and Accounting",
+        "date": "2021-01-30",
+        "source": "OpenAlex citation expansion"
+      },
+      {
+        "id": "https://openalex.org/W4293075779",
+        "title": "Tingkat Kepuasan Pelayanan Obat di Masa Pandemi pada Pasien BPJS Rawat Jalan RSUD Undata",
+        "field": "Health Professions",
+        "date": "2022-06-05",
+        "source": "OpenAlex citation expansion"
+      }
+    ],
+    "edges": [
+      {
+        "source": "https://openalex.org/W7250208147",
+        "target": "https://openalex.org/W2109235443",
+        "relation": "cites"
+      },
+      {
+        "source": "https://openalex.org/W7250208147",
+        "target": "https://openalex.org/W1625668757",
+        "relation": "cites"
+      },
+      {
+        "source": "https://openalex.org/W7250208147",
+        "target": "https://openalex.org/W258586140",
+        "relation": "cites"
+      },
+      {
+        "source": "https://openalex.org/W7249545049",
+        "target": "https://openalex.org/W7250141222",
+        "relation": "related_work"
+      },
+      {
+        "source": "https://openalex.org/W2883057125",
+        "target": "https://openalex.org/W2883612394",
+        "relation": "related_work"
+      },
+      {
+        "source": "https://openalex.org/W2883186907",
+        "target": "https://openalex.org/W2883905625",
+        "relation": "related_work"
+      },
+      {
+        "source": "https://openalex.org/W2883612394",
+        "target": "https://openalex.org/W2883057125",
+        "relation": "related_work"
+      },
+      {
+        "source": "https://openalex.org/W2883728054",
+        "target": "https://openalex.org/W2884789465",
+        "relation": "related_work"
+      },
+      {
+        "source": "https://openalex.org/W2883820093",
+        "target": "https://openalex.org/W2942374723",
+        "relation": "related_work"
+      },
+      {
+        "source": "https://openalex.org/W2883832002",
+        "target": "https://openalex.org/W2884019784",
+        "relation": "related_work"
+      },
+      {
+        "source": "https://openalex.org/W2883837113",
+        "target": "https://openalex.org/W2884761504",
+        "relation": "related_work"
+      },
+      {
+        "source": "https://openalex.org/W2883905625",
+        "target": "https://openalex.org/W2883186907",
+        "relation": "related_work"
+      },
+      {
+        "source": "https://openalex.org/W2884019784",
+        "target": "https://openalex.org/W2883832002",
+        "relation": "related_work"
+      },
+      {
+        "source": "https://openalex.org/W2884761504",
+        "target": "https://openalex.org/W2883837113",
+        "relation": "related_work"
+      },
+      {
+        "source": "https://openalex.org/W2884789465",
+        "target": "https://openalex.org/W2883728054",
+        "relation": "related_work"
+      },
+      {
+        "source": "https://openalex.org/W2942374723",
+        "target": "https://openalex.org/W2883820093",
+        "relation": "related_work"
+      },
+      {
+        "source": "https://openalex.org/W7247647563",
+        "target": "https://openalex.org/W4285684133",
+        "relation": "cites"
+      },
+      {
+        "source": "https://openalex.org/W7247647563",
+        "target": "https://openalex.org/W4292813782",
+        "relation": "cites"
+      },
+      {
+        "source": "https://openalex.org/W7247647563",
+        "target": "https://openalex.org/W4293075779",
+        "relation": "cites"
+      },
+      {
+        "source": "https://openalex.org/W7213460057",
+        "target": "https://openalex.org/W7223701423",
+        "relation": "cites"
+      },
+      {
+        "source": "https://openalex.org/W7238762117",
+        "target": "https://openalex.org/W7238792926",
+        "relation": "related_work"
+      },
+      {
+        "source": "https://openalex.org/W7238762117",
+        "target": "https://openalex.org/W7238825933",
+        "relation": "related_work"
+      },
+      {
+        "source": "https://openalex.org/W7238762117",
+        "target": "https://openalex.org/W7238815913",
+        "relation": "related_work"
+      },
+      {
+        "source": "https://openalex.org/W7238792926",
+        "target": "https://openalex.org/W7238825933",
+        "relation": "related_work"
+      },
+      {
+        "source": "https://openalex.org/W7238792926",
+        "target": "https://openalex.org/W7238762117",
+        "relation": "related_work"
+      },
+      {
+        "source": "https://openalex.org/W7238825933",
+        "target": "https://openalex.org/W7238792926",
+        "relation": "related_work"
+      },
+      {
+        "source": "https://openalex.org/W7238825933",
+        "target": "https://openalex.org/W7238815913",
+        "relation": "related_work"
+      },
+      {
+        "source": "https://openalex.org/W7238825933",
+        "target": "https://openalex.org/W7238762117",
+        "relation": "related_work"
+      },
+      {
+        "source": "https://openalex.org/W7236652412",
+        "target": "https://openalex.org/W593212797",
+        "relation": "cites"
+      },
+      {
+        "source": "https://openalex.org/W7236652412",
+        "target": "https://openalex.org/W110578582",
+        "relation": "cites"
+      },
+      {
+        "source": "https://openalex.org/W7236652412",
+        "target": "https://openalex.org/W180881807",
+        "relation": "cites"
+      },
+      {
+        "source": "https://openalex.org/W7236670451",
+        "target": "https://openalex.org/W1598157298",
+        "relation": "cites"
+      },
+      {
+        "source": "https://openalex.org/W7236670451",
+        "target": "https://openalex.org/W1497766283",
+        "relation": "cites"
+      },
+      {
+        "source": "https://openalex.org/W7236670451",
+        "target": "https://openalex.org/W1664638124",
+        "relation": "cites"
+      },
+      {
+        "source": "https://openalex.org/W7236720448",
+        "target": "https://openalex.org/W1986495349",
+        "relation": "cites"
+      },
+      {
+        "source": "https://openalex.org/W7236720448",
+        "target": "https://openalex.org/W2019181115",
+        "relation": "cites"
+      },
+      {
+        "source": "https://openalex.org/W7236720448",
+        "target": "https://openalex.org/W1985910968",
+        "relation": "cites"
+      },
+      {
+        "source": "https://openalex.org/W7236767649",
+        "target": "https://openalex.org/W16382849",
+        "relation": "cites"
+      },
+      {
+        "source": "https://openalex.org/W7236767649",
+        "target": "https://openalex.org/W1530693028",
+        "relation": "cites"
+      },
+      {
+        "source": "https://openalex.org/W7236767649",
+        "target": "https://openalex.org/W1542965392",
+        "relation": "cites"
+      },
+      {
+        "source": "https://openalex.org/W7224431197",
+        "target": "https://openalex.org/W146593012",
+        "relation": "cites"
+      },
+      {
+        "source": "https://openalex.org/W7224431197",
+        "target": "https://openalex.org/W1501128794",
+        "relation": "cites"
+      },
+      {
+        "source": "https://openalex.org/W7224431197",
+        "target": "https://openalex.org/W1501128794",
+        "relation": "related_work"
+      },
+      {
+        "source": "https://openalex.org/W1542965392",
+        "target": "https://openalex.org/W1530693028",
+        "relation": "related_work"
+      },
+      {
+        "source": "https://openalex.org/W1530693028",
+        "target": "https://openalex.org/W1542965392",
+        "relation": "cites"
+      },
+      {
+        "source": "https://openalex.org/W1530693028",
+        "target": "https://openalex.org/W1542965392",
+        "relation": "related_work"
+      },
+      {
+        "source": "https://openalex.org/W1664638124",
+        "target": "https://openalex.org/W1598157298",
+        "relation": "cites"
+      },
+      {
+        "source": "https://openalex.org/W146593012",
+        "target": "https://openalex.org/W1501128794",
+        "relation": "related_work"
+      }
+    ],
+    "shared_reference_pairs": [
+      {
+        "paper_a": "https://openalex.org/W7236670451",
+        "paper_b": "https://openalex.org/W1664638124",
+        "shared_reference_count": 4,
+        "shared_reference_ids": [
+          "https://openalex.org/W1598157298",
+          "https://openalex.org/W2015723632",
+          "https://openalex.org/W2022140679",
+          "https://openalex.org/W2048715038"
+        ]
+      },
+      {
+        "paper_a": "https://openalex.org/W7236767649",
+        "paper_b": "https://openalex.org/W1530693028",
+        "shared_reference_count": 3,
+        "shared_reference_ids": [
+          "https://openalex.org/W1542965392",
+          "https://openalex.org/W2025086911",
+          "https://openalex.org/W2084691767"
+        ]
+      },
+      {
+        "paper_a": "https://openalex.org/W7236767649",
+        "paper_b": "https://openalex.org/W1542965392",
+        "shared_reference_count": 2,
+        "shared_reference_ids": [
+          "https://openalex.org/W1616927061",
+          "https://openalex.org/W2084691767"
+        ]
+      },
+      {
+        "paper_a": "https://openalex.org/W7224431197",
+        "paper_b": "https://openalex.org/W1501128794",
+        "shared_reference_count": 2,
+        "shared_reference_ids": [
+          "https://openalex.org/W1934503968",
+          "https://openalex.org/W2156383779"
+        ]
+      },
+      {
+        "paper_a": "https://openalex.org/W1542965392",
+        "paper_b": "https://openalex.org/W1530693028",
+        "shared_reference_count": 2,
+        "shared_reference_ids": [
+          "https://openalex.org/W2084691767",
+          "https://openalex.org/W2154421583"
+        ]
+      },
+      {
+        "paper_a": "https://openalex.org/W1542965392",
+        "paper_b": "https://openalex.org/W16382849",
+        "shared_reference_count": 2,
+        "shared_reference_ids": [
+          "https://openalex.org/W1616927061",
+          "https://openalex.org/W2154421583"
+        ]
+      },
+      {
+        "paper_a": "https://openalex.org/W1664638124",
+        "paper_b": "https://openalex.org/W1497766283",
+        "shared_reference_count": 2,
+        "shared_reference_ids": [
+          "https://openalex.org/W2022140679",
+          "https://openalex.org/W4232553396"
+        ]
+      }
+    ],
+    "stats": {
+      "retrieved_paper_nodes": 120,
+      "papers_with_reference_lists": 52,
+      "internal_citation_edges": 23,
+      "internal_related_work_edges": 25,
+      "shared_reference_pairs_with_at_least_two_ids": 7,
+      "citation_expansion_papers": 20,
+      "citation_parent_links": 20,
+      "edge_limit": 400
+    }
+  },
   "source_counts": {
-    "OpenAlex": 100
+    "OpenAlex": 100,
+    "OpenAlex citation expansion": 20
   },
   "source_errors": [
     {
       "source": "arXiv",
-      "error": "HTTPError: HTTP Error 429: Too Many Requests"
+      "error": "TimeoutError: The read operation timed out"
+    },
+    {
+      "source": "full_text",
+      "paper": "Bionavigator Personalized Learning Package In General Biology 2",
+      "error": "TimeoutError: The read operation timed out"
     }
   ],
   "status": "partial",
