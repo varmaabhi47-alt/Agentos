@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-15T18:04:56.230214+00:00",
+  "generated_at": "2026-12-15T18:10:56.443583+00:00",
   "window_days": 7,
   "paper_count": 100,
-  "ontology_version": "2.2",
-  "concept_count": 46,
-  "mapped_paper_count": 17,
+  "ontology_version": "2.3",
+  "concept_count": 50,
+  "mapped_paper_count": 19,
   "full_text_paper_count": 0,
   "papers_with_problem_statements": 10,
   "papers_with_method_statements": 0,
@@ -38,6 +38,7 @@
     "problem_concept_frequency": {
       "service quality": 6,
       "nuclear energy systems": 4,
+      "survey methods": 1,
       "statistical modelling": 1
     },
     "method_concept_frequency": {},
@@ -59,12 +60,6 @@
       "Physical Activity and Health": 3
     },
     "unmapped_problem_examples": [
-      {
-        "paper": "Integrating Vertical Green Façades to Enhance Energy Efficiency in Mixed-Use Buildings in a Highland Tropical Climate: A Mixed-Methods Study of Jos, Nigeria",
-        "field": "Environmental Science",
-        "statement": "A mixed-methods design was adopted, combining a structured literature review, field observation and microclimate measurement at a 0.42-hectare site on Rayfield Road (Jos South), a questionnaire survey of 27 architects and allied professionals, the analysis of five case studies (World Trade Center Abuja; One Central Park, Sydney; Bosco Verticale, Milan; Parkroyal on Pickering, Singapore; and Oasia Hotel Downtown, Singapore), and whole-building energy simulation in DesignBuilder/EnergyPlus of a ba",
-        "abstract_context": "Mixed-use buildings in Nigeria are among the most energy-intensive building typologies because their reinforced-concrete and glazed envelopes admit large quantities of solar heat, while unreliable grid supply forces dependence on fossil-fuelled standby generators. In Jos, a highland tropical city where an urban heat island has been documented, façade-based passive strategies remain largely unexplored. This study investigated the integration of vertical green façades (VGF) to enhance energy efficiency in the design of a mixed-use building in Jos. A mixed-methods design was adopted, combining a structured literature review, field observation and microclimate measurement at a 0.42-hectare site on Rayfield Road (Jos South), a questionnaire survey of 27 architects and allied professionals, the analysis of five case studies (World Trade Center Abuja; One Central Park, Sydney; Bosco Verticale, "
-      },
       {
         "paper": "MAGNIFICA HUMANITAS AND THE DIGITAL REVOLUTION: TOWARD GLOBAL GOVERNANCE OF AI AND LETHAL AUTONOMOUS WEAPONS SYSTEMS (LAWS)",
         "field": "Computer Science",
@@ -106,6 +101,12 @@
         "field": "Medicine",
         "statement": "Both of them presented with pain and limitation of hip movement.",
         "abstract_context": "Idiopathic chondrolysis of the hip (ICH) joint is rare after skeletal maturity. This study aimed to describe two cases of ICH in adolescent girls after skeletal maturity. The authors conducted a retrospective analysis of the clinical features, investigations, and management of two adolescent girls with ICH: a 16-year-old with bilateral hip involvement and an 18-year-old with unilateral hip involvement. Both of them presented with pain and limitation of hip movement. There was apparent lengthening, pelvic obliquity, and muscle wasting. The X-ray showed severe narrowing of the joint space consistent with ICH. This was managed with traction, analgesics, and a short course of steroids. A subtotal capsulectomy was subsequently performed. Both patients experienced symptom relief and an increase in the range of movement. In conclusion, ICH is diagnosed by excluding other causes of painful hips "
+      },
+      {
+        "paper": "Short-form video and microlearning in English language education: A bibliometric and science mapping review",
+        "field": "Social Sciences",
+        "statement": "This study maps the publication landscape, thematic clusters, and research gaps characterizing microlearning research in English language education through short-form video platforms.",
+        "abstract_context": "Short-form video platforms, particularly TikTok, have altered how second language learners encounter and process linguistic input. Individual studies have examined specific aspects of microlearning in second language contexts, yet, to the authors' knowledge, no bibliometric analysis has mapped the intellectual structure of this emerging subfield. This study maps the publication landscape, thematic clusters, and research gaps characterizing microlearning research in English language education through short-form video platforms. We conducted a hybrid bibliometric analysis of 80 Scopus-indexed documents published between 2004 and 2026. Performance analysis was performed using Biblioshiny (R), and science mapping was executed through VOSviewer. The bibliometric outputs were then interpreted through a qualitative synthesis using the Theory, Context, Characteristics, and Methodology framework."
       }
     ],
     "concept_mapping_scope": "Same-paper abstract or extracted full text; exact cue sentences remain separately displayed.",
