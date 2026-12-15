@@ -1,5 +1,11 @@
 name: Deploy scientific discovery dashboard
 on:
+  push:
+    branches: [main]
+    paths:
+      - "index.html"
+      - "data/latest.json"
+      - ".github/workflows/pages.yml"
   workflow_dispatch:
 permissions:
   contents: read
