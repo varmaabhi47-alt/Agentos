@@ -26,13 +26,13 @@ concurrency:
 jobs:
   scan:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - name: Run automated tests
+      - name: Install free PDF text extractor\n        run: pip install --disable-pip-version-check pymupdf\n      - name: Run automated tests
         run: python -m unittest discover -s tests -v
       - name: Fetch and analyse real research
         run: |
