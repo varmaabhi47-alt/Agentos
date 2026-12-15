@@ -58,7 +58,11 @@ def _readable_english_evidence(text):
     if any(ord(ch) < 32 and ch not in "\n\t\r" for ch in value):
         return False
     letters = [ch for ch in value if ch.isalpha()]
-    if len(letters) < 12:
+    words = re.findall(r"[A-Za-z]+", value)
+    if len(letters) < 12 or len(words) < 8:
+        return False
+    # PDF extraction can leave sentence fragments such as "vidual ... for E."
+    if re.search(r"\\b[A-Z]\\.$", value.strip()):
         return False
     ascii_letters = sum(ch.isascii() for ch in letters)
     return ascii_letters / len(letters) >= 0.85 and "\ufffd" not in value
