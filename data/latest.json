@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-12-15T16:39:39.312707+00:00",
+  "generated_at": "2026-12-15T16:48:15.913678+00:00",
   "window_days": 7,
   "paper_count": 100,
-  "full_text_paper_count": 13,
-  "papers_with_problem_statements": 20,
-  "papers_with_method_statements": 24,
-  "candidate_count": 19,
+  "full_text_paper_count": 4,
+  "papers_with_problem_statements": 11,
+  "papers_with_method_statements": 16,
+  "candidate_count": 13,
   "problem_solution_candidates": [
     {
       "problem_paper": "Integrating Vertical Green Façades to Enhance Energy Efficiency in Mixed-Use Buildings in a Highland Tropical Climate: A Mixed-Methods Study of Jos, Nigeria",
@@ -27,29 +27,6 @@
       "mapped_bridges": [],
       "lexical_overlap": 0.0968,
       "evidence_scope": "abstract",
-      "interpretation": "Unverified cross-field hypothesis. This method has not been shown to solve the target problem.",
-      "validation_needed": [
-        "Verify claims and assumptions in both papers.",
-        "Compare against the target paper's baseline.",
-        "Run a controlled experiment and report negative results too."
-      ]
-    },
-    {
-      "problem_paper": "تحليل القيود اليديولوجية ومكانتها في ترجمة النصوص الإعلامية العربية دراسة في نقل خبار الحرب اللبنانية نموذجا",
-      "problem_url": "https://doi.org/10.22108/rall.2026.148679.1658",
-      "problem_field": "Arts and Humanities",
-      "problem_statement": "Future research should expand the scope to",
-      "method_paper": "التماسك النصي في قصيدة زمن النائز الميلة لممدوح عدوان مقاربة هاليداي ـ حسن",
-      "method_url": "https://doi.org/10.22108/rall.2026.147309.1630",
-      "method_field": "Social Sciences",
-      "candidate_method_statement": "new avenues for future research employing the same methodological framework in the analysis of modern",
-      "shared_terms": [
-        "future",
-        "research"
-      ],
-      "mapped_bridges": [],
-      "lexical_overlap": 0.1818,
-      "evidence_scope": "open_access_full_text",
       "interpretation": "Unverified cross-field hypothesis. This method has not been shown to solve the target problem.",
       "validation_needed": [
         "Verify claims and assumptions in both papers.",
@@ -118,75 +95,6 @@
       ],
       "mapped_bridges": [],
       "lexical_overlap": 0.125,
-      "evidence_scope": "mixed_full_text_and_abstract",
-      "interpretation": "Unverified cross-field hypothesis. This method has not been shown to solve the target problem.",
-      "validation_needed": [
-        "Verify claims and assumptions in both papers.",
-        "Compare against the target paper's baseline.",
-        "Run a controlled experiment and report negative results too."
-      ]
-    },
-    {
-      "problem_paper": "The Role of Nuclear Energy in Sustainable Development and Energy Security: A Review",
-      "problem_url": "https://doi.org/10.51244/ijrsi.2026.1311000203",
-      "problem_field": "Energy",
-      "problem_statement": "Future research should address integrated energy systems, waste management, public",
-      "method_paper": "التماسك النصي في قصيدة زمن النائز الميلة لممدوح عدوان مقاربة هاليداي ـ حسن",
-      "method_url": "https://doi.org/10.22108/rall.2026.147309.1630",
-      "method_field": "Social Sciences",
-      "candidate_method_statement": "new avenues for future research employing the same methodological framework in the analysis of modern",
-      "shared_terms": [
-        "future",
-        "research"
-      ],
-      "mapped_bridges": [],
-      "lexical_overlap": 0.125,
-      "evidence_scope": "open_access_full_text",
-      "interpretation": "Unverified cross-field hypothesis. This method has not been shown to solve the target problem.",
-      "validation_needed": [
-        "Verify claims and assumptions in both papers.",
-        "Compare against the target paper's baseline.",
-        "Run a controlled experiment and report negative results too."
-      ]
-    },
-    {
-      "problem_paper": "Mn-Based Antiferromagnetic Thin Films: Diffusion-Controlled Ordering, Thermal Stability, and Exchange Coupling in Multilayer Systems",
-      "problem_url": "https://doi.org/10.15407/ufm.27.04.698",
-      "problem_field": "Physics and Astronomy",
-      "problem_statement": "Promising directions for future research, such as the control of spin–orbit torques, spin pumping, the spin Hall effect, and the spin Seebeck effect, are being formulated.",
-      "method_paper": "التماسك النصي في قصيدة زمن النائز الميلة لممدوح عدوان مقاربة هاليداي ـ حسن",
-      "method_url": "https://doi.org/10.22108/rall.2026.147309.1630",
-      "method_field": "Social Sciences",
-      "candidate_method_statement": "new avenues for future research employing the same methodological framework in the analysis of modern",
-      "shared_terms": [
-        "future",
-        "research"
-      ],
-      "mapped_bridges": [],
-      "lexical_overlap": 0.0952,
-      "evidence_scope": "mixed_full_text_and_abstract",
-      "interpretation": "Unverified cross-field hypothesis. This method has not been shown to solve the target problem.",
-      "validation_needed": [
-        "Verify claims and assumptions in both papers.",
-        "Compare against the target paper's baseline.",
-        "Run a controlled experiment and report negative results too."
-      ]
-    },
-    {
-      "problem_paper": "Service Quality Priorities in Culinary Booth Customer Satisfaction",
-      "problem_url": "https://doi.org/10.21070/acopen.12.2027.14318",
-      "problem_field": "Business, Management and Accounting",
-      "problem_statement": "Novelty: This study integrates CSI, GAP Analysis, and IPA methods to provide a more comprehensive evaluation of customer satisfaction by comparing results from two different booths within the same culinary business.",
-      "method_paper": "التماسك النصي في قصيدة زمن النائز الميلة لممدوح عدوان مقاربة هاليداي ـ حسن",
-      "method_url": "https://doi.org/10.22108/rall.2026.147309.1630",
-      "method_field": "Social Sciences",
-      "candidate_method_statement": "new avenues for future research employing the same methodological framework in the analysis of modern",
-      "shared_terms": [
-        "analysis",
-        "same"
-      ],
-      "mapped_bridges": [],
-      "lexical_overlap": 0.0741,
       "evidence_scope": "mixed_full_text_and_abstract",
       "interpretation": "Unverified cross-field hypothesis. This method has not been shown to solve the target problem.",
       "validation_needed": [
@@ -338,29 +246,6 @@
       "problem_url": "https://doi.org/10.21070/acopen.12.2027.14318",
       "problem_field": "Business, Management and Accounting",
       "problem_statement": "Aims: This research intends to evaluate the satisfaction levels of customers, identify the gaps between customer expectations and perceived performance, and ascertain which service features should take precedence for enhancement at Es Puter Soerabaja by utilizing the Customer Satisfaction Index (CSI), GAP Analysis, and Importance Performance Analysis (IPA) techniques.",
-      "method_paper": "التماسك النصي في قصيدة زمن النائز الميلة لممدوح عدوان مقاربة هاليداي ـ حسن",
-      "method_url": "https://doi.org/10.22108/rall.2026.147309.1630",
-      "method_field": "Social Sciences",
-      "candidate_method_statement": "new avenues for future research employing the same methodological framework in the analysis of modern",
-      "shared_terms": [
-        "analysis",
-        "research"
-      ],
-      "mapped_bridges": [],
-      "lexical_overlap": 0.0526,
-      "evidence_scope": "mixed_full_text_and_abstract",
-      "interpretation": "Unverified cross-field hypothesis. This method has not been shown to solve the target problem.",
-      "validation_needed": [
-        "Verify claims and assumptions in both papers.",
-        "Compare against the target paper's baseline.",
-        "Run a controlled experiment and report negative results too."
-      ]
-    },
-    {
-      "problem_paper": "Service Quality Priorities in Culinary Booth Customer Satisfaction",
-      "problem_url": "https://doi.org/10.21070/acopen.12.2027.14318",
-      "problem_field": "Business, Management and Accounting",
-      "problem_statement": "Aims: This research intends to evaluate the satisfaction levels of customers, identify the gaps between customer expectations and perceived performance, and ascertain which service features should take precedence for enhancement at Es Puter Soerabaja by utilizing the Customer Satisfaction Index (CSI), GAP Analysis, and Importance Performance Analysis (IPA) techniques.",
       "method_paper": "Descriptive Approaches to Crystallization and Recrystallization Front Transformations",
       "method_url": "https://doi.org/10.15407/ufm.27.04.767",
       "method_field": "Materials Science",
@@ -372,29 +257,6 @@
       "mapped_bridges": [],
       "lexical_overlap": 0.0513,
       "evidence_scope": "abstract",
-      "interpretation": "Unverified cross-field hypothesis. This method has not been shown to solve the target problem.",
-      "validation_needed": [
-        "Verify claims and assumptions in both papers.",
-        "Compare against the target paper's baseline.",
-        "Run a controlled experiment and report negative results too."
-      ]
-    },
-    {
-      "problem_paper": "Integrating Vertical Green Façades to Enhance Energy Efficiency in Mixed-Use Buildings in a Highland Tropical Climate: A Mixed-Methods Study of Jos, Nigeria",
-      "problem_url": "https://doi.org/10.64488/kwmij.v2i2.62",
-      "problem_field": "Environmental Science",
-      "problem_statement": "A mixed-methods design was adopted, combining a structured literature review, field observation and microclimate measurement at a 0.42-hectare site on Rayfield Road (Jos South), a questionnaire survey of 27 architects and allied professionals, the analysis of five case studies (World Trade Center Abuja; One Central Park, Sydney; Bosco Verticale, Milan; Parkroyal on Pickering, Singapore; and Oasia Hotel Downtown, Singapore), and whole-building energy simulation in DesignBuilder/EnergyPlus of a baseline, a VGS-integrated and a fully optimised building model.",
-      "method_paper": "آلیات الإبداع الاستعاري في القصص المختارة من النظرات للمنفلوطي مقاربة سلوبیة معرفیة علی ضوء نظرية لايكوف وتورنر",
-      "method_url": "https://doi.org/10.22108/rall.2026.147432.1632",
-      "method_field": "Social Sciences",
-      "candidate_method_statement": "analysis of the metaphors, based on Lakoff and Turner’s framework, indicates that fully creative metaphors",
-      "shared_terms": [
-        "analysis",
-        "fully"
-      ],
-      "mapped_bridges": [],
-      "lexical_overlap": 0.0345,
-      "evidence_scope": "mixed_full_text_and_abstract",
       "interpretation": "Unverified cross-field hypothesis. This method has not been shown to solve the target problem.",
       "validation_needed": [
         "Verify claims and assumptions in both papers.",
@@ -451,10 +313,16 @@
   ],
   "ai_reasoning": {
     "enabled": false,
-    "provider": "OpenRouter free-model router",
-    "model": "openrouter/free",
+    "provider": "None",
+    "model": "none",
     "status": "not_configured",
-    "reason": "Optional OPENROUTER_API_KEY secret absent; deterministic analysis continues. No paid fallback."
+    "fallback_order": [
+      "Gemini free tier",
+      "Groq free plan",
+      "OpenRouter free router"
+    ],
+    "paid_fallback": false,
+    "reason": "Add GEMINI_API_KEY, GROQ_API_KEY, or OPENROUTER_API_KEY as GitHub Actions secrets. No paid fallback."
   },
   "source_counts": {
     "OpenAlex": 100
@@ -463,11 +331,6 @@
     {
       "source": "arXiv",
       "error": "HTTPError: HTTP Error 500: Internal Server Error"
-    },
-    {
-      "source": "full_text",
-      "paper": "The West Asian center of pottery origin",
-      "error": "URLError: <urlopen error [Errno 101] Network is unreachable>"
     },
     {
       "source": "full_text",
