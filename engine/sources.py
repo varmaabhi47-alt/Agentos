@@ -83,7 +83,7 @@ def fetch_all(days=7,limit=100):
         if key and key not in unique and p.get("title"): unique[key]=p
     return list(unique.values()),errors
 
-def fetch_open_access_full_text(papers,max_documents=15):
+def fetch_open_access_full_text(papers,max_documents=5):
     """Read only openly linked PDFs; bounded size/count and no paywall bypass."""
     errors=[]
     try: import fitz
