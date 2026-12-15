@@ -45,6 +45,29 @@ class ProblemSolutionTests(unittest.TestCase):
         self.assertEqual(got[0]["concept_evidence_scope"],"same_paper_abstract_or_extracted_full_text")
         self.assertIn("classification accuracy remains challenging",got[0]["problem_statement"])
 
+    def test_only_one_candidate_per_distinct_paper_pair(self):
+        papers=[
+          {"title":"Remote sensing limitation","url":"https://example.org/remote-pair","field":"Earth Science",
+           "abstract":"This study examines remote sensing classification. However, accurate remote sensing classification remains challenging in cloudy regions. A limitation is that remote sensing classification fails under haze."},
+          {"title":"Graph learning method","url":"https://example.org/graph-pair","field":"Computer Science",
+           "abstract":"We propose a graph neural network for spatial feature learning. We introduce a graph learning algorithm for classification."}]
+        got=find_problem_solution_candidates(papers)
+        self.assertEqual(len(got),1)
+        self.assertEqual(got[0]["problem_url"],"https://example.org/remote-pair")
+        self.assertEqual(got[0]["method_url"],"https://example.org/graph-pair")
+
+    def test_method_concept_must_appear_in_method_cue_sentence(self):
+        papers=[
+          {"title":"Remote sensing limitation","url":"https://example.org/remote-strict","field":"Earth Science",
+           "abstract":"This study examines remote sensing classification. However, accurate remote sensing classification remains challenging in cloudy regions."},
+          {"title":"Generic framework with unrelated context","url":"https://example.org/generic-method","field":"Computer Science",
+           "abstract":"This paper discusses psychometric validation and factor analysis. We propose a generic framework for further study."}]
+        self.assertEqual(find_problem_solution_candidates(papers),[])
+
+    def test_corrupted_pdf_cue_is_rejected(self):
+        p={"abstract":"§ñî2 b4 .>66B/4 Metodologia bada psychologicznych and a garbled method statement."}
+        self.assertEqual(extract_statements(p)["methods"],[])
+
     def test_same_field_not_cross_field(self):
         papers=[{"field":"Engineering","abstract":"However, robust navigation in dense smoke remains challenging for robots."},{"field":"Engineering","abstract":"We propose a robust navigation method for robots in smoke."}]
         self.assertEqual(find_problem_solution_candidates(papers),[])
