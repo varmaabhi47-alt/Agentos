@@ -37,7 +37,8 @@ class GroqProviderTests(unittest.TestCase):
     @patch("engine.free_ai._gemini")
     def test_ai_review_keeps_adversarial_counterargument_and_kill_condition(self, mocked):
         mocked.return_value=json.dumps({"analyses":[{
-          "id":0,"mechanism":"Possible mechanism","compatibility_checks":["Check assumptions"],
+          "id":0,"verdict":"reject","verdict_reason":"The method does not target the measured outcome.",
+          "mechanism":"Possible mechanism","compatibility_checks":["Check assumptions"],
           "strongest_counterargument":"The target data may violate model assumptions.",
           "hidden_assumptions":["Sufficient data quality"],"risks":["Distribution shift"],
           "experiment":"Compare with baseline","kill_condition":"Reject if baseline remains better.",
@@ -46,6 +47,8 @@ class GroqProviderTests(unittest.TestCase):
         papers=[{"url":"a","abstract":"Problem paper text"},{"url":"b","abstract":"Method paper text"}]
         got,status=free_ai.analyse(candidates,papers)
         self.assertEqual(status["status"],"success")
+        self.assertEqual(got[0]["ai_analysis"]["verdict"],"reject")
+        self.assertIn("does not target",got[0]["ai_analysis"]["verdict_reason"])
         self.assertEqual(got[0]["ai_analysis"]["strongest_counterargument"],
           "The target data may violate model assumptions.")
         self.assertIn("Reject if baseline",got[0]["ai_analysis"]["kill_condition"])
