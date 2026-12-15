@@ -1,5 +1,5 @@
 import unittest
-from engine.discovery import ONTOLOGY_VERSION, CONCEPTS, build_report, concepts, find_connections
+from engine.discovery import ONTOLOGY_VERSION, CONCEPTS, build_report, concepts, find_connections, transfer_bridges
 
 class DiscoveryTests(unittest.TestCase):
     def test_specific_concept_mapping(self):
@@ -24,6 +24,16 @@ class DiscoveryTests(unittest.TestCase):
         second = concepts("A model predictive control system improves trajectory optimisation.")
         self.assertIn("optimal control", first)
         self.assertIn("optimal control", second)
+
+
+    def test_directional_transfer_requires_phrases_on_both_sides(self):
+        problem = concepts("Remote sensing imagery has persistent classification errors.")
+        method = concepts("We propose a graph neural network for spatial feature learning.")
+        bridges = transfer_bridges(problem, method)
+        self.assertTrue(any(x["bridge_type"] == "curated_method_transfer"
+                            and x["problem_concept"] == "remote sensing"
+                            and x["method_concept"] == "graph learning" for x in bridges))
+        self.assertEqual(transfer_bridges(problem, {}), [])
 
     def test_generic_words_do_not_create_concepts(self):
         found = concepts("The material, model, control, network, and data were discussed.")
