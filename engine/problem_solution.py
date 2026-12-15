@@ -11,7 +11,12 @@ PROBLEM_CUES=("however","remain challenging","remains challenging","remains diff
  "limitation","limitations","gap","lack of","cannot","unable to","poor performance","still difficult",
  "future work","future research","open problem","unsolved","bottleneck")
 METHOD_CUES=("we propose","we present","we introduce","we develop","we demonstrate","we apply",
- "our method","our approach","our framework","our model","the proposed","a novel","algorithm","framework","approach","method")
+ "our method","our approach","our framework","our model","the proposed","a novel","algorithm","framework","approach","method",
+ "we used","we employ","we employed","we conducted","we performed","we implemented",
+ "was used","were used","was applied","were applied","was conducted","were conducted",
+ "was performed","were performed","was implemented","were implemented","using",
+ "utilizing","utilising","employed","implemented","evaluated","tested","estimated",
+ "measured","simulated","simulation","analysis using","based on")
 # Only technique/method families qualify as transferable methods.
 # Broad subject or material categories are intentionally excluded.
 METHOD_CONCEPTS = frozenset({
@@ -23,6 +28,7 @@ METHOD_CONCEPTS = frozenset({
     "computational chemistry", "finite element analysis", "digital twins",
     "formal verification", "sensor fusion", "decision analysis", "statistical modelling",
     "psychometrics", "epidemiological modelling", "ecological modelling",
+    "simulation methods", "experimental design", "qualitative analysis", "survey methods",
 })
 
 STOP=set("""a an the and or but if while with without in on at by for from of to into via is are was were
@@ -51,8 +57,13 @@ def _readable_english_evidence(text):
 def extract_statements(paper):
     abstract=paper.get("abstract") or ""; full=paper.get("full_text") or ""
     text=full if len(full)>=100 else abstract; sentences=_sentences(text)
-    return {"problems":[s for s in sentences if _readable_english_evidence(s) and any(c in s.casefold() for c in PROBLEM_CUES)][:6],
-      "methods":[s for s in sentences if _readable_english_evidence(s) and any(c in s.casefold() for c in METHOD_CUES) and (set(concepts(s)) & METHOD_CONCEPTS)][:6],
+    readable=[s for s in sentences if _readable_english_evidence(s)]
+    problem_candidates=[s for s in readable if any(c in s.casefold() for c in PROBLEM_CUES)]
+    method_cue_candidates=[s for s in readable if any(c in s.casefold() for c in METHOD_CUES)]
+    methods=[s for s in method_cue_candidates if (set(concepts(s)) & METHOD_CONCEPTS)]
+    return {"problems":problem_candidates[:6],"methods":methods[:6],
+      "method_cue_sentences_seen":len(method_cue_candidates),
+      "method_cues_rejected_without_method_family":sum(not (set(concepts(s)) & METHOD_CONCEPTS) for s in method_cue_candidates),
       "abstract":abstract,"context_text":text,
       "evidence_scope":"open_access_full_text" if full and text is full else "abstract"}
 
@@ -105,6 +116,7 @@ def find_problem_solution_candidates(papers,limit=30):
 def candidate_generation_diagnostics(papers):
     """Expose where the deterministic retrieval funnel gains or loses candidates."""
     problem_total=method_total=bridge_statement_pairs=cross_field_paper_pairs=0
+    method_cue_sentences_seen=method_cues_rejected=0
     problem_counts=Counter(); method_counts=Counter()
     topic_counts=Counter(); unmapped_problem_examples=[]
     extracted=[(p,extract_statements(p)) for p in papers]
@@ -123,9 +135,11 @@ def candidate_generation_diagnostics(papers):
                   "statement":statement[:500],
                   "abstract_context":data["context_text"][:900]
                 })
+        method_cue_sentences_seen+=data.get("method_cue_sentences_seen",0)
+        method_cues_rejected+=data.get("method_cues_rejected_without_method_family",0)
         for statement in data["methods"]:
             method_total+=1
-            method_counts.update(concepts(statement).keys())
+            method_counts.update(set(concepts(statement)) & METHOD_CONCEPTS)
     for pa,da in extracted:
         if not da["problems"]: continue
         for pb,db in extracted:
@@ -146,6 +160,8 @@ def candidate_generation_diagnostics(papers):
     return {
       "problem_statements_checked":problem_total,
       "method_statements_checked":method_total,
+      "method_cue_sentences_seen":method_cue_sentences_seen,
+      "method_cues_rejected_without_mapped_method_family":method_cues_rejected,
       "cross_field_paper_pairs_considered":cross_field_paper_pairs,
       "cross_field_pairs_with_phrase_grounded_bridge":bridge_statement_pairs,
       "problem_concept_frequency":dict(problem_counts.most_common(12)),
