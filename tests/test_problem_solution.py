@@ -33,6 +33,18 @@ class ProblemSolutionTests(unittest.TestCase):
         self.assertEqual(diag["method_statements_checked"],1)
         self.assertEqual(diag["cross_field_pairs_with_phrase_grounded_bridge"],1)
 
+    def test_domain_context_can_ground_generic_problem_cue(self):
+        papers=[
+          {"title":"Remote sensing limitation","url":"https://example.org/context-remote","field":"Earth Science",
+           "abstract":"This study evaluates remote sensing classification for coastal land cover. However, classification accuracy remains challenging in cloudy regions."},
+          {"title":"Graph learning method","url":"https://example.org/context-graph","field":"Computer Science",
+           "abstract":"We propose a graph neural network for spatial feature learning and classification."}]
+        got=find_problem_solution_candidates(papers)
+        self.assertTrue(got)
+        self.assertIn("remote sensing",got[0]["problem_concepts"])
+        self.assertEqual(got[0]["concept_evidence_scope"],"same_paper_abstract_or_extracted_full_text")
+        self.assertIn("classification accuracy remains challenging",got[0]["problem_statement"])
+
     def test_same_field_not_cross_field(self):
         papers=[{"field":"Engineering","abstract":"However, robust navigation in dense smoke remains challenging for robots."},{"field":"Engineering","abstract":"We propose a robust navigation method for robots in smoke."}]
         self.assertEqual(find_problem_solution_candidates(papers),[])
