@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-15T17:37:05.718886+00:00",
+  "generated_at": "2026-12-15T17:41:20.960792+00:00",
   "window_days": 7,
   "paper_count": 100,
   "ontology_version": "2.0",
@@ -39,6 +39,73 @@
     "method_concept_frequency": {
       "materials engineering": 4
     },
+    "top_openalex_topics": {
+      "Phytochemistry and Biological Activities": 10,
+      "Microbial Natural Products and Biosynthesis": 5,
+      "Islamic Thought and Society Studies": 5,
+      "Digitalization, Law, and Regulation": 5,
+      "Linguistics and Discourse Analysis": 5,
+      "Qur’anic Interpretation Studies": 4,
+      "Cardiovascular and exercise physiology": 4,
+      "Psychological Well-being and Life Satisfaction": 4,
+      "Psychometric Methodologies and Testing": 4,
+      "Marine Sponges and Natural Products": 4,
+      "Essential Oils and Antimicrobial Activity": 4,
+      "Ethics and Social Impacts of AI": 4,
+      "Catholicism, Bioethics, Media, Education": 4,
+      "Islamic Studies and History": 3,
+      "Physical Activity and Health": 3
+    },
+    "unmapped_problem_examples": [
+      {
+        "paper": "The Role of Nuclear Energy in Sustainable Development and Energy Security: A Review",
+        "field": "Energy",
+        "statement": "However, concerns about safety, radioactive waste, accidents, public acceptance, and long-term management remain significant.",
+        "abstract_context": "Nuclear energy is increasingly discussed as a source of low-carbon electricity and a contributor to sustainable development and energy security. However, concerns about safety, radioactive waste, accidents, public acceptance, and long-term management remain significant. This study conducted a systematic literature review guided by the Preferred Reporting Items for Systematic Reviews and Meta-Analyses (PRISMA) framework. Literature was collected from Scopus in August 2026, covering English-language research articles and book chapters. Of the 82 references examined, 43 were classified as core studies, 22 as supporting studies, and 17 were excluded based on predefined inclusion and exclusion criteria. Data were extracted on publication year, study focus, nuclear-energy themes, sustainability and energy-security dimensions, methods, and major findings. The selected literature was synthesised"
+      },
+      {
+        "paper": "The Role of Nuclear Energy in Sustainable Development and Energy Security: A Review",
+        "field": "Energy",
+        "statement": "However, safety, waste management, public acceptance, and high investment requirements continue to pose challenges.",
+        "abstract_context": "Nuclear energy is increasingly discussed as a source of low-carbon electricity and a contributor to sustainable development and energy security. However, concerns about safety, radioactive waste, accidents, public acceptance, and long-term management remain significant. This study conducted a systematic literature review guided by the Preferred Reporting Items for Systematic Reviews and Meta-Analyses (PRISMA) framework. Literature was collected from Scopus in August 2026, covering English-language research articles and book chapters. Of the 82 references examined, 43 were classified as core studies, 22 as supporting studies, and 17 were excluded based on predefined inclusion and exclusion criteria. Data were extracted on publication year, study focus, nuclear-energy themes, sustainability and energy-security dimensions, methods, and major findings. The selected literature was synthesised"
+      },
+      {
+        "paper": "The Role of Nuclear Energy in Sustainable Development and Energy Security: A Review",
+        "field": "Energy",
+        "statement": "The review identifies limited integration of environmental, technological, economic, and social dimensions as a key research gap.",
+        "abstract_context": "Nuclear energy is increasingly discussed as a source of low-carbon electricity and a contributor to sustainable development and energy security. However, concerns about safety, radioactive waste, accidents, public acceptance, and long-term management remain significant. This study conducted a systematic literature review guided by the Preferred Reporting Items for Systematic Reviews and Meta-Analyses (PRISMA) framework. Literature was collected from Scopus in August 2026, covering English-language research articles and book chapters. Of the 82 references examined, 43 were classified as core studies, 22 as supporting studies, and 17 were excluded based on predefined inclusion and exclusion criteria. Data were extracted on publication year, study focus, nuclear-energy themes, sustainability and energy-security dimensions, methods, and major findings. The selected literature was synthesised"
+      },
+      {
+        "paper": "The Role of Nuclear Energy in Sustainable Development and Energy Security: A Review",
+        "field": "Energy",
+        "statement": "Future research should address integrated energy systems, waste management, public participation, advanced technologies, and nuclear–renewable energy integration",
+        "abstract_context": "Nuclear energy is increasingly discussed as a source of low-carbon electricity and a contributor to sustainable development and energy security. However, concerns about safety, radioactive waste, accidents, public acceptance, and long-term management remain significant. This study conducted a systematic literature review guided by the Preferred Reporting Items for Systematic Reviews and Meta-Analyses (PRISMA) framework. Literature was collected from Scopus in August 2026, covering English-language research articles and book chapters. Of the 82 references examined, 43 were classified as core studies, 22 as supporting studies, and 17 were excluded based on predefined inclusion and exclusion criteria. Data were extracted on publication year, study focus, nuclear-energy themes, sustainability and energy-security dimensions, methods, and major findings. The selected literature was synthesised"
+      },
+      {
+        "paper": "Service Quality Priorities in Culinary Booth Customer Satisfaction",
+        "field": "Business, Management and Accounting",
+        "statement": "Knowledge Gap: Previous studies generally used only a single method to measure customer satisfaction, resulting in a lack of comprehensive analysis regarding satisfaction levels, service gaps, and priority service improvements specifically for each booth.",
+        "abstract_context": "General Background: Competition in the culinary industry requires businesses to enhance the quality of their services to uphold client contentment and business sustainability. Es Puter Soerabaja has experienced a decline in sales, which is suspected to be influenced by service quality that has not fully met customer expectations. Specific Background: An evaluation of the quality of service is needed to gauge the level of client satisfaction and pinpoint the service features that ought to be prioritized for enhancement at the Rungkut and Gayungsari booths. Knowledge Gap: Previous studies generally used only a single method to measure customer satisfaction, resulting in a lack of comprehensive analysis regarding satisfaction levels, service gaps, and priority service improvements specifically for each booth. Aims: This research intends to evaluate the satisfaction levels of customers, iden"
+      },
+      {
+        "paper": "Service Quality Priorities in Culinary Booth Customer Satisfaction",
+        "field": "Business, Management and Accounting",
+        "statement": "Aims: This research intends to evaluate the satisfaction levels of customers, identify the gaps between customer expectations and perceived performance, and ascertain which service features should take precedence for enhancement at Es Puter Soerabaja by utilizing the Customer Satisfaction Index (CSI), GAP Analysis, and Importance Performance Analysis (IPA) techniques.",
+        "abstract_context": "General Background: Competition in the culinary industry requires businesses to enhance the quality of their services to uphold client contentment and business sustainability. Es Puter Soerabaja has experienced a decline in sales, which is suspected to be influenced by service quality that has not fully met customer expectations. Specific Background: An evaluation of the quality of service is needed to gauge the level of client satisfaction and pinpoint the service features that ought to be prioritized for enhancement at the Rungkut and Gayungsari booths. Knowledge Gap: Previous studies generally used only a single method to measure customer satisfaction, resulting in a lack of comprehensive analysis regarding satisfaction levels, service gaps, and priority service improvements specifically for each booth. Aims: This research intends to evaluate the satisfaction levels of customers, iden"
+      },
+      {
+        "paper": "Service Quality Priorities in Culinary Booth Customer Satisfaction",
+        "field": "Business, Management and Accounting",
+        "statement": "The information was examined using the Customer Satisfaction Index (CSI) to assess general customers satisfaction, GAP Analysis to identify service gaps, and Importance Performance Analysis (IPA) to determine priority service attributes for improvement.",
+        "abstract_context": "General Background: Competition in the culinary industry requires businesses to enhance the quality of their services to uphold client contentment and business sustainability. Es Puter Soerabaja has experienced a decline in sales, which is suspected to be influenced by service quality that has not fully met customer expectations. Specific Background: An evaluation of the quality of service is needed to gauge the level of client satisfaction and pinpoint the service features that ought to be prioritized for enhancement at the Rungkut and Gayungsari booths. Knowledge Gap: Previous studies generally used only a single method to measure customer satisfaction, resulting in a lack of comprehensive analysis regarding satisfaction levels, service gaps, and priority service improvements specifically for each booth. Aims: This research intends to evaluate the satisfaction levels of customers, iden"
+      },
+      {
+        "paper": "Service Quality Priorities in Culinary Booth Customer Satisfaction",
+        "field": "Business, Management and Accounting",
+        "statement": "However, all service attributes showed negative gap values with a median of -0.32, indicating that service performance had not fully met customer expectations.",
+        "abstract_context": "General Background: Competition in the culinary industry requires businesses to enhance the quality of their services to uphold client contentment and business sustainability. Es Puter Soerabaja has experienced a decline in sales, which is suspected to be influenced by service quality that has not fully met customer expectations. Specific Background: An evaluation of the quality of service is needed to gauge the level of client satisfaction and pinpoint the service features that ought to be prioritized for enhancement at the Rungkut and Gayungsari booths. Knowledge Gap: Previous studies generally used only a single method to measure customer satisfaction, resulting in a lack of comprehensive analysis regarding satisfaction levels, service gaps, and priority service improvements specifically for each booth. Aims: This research intends to evaluate the satisfaction levels of customers, iden"
+      }
+    ],
     "concept_mapping_scope": "Same-paper abstract or extracted full text; exact cue sentences remain separately displayed.",
     "interpretation": "Counts diagnose retrieval coverage; they are not measures of scientific quality."
   },
@@ -48,7 +115,7 @@
   "source_errors": [
     {
       "source": "arXiv",
-      "error": "TimeoutError: The read operation timed out"
+      "error": "HTTPError: HTTP Error 500: Internal Server Error"
     }
   ],
   "status": "partial",
