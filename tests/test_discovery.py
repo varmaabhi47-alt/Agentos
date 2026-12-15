@@ -35,6 +35,33 @@ class DiscoveryTests(unittest.TestCase):
                             and x["method_concept"] == "graph learning" for x in bridges))
         self.assertEqual(transfer_bridges(problem, {}), [])
 
+    def test_observed_domain_gaps_map_to_grounded_transfer_paths(self):
+        nuclear_problem = concepts(
+            "Nuclear energy systems face radioactive waste management and safety challenges."
+        )
+        assessment_method = concepts(
+            "We apply life cycle assessment and techno-economic analysis."
+        )
+        paths = transfer_bridges(nuclear_problem, assessment_method)
+        self.assertTrue(any(
+            x["problem_concept"] == "nuclear energy systems"
+            and x["method_concept"] == "sustainability assessment"
+            for x in paths
+        ))
+
+        service_problem = concepts(
+            "Customer satisfaction and service quality remain below expectations."
+        )
+        decision_method = concepts(
+            "We use multi-criteria decision analysis to prioritize service improvements."
+        )
+        service_paths = transfer_bridges(service_problem, decision_method)
+        self.assertTrue(any(
+            x["problem_concept"] == "service quality"
+            and x["method_concept"] == "decision analysis"
+            for x in service_paths
+        ))
+
     def test_generic_words_do_not_create_concepts(self):
         found = concepts("The material, model, control, network, and data were discussed.")
         for concept in ("materials engineering", "control theory", "network science",
