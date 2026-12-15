@@ -1,5 +1,5 @@
 import unittest
-from engine.problem_solution import extract_statements,find_problem_solution_candidates,build_problem_solution_report
+from engine.problem_solution import extract_statements,find_problem_solution_candidates,build_problem_solution_report,candidate_generation_diagnostics
 from engine.discovery import ONTOLOGY_VERSION, CONCEPTS
 
 class ProblemSolutionTests(unittest.TestCase):
@@ -22,6 +22,16 @@ class ProblemSolutionTests(unittest.TestCase):
         self.assertTrue(got)
         self.assertTrue(any(x["bridge_type"]=="curated_method_transfer" for x in got[0]["transfer_paths"]))
         self.assertIn("remote sensing → graph learning",got[0]["mapped_bridges"])
+
+
+    def test_diagnostics_count_cross_field_transfer_opportunities(self):
+        papers=[
+          {"field":"Earth Science","abstract":"However, accurate remote sensing classification remains challenging in cloudy regions."},
+          {"field":"Computer Science","abstract":"We propose a graph neural network for spatial feature learning and classification."}]
+        diag=candidate_generation_diagnostics(papers)
+        self.assertEqual(diag["problem_statements_checked"],1)
+        self.assertEqual(diag["method_statements_checked"],1)
+        self.assertEqual(diag["cross_field_pairs_with_phrase_grounded_bridge"],1)
 
     def test_same_field_not_cross_field(self):
         papers=[{"field":"Engineering","abstract":"However, robust navigation in dense smoke remains challenging for robots."},{"field":"Engineering","abstract":"We propose a robust navigation method for robots in smoke."}]
