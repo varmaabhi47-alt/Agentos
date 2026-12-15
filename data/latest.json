@@ -1,10 +1,11 @@
 {
-  "generated_at": "2026-12-15T16:31:59.945556+00:00",
+  "generated_at": "2026-12-15T16:39:39.312707+00:00",
   "window_days": 7,
   "paper_count": 100,
-  "papers_with_problem_statements": 10,
-  "papers_with_method_statements": 15,
-  "candidate_count": 10,
+  "full_text_paper_count": 13,
+  "papers_with_problem_statements": 20,
+  "papers_with_method_statements": 24,
+  "candidate_count": 19,
   "problem_solution_candidates": [
     {
       "problem_paper": "Integrating Vertical Green Façades to Enhance Energy Efficiency in Mixed-Use Buildings in a Highland Tropical Climate: A Mixed-Methods Study of Jos, Nigeria",
@@ -26,18 +27,64 @@
       "mapped_bridges": [],
       "lexical_overlap": 0.0968,
       "evidence_scope": "abstract",
-      "interpretation": "Hypothesis only: the second paper's method may be relevant to the first paper's stated challenge. The abstracts do not establish that it solves it.",
+      "interpretation": "Unverified cross-field hypothesis. This method has not been shown to solve the target problem.",
       "validation_needed": [
-        "Read both full papers and verify the extracted statements in context.",
-        "Check whether the method's assumptions match the target problem.",
-        "Design a controlled experiment against the target paper's baseline."
+        "Verify claims and assumptions in both papers.",
+        "Compare against the target paper's baseline.",
+        "Run a controlled experiment and report negative results too."
+      ]
+    },
+    {
+      "problem_paper": "تحليل القيود اليديولوجية ومكانتها في ترجمة النصوص الإعلامية العربية دراسة في نقل خبار الحرب اللبنانية نموذجا",
+      "problem_url": "https://doi.org/10.22108/rall.2026.148679.1658",
+      "problem_field": "Arts and Humanities",
+      "problem_statement": "Future research should expand the scope to",
+      "method_paper": "التماسك النصي في قصيدة زمن النائز الميلة لممدوح عدوان مقاربة هاليداي ـ حسن",
+      "method_url": "https://doi.org/10.22108/rall.2026.147309.1630",
+      "method_field": "Social Sciences",
+      "candidate_method_statement": "new avenues for future research employing the same methodological framework in the analysis of modern",
+      "shared_terms": [
+        "future",
+        "research"
+      ],
+      "mapped_bridges": [],
+      "lexical_overlap": 0.1818,
+      "evidence_scope": "open_access_full_text",
+      "interpretation": "Unverified cross-field hypothesis. This method has not been shown to solve the target problem.",
+      "validation_needed": [
+        "Verify claims and assumptions in both papers.",
+        "Compare against the target paper's baseline.",
+        "Run a controlled experiment and report negative results too."
+      ]
+    },
+    {
+      "problem_paper": "MAGNIFICA HUMANITAS AND THE DIGITAL REVOLUTION: TOWARD GLOBAL GOVERNANCE OF AI AND LETHAL AUTONOMOUS WEAPONS SYSTEMS (LAWS)",
+      "problem_url": "https://doi.org/10.5281/zenodo.24464137",
+      "problem_field": "Computer Science",
+      "problem_statement": "The encyclical insists that technological progress cannot justify the abandonment of human responsibility or the weakening of international humanitarian law.[2]",
+      "method_paper": "امنیت غذایی و مدیریت پایدار منابع آب در پس‌کرانه‌های ساحلی شمال خلیج‌فارس: در پرتو کنوانسیون کویت 19781",
+      "method_url": "https://doi.org/10.22059/jplsq.2025.402259.3842",
+      "method_field": "Social Sciences",
+      "candidate_method_statement": "Framework of International Environmental Law",
+      "shared_terms": [
+        "international",
+        "law"
+      ],
+      "mapped_bridges": [],
+      "lexical_overlap": 0.1429,
+      "evidence_scope": "mixed_full_text_and_abstract",
+      "interpretation": "Unverified cross-field hypothesis. This method has not been shown to solve the target problem.",
+      "validation_needed": [
+        "Verify claims and assumptions in both papers.",
+        "Compare against the target paper's baseline.",
+        "Run a controlled experiment and report negative results too."
       ]
     },
     {
       "problem_paper": "The Role of Nuclear Energy in Sustainable Development and Energy Security: A Review",
       "problem_url": "https://doi.org/10.51244/ijrsi.2026.1311000203",
       "problem_field": "Energy",
-      "problem_statement": "The review identifies limited integration of environmental, technological, economic, and social dimensions as a key research gap.",
+      "problem_statement": "environmental, technological, economic, and social dimensions as a key research gap.",
       "method_paper": "Kwestionariusz Zaangażowania w Diałania Znaczące (KZDZ) B. Goldberg, E. S. Brintnell i J. Goldberga. Adaptacja Polska",
       "method_url": "https://doi.org/10.18290/rpsych.2017.20.4-6pl",
       "method_field": "Business, Management and Accounting",
@@ -47,20 +94,20 @@
         "research"
       ],
       "mapped_bridges": [],
-      "lexical_overlap": 0.1,
-      "evidence_scope": "abstract",
-      "interpretation": "Hypothesis only: the second paper's method may be relevant to the first paper's stated challenge. The abstracts do not establish that it solves it.",
+      "lexical_overlap": 0.125,
+      "evidence_scope": "mixed_full_text_and_abstract",
+      "interpretation": "Unverified cross-field hypothesis. This method has not been shown to solve the target problem.",
       "validation_needed": [
-        "Read both full papers and verify the extracted statements in context.",
-        "Check whether the method's assumptions match the target problem.",
-        "Design a controlled experiment against the target paper's baseline."
+        "Verify claims and assumptions in both papers.",
+        "Compare against the target paper's baseline.",
+        "Run a controlled experiment and report negative results too."
       ]
     },
     {
       "problem_paper": "The Role of Nuclear Energy in Sustainable Development and Energy Security: A Review",
       "problem_url": "https://doi.org/10.51244/ijrsi.2026.1311000203",
       "problem_field": "Energy",
-      "problem_statement": "The review identifies limited integration of environmental, technological, economic, and social dimensions as a key research gap.",
+      "problem_statement": "environmental, technological, economic, and social dimensions as a key research gap.",
       "method_paper": "The Polish adaptation of the engagement in meaningful activities survey (EMAS)",
       "method_url": "https://doi.org/10.18290/rpsych.2017.20.4-6en",
       "method_field": "Psychology",
@@ -70,43 +117,89 @@
         "research"
       ],
       "mapped_bridges": [],
-      "lexical_overlap": 0.1,
-      "evidence_scope": "abstract",
-      "interpretation": "Hypothesis only: the second paper's method may be relevant to the first paper's stated challenge. The abstracts do not establish that it solves it.",
+      "lexical_overlap": 0.125,
+      "evidence_scope": "mixed_full_text_and_abstract",
+      "interpretation": "Unverified cross-field hypothesis. This method has not been shown to solve the target problem.",
       "validation_needed": [
-        "Read both full papers and verify the extracted statements in context.",
-        "Check whether the method's assumptions match the target problem.",
-        "Design a controlled experiment against the target paper's baseline."
+        "Verify claims and assumptions in both papers.",
+        "Compare against the target paper's baseline.",
+        "Run a controlled experiment and report negative results too."
       ]
     },
     {
       "problem_paper": "The Role of Nuclear Energy in Sustainable Development and Energy Security: A Review",
       "problem_url": "https://doi.org/10.51244/ijrsi.2026.1311000203",
       "problem_field": "Energy",
-      "problem_statement": "Future research should address integrated energy systems, waste management, public participation, advanced technologies, and nuclear–renewable energy integration",
-      "method_paper": "Dynamic Deformation of Polycrystalline Alloys",
-      "method_url": "https://doi.org/10.15407/ufm.27.04.840",
-      "method_field": "Engineering",
-      "candidate_method_statement": "To address these challenges, researchers are globally leveraging a synergistic approach, combining sophisticated experimental techniques with advanced computational constitutive modelling.",
+      "problem_statement": "Future research should address integrated energy systems, waste management, public",
+      "method_paper": "التماسك النصي في قصيدة زمن النائز الميلة لممدوح عدوان مقاربة هاليداي ـ حسن",
+      "method_url": "https://doi.org/10.22108/rall.2026.147309.1630",
+      "method_field": "Social Sciences",
+      "candidate_method_statement": "new avenues for future research employing the same methodological framework in the analysis of modern",
       "shared_terms": [
-        "address",
-        "advanced"
+        "future",
+        "research"
+      ],
+      "mapped_bridges": [],
+      "lexical_overlap": 0.125,
+      "evidence_scope": "open_access_full_text",
+      "interpretation": "Unverified cross-field hypothesis. This method has not been shown to solve the target problem.",
+      "validation_needed": [
+        "Verify claims and assumptions in both papers.",
+        "Compare against the target paper's baseline.",
+        "Run a controlled experiment and report negative results too."
+      ]
+    },
+    {
+      "problem_paper": "Mn-Based Antiferromagnetic Thin Films: Diffusion-Controlled Ordering, Thermal Stability, and Exchange Coupling in Multilayer Systems",
+      "problem_url": "https://doi.org/10.15407/ufm.27.04.698",
+      "problem_field": "Physics and Astronomy",
+      "problem_statement": "Promising directions for future research, such as the control of spin–orbit torques, spin pumping, the spin Hall effect, and the spin Seebeck effect, are being formulated.",
+      "method_paper": "التماسك النصي في قصيدة زمن النائز الميلة لممدوح عدوان مقاربة هاليداي ـ حسن",
+      "method_url": "https://doi.org/10.22108/rall.2026.147309.1630",
+      "method_field": "Social Sciences",
+      "candidate_method_statement": "new avenues for future research employing the same methodological framework in the analysis of modern",
+      "shared_terms": [
+        "future",
+        "research"
+      ],
+      "mapped_bridges": [],
+      "lexical_overlap": 0.0952,
+      "evidence_scope": "mixed_full_text_and_abstract",
+      "interpretation": "Unverified cross-field hypothesis. This method has not been shown to solve the target problem.",
+      "validation_needed": [
+        "Verify claims and assumptions in both papers.",
+        "Compare against the target paper's baseline.",
+        "Run a controlled experiment and report negative results too."
+      ]
+    },
+    {
+      "problem_paper": "Service Quality Priorities in Culinary Booth Customer Satisfaction",
+      "problem_url": "https://doi.org/10.21070/acopen.12.2027.14318",
+      "problem_field": "Business, Management and Accounting",
+      "problem_statement": "Novelty: This study integrates CSI, GAP Analysis, and IPA methods to provide a more comprehensive evaluation of customer satisfaction by comparing results from two different booths within the same culinary business.",
+      "method_paper": "التماسك النصي في قصيدة زمن النائز الميلة لممدوح عدوان مقاربة هاليداي ـ حسن",
+      "method_url": "https://doi.org/10.22108/rall.2026.147309.1630",
+      "method_field": "Social Sciences",
+      "candidate_method_statement": "new avenues for future research employing the same methodological framework in the analysis of modern",
+      "shared_terms": [
+        "analysis",
+        "same"
       ],
       "mapped_bridges": [],
       "lexical_overlap": 0.0741,
-      "evidence_scope": "abstract",
-      "interpretation": "Hypothesis only: the second paper's method may be relevant to the first paper's stated challenge. The abstracts do not establish that it solves it.",
+      "evidence_scope": "mixed_full_text_and_abstract",
+      "interpretation": "Unverified cross-field hypothesis. This method has not been shown to solve the target problem.",
       "validation_needed": [
-        "Read both full papers and verify the extracted statements in context.",
-        "Check whether the method's assumptions match the target problem.",
-        "Design a controlled experiment against the target paper's baseline."
+        "Verify claims and assumptions in both papers.",
+        "Compare against the target paper's baseline.",
+        "Run a controlled experiment and report negative results too."
       ]
     },
     {
       "problem_paper": "The Role of Nuclear Energy in Sustainable Development and Energy Security: A Review",
       "problem_url": "https://doi.org/10.51244/ijrsi.2026.1311000203",
       "problem_field": "Energy",
-      "problem_statement": "Future research should address integrated energy systems, waste management, public participation, advanced technologies, and nuclear–renewable energy integration",
+      "problem_statement": "Future research should address integrated energy systems, waste management, public",
       "method_paper": "Dynamic Deformation of Polycrystalline Alloys",
       "method_url": "https://doi.org/10.15407/ufm.27.04.840",
       "method_field": "Engineering",
@@ -116,13 +209,59 @@
         "systems"
       ],
       "mapped_bridges": [],
-      "lexical_overlap": 0.0588,
-      "evidence_scope": "abstract",
-      "interpretation": "Hypothesis only: the second paper's method may be relevant to the first paper's stated challenge. The abstracts do not establish that it solves it.",
+      "lexical_overlap": 0.0714,
+      "evidence_scope": "mixed_full_text_and_abstract",
+      "interpretation": "Unverified cross-field hypothesis. This method has not been shown to solve the target problem.",
       "validation_needed": [
-        "Read both full papers and verify the extracted statements in context.",
-        "Check whether the method's assumptions match the target problem.",
-        "Design a controlled experiment against the target paper's baseline."
+        "Verify claims and assumptions in both papers.",
+        "Compare against the target paper's baseline.",
+        "Run a controlled experiment and report negative results too."
+      ]
+    },
+    {
+      "problem_paper": "Service Quality Priorities in Culinary Booth Customer Satisfaction",
+      "problem_url": "https://doi.org/10.21070/acopen.12.2027.14318",
+      "problem_field": "Business, Management and Accounting",
+      "problem_statement": "Novelty: This study integrates CSI, GAP Analysis, and IPA methods to provide a more comprehensive evaluation of customer satisfaction by comparing results from two different booths within the same culinary business.",
+      "method_paper": "Descriptive Approaches to Crystallization and Recrystallization Front Transformations",
+      "method_url": "https://doi.org/10.15407/ufm.27.04.767",
+      "method_field": "Materials Science",
+      "candidate_method_statement": "The paper presents a comprehensive analysis of physical, mathematical, and computational approaches used to describe the transformation and propagation of crystallization and recrystallization fronts.",
+      "shared_terms": [
+        "analysis",
+        "comprehensive"
+      ],
+      "mapped_bridges": [],
+      "lexical_overlap": 0.0645,
+      "evidence_scope": "abstract",
+      "interpretation": "Unverified cross-field hypothesis. This method has not been shown to solve the target problem.",
+      "validation_needed": [
+        "Verify claims and assumptions in both papers.",
+        "Compare against the target paper's baseline.",
+        "Run a controlled experiment and report negative results too."
+      ]
+    },
+    {
+      "problem_paper": "Service Quality Priorities in Culinary Booth Customer Satisfaction",
+      "problem_url": "https://doi.org/10.21070/acopen.12.2027.14318",
+      "problem_field": "Business, Management and Accounting",
+      "problem_statement": "Novelty: This study integrates CSI, GAP Analysis, and IPA methods to provide a more comprehensive evaluation of customer satisfaction by comparing results from two different booths within the same culinary business.",
+      "method_paper": "Body Form and Architectural Elements for Conservation-Led Daylight Optimization in Cultural Museum: A Case Study of Ikom, Cross River State, Nigeria",
+      "method_url": "https://doi.org/10.64488/kwmij.v2i2.63",
+      "method_field": "Arts and Humanities",
+      "candidate_method_statement": "Using an exploratory, mixed-methods, design-based approach, and the study integrates literature review, climate and site analysis, cultural heritage assessment, case-study review, and daylight-performance simulation.",
+      "shared_terms": [
+        "analysis",
+        "integrates"
+      ],
+      "mapped_bridges": [],
+      "lexical_overlap": 0.0606,
+      "evidence_scope": "abstract",
+      "interpretation": "Unverified cross-field hypothesis. This method has not been shown to solve the target problem.",
+      "validation_needed": [
+        "Verify claims and assumptions in both papers.",
+        "Compare against the target paper's baseline.",
+        "Run a controlled experiment and report negative results too."
       ]
     },
     {
@@ -141,11 +280,34 @@
       "mapped_bridges": [],
       "lexical_overlap": 0.0588,
       "evidence_scope": "abstract",
-      "interpretation": "Hypothesis only: the second paper's method may be relevant to the first paper's stated challenge. The abstracts do not establish that it solves it.",
+      "interpretation": "Unverified cross-field hypothesis. This method has not been shown to solve the target problem.",
       "validation_needed": [
-        "Read both full papers and verify the extracted statements in context.",
-        "Check whether the method's assumptions match the target problem.",
-        "Design a controlled experiment against the target paper's baseline."
+        "Verify claims and assumptions in both papers.",
+        "Compare against the target paper's baseline.",
+        "Run a controlled experiment and report negative results too."
+      ]
+    },
+    {
+      "problem_paper": "Service Quality Priorities in Culinary Booth Customer Satisfaction",
+      "problem_url": "https://doi.org/10.21070/acopen.12.2027.14318",
+      "problem_field": "Business, Management and Accounting",
+      "problem_statement": "Highlights: Customer satisfaction was categorized as satisfied with a CSI value of 42% All service attributes showed negative gap values with a median of -32 Improvement priorities differed between the Rungkut and Gayungsari booths based on service characteristics Keywords: Customer Satisfaction Index, GAP Analysis, Importance Performance Analysis, Service Quality, Customer Satisfaction",
+      "method_paper": "Descriptive Approaches to Crystallization and Recrystallization Front Transformations",
+      "method_url": "https://doi.org/10.15407/ufm.27.04.767",
+      "method_field": "Materials Science",
+      "candidate_method_statement": "The thin-interface analysis is presented as a mathematical framework ensuring quantitative consistency between phase-field simulations and sharp-interface models.",
+      "shared_terms": [
+        "analysis",
+        "between"
+      ],
+      "mapped_bridges": [],
+      "lexical_overlap": 0.0541,
+      "evidence_scope": "abstract",
+      "interpretation": "Unverified cross-field hypothesis. This method has not been shown to solve the target problem.",
+      "validation_needed": [
+        "Verify claims and assumptions in both papers.",
+        "Compare against the target paper's baseline.",
+        "Run a controlled experiment and report negative results too."
       ]
     },
     {
@@ -164,11 +326,34 @@
       "mapped_bridges": [],
       "lexical_overlap": 0.0541,
       "evidence_scope": "abstract",
-      "interpretation": "Hypothesis only: the second paper's method may be relevant to the first paper's stated challenge. The abstracts do not establish that it solves it.",
+      "interpretation": "Unverified cross-field hypothesis. This method has not been shown to solve the target problem.",
       "validation_needed": [
-        "Read both full papers and verify the extracted statements in context.",
-        "Check whether the method's assumptions match the target problem.",
-        "Design a controlled experiment against the target paper's baseline."
+        "Verify claims and assumptions in both papers.",
+        "Compare against the target paper's baseline.",
+        "Run a controlled experiment and report negative results too."
+      ]
+    },
+    {
+      "problem_paper": "Service Quality Priorities in Culinary Booth Customer Satisfaction",
+      "problem_url": "https://doi.org/10.21070/acopen.12.2027.14318",
+      "problem_field": "Business, Management and Accounting",
+      "problem_statement": "Aims: This research intends to evaluate the satisfaction levels of customers, identify the gaps between customer expectations and perceived performance, and ascertain which service features should take precedence for enhancement at Es Puter Soerabaja by utilizing the Customer Satisfaction Index (CSI), GAP Analysis, and Importance Performance Analysis (IPA) techniques.",
+      "method_paper": "التماسك النصي في قصيدة زمن النائز الميلة لممدوح عدوان مقاربة هاليداي ـ حسن",
+      "method_url": "https://doi.org/10.22108/rall.2026.147309.1630",
+      "method_field": "Social Sciences",
+      "candidate_method_statement": "new avenues for future research employing the same methodological framework in the analysis of modern",
+      "shared_terms": [
+        "analysis",
+        "research"
+      ],
+      "mapped_bridges": [],
+      "lexical_overlap": 0.0526,
+      "evidence_scope": "mixed_full_text_and_abstract",
+      "interpretation": "Unverified cross-field hypothesis. This method has not been shown to solve the target problem.",
+      "validation_needed": [
+        "Verify claims and assumptions in both papers.",
+        "Compare against the target paper's baseline.",
+        "Run a controlled experiment and report negative results too."
       ]
     },
     {
@@ -187,11 +372,34 @@
       "mapped_bridges": [],
       "lexical_overlap": 0.0513,
       "evidence_scope": "abstract",
-      "interpretation": "Hypothesis only: the second paper's method may be relevant to the first paper's stated challenge. The abstracts do not establish that it solves it.",
+      "interpretation": "Unverified cross-field hypothesis. This method has not been shown to solve the target problem.",
       "validation_needed": [
-        "Read both full papers and verify the extracted statements in context.",
-        "Check whether the method's assumptions match the target problem.",
-        "Design a controlled experiment against the target paper's baseline."
+        "Verify claims and assumptions in both papers.",
+        "Compare against the target paper's baseline.",
+        "Run a controlled experiment and report negative results too."
+      ]
+    },
+    {
+      "problem_paper": "Integrating Vertical Green Façades to Enhance Energy Efficiency in Mixed-Use Buildings in a Highland Tropical Climate: A Mixed-Methods Study of Jos, Nigeria",
+      "problem_url": "https://doi.org/10.64488/kwmij.v2i2.62",
+      "problem_field": "Environmental Science",
+      "problem_statement": "A mixed-methods design was adopted, combining a structured literature review, field observation and microclimate measurement at a 0.42-hectare site on Rayfield Road (Jos South), a questionnaire survey of 27 architects and allied professionals, the analysis of five case studies (World Trade Center Abuja; One Central Park, Sydney; Bosco Verticale, Milan; Parkroyal on Pickering, Singapore; and Oasia Hotel Downtown, Singapore), and whole-building energy simulation in DesignBuilder/EnergyPlus of a baseline, a VGS-integrated and a fully optimised building model.",
+      "method_paper": "آلیات الإبداع الاستعاري في القصص المختارة من النظرات للمنفلوطي مقاربة سلوبیة معرفیة علی ضوء نظرية لايكوف وتورنر",
+      "method_url": "https://doi.org/10.22108/rall.2026.147432.1632",
+      "method_field": "Social Sciences",
+      "candidate_method_statement": "analysis of the metaphors, based on Lakoff and Turner’s framework, indicates that fully creative metaphors",
+      "shared_terms": [
+        "analysis",
+        "fully"
+      ],
+      "mapped_bridges": [],
+      "lexical_overlap": 0.0345,
+      "evidence_scope": "mixed_full_text_and_abstract",
+      "interpretation": "Unverified cross-field hypothesis. This method has not been shown to solve the target problem.",
+      "validation_needed": [
+        "Verify claims and assumptions in both papers.",
+        "Compare against the target paper's baseline.",
+        "Run a controlled experiment and report negative results too."
       ]
     },
     {
@@ -202,19 +410,19 @@
       "method_paper": "The Role of Nuclear Energy in Sustainable Development and Energy Security: A Review",
       "method_url": "https://doi.org/10.51244/ijrsi.2026.1311000203",
       "method_field": "Energy",
-      "candidate_method_statement": "This study conducted a systematic literature review guided by the Preferred Reporting Items for Systematic Reviews and Meta-Analyses (PRISMA) framework.",
+      "candidate_method_statement": "This study used a systematic literature review approach guided by PRISMA reporting principles to examine",
       "shared_terms": [
         "literature",
         "review"
       ],
       "mapped_bridges": [],
-      "lexical_overlap": 0.0323,
-      "evidence_scope": "abstract",
-      "interpretation": "Hypothesis only: the second paper's method may be relevant to the first paper's stated challenge. The abstracts do not establish that it solves it.",
+      "lexical_overlap": 0.0339,
+      "evidence_scope": "mixed_full_text_and_abstract",
+      "interpretation": "Unverified cross-field hypothesis. This method has not been shown to solve the target problem.",
       "validation_needed": [
-        "Read both full papers and verify the extracted statements in context.",
-        "Check whether the method's assumptions match the target problem.",
-        "Design a controlled experiment against the target paper's baseline."
+        "Verify claims and assumptions in both papers.",
+        "Compare against the target paper's baseline.",
+        "Run a controlled experiment and report negative results too."
       ]
     },
     {
@@ -233,14 +441,21 @@
       "mapped_bridges": [],
       "lexical_overlap": 0.0278,
       "evidence_scope": "abstract",
-      "interpretation": "Hypothesis only: the second paper's method may be relevant to the first paper's stated challenge. The abstracts do not establish that it solves it.",
+      "interpretation": "Unverified cross-field hypothesis. This method has not been shown to solve the target problem.",
       "validation_needed": [
-        "Read both full papers and verify the extracted statements in context.",
-        "Check whether the method's assumptions match the target problem.",
-        "Design a controlled experiment against the target paper's baseline."
+        "Verify claims and assumptions in both papers.",
+        "Compare against the target paper's baseline.",
+        "Run a controlled experiment and report negative results too."
       ]
     }
   ],
+  "ai_reasoning": {
+    "enabled": false,
+    "provider": "OpenRouter free-model router",
+    "model": "openrouter/free",
+    "status": "not_configured",
+    "reason": "Optional OPENROUTER_API_KEY secret absent; deterministic analysis continues. No paid fallback."
+  },
   "source_counts": {
     "OpenAlex": 100
   },
@@ -248,15 +463,27 @@
     {
       "source": "arXiv",
       "error": "HTTPError: HTTP Error 500: Internal Server Error"
+    },
+    {
+      "source": "full_text",
+      "paper": "The West Asian center of pottery origin",
+      "error": "URLError: <urlopen error [Errno 101] Network is unreachable>"
+    },
+    {
+      "source": "full_text",
+      "paper": "Synthesis of noncanonical PtdInsP3 by Streptomyces inositol phosphate kinase triggers cell death",
+      "error": "HTTPError: HTTP Error 403: Forbidden"
     }
   ],
   "status": "partial",
-  "method": "Rule-based extraction and cross-field matching of abstract sentences; hypotheses require full-paper and experimental validation.",
-  "evidence_policy": "No generated claims are presented as paper findings. Extracted sentences are verbatim snippets from source abstracts.",
+  "method": "Open-access PDF extraction where available, abstract fallback, transparent cross-field candidate retrieval, optional free-model AI reasoning.",
+  "evidence_policy": "Paper snippets are source text; AI analysis is separately labeled as a hypothesis.",
   "limitations": [
-    "This release reads abstracts only, not full paper text.",
-    "Problem and method extraction uses transparent phrase cues and will miss implicit statements or paraphrases.",
-    "Lexical overlap is a retrieval hint, not proof of technical compatibility or a solution.",
-    "No candidate is a validated scientific discovery; full-text review and experiments are required."
+    "Only openly linked PDFs are retrieved; paywalled papers are not bypassed.",
+    "PDF extraction can fail for scanned or malformed documents; abstracts remain fallback.",
+    "AI reasoning requires an optional free-provider API key and quota; no paid fallback exists.",
+    "Phrase-cue extraction can miss implicit problems or methods.",
+    "Lexical overlap is a retrieval hint, not proof of technical compatibility.",
+    "No candidate is a validated discovery until independently checked and experimentally tested."
   ]
 }
