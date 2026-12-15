@@ -10,6 +10,12 @@ class ProblemSolutionTests(unittest.TestCase):
     def test_generic_however_sentence_is_not_a_problem_statement(self):
         p={"abstract":"The samples were collected on the island, however, several reports are available in the literature."}
         self.assertEqual(extract_statements(p)["problems"],[])
+
+    def test_short_pdf_fragment_is_not_accepted_as_problem_or_method(self):
+        p={"abstract":"vidual have not been documented for E. Using thematic analysis in psychology."}
+        got=extract_statements(p)
+        self.assertEqual(got["problems"],[])
+        self.assertEqual(got["methods"],[])
     def test_cross_field_candidate_is_hypothesis(self):
         papers=[
           {"title":"Aerial navigation challenge","url":"https://example.org/a","field":"Aerospace","abstract":"However, applying reinforcement learning to robot manipulation remains challenging in cluttered environments."},
