@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-15T18:22:41.375296+00:00",
+  "generated_at": "2026-12-15T18:26:10.058878+00:00",
   "window_days": 7,
   "paper_count": 120,
   "ontology_version": "2.4",
@@ -9,12 +9,12 @@
   "papers_with_problem_statements": 21,
   "papers_with_method_statements": 11,
   "candidate_count": 20,
-  "candidate_count_after_adversarial_review": 20,
+  "candidate_count_after_adversarial_review": 18,
   "adversarial_review": {
-    "reviewed_candidates": 0,
-    "rejected_candidates": 0,
+    "reviewed_candidates": 2,
+    "rejected_candidates": 2,
     "investigate_candidates": 0,
-    "unreviewed_candidates": 20
+    "unreviewed_candidates": 18
   },
   "problem_solution_candidates": [
     {
@@ -100,6 +100,666 @@
       "method_concept_evidence": {
         "statistical modelling": [
           "survival analysis"
+        ]
+      },
+      "concept_evidence_scope": "same_paper_abstract_or_extracted_full_text",
+      "lexical_overlap": 0.1667,
+      "evidence_scope": "open_access_full_text",
+      "interpretation": "Unverified cross-field hypothesis. This method has not been shown to solve the target problem.",
+      "validation_needed": [
+        "Verify claims and assumptions in both papers.",
+        "Compare against the target paper's baseline.",
+        "Run a controlled experiment and report negative results too."
+      ],
+      "citation_context": {
+        "problem_paper_cites_method_paper": false,
+        "method_paper_cites_problem_paper": false,
+        "direct_related_work_link": false,
+        "shared_reference_count": 0,
+        "shared_related_work_count": 0,
+        "support_is_context_not_proof": true
+      },
+      "novelty_audit": {
+        "status": "no_direct_link_detected_in_bounded_graph",
+        "problem_paper_cites_method_paper": false,
+        "citation_expansion_parent_match": false,
+        "related_work_link": false,
+        "caveat": "This is a citation-screening warning only. No direct link does not establish novelty; the search is incomplete."
+      },
+      "opportunity_score": 78,
+      "score_components": {
+        "explicit_phrase_grounded_transfer_bridge": 35,
+        "problem_method_text_alignment": 13,
+        "cross_field_transfer": 15,
+        "problem_and_method_cues": 10,
+        "open_access_full_text_potential": 5,
+        "citation_neighbour_support": 0,
+        "topic_context": 0
+      },
+      "score_reasons": [
+        "2 phrase-grounded concept/transfer bridge(s)",
+        "1 curated directional method-transfer path(s); expert validation required",
+        "both papers expose an open PDF link"
+      ],
+      "score_type": "heuristic_retrieval_score_not_probability",
+      "ai_analysis": {
+        "verdict": "reject",
+        "verdict_reason": "The problem paper uses cross-sectional survey data to study psychological mediation in organizational behavior, whereas the method paper develops a Bayesian causal inference framework for survivor average causal effects in cluster-randomized crossover trials involving survival outcomes.",
+        "mechanism": "Bayesian principal stratification for truncation by death in experimental health trials.",
+        "compatibility_checks": [
+          "The problem study lacks survival outcomes and truncation by death entirely.",
+          "The method requires a cluster-randomized crossover trial design, which is absent from the cross-sectional survey data."
+        ],
+        "strongest_counterargument": "Causal inference methods could theoretically strengthen claims of mediation, but the specific machinery targets survival truncation, which is inapplicable here.",
+        "hidden_assumptions": [
+          "Assumes data originate from a multi-period crossover experiment with binary or continuous longitudinal outcomes subject to terminal drop-out."
+        ],
+        "risks": [
+          "Applying a survival-truncation model to cross-sectional psychological scales creates severe structural misspecification."
+        ],
+        "experiment": "Attempt to re-analyze the survey data using Bayesian principal stratification treating psychological strain as a survival-truncated outcome.",
+        "kill_condition": "Failure to map survey constructs onto longitudinal survival and principal strata without violating logical bounds.",
+        "confidence": "low",
+        "label": "AI-generated hypothesis and adversarial review; independently verify against both papers."
+      }
+    },
+    {
+      "problem_paper": "CREATIVE LEADERSHIP AS A COGNITIVE-SOCIAL BUFFER AGAINST RUMINATION AND ORGANIZATIONAL ANOMIE: THE FULL MEDIATION ROLE OF EMOTIONAL INTELLIGENCE AND EMOTIONAL CAPACITY",
+      "problem_url": "https://doi.org/10.5281/zenodo.18413682",
+      "problem_field": "Business, Management and Accounting",
+      "problem_date": "2026-12-15",
+      "problem_source": "OpenAlex",
+      "problem_statement": "Lack of comparative analysis of EC, EI, and ER",
+      "method_paper": "The Conflict Potential of International Politics: A Media Geographical Research of the European Mental Space",
+      "method_url": "https://doi.org/10.22363/2313-0660-2026-26-1-165-175",
+      "method_field": "Social Sciences",
+      "method_date": "2026-12-15",
+      "method_source": "OpenAlex",
+      "method_citation_parents": [],
+      "candidate_method_statement": "The research methodology involved implementing different methods (rank analysis, factor analysis, cluster analysis) in a space-time coordinate system.",
+      "shared_terms": [
+        "analysis"
+      ],
+      "mapped_bridges": [
+        "psychometrics → statistical modelling",
+        "statistical modelling → statistical modelling"
+      ],
+      "transfer_paths": [
+        {
+          "problem_concept": "psychometrics",
+          "method_concept": "statistical modelling",
+          "bridge_type": "curated_method_transfer",
+          "problem_phrases": [
+            "psychometrics",
+            "psychometric"
+          ],
+          "method_phrases": [
+            "factor analysis"
+          ],
+          "rationale": "statistical modelling is a curated candidate method family for problems involving psychometrics; applicability requires scientific review."
+        },
+        {
+          "problem_concept": "statistical modelling",
+          "method_concept": "statistical modelling",
+          "bridge_type": "shared_concept",
+          "problem_phrases": [
+            "structural equation modeling",
+            "factor analysis",
+            "systematic review"
+          ],
+          "method_phrases": [
+            "factor analysis"
+          ],
+          "rationale": "Both statements explicitly mention the same mapped technical concept."
+        }
+      ],
+      "problem_concepts": [
+        "causal inference",
+        "materials engineering",
+        "psychometrics",
+        "statistical modelling",
+        "survey methods"
+      ],
+      "method_concepts": [
+        "statistical modelling"
+      ],
+      "problem_concept_evidence": {
+        "causal inference": [
+          "causal inference"
+        ],
+        "materials engineering": [
+          "alloy"
+        ],
+        "psychometrics": [
+          "psychometrics",
+          "psychometric"
+        ],
+        "statistical modelling": [
+          "structural equation modeling",
+          "factor analysis",
+          "systematic review"
+        ],
+        "survey methods": [
+          "likert scale"
+        ]
+      },
+      "method_concept_evidence": {
+        "statistical modelling": [
+          "factor analysis"
+        ]
+      },
+      "concept_evidence_scope": "same_paper_abstract_or_extracted_full_text",
+      "lexical_overlap": 0.0714,
+      "evidence_scope": "mixed_full_text_and_abstract",
+      "interpretation": "Unverified cross-field hypothesis. This method has not been shown to solve the target problem.",
+      "validation_needed": [
+        "Verify claims and assumptions in both papers.",
+        "Compare against the target paper's baseline.",
+        "Run a controlled experiment and report negative results too."
+      ],
+      "citation_context": {
+        "problem_paper_cites_method_paper": false,
+        "method_paper_cites_problem_paper": false,
+        "direct_related_work_link": false,
+        "shared_reference_count": 0,
+        "shared_related_work_count": 0,
+        "support_is_context_not_proof": true
+      },
+      "novelty_audit": {
+        "status": "no_direct_link_detected_in_bounded_graph",
+        "problem_paper_cites_method_paper": false,
+        "citation_expansion_parent_match": false,
+        "related_work_link": false,
+        "caveat": "This is a citation-screening warning only. No direct link does not establish novelty; the search is incomplete."
+      },
+      "opportunity_score": 70,
+      "score_components": {
+        "explicit_phrase_grounded_transfer_bridge": 35,
+        "problem_method_text_alignment": 5,
+        "cross_field_transfer": 15,
+        "problem_and_method_cues": 10,
+        "open_access_full_text_potential": 5,
+        "citation_neighbour_support": 0,
+        "topic_context": 0
+      },
+      "score_reasons": [
+        "2 phrase-grounded concept/transfer bridge(s)",
+        "1 curated directional method-transfer path(s); expert validation required",
+        "both papers expose an open PDF link"
+      ],
+      "score_type": "heuristic_retrieval_score_not_probability",
+      "ai_analysis": {
+        "verdict": "reject",
+        "verdict_reason": "The problem paper investigates structural equation modeling of individual emotional capacities and creative leadership on psychological strain, while the method paper uses media geography, rank analysis, factor analysis, and cluster analysis on internet search statistics to map European mental spaces.",
+        "mechanism": "Spatial-temporal media geography and cluster analysis of internet search queries.",
+        "compatibility_checks": [
+          "The problem paper analyzes individual survey responses on psychological and leadership traits, not aggregate internet search trends.",
+          "The method paper focuses on macro-level geographic spaces and international relations interests rather than internal organizational psychology."
+        ],
+        "strongest_counterargument": "Cluster and factor analysis are general statistical tools that can be applied to diverse datasets, but applying media geography techniques to organizational psychology lacks theoretical justification.",
+        "hidden_assumptions": [
+          "Assumes mental landscapes and international political interest metrics reflect internal organizational anomie and rumination."
+        ],
+        "risks": [
+          "Ecological fallacy and extreme construct invalidity by substituting web search behaviors for individual psychological strain."
+        ],
+        "experiment": "Apply cluster and factor analysis to internet query logs in an attempt to cluster organizational anomie.",
+        "kill_condition": "Inability to link macro-level search trends to individual survey measures of emotional intelligence and rumination.",
+        "confidence": "low",
+        "label": "AI-generated hypothesis and adversarial review; independently verify against both papers."
+      }
+    },
+    {
+      "problem_paper": "CREATIVE LEADERSHIP AS A COGNITIVE-SOCIAL BUFFER AGAINST RUMINATION AND ORGANIZATIONAL ANOMIE: THE FULL MEDIATION ROLE OF EMOTIONAL INTELLIGENCE AND EMOTIONAL CAPACITY",
+      "problem_url": "https://doi.org/10.5281/zenodo.18413682",
+      "problem_field": "Business, Management and Accounting",
+      "problem_date": "2026-12-15",
+      "problem_source": "OpenAlex",
+      "problem_statement": "Lack of comparative analysis of EC, EI, and ER",
+      "method_paper": "Investigating the operational performance of a building-integrated microalgae façade: a Sydney simulation study",
+      "method_url": "https://doi.org/10.1108/sasbe-07-2026-0645",
+      "method_field": "Engineering",
+      "method_date": "2026-12-15",
+      "method_source": "OpenAlex",
+      "method_citation_parents": [],
+      "candidate_method_statement": "A factorial sensitivity analysis using linear regression with interaction terms was performed to quantify parameter importance via partial eta-squared ((ηp2) effect sizes.",
+      "shared_terms": [
+        "analysis"
+      ],
+      "mapped_bridges": [
+        "psychometrics → statistical modelling",
+        "statistical modelling → statistical modelling"
+      ],
+      "transfer_paths": [
+        {
+          "problem_concept": "psychometrics",
+          "method_concept": "statistical modelling",
+          "bridge_type": "curated_method_transfer",
+          "problem_phrases": [
+            "psychometrics",
+            "psychometric"
+          ],
+          "method_phrases": [
+            "linear regression",
+            "sensitivity analysis"
+          ],
+          "rationale": "statistical modelling is a curated candidate method family for problems involving psychometrics; applicability requires scientific review."
+        },
+        {
+          "problem_concept": "statistical modelling",
+          "method_concept": "statistical modelling",
+          "bridge_type": "shared_concept",
+          "problem_phrases": [
+            "structural equation modeling",
+            "factor analysis",
+            "systematic review"
+          ],
+          "method_phrases": [
+            "linear regression",
+            "sensitivity analysis"
+          ],
+          "rationale": "Both statements explicitly mention the same mapped technical concept."
+        }
+      ],
+      "problem_concepts": [
+        "causal inference",
+        "materials engineering",
+        "psychometrics",
+        "statistical modelling",
+        "survey methods"
+      ],
+      "method_concepts": [
+        "statistical modelling"
+      ],
+      "problem_concept_evidence": {
+        "causal inference": [
+          "causal inference"
+        ],
+        "materials engineering": [
+          "alloy"
+        ],
+        "psychometrics": [
+          "psychometrics",
+          "psychometric"
+        ],
+        "statistical modelling": [
+          "structural equation modeling",
+          "factor analysis",
+          "systematic review"
+        ],
+        "survey methods": [
+          "likert scale"
+        ]
+      },
+      "method_concept_evidence": {
+        "statistical modelling": [
+          "linear regression",
+          "sensitivity analysis"
+        ]
+      },
+      "concept_evidence_scope": "same_paper_abstract_or_extracted_full_text",
+      "lexical_overlap": 0.0588,
+      "evidence_scope": "mixed_full_text_and_abstract",
+      "interpretation": "Unverified cross-field hypothesis. This method has not been shown to solve the target problem.",
+      "validation_needed": [
+        "Verify claims and assumptions in both papers.",
+        "Compare against the target paper's baseline.",
+        "Run a controlled experiment and report negative results too."
+      ],
+      "citation_context": {
+        "problem_paper_cites_method_paper": false,
+        "method_paper_cites_problem_paper": false,
+        "direct_related_work_link": false,
+        "shared_reference_count": 0,
+        "shared_related_work_count": 0,
+        "support_is_context_not_proof": true
+      },
+      "novelty_audit": {
+        "status": "no_direct_link_detected_in_bounded_graph",
+        "problem_paper_cites_method_paper": false,
+        "citation_expansion_parent_match": false,
+        "related_work_link": false,
+        "caveat": "This is a citation-screening warning only. No direct link does not establish novelty; the search is incomplete."
+      },
+      "opportunity_score": 69,
+      "score_components": {
+        "explicit_phrase_grounded_transfer_bridge": 35,
+        "problem_method_text_alignment": 4,
+        "cross_field_transfer": 15,
+        "problem_and_method_cues": 10,
+        "open_access_full_text_potential": 5,
+        "citation_neighbour_support": 0,
+        "topic_context": 0
+      },
+      "score_reasons": [
+        "2 phrase-grounded concept/transfer bridge(s)",
+        "1 curated directional method-transfer path(s); expert validation required",
+        "both papers expose an open PDF link"
+      ],
+      "score_type": "heuristic_retrieval_score_not_probability"
+    },
+    {
+      "problem_paper": "CREATIVE LEADERSHIP AS A COGNITIVE-SOCIAL BUFFER AGAINST RUMINATION AND ORGANIZATIONAL ANOMIE: THE FULL MEDIATION ROLE OF EMOTIONAL INTELLIGENCE AND EMOTIONAL CAPACITY",
+      "problem_url": "https://doi.org/10.5281/zenodo.18413682",
+      "problem_field": "Business, Management and Accounting",
+      "problem_date": "2026-12-15",
+      "problem_source": "OpenAlex",
+      "problem_statement": "Research limitations/implications – The study's main limitation is its cross-sectional design,",
+      "method_paper": "Advanced Kernel Search approach for the MST problem with conflicts involving affinity detection and initial solution construction",
+      "method_url": "https://doi.org/10.1051/ro/2026131",
+      "method_field": "Computer Science",
+      "method_date": "2026-12-15",
+      "method_source": "OpenAlex",
+      "method_citation_parents": [],
+      "candidate_method_statement": "Although our methodology is designed for MSTC, its principles could be extended to other combinatorial optimization problems with conflicts.",
+      "shared_terms": [],
+      "mapped_bridges": [
+        "materials engineering → optimization",
+        "psychometrics → optimization"
+      ],
+      "transfer_paths": [
+        {
+          "problem_concept": "materials engineering",
+          "method_concept": "optimization",
+          "bridge_type": "curated_method_transfer",
+          "problem_phrases": [
+            "alloy"
+          ],
+          "method_phrases": [
+            "combinatorial optimization"
+          ],
+          "rationale": "optimization is a curated candidate method family for problems involving materials engineering; applicability requires scientific review."
+        },
+        {
+          "problem_concept": "psychometrics",
+          "method_concept": "optimization",
+          "bridge_type": "curated_method_transfer",
+          "problem_phrases": [
+            "psychometrics",
+            "psychometric"
+          ],
+          "method_phrases": [
+            "combinatorial optimization"
+          ],
+          "rationale": "optimization is a curated candidate method family for problems involving psychometrics; applicability requires scientific review."
+        }
+      ],
+      "problem_concepts": [
+        "causal inference",
+        "materials engineering",
+        "psychometrics",
+        "statistical modelling",
+        "survey methods"
+      ],
+      "method_concepts": [
+        "optimization"
+      ],
+      "problem_concept_evidence": {
+        "causal inference": [
+          "causal inference"
+        ],
+        "materials engineering": [
+          "alloy"
+        ],
+        "psychometrics": [
+          "psychometrics",
+          "psychometric"
+        ],
+        "statistical modelling": [
+          "structural equation modeling",
+          "factor analysis",
+          "systematic review"
+        ],
+        "survey methods": [
+          "likert scale"
+        ]
+      },
+      "method_concept_evidence": {
+        "optimization": [
+          "combinatorial optimization"
+        ]
+      },
+      "concept_evidence_scope": "same_paper_abstract_or_extracted_full_text",
+      "lexical_overlap": 0.0,
+      "evidence_scope": "mixed_full_text_and_abstract",
+      "interpretation": "Unverified cross-field hypothesis. This method has not been shown to solve the target problem.",
+      "validation_needed": [
+        "Verify claims and assumptions in both papers.",
+        "Compare against the target paper's baseline.",
+        "Run a controlled experiment and report negative results too."
+      ],
+      "citation_context": {
+        "problem_paper_cites_method_paper": false,
+        "method_paper_cites_problem_paper": false,
+        "direct_related_work_link": false,
+        "shared_reference_count": 0,
+        "shared_related_work_count": 0,
+        "support_is_context_not_proof": true
+      },
+      "novelty_audit": {
+        "status": "no_direct_link_detected_in_bounded_graph",
+        "problem_paper_cites_method_paper": false,
+        "citation_expansion_parent_match": false,
+        "related_work_link": false,
+        "caveat": "This is a citation-screening warning only. No direct link does not establish novelty; the search is incomplete."
+      },
+      "opportunity_score": 65,
+      "score_components": {
+        "explicit_phrase_grounded_transfer_bridge": 35,
+        "problem_method_text_alignment": 0,
+        "cross_field_transfer": 15,
+        "problem_and_method_cues": 10,
+        "open_access_full_text_potential": 5,
+        "citation_neighbour_support": 0,
+        "topic_context": 0
+      },
+      "score_reasons": [
+        "2 phrase-grounded concept/transfer bridge(s)",
+        "2 curated directional method-transfer path(s); expert validation required",
+        "both papers expose an open PDF link"
+      ],
+      "score_type": "heuristic_retrieval_score_not_probability"
+    },
+    {
+      "problem_paper": "CREATIVE LEADERSHIP AS A COGNITIVE-SOCIAL BUFFER AGAINST RUMINATION AND ORGANIZATIONAL ANOMIE: THE FULL MEDIATION ROLE OF EMOTIONAL INTELLIGENCE AND EMOTIONAL CAPACITY",
+      "problem_url": "https://doi.org/10.5281/zenodo.18413682",
+      "problem_field": "Business, Management and Accounting",
+      "problem_date": "2026-12-15",
+      "problem_source": "OpenAlex",
+      "problem_statement": "Future work should utilize longitudinal designs or test moderators to",
+      "method_paper": "Information sharing in knowledge-oriented livestreaming: cognitive, interactive and privacy mechanisms in legal counseling contexts",
+      "method_url": "https://doi.org/10.1108/oir-10-2025-0775",
+      "method_field": "Social Sciences",
+      "method_date": "2026-12-15",
+      "method_source": "OpenAlex",
+      "method_citation_parents": [],
+      "candidate_method_statement": "Survey data were collected from 401 Chinese viewers, and Partial Least Squares Structural Equation Modeling was used to test net effects.",
+      "shared_terms": [
+        "test"
+      ],
+      "mapped_bridges": [
+        "psychometrics → statistical modelling",
+        "statistical modelling → statistical modelling"
+      ],
+      "transfer_paths": [
+        {
+          "problem_concept": "psychometrics",
+          "method_concept": "statistical modelling",
+          "bridge_type": "curated_method_transfer",
+          "problem_phrases": [
+            "psychometrics",
+            "psychometric"
+          ],
+          "method_phrases": [
+            "structural equation modeling"
+          ],
+          "rationale": "statistical modelling is a curated candidate method family for problems involving psychometrics; applicability requires scientific review."
+        },
+        {
+          "problem_concept": "statistical modelling",
+          "method_concept": "statistical modelling",
+          "bridge_type": "shared_concept",
+          "problem_phrases": [
+            "structural equation modeling",
+            "factor analysis",
+            "systematic review"
+          ],
+          "method_phrases": [
+            "structural equation modeling"
+          ],
+          "rationale": "Both statements explicitly mention the same mapped technical concept."
+        }
+      ],
+      "problem_concepts": [
+        "causal inference",
+        "materials engineering",
+        "psychometrics",
+        "statistical modelling",
+        "survey methods"
+      ],
+      "method_concepts": [
+        "statistical modelling"
+      ],
+      "problem_concept_evidence": {
+        "causal inference": [
+          "causal inference"
+        ],
+        "materials engineering": [
+          "alloy"
+        ],
+        "psychometrics": [
+          "psychometrics",
+          "psychometric"
+        ],
+        "statistical modelling": [
+          "structural equation modeling",
+          "factor analysis",
+          "systematic review"
+        ],
+        "survey methods": [
+          "likert scale"
+        ]
+      },
+      "method_concept_evidence": {
+        "statistical modelling": [
+          "structural equation modeling"
+        ]
+      },
+      "concept_evidence_scope": "same_paper_abstract_or_extracted_full_text",
+      "lexical_overlap": 0.05,
+      "evidence_scope": "mixed_full_text_and_abstract",
+      "interpretation": "Unverified cross-field hypothesis. This method has not been shown to solve the target problem.",
+      "validation_needed": [
+        "Verify claims and assumptions in both papers.",
+        "Compare against the target paper's baseline.",
+        "Run a controlled experiment and report negative results too."
+      ],
+      "citation_context": {
+        "problem_paper_cites_method_paper": false,
+        "method_paper_cites_problem_paper": false,
+        "direct_related_work_link": false,
+        "shared_reference_count": 0,
+        "shared_related_work_count": 0,
+        "support_is_context_not_proof": true
+      },
+      "novelty_audit": {
+        "status": "no_direct_link_detected_in_bounded_graph",
+        "problem_paper_cites_method_paper": false,
+        "citation_expansion_parent_match": false,
+        "related_work_link": false,
+        "caveat": "This is a citation-screening warning only. No direct link does not establish novelty; the search is incomplete."
+      },
+      "opportunity_score": 64,
+      "score_components": {
+        "explicit_phrase_grounded_transfer_bridge": 35,
+        "problem_method_text_alignment": 4,
+        "cross_field_transfer": 15,
+        "problem_and_method_cues": 10,
+        "open_access_full_text_potential": 0,
+        "citation_neighbour_support": 0,
+        "topic_context": 0
+      },
+      "score_reasons": [
+        "2 phrase-grounded concept/transfer bridge(s)",
+        "1 curated directional method-transfer path(s); expert validation required"
+      ],
+      "score_type": "heuristic_retrieval_score_not_probability"
+    },
+    {
+      "problem_paper": "CREATIVE LEADERSHIP AS A COGNITIVE-SOCIAL BUFFER AGAINST RUMINATION AND ORGANIZATIONAL ANOMIE: THE FULL MEDIATION ROLE OF EMOTIONAL INTELLIGENCE AND EMOTIONAL CAPACITY",
+      "problem_url": "https://doi.org/10.5281/zenodo.18413682",
+      "problem_field": "Business, Management and Accounting",
+      "problem_date": "2026-12-15",
+      "problem_source": "OpenAlex",
+      "problem_statement": "Lack of comparative analysis of EC, EI, and ER",
+      "method_paper": "Public health emergency preparedness: a framework to promote resilience",
+      "method_url": "https://doi.org/10.1186/s12889-018-6250-7",
+      "method_field": "Health Professions",
+      "method_date": "2018-12-01",
+      "method_source": "OpenAlex citation expansion",
+      "method_citation_parents": [
+        {
+          "title": "THE METHODOLOGICAL FOUNDATIONS OF EVALUATION OF RESOURCE READINESS OF MEDICAL ORGANIZATIONS THE REGION TO EMERGENCY SITUATIONS AND GLOBAL CHALLENGES",
+          "url": "https://doi.org/10.32687/0869-866x-2026-34-1-68-74"
+        }
+      ],
+      "candidate_method_statement": "Data analysis employed qualitative content analysis and the lens of complexity theory to account for the",
+      "shared_terms": [
+        "analysis"
+      ],
+      "mapped_bridges": [
+        "psychometrics → qualitative analysis"
+      ],
+      "transfer_paths": [
+        {
+          "problem_concept": "psychometrics",
+          "method_concept": "qualitative analysis",
+          "bridge_type": "curated_method_transfer",
+          "problem_phrases": [
+            "psychometrics",
+            "psychometric"
+          ],
+          "method_phrases": [
+            "qualitative content analysis",
+            "content analysis"
+          ],
+          "rationale": "qualitative analysis is a curated candidate method family for problems involving psychometrics; applicability requires scientific review."
+        }
+      ],
+      "problem_concepts": [
+        "causal inference",
+        "materials engineering",
+        "psychometrics",
+        "statistical modelling",
+        "survey methods"
+      ],
+      "method_concepts": [
+        "statistical modelling"
+      ],
+      "problem_concept_evidence": {
+        "causal inference": [
+          "causal inference"
+        ],
+        "materials engineering": [
+          "alloy"
+        ],
+        "psychometrics": [
+          "psychometrics",
+          "psychometric"
+        ],
+        "statistical modelling": [
+          "structural equation modeling",
+          "factor analysis",
+          "systematic review"
+        ],
+        "survey methods": [
+          "likert scale"
+        ]
+      },
+      "method_concept_evidence": {
+        "qualitative analysis": [
+          "qualitative content analysis",
+          "content analysis"
         ]
       },
       "concept_evidence_scope": "same_paper_abstract_or_extracted_full_text",
@@ -1463,9 +2123,11 @@
       ],
       "citation_context": {
         "problem_paper_cites_method_paper": false,
-        "citation_expansion_parent_match": false,
-        "related_work_link": false,
-        "caveat": "This is a citation-screening warning only. No direct link does not establish novelty; the search is incomplete."
+        "method_paper_cites_problem_paper": false,
+        "direct_related_work_link": false,
+        "shared_reference_count": 0,
+        "shared_related_work_count": 0,
+        "support_is_context_not_proof": true
       },
       "novelty_audit": {
         "status": "no_direct_link_detected_in_bounded_graph",
@@ -2143,9 +2805,9 @@
   ],
   "ai_reasoning": {
     "enabled": true,
-    "provider": "None",
-    "model": "none",
-    "status": "error",
+    "provider": "Gemini free tier",
+    "model": "gemini-3.5-flash-lite",
+    "status": "success",
     "fallback_order": [
       "Gemini free tier",
       "Groq free plan",
@@ -2155,21 +2817,7 @@
     "candidate_pairs_available": 20,
     "skipped_reused_method_paper_pairs": 10,
     "skipped_by_ai_budget": 8,
-    "reason": "All configured free providers failed; no paid fallback was attempted.",
-    "provider_errors": [
-      {
-        "provider": "Gemini free tier",
-        "error": "RuntimeError: HTTP 503: This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."
-      },
-      {
-        "provider": "Groq free plan",
-        "error": "RuntimeError: HTTP 403: error code: 1010\n"
-      },
-      {
-        "provider": "OpenRouter free router",
-        "error": "ValueError: OpenRouter returned no text content"
-      }
-    ]
+    "analysed_pairs": 2
   },
   "opportunity_screening": {
     "metadata_screened_papers": 120,
@@ -2181,9 +2829,9 @@
   },
   "candidate_generation_diagnostics": {
     "problem_statements_checked": 41,
-    "method_statements_checked": 21,
-    "method_cue_sentences_seen": 477,
-    "method_cues_rejected_without_mapped_method_family": 456,
+    "method_statements_checked": 20,
+    "method_cue_sentences_seen": 413,
+    "method_cues_rejected_without_mapped_method_family": 393,
     "cross_field_paper_pairs_considered": 199,
     "cross_field_pairs_with_phrase_grounded_bridge": 20,
     "problem_concept_frequency": {
@@ -2200,7 +2848,7 @@
     },
     "method_concept_frequency": {
       "statistical modelling": 9,
-      "qualitative analysis": 4,
+      "qualitative analysis": 3,
       "causal inference": 2,
       "bayesian inference": 2,
       "optimization": 1,
@@ -3182,12 +3830,12 @@
       },
       {
         "source": "https://openalex.org/W4412881564",
-        "target": "https://openalex.org/W1570661277",
+        "target": "https://openalex.org/W1487781539",
         "relation": "cites"
       },
       {
         "source": "https://openalex.org/W4412881564",
-        "target": "https://openalex.org/W1487781539",
+        "target": "https://openalex.org/W1570661277",
         "relation": "cites"
       },
       {
@@ -3197,7 +3845,7 @@
       },
       {
         "source": "https://openalex.org/W4413202221",
-        "target": "https://openalex.org/W1656810637",
+        "target": "https://openalex.org/W1963796694",
         "relation": "cites"
       },
       {
@@ -3207,12 +3855,7 @@
       },
       {
         "source": "https://openalex.org/W4413202221",
-        "target": "https://openalex.org/W1963796694",
-        "relation": "cites"
-      },
-      {
-        "source": "https://openalex.org/W7126120974",
-        "target": "https://openalex.org/W1602099217",
+        "target": "https://openalex.org/W1656810637",
         "relation": "cites"
       },
       {
@@ -3226,8 +3869,8 @@
         "relation": "cites"
       },
       {
-        "source": "https://openalex.org/W7127449069",
-        "target": "https://openalex.org/W2768591818",
+        "source": "https://openalex.org/W7126120974",
+        "target": "https://openalex.org/W1602099217",
         "relation": "cites"
       },
       {
@@ -3241,13 +3884,13 @@
         "relation": "cites"
       },
       {
-        "source": "https://openalex.org/W7130954856",
-        "target": "https://openalex.org/W2512702355",
+        "source": "https://openalex.org/W7127449069",
+        "target": "https://openalex.org/W2768591818",
         "relation": "cites"
       },
       {
         "source": "https://openalex.org/W7130954856",
-        "target": "https://openalex.org/W4211032535",
+        "target": "https://openalex.org/W2512702355",
         "relation": "cites"
       },
       {
@@ -3256,13 +3899,18 @@
         "relation": "cites"
       },
       {
-        "source": "https://openalex.org/W7130970943",
-        "target": "https://openalex.org/W2736742618",
+        "source": "https://openalex.org/W7130954856",
+        "target": "https://openalex.org/W4211032535",
         "relation": "cites"
       },
       {
         "source": "https://openalex.org/W7130970943",
         "target": "https://openalex.org/W3082671747",
+        "relation": "cites"
+      },
+      {
+        "source": "https://openalex.org/W7130970943",
+        "target": "https://openalex.org/W2736742618",
         "relation": "cites"
       },
       {
@@ -3309,7 +3957,7 @@
   "source_errors": [
     {
       "source": "arXiv",
-      "error": "HTTPError: HTTP Error 429: Too Many Requests"
+      "error": "TimeoutError: The read operation timed out"
     },
     {
       "source": "full_text",
