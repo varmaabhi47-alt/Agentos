@@ -4,6 +4,24 @@ No paid model IDs, paid fallbacks, or billing activation are used. API access an
 quotas depend on the user's eligibility and the provider's current free-tier limits.
 """
 import json,os,time,urllib.request,urllib.error
+
+
+def _post_json(req, timeout=65):
+    """POST JSON and preserve a short, secret-safe provider error message."""
+    try:
+        with urllib.request.urlopen(req,timeout=timeout) as response:
+            raw=response.read()
+    except urllib.error.HTTPError as exc:
+        body=exc.read(2000).decode("utf-8",errors="replace")
+        try:
+            detail=json.loads(body).get("error",{}).get("message") or body
+        except Exception:
+            detail=body
+        raise RuntimeError(f"HTTP {exc.code}: {str(detail)[:240]}") from None
+    try:
+        return json.loads(raw.decode("utf-8"))
+    except (UnicodeDecodeError,json.JSONDecodeError) as exc:
+        raise ValueError(f"Provider returned invalid/truncated JSON ({type(exc).__name__}); response_bytes={len(raw)}") from None
 GEMINI_MODEL="gemini-3.5-flash-lite"
 OPENROUTER_MODEL="openrouter/free"
 GROQ_URL = "https://api.groq.com/openai/v1/chat/completions"
@@ -15,7 +33,7 @@ def _gemini(prompt,key):
       "contents":[{"role":"user","parts":[{"text":prompt}]}],
       "generationConfig":{"temperature":0.1,"maxOutputTokens":1800,"responseMimeType":"application/json"}}
     req=urllib.request.Request(url,data=json.dumps(payload).encode(),method="POST",headers={"Content-Type":"application/json"})
-    with urllib.request.urlopen(req,timeout=65) as response: result=json.loads(response.read().decode())
+    result=_post_json(req)
     return "".join(p.get("text","") for p in result["candidates"][0]["content"]["parts"])
 
 def _groq(prompt,key):
@@ -33,7 +51,7 @@ def _openrouter(prompt,key):
     url="https://openrouter.ai/api/v1/chat/completions"
     payload={"model":OPENROUTER_MODEL,"messages":[
       {"role":"system","content":"You are a skeptical scientific analyst. Return valid JSON only. All conclusions are hypotheses."},
-      {"role":"user","content":prompt}],"temperature":0.1,"max_tokens":1800}
+      {"role":"user","content":prompt}],"temperature":0.1,"max_tokens":900}
     req=urllib.request.Request(url,data=json.dumps(payload).encode(),method="POST",headers={
       "Authorization":"Bearer "+key,"Content-Type":"application/json",
       "HTTP-Referer":"https://varmaabhi47-alt.github.io/Agentos/","X-Title":"Agentos Scientific Discovery"})
