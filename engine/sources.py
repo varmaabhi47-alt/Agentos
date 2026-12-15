@@ -24,7 +24,7 @@ def fetch_openalex(days=7, limit=100):
     since = (date.today() - timedelta(days=days)).isoformat()
     params = {"filter": f"from_publication_date:{since},type:article|preprint", "sort": "publication_date:desc",
               "per-page": str(min(max(limit, 1), 100)),
-              "select": "id,doi,title,publication_date,authorships,primary_topic,topics,abstract_inverted_index,ids,open_access"}
+              "select": "id,doi,title,publication_date,authorships,primary_topic,topics,abstract_inverted_index,ids,open_access,best_oa_location,primary_location,locations"}
     payload = json.loads(_get(OPENALEX + "?" + urllib.parse.urlencode(params)).decode())
     output = []
     for item in payload.get("results", []):
@@ -36,7 +36,7 @@ def fetch_openalex(days=7, limit=100):
           "field": (topic.get("field") or {}).get("display_name", "Unclassified"),
           "topics": [t.get("display_name") for t in (item.get("topics") or [])[:8] if t.get("display_name")],
           "abstract": _abstract(item.get("abstract_inverted_index")),
-          "open_access": (item.get("open_access") or {}).get("is_oa")})
+          "open_access": (item.get("open_access") or {}).get("is_oa"),\n          "full_text_pdf_url": next((loc.get("pdf_url") for loc in [item.get("best_oa_location") or {}, item.get("primary_location") or {}, *(item.get("locations") or [])] if (loc.get("pdf_url") or "").startswith(("https://","http://"))), ""),\n          "full_text": "", "full_text_status": "not_attempted"})
     return output
 
 def fetch_arxiv(days=7, limit=100):
@@ -57,7 +57,7 @@ def fetch_arxiv(days=7, limit=100):
           "date": published, "url": entry.findtext("a:id", default="", namespaces=ns), "doi": "",
           "authors": [a for a in authors[:8] if a], "field": cats[0] if cats else "Unclassified",
           "topics": cats[:8], "abstract": " ".join((entry.findtext("a:summary", default="", namespaces=ns) or "").split()),
-          "open_access": True})
+          "open_access": True, "full_text_pdf_url": "https://arxiv.org/pdf/" + (entry.findtext("a:id", default="", namespaces=ns) or "").rsplit("/",1)[-1], "full_text": "", "full_text_status": "not_attempted"})
     return output
 
 def fetch_all(days=7, limit=100):
@@ -71,3 +71,4 @@ def fetch_all(days=7, limit=100):
         key = p.get("doi") or p.get("id") or p.get("url")
         if key and key not in unique and p.get("title"): unique[key] = p
     return list(unique.values()), errors
+\n\ndef fetch_open_access_full_text(papers, max_documents=15):\n    """Extract text from a bounded number of openly linked PDFs; never bypass paywalls."""\n    errors=[]\n    try:\n        import fitz\n    except ImportError:\n        return papers,[{"source":"full_text","error":"PyMuPDF unavailable; abstract fallback used."}]\n    attempted=0\n    for paper in papers:\n        url=paper.get("full_text_pdf_url")\n        if not url or attempted>=max_documents: continue\n        attempted+=1\n        try:\n            req=urllib.request.Request(url,headers={"User-Agent":USER_AGENT})\n            with urllib.request.urlopen(req,timeout=30) as response: raw=response.read(8_000_001)\n            if len(raw)>8_000_000 or not raw.startswith(b"%PDF"): raise ValueError("Not a valid PDF or file too large")\n            doc=fitz.open(stream=raw,filetype="pdf"); chunks=[]\n            for page in doc:\n                chunks.append(page.get_text("text"))\n                if sum(map(len,chunks))>80000: break\n            doc.close(); extracted="\\n".join(chunks)\n            if len(extracted.strip())<500: raise ValueError("No usable embedded text; likely scanned PDF")\n            paper["full_text"]=extracted[:80000]; paper["full_text_status"]="extracted"\n        except Exception as exc:\n            paper["full_text_status"]="failed"\n            errors.append({"source":"full_text","paper":paper.get("title",""),"error":f"{type(exc).__name__}: {exc}"[:350]})\n        time.sleep(.25)\n    return papers,errors\n
