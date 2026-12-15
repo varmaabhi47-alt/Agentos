@@ -1,0 +1,69 @@
+"""Deterministic, metadata-first triage for cross-field research opportunities.
+
+Scores are transparent retrieval heuristics, not probabilities or scientific truth.
+No model/API calls are made in this module.
+"""
+from __future__ import annotations
+
+def _topic_ids(paper):
+    return {t.get("id") for t in paper.get("topics",[]) if isinstance(t,dict) and t.get("id")}
+
+def _topic_names(paper):
+    return {t.get("name","").casefold() for t in paper.get("topics",[]) if isinstance(t,dict) and t.get("name")}
+
+def score_candidate(candidate, papers_by_url):
+    """Attach a 0-100 heuristic score and explicit score components."""
+    a=papers_by_url.get(candidate.get("problem_url"),{})
+    b=papers_by_url.get(candidate.get("method_url"),{})
+    bridge_count=len(candidate.get("mapped_bridges",[]))
+    lexical=float(candidate.get("lexical_overlap") or 0)
+    score_parts={
+      "explicit_concept_bridge":min(35,bridge_count*20),
+      "problem_method_text_alignment":min(15,round(lexical*75)),
+      "cross_field_transfer":15 if candidate.get("problem_field","").casefold()!=candidate.get("method_field","").casefold() else 0,
+      "problem_and_method_cues":10,
+      "open_access_full_text_potential":5 if (a.get("full_text_pdf_url") and b.get("full_text_pdf_url")) else 0,
+      "citation_neighbour_support":0,
+      "topic_context":0}
+    aid=a.get("id",""); bid=b.get("id","")
+    arefs=set(a.get("referenced_works") or []); brefs=set(b.get("referenced_works") or [])
+    if (aid and aid in brefs) or (bid and bid in arefs) or (arefs & brefs):
+        score_parts["citation_neighbour_support"]=12
+    at,bt=_topic_ids(a),_topic_ids(b)
+    an,bn=_topic_names(a),_topic_names(b)
+    if at & bt or an & bn: score_parts["topic_context"]=8
+    score=min(100,sum(score_parts.values()))
+    reasons=[]
+    if bridge_count: reasons.append(f"{bridge_count} explicit ontology bridge(s)")
+    if score_parts["citation_neighbour_support"]: reasons.append("citation-neighbour relationship in source metadata")
+    if score_parts["topic_context"]: reasons.append("shared OpenAlex topic context")
+    if score_parts["open_access_full_text_potential"]: reasons.append("both papers expose an open PDF link")
+    if not reasons: reasons.append("abstract cue and cross-field match only")
+    candidate["opportunity_score"]=score
+    candidate["score_components"]=score_parts
+    candidate["score_reasons"]=reasons
+    candidate["score_type"]="heuristic_retrieval_score_not_probability"
+    return candidate
+
+def rank_candidates(candidates,papers):
+    by_url={p.get("url"):p for p in papers if p.get("url")}
+    ranked=[score_candidate(dict(c),by_url) for c in candidates]
+    return sorted(ranked,key=lambda c:(c.get("opportunity_score",0),c.get("lexical_overlap",0)),reverse=True)
+
+def select_full_text_papers(candidates,papers,max_documents=5):
+    """Select distinct OA papers participating in the best pairs, within a hard cap."""
+    by_url={p.get("url"):p for p in papers if p.get("url")}
+    selected=[]; seen=set()
+    for candidate in candidates:
+        for key in ("problem_url","method_url"):
+            url=candidate.get(key); paper=by_url.get(url)
+            if not paper or url in seen or not paper.get("full_text_pdf_url"): continue
+            seen.add(url); selected.append(paper)
+            if len(selected)>=max(0,max_documents): return selected
+    return selected
+
+def opportunity_stats(papers,candidates,selected):
+    return {"metadata_screened_papers":len(papers),"candidate_pairs_before_full_text":len(candidates),
+      "full_text_papers_selected":len(selected),"full_text_document_budget":5,
+      "ranking_method":"Deterministic heuristic: mapped concept bridge, lexical alignment, cross-field status, open-PDF availability, citation-neighbour and OpenAlex topic context.",
+      "scores_are_probabilities":False}
