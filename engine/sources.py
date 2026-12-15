@@ -100,6 +100,62 @@ def fetch_arxiv(days=7,limit=100):
           "full_text":"","full_text_status":"not_attempted","referenced_works":[],"related_works":[],"cited_by_count":0})
     return output
 
+def fetch_openalex_references(papers,max_references=20):
+    """Fetch a small, bounded set of older works cited by papers with explicit problem cues.
+
+    This widens the method pool beyond the current publication window while
+    keeping expansion to one batched OpenAlex request and a hard record cap.
+    """
+    problem_markers=("limitation","challenge","challenging","remain difficult",
+      "future work","future research","open problem","bottleneck","poor performance",
+      "unable to","lack of")
+    parents=[p for p in papers if p.get("source")=="OpenAlex" and p.get("abstract")
+      and any(marker in p.get("abstract","").casefold() for marker in problem_markers)
+      and p.get("referenced_works")]
+    parent_refs={}
+    cap=max(0,min(int(max_references),50))
+    for parent in parents[:12]:
+        for ref in (parent.get("referenced_works") or [])[:3]:
+            short=str(ref).rstrip("/").rsplit("/",1)[-1]
+            if not short.startswith("W"):
+                continue
+            parent_refs.setdefault(short,[])
+            if len(parent_refs[short])<3:
+                parent_refs[short].append({"title":parent.get("title",""),"url":parent.get("url","")})
+            if len(parent_refs)>=cap:
+                break
+        if len(parent_refs)>=cap:
+            break
+    if not parent_refs:
+        return []
+    ids=list(parent_refs)
+    params={"filter":"openalex:"+"|".join(ids),"per-page":str(len(ids)),
+      "select":"id,doi,title,publication_date,authorships,primary_topic,topics,abstract_inverted_index,ids,open_access,best_oa_location,primary_location,locations,referenced_works,related_works,cited_by_count"}
+    payload=json.loads(_get(OPENALEX+"?"+urllib.parse.urlencode(params)).decode())
+    output=[]
+    for item in payload.get("results",[]):
+        authors=[(a.get("author") or {}).get("display_name") for a in item.get("authorships",[])]
+        topic=item.get("primary_topic") or {}
+        topic_rows=[_topic_record(t) for t in (item.get("topics") or [])]
+        ident=item.get("id","")
+        short=ident.rstrip("/").rsplit("/",1)[-1]
+        output.append({"id":ident,"source":"OpenAlex citation expansion",
+          "title":(item.get("title") or "").strip(),"date":item.get("publication_date") or "",
+          "url":(item.get("ids") or {}).get("doi") or ident,"doi":item.get("doi") or "",
+          "authors":[a for a in authors[:8] if a],
+          "field":(topic.get("field") or {}).get("display_name","Unclassified"),
+          "primary_topic":_topic_record(topic),"topics":topic_rows,
+          "topic_names":[t["name"] for t in topic_rows if t.get("name")],
+          "abstract":_abstract(item.get("abstract_inverted_index")),
+          "open_access":(item.get("open_access") or {}).get("is_oa"),
+          "full_text_pdf_url":_pdf_url(item),"full_text":"",
+          "full_text_status":"not_attempted",
+          "referenced_works":(item.get("referenced_works") or [])[:30],
+          "related_works":(item.get("related_works") or [])[:10],
+          "cited_by_count":item.get("cited_by_count",0),
+          "citation_parent_papers":parent_refs.get(short,[])})
+    return output
+
 def fetch_all(days=7,limit=100):
     papers=[]; errors=[]
     for name,fn in (("OpenAlex",fetch_openalex),("arXiv",fetch_arxiv)):
@@ -110,6 +166,15 @@ def fetch_all(days=7,limit=100):
     for p in papers:
         key=p.get("doi") or p.get("id") or p.get("url")
         if key and key not in unique and p.get("title"): unique[key]=p
+    base=list(unique.values())
+    try:
+        for cited in fetch_openalex_references(base,max_references=20):
+            key=cited.get("doi") or cited.get("id") or cited.get("url")
+            if key and key not in unique and cited.get("title"):
+                unique[key]=cited
+    except Exception as exc:
+        errors.append({"source":"OpenAlex citation expansion",
+          "error":f"{type(exc).__name__}: {exc}"[:350]})
     return list(unique.values()),errors
 
 def fetch_open_access_full_text(papers,max_documents=5):
