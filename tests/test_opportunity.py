@@ -14,7 +14,19 @@ class OpportunityTests(unittest.TestCase):
         self.assertEqual(ranked[0]["score_type"],"heuristic_retrieval_score_not_probability")
         self.assertTrue(ranked[0]["citation_context"]["problem_paper_cites_method_paper"])
         self.assertTrue(ranked[0]["citation_context"]["support_is_context_not_proof"])
+        self.assertEqual(ranked[0]["novelty_audit"]["status"],"possible_prior_art_or_known_connection")
 
+
+    def test_absence_of_direct_citation_is_not_labeled_novel(self):
+        papers=[{"url":"a","id":"A","referenced_works":[]},
+          {"url":"b","id":"B","referenced_works":[]}]
+        ranked=rank_candidates([{"problem_url":"a","method_url":"b",
+          "problem_paper":"Problem","problem_field":"Energy","method_field":"Computer Science",
+          "mapped_bridges":["nuclear energy systems → simulation methods"],
+          "lexical_overlap":0.1}],papers)
+        self.assertEqual(ranked[0]["novelty_audit"]["status"],
+          "no_direct_link_detected_in_bounded_graph")
+        self.assertIn("does not establish novelty",ranked[0]["novelty_audit"]["caveat"])
 
     def test_shared_references_are_exposed_as_context_not_proof(self):
         papers=[
