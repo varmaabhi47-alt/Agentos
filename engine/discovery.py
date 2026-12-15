@@ -13,7 +13,7 @@ from datetime import datetime, timezone
 # Versioned, phrase-based ontology. Keep entries specific enough to avoid
 # generic word collisions. Add synonyms only when they refer to the same
 # technical concept; do not infer concepts from isolated broad words.
-ONTOLOGY_VERSION = "2.0"
+ONTOLOGY_VERSION = "2.1"
 CONCEPTS = {
     "robotics": (
         "robotics", "robotic manipulation", "robot manipulation",
@@ -177,6 +177,52 @@ CONCEPTS = {
         "formal verification", "model checking", "theorem proving",
         "formal methods", "runtime verification",
     ),
+    # Additional domains and methods added in response to observed retrieval gaps.
+    "nuclear energy systems": (
+        "nuclear energy", "nuclear power", "nuclear reactor", "small modular reactor",
+        "nuclear-renewable integration", "radioactive waste management",
+    ),
+    "sustainability assessment": (
+        "sustainability assessment", "life cycle assessment", "life-cycle assessment",
+        "environmental impact assessment", "techno-economic analysis",
+        "technoeconomic analysis",
+    ),
+    "service quality": (
+        "service quality", "customer satisfaction", "service performance",
+        "customer experience", "importance-performance analysis",
+        "importance performance analysis", "customer satisfaction index",
+    ),
+    "phytochemistry": (
+        "phytochemistry", "phytochemical", "plant secondary metabolites",
+        "medicinal plants", "bioactive compounds", "natural products chemistry",
+    ),
+    "microbial natural products": (
+        "microbial natural products", "microbial metabolites", "microbial biosynthesis",
+        "secondary metabolite biosynthesis", "biosynthetic gene cluster",
+    ),
+    "cardiovascular physiology": (
+        "cardiovascular physiology", "cardiorespiratory fitness", "heart rate variability",
+        "blood pressure", "cardiovascular health", "vascular function",
+    ),
+    "psychometrics": (
+        "psychometrics", "psychometric", "measurement invariance",
+        "item response theory", "rasch model", "scale validation",
+    ),
+    "marine ecology": (
+        "marine ecology", "marine ecosystem", "marine biodiversity",
+        "coral reef", "marine sponge", "ocean ecosystem",
+    ),
+    "decision analysis": (
+        "multi-criteria decision analysis", "multi-criteria decision making",
+        "multi-attribute decision making", "analytic hierarchy process",
+        "data envelopment analysis", "importance-performance analysis",
+    ),
+    "statistical modelling": (
+        "structural equation modeling", "structural equation modelling",
+        "principal component analysis", "factor analysis", "meta-analysis",
+        "systematic review", "randomized controlled trial",
+        "randomised controlled trial",
+    ),
 }
 
 # Directional, curated transfer hypotheses: a problem-domain concept may benefit
@@ -198,6 +244,14 @@ TRANSFER_COMPATIBILITY = {
     "molecular biology": ("graph learning","bayesian inference","causal inference","computational chemistry","optimization"),
     "multi-agent systems": ("reinforcement learning","optimal control","formal verification","optimization","network science"),
     "quantum technology": ("optimization","bayesian inference","formal verification","machine learning"),
+    "nuclear energy systems": ("sustainability assessment","materials engineering","optimization","bayesian inference","remote sensing","causal inference"),
+    "sustainability assessment": ("optimization","causal inference","bayesian inference","remote sensing","geospatial analysis"),
+    "service quality": ("psychometrics","decision analysis","statistical modelling","causal inference","operations research","optimization"),
+    "phytochemistry": ("computational chemistry","machine learning","bayesian inference","causal inference","graph learning"),
+    "microbial natural products": ("computational chemistry","machine learning","graph learning","bayesian inference","optimization"),
+    "cardiovascular physiology": ("signal processing","causal inference","bayesian inference","machine learning","optimization"),
+    "psychometrics": ("bayesian inference","causal inference","optimization","statistical modelling","machine learning"),
+    "marine ecology": ("remote sensing","geospatial analysis","network science","bayesian inference","machine learning"),
 }
 
 def transfer_bridges(problem_concepts: dict[str, list[str]], method_concepts: dict[str, list[str]]) -> list[dict]:
