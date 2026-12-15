@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-15T17:03:47.982364+00:00",
+  "generated_at": "2026-12-15T17:05:37.913160+00:00",
   "window_days": 7,
   "paper_count": 100,
   "full_text_paper_count": 4,
@@ -326,7 +326,7 @@
     "provider_errors": [
       {
         "provider": "Gemini free tier",
-        "error": "HTTPError: HTTP Error 503: Service Unavailable"
+        "error": "RuntimeError: HTTP 503: This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."
       },
       {
         "provider": "Groq free plan",
@@ -334,7 +334,7 @@
       },
       {
         "provider": "OpenRouter free router",
-        "error": "JSONDecodeError: Unterminated string starting at: line 1 column 4833 (char 4832)"
+        "error": "AttributeError: 'NoneType' object has no attribute 'strip'"
       }
     ]
   },
@@ -344,7 +344,7 @@
   "source_errors": [
     {
       "source": "arXiv",
-      "error": "HTTPError: HTTP Error 429: Too Many Requests"
+      "error": "HTTPError: HTTP Error 429: Unknown Error"
     },
     {
       "source": "full_text",
