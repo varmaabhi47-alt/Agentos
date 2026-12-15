@@ -199,6 +199,6 @@ def build_problem_solution_report(papers,errors,days,opportunity=None):
       "limitations":["Scores are deterministic retrieval heuristics, not calibrated probabilities or scientific quality estimates.",
        "Only openly linked PDFs are retrieved; paywalled papers are not bypassed.",
        "PDF extraction can fail for scanned or malformed documents; abstracts remain fallback.",
-       "AI reasoning uses a maximum of four top-ranked pairs per run and only configured free providers.",
+       "AI reasoning uses a maximum of two top-ranked pairs per run and only configured free providers.",
        "Phrase-cue extraction can miss implicit problems or methods; citation and topic metadata are supporting context, not proof.",
        "No candidate is a validated discovery until independently checked and experimentally tested."]}
