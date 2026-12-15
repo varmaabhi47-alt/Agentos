@@ -1,145 +1,36 @@
 {
-  "generated_at": "2026-12-15T18:16:26.951195+00:00",
+  "generated_at": "2026-12-15T18:19:58.825282+00:00",
   "window_days": 7,
   "paper_count": 120,
   "ontology_version": "2.3",
   "concept_count": 50,
   "mapped_paper_count": 25,
-  "full_text_paper_count": 4,
-  "papers_with_problem_statements": 18,
+  "full_text_paper_count": 5,
+  "papers_with_problem_statements": 12,
   "papers_with_method_statements": 3,
-  "candidate_count": 6,
+  "candidate_count": 2,
+  "candidate_count_after_adversarial_review": 2,
+  "adversarial_review": {
+    "reviewed_candidates": 0,
+    "rejected_candidates": 0,
+    "investigate_candidates": 0,
+    "unreviewed_candidates": 2
+  },
   "problem_solution_candidates": [
-    {
-      "problem_paper": "Analysis of Visitors’ Satisfaction on the Quality of Omah Salak Agro Tourism Services",
-      "problem_url": "https://doi.org/10.24843/soca.2021.v15.i01.p08",
-      "problem_field": "Business, Management and Accounting",
-      "problem_date": "2021-01-30",
-      "problem_source": "OpenAlex citation expansion",
-      "problem_statement": "The results of the gap analysis showed the",
-      "method_paper": "Bionavigator Personalized Learning Package In General Biology 2",
-      "method_url": "https://doi.org/10.5281/zenodo.23679561",
-      "method_field": "Social Sciences",
-      "method_date": "2027-10-27",
-      "method_source": "OpenAlex",
-      "method_citation_parents": [],
-      "candidate_method_statement": "Descriptive statistics, Mann-Whitney U tests, Wilcoxon signed-rank tests, and thematic analysis were used.",
-      "shared_terms": [
-        "analysis"
-      ],
-      "mapped_bridges": [
-        "service quality → qualitative analysis"
-      ],
-      "transfer_paths": [
-        {
-          "problem_concept": "service quality",
-          "method_concept": "qualitative analysis",
-          "bridge_type": "curated_method_transfer",
-          "problem_phrases": [
-            "service quality",
-            "customer satisfaction",
-            "service performance",
-            "importance performance analysis",
-            "customer satisfaction index"
-          ],
-          "method_phrases": [
-            "thematic analysis"
-          ],
-          "rationale": "qualitative analysis is a curated candidate method family for problems involving service quality; applicability requires scientific review."
-        }
-      ],
-      "problem_concepts": [
-        "service quality",
-        "survey methods"
-      ],
-      "method_concepts": [
-        "qualitative analysis"
-      ],
-      "problem_concept_evidence": {
-        "service quality": [
-          "service quality",
-          "customer satisfaction",
-          "service performance",
-          "importance performance analysis",
-          "customer satisfaction index"
-        ],
-        "survey methods": [
-          "likert scale"
-        ]
-      },
-      "method_concept_evidence": {
-        "qualitative analysis": [
-          "thematic analysis"
-        ]
-      },
-      "concept_evidence_scope": "same_paper_abstract_or_extracted_full_text",
-      "lexical_overlap": 0.1,
-      "evidence_scope": "mixed_full_text_and_abstract",
-      "interpretation": "Unverified cross-field hypothesis. This method has not been shown to solve the target problem.",
-      "validation_needed": [
-        "Verify claims and assumptions in both papers.",
-        "Compare against the target paper's baseline.",
-        "Run a controlled experiment and report negative results too."
-      ],
-      "citation_context": {
-        "problem_paper_cites_method_paper": false,
-        "method_paper_cites_problem_paper": false,
-        "direct_related_work_link": false,
-        "shared_reference_count": 0,
-        "shared_related_work_count": 0,
-        "support_is_context_not_proof": true
-      },
-      "opportunity_score": 58,
-      "score_components": {
-        "explicit_phrase_grounded_transfer_bridge": 20,
-        "problem_method_text_alignment": 8,
-        "cross_field_transfer": 15,
-        "problem_and_method_cues": 10,
-        "open_access_full_text_potential": 5,
-        "citation_neighbour_support": 0,
-        "topic_context": 0
-      },
-      "score_reasons": [
-        "1 phrase-grounded concept/transfer bridge(s)",
-        "1 curated directional method-transfer path(s); expert validation required",
-        "both papers expose an open PDF link"
-      ],
-      "score_type": "heuristic_retrieval_score_not_probability",
-      "ai_analysis": {
-        "mechanism": "Applying educational quasi-experimental testing and statistical comparison (Mann-Whitney U, Wilcoxon signed-rank tests) to measure the impact of a structured learning/service package versus standard delivery.",
-        "compatibility_checks": [
-          "Both papers deal with evaluative frameworks of quality or performance outcomes in targeted groups.",
-          "The problem paper evaluates service satisfaction using survey scales, whereas the method paper evaluates cognitive understanding using a pre-test/post-test experimental design."
-        ],
-        "strongest_counterargument": "Visitor satisfaction in an agro-tourism setting is driven by physical service encounters, tangible amenities, and immediate hospitality factors rather than academic content mastery or pedagogical packages.",
-        "hidden_assumptions": [
-          "Assumes that visitor satisfaction operates on learning curves and knowledge acquisition metrics.",
-          "Assumes tourists can be subjected to controlled quasi-experimental intervention and pre-post testing akin to students in a classroom."
-        ],
-        "risks": [
-          "Inability to map educational assessment items (such as biology test scores) to tourist satisfaction metrics (such as CSI or IPA dimensions).",
-          "High attrition or refusal rates when attempting to subject leisure tourists to rigorous experimental interventions."
-        ],
-        "experiment": "Split agro-tourism visitors into a control group receiving standard tour services and an experimental group receiving an enhanced 'personalized tour package' with structured educational modules, then measure differences using satisfaction surveys and non-parametric tests.",
-        "kill_condition": "If between-group satisfaction scores show no statistically significant improvement or if visitors reject structured educational constraints during leisure activities, the method fails.",
-        "confidence": "low",
-        "label": "AI-generated hypothesis and adversarial review; independently verify against both papers."
-      }
-    },
     {
       "problem_paper": "Service Quality Priorities in Culinary Booth Customer Satisfaction",
       "problem_url": "https://doi.org/10.21070/acopen.12.2027.14318",
       "problem_field": "Business, Management and Accounting",
       "problem_date": "2027-11-30",
       "problem_source": "OpenAlex",
-      "problem_statement": "GAP Analysis, and Importance Performance Analysis (IPA) techniques.",
+      "problem_statement": "only a single method to measure customer satisfaction, resulting in a lack of comprehensive analysis",
       "method_paper": "Bionavigator Personalized Learning Package In General Biology 2",
       "method_url": "https://doi.org/10.5281/zenodo.23679561",
       "method_field": "Social Sciences",
       "method_date": "2027-10-27",
       "method_source": "OpenAlex",
       "method_citation_parents": [],
-      "candidate_method_statement": "Descriptive statistics, Mann-Whitney U tests, Wilcoxon signed-rank tests, and thematic analysis were used.",
+      "candidate_method_statement": "Using thematic analysis in psychology.",
       "shared_terms": [
         "analysis"
       ],
@@ -183,8 +74,8 @@
         ]
       },
       "concept_evidence_scope": "same_paper_abstract_or_extracted_full_text",
-      "lexical_overlap": 0.0769,
-      "evidence_scope": "mixed_full_text_and_abstract",
+      "lexical_overlap": 0.0909,
+      "evidence_scope": "open_access_full_text",
       "interpretation": "Unverified cross-field hypothesis. This method has not been shown to solve the target problem.",
       "validation_needed": [
         "Verify claims and assumptions in both papers.",
@@ -199,10 +90,17 @@
         "shared_related_work_count": 0,
         "support_is_context_not_proof": true
       },
-      "opportunity_score": 56,
+      "novelty_audit": {
+        "status": "no_direct_link_detected_in_bounded_graph",
+        "problem_paper_cites_method_paper": false,
+        "citation_expansion_parent_match": false,
+        "related_work_link": false,
+        "caveat": "This is a citation-screening warning only. No direct link does not establish novelty; the search is incomplete."
+      },
+      "opportunity_score": 57,
       "score_components": {
         "explicit_phrase_grounded_transfer_bridge": 20,
-        "problem_method_text_alignment": 6,
+        "problem_method_text_alignment": 7,
         "cross_field_transfer": 15,
         "problem_and_method_cues": 10,
         "open_access_full_text_potential": 5,
@@ -214,27 +112,7 @@
         "1 curated directional method-transfer path(s); expert validation required",
         "both papers expose an open PDF link"
       ],
-      "score_type": "heuristic_retrieval_score_not_probability",
-      "ai_analysis": {
-        "mechanism": "Adapting quasi-experimental group comparisons and non-parametric statistical testing to assess the efficacy of service interventions on customer satisfaction outcomes.",
-        "compatibility_checks": [
-          "Both contexts involve evaluating participant experiences with specific packages or service offerings.",
-          "The problem domain focuses on service quality and customer satisfaction priorities for culinary booths, whereas the method focuses on biology learning outcomes."
-        ],
-        "strongest_counterargument": "Culinary booth customer satisfaction is typically evaluated via immediate service quality frameworks (like SERVQUAL, GAP analysis, and IPA) rather than longitudinal educational intervention designs.",
-        "hidden_assumptions": [
-          "Assumes that culinary booth patrons have prolonged, structured engagement periods comparable to semester-long student cohorts.",
-          "Assumes cognitive testing and pre-post achievement metrics translate meaningfully to food service preferences."
-        ],
-        "risks": [
-          "Lack of baseline control over transient culinary booth customers who visit sporadically compared to enrolled students.",
-          "Mismatch between the qualitative thematic analysis of learning experiences and the operational metrics of food service delivery."
-        ],
-        "experiment": "Implement a structured, personalized ordering or tasting package at culinary booths for an experimental group versus standard service for a control group, followed by comparative satisfaction evaluations.",
-        "kill_condition": "If customers do not engage with the structured package due to the fast-paced nature of culinary booths, rendering pre- and post-intervention data collection impossible, the transfer fails.",
-        "confidence": "low",
-        "label": "AI-generated hypothesis and adversarial review; independently verify against both papers."
-      }
+      "score_type": "heuristic_retrieval_score_not_probability"
     },
     {
       "problem_paper": "Evaluation of the chemical composition of Eucalyptus sargentii maiden leaf essential oil variations from Cyprus",
@@ -242,7 +120,7 @@
       "problem_field": "Agricultural and Biological Sciences",
       "problem_date": "2027-11-26",
       "problem_source": "OpenAlex",
-      "problem_statement": "on the island, however, there are several reports in the",
+      "problem_statement": "vidual have not been documented for E.",
       "method_paper": "Aromatic polyketides from the marine-derived fungus Aspergillus unguis PM03: α-glucosidase inhibitory activity, structure-activity relationship, molecular docking and ADMET evaluation",
       "method_url": "https://doi.org/10.25135/rnp.2609.4014",
       "method_field": "Immunology and Microbiology",
@@ -307,89 +185,12 @@
         "shared_related_work_count": 0,
         "support_is_context_not_proof": true
       },
-      "opportunity_score": 50,
-      "score_components": {
-        "explicit_phrase_grounded_transfer_bridge": 20,
-        "problem_method_text_alignment": 0,
-        "cross_field_transfer": 15,
-        "problem_and_method_cues": 10,
-        "open_access_full_text_potential": 5,
-        "citation_neighbour_support": 0,
-        "topic_context": 0
-      },
-      "score_reasons": [
-        "1 phrase-grounded concept/transfer bridge(s)",
-        "1 curated directional method-transfer path(s); expert validation required",
-        "both papers expose an open PDF link"
-      ],
-      "score_type": "heuristic_retrieval_score_not_probability"
-    },
-    {
-      "problem_paper": "Tingkat Kepuasan Pelayanan Obat di Masa Pandemi pada Pasien BPJS Rawat Jalan RSUD Undata",
-      "problem_url": "https://doi.org/10.56338/mppki.v5i6.2286",
-      "problem_field": "Health Professions",
-      "problem_date": "2022-06-05",
-      "problem_source": "OpenAlex citation expansion",
-      "problem_statement": "Hasil: Hasil penelitian menunjukkan nilai gap tiap dimensi, yaitu tangible (saran fisik)-0,7), reliability (kehandalan)-0,92, responsiveness (daya tanggap)-1,15, assurance (jaminan)-0,71, empathy (kepedulian)-1,02.",
-      "method_paper": "Bionavigator Personalized Learning Package In General Biology 2",
-      "method_url": "https://doi.org/10.5281/zenodo.23679561",
-      "method_field": "Social Sciences",
-      "method_date": "2027-10-27",
-      "method_source": "OpenAlex",
-      "method_citation_parents": [],
-      "candidate_method_statement": "Descriptive statistics, Mann-Whitney U tests, Wilcoxon signed-rank tests, and thematic analysis were used.",
-      "shared_terms": [],
-      "mapped_bridges": [
-        "service quality → qualitative analysis"
-      ],
-      "transfer_paths": [
-        {
-          "problem_concept": "service quality",
-          "method_concept": "qualitative analysis",
-          "bridge_type": "curated_method_transfer",
-          "problem_phrases": [
-            "customer satisfaction",
-            "customer satisfaction index"
-          ],
-          "method_phrases": [
-            "thematic analysis"
-          ],
-          "rationale": "qualitative analysis is a curated candidate method family for problems involving service quality; applicability requires scientific review."
-        }
-      ],
-      "problem_concepts": [
-        "service quality"
-      ],
-      "method_concepts": [
-        "qualitative analysis"
-      ],
-      "problem_concept_evidence": {
-        "service quality": [
-          "customer satisfaction",
-          "customer satisfaction index"
-        ]
-      },
-      "method_concept_evidence": {
-        "qualitative analysis": [
-          "thematic analysis"
-        ]
-      },
-      "concept_evidence_scope": "same_paper_abstract_or_extracted_full_text",
-      "lexical_overlap": 0.0,
-      "evidence_scope": "abstract",
-      "interpretation": "Unverified cross-field hypothesis. This method has not been shown to solve the target problem.",
-      "validation_needed": [
-        "Verify claims and assumptions in both papers.",
-        "Compare against the target paper's baseline.",
-        "Run a controlled experiment and report negative results too."
-      ],
-      "citation_context": {
+      "novelty_audit": {
+        "status": "no_direct_link_detected_in_bounded_graph",
         "problem_paper_cites_method_paper": false,
-        "method_paper_cites_problem_paper": false,
-        "direct_related_work_link": false,
-        "shared_reference_count": 0,
-        "shared_related_work_count": 0,
-        "support_is_context_not_proof": true
+        "citation_expansion_parent_match": false,
+        "related_work_link": false,
+        "caveat": "This is a citation-screening warning only. No direct link does not establish novelty; the search is incomplete."
       },
       "opportunity_score": 50,
       "score_components": {
@@ -405,214 +206,68 @@
         "1 phrase-grounded concept/transfer bridge(s)",
         "1 curated directional method-transfer path(s); expert validation required",
         "both papers expose an open PDF link"
-      ],
-      "score_type": "heuristic_retrieval_score_not_probability"
-    },
-    {
-      "problem_paper": "Recent Trends in Producing Ultrafine Grained Steels",
-      "problem_url": "https://doi.org/10.4236/jmmce.2014.25047",
-      "problem_field": "Engineering",
-      "problem_date": "2014-01-01",
-      "problem_source": "OpenAlex citation expansion",
-      "problem_statement": "However, the alloying content of steel does not fully determine the mechanical properties, but manufacturing procedure, hot rolling and cooling parameters, heat treatment parameters etc.",
-      "method_paper": "Aromatic polyketides from the marine-derived fungus Aspergillus unguis PM03: α-glucosidase inhibitory activity, structure-activity relationship, molecular docking and ADMET evaluation",
-      "method_url": "https://doi.org/10.25135/rnp.2609.4014",
-      "method_field": "Immunology and Microbiology",
-      "method_date": "2027-11-09",
-      "method_source": "OpenAlex",
-      "method_citation_parents": [],
-      "candidate_method_statement": "Molecular docking of compounds 1–7 and four aromatic polyketides previously isolated in our studies was performed against penicillin-binding protein 2a (PBP2a; PDB ID: 1MWT), together with in silico ADMET prediction to assess their pharmacokinetic properties.",
-      "shared_terms": [
-        "properties"
-      ],
-      "mapped_bridges": [
-        "materials engineering → computational chemistry"
-      ],
-      "transfer_paths": [
-        {
-          "problem_concept": "materials engineering",
-          "method_concept": "computational chemistry",
-          "bridge_type": "curated_method_transfer",
-          "problem_phrases": [
-            "alloy"
-          ],
-          "method_phrases": [
-            "molecular docking"
-          ],
-          "rationale": "computational chemistry is a curated candidate method family for problems involving materials engineering; applicability requires scientific review."
-        }
-      ],
-      "problem_concepts": [
-        "materials engineering"
-      ],
-      "method_concepts": [
-        "computational chemistry"
-      ],
-      "problem_concept_evidence": {
-        "materials engineering": [
-          "alloy"
-        ]
-      },
-      "method_concept_evidence": {
-        "computational chemistry": [
-          "molecular docking"
-        ]
-      },
-      "concept_evidence_scope": "same_paper_abstract_or_extracted_full_text",
-      "lexical_overlap": 0.025,
-      "evidence_scope": "abstract",
-      "interpretation": "Unverified cross-field hypothesis. This method has not been shown to solve the target problem.",
-      "validation_needed": [
-        "Verify claims and assumptions in both papers.",
-        "Compare against the target paper's baseline.",
-        "Run a controlled experiment and report negative results too."
-      ],
-      "citation_context": {
-        "problem_paper_cites_method_paper": false,
-        "method_paper_cites_problem_paper": false,
-        "direct_related_work_link": false,
-        "shared_reference_count": 0,
-        "shared_related_work_count": 0,
-        "support_is_context_not_proof": true
-      },
-      "opportunity_score": 47,
-      "score_components": {
-        "explicit_phrase_grounded_transfer_bridge": 20,
-        "problem_method_text_alignment": 2,
-        "cross_field_transfer": 15,
-        "problem_and_method_cues": 10,
-        "open_access_full_text_potential": 0,
-        "citation_neighbour_support": 0,
-        "topic_context": 0
-      },
-      "score_reasons": [
-        "1 phrase-grounded concept/transfer bridge(s)",
-        "1 curated directional method-transfer path(s); expert validation required"
-      ],
-      "score_type": "heuristic_retrieval_score_not_probability"
-    },
-    {
-      "problem_paper": "Recent Trends in Producing Ultrafine Grained Steels",
-      "problem_url": "https://doi.org/10.4236/jmmce.2014.25047",
-      "problem_field": "Engineering",
-      "problem_date": "2014-01-01",
-      "problem_source": "OpenAlex citation expansion",
-      "problem_statement": "However, the alloying content of steel does not fully determine the mechanical properties, but manufacturing procedure, hot rolling and cooling parameters, heat treatment parameters etc.",
-      "method_paper": "Phytochemical analysis by UPLC-MS/MS, in silico molecular docking, and evaluation of the antimicrobial, antioxidant, and enzyme inhibitory effects of Thymus leucotrichus var. leucotrichus Hal.",
-      "method_url": "https://doi.org/10.25135/rnp.2607.3986",
-      "method_field": "Agricultural and Biological Sciences",
-      "method_date": "2027-10-05",
-      "method_source": "OpenAlex",
-      "method_citation_parents": [],
-      "candidate_method_statement": "The correlation between RA and enzymes was then investigated using molecular docking analysis.",
-      "shared_terms": [],
-      "mapped_bridges": [
-        "materials engineering → computational chemistry"
-      ],
-      "transfer_paths": [
-        {
-          "problem_concept": "materials engineering",
-          "method_concept": "computational chemistry",
-          "bridge_type": "curated_method_transfer",
-          "problem_phrases": [
-            "alloy"
-          ],
-          "method_phrases": [
-            "molecular docking"
-          ],
-          "rationale": "computational chemistry is a curated candidate method family for problems involving materials engineering; applicability requires scientific review."
-        }
-      ],
-      "problem_concepts": [
-        "materials engineering"
-      ],
-      "method_concepts": [
-        "computational chemistry"
-      ],
-      "problem_concept_evidence": {
-        "materials engineering": [
-          "alloy"
-        ]
-      },
-      "method_concept_evidence": {
-        "computational chemistry": [
-          "molecular docking"
-        ]
-      },
-      "concept_evidence_scope": "same_paper_abstract_or_extracted_full_text",
-      "lexical_overlap": 0.0,
-      "evidence_scope": "abstract",
-      "interpretation": "Unverified cross-field hypothesis. This method has not been shown to solve the target problem.",
-      "validation_needed": [
-        "Verify claims and assumptions in both papers.",
-        "Compare against the target paper's baseline.",
-        "Run a controlled experiment and report negative results too."
-      ],
-      "citation_context": {
-        "problem_paper_cites_method_paper": false,
-        "method_paper_cites_problem_paper": false,
-        "direct_related_work_link": false,
-        "shared_reference_count": 0,
-        "shared_related_work_count": 0,
-        "support_is_context_not_proof": true
-      },
-      "opportunity_score": 45,
-      "score_components": {
-        "explicit_phrase_grounded_transfer_bridge": 20,
-        "problem_method_text_alignment": 0,
-        "cross_field_transfer": 15,
-        "problem_and_method_cues": 10,
-        "open_access_full_text_potential": 0,
-        "citation_neighbour_support": 0,
-        "topic_context": 0
-      },
-      "score_reasons": [
-        "1 phrase-grounded concept/transfer bridge(s)",
-        "1 curated directional method-transfer path(s); expert validation required"
       ],
       "score_type": "heuristic_retrieval_score_not_probability"
     }
   ],
   "ai_reasoning": {
     "enabled": true,
-    "provider": "Gemini free tier",
-    "model": "gemini-3.5-flash-lite",
-    "status": "success",
+    "provider": "None",
+    "model": "none",
+    "status": "error",
     "fallback_order": [
       "Gemini free tier",
       "Groq free plan",
       "OpenRouter free router"
     ],
     "paid_fallback": false,
-    "analysed_pairs": 2
+    "reason": "All configured free providers failed; no paid fallback was attempted.",
+    "provider_errors": [
+      {
+        "provider": "Gemini free tier",
+        "error": "RuntimeError: HTTP 503: This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."
+      },
+      {
+        "provider": "Groq free plan",
+        "error": "RuntimeError: HTTP 403: error code: 1010\n"
+      },
+      {
+        "provider": "OpenRouter free router",
+        "error": "JSONDecodeError: Unterminated string starting at: line 1 column 760 (char 759)"
+      }
+    ]
   },
   "opportunity_screening": {
     "metadata_screened_papers": 120,
-    "candidate_pairs_before_full_text": 15,
+    "candidate_pairs_before_full_text": 5,
     "full_text_papers_selected": 5,
     "full_text_document_budget": 5,
     "ranking_method": "Deterministic heuristic: mapped concept bridge, lexical alignment, cross-field status, open-PDF availability, citation-neighbour and OpenAlex topic context.",
     "scores_are_probabilities": false
   },
   "candidate_generation_diagnostics": {
-    "problem_statements_checked": 43,
-    "method_statements_checked": 3,
-    "method_cue_sentences_seen": 192,
-    "method_cues_rejected_without_mapped_method_family": 189,
-    "cross_field_paper_pairs_considered": 51,
-    "cross_field_pairs_with_phrase_grounded_bridge": 6,
+    "problem_statements_checked": 25,
+    "method_statements_checked": 4,
+    "method_cue_sentences_seen": 219,
+    "method_cues_rejected_without_mapped_method_family": 215,
+    "cross_field_paper_pairs_considered": 33,
+    "cross_field_pairs_with_phrase_grounded_bridge": 2,
     "problem_concept_frequency": {
-      "service quality": 16,
-      "survey methods": 12,
+      "statistical modelling": 7,
+      "climate science": 6,
+      "astrophysics": 6,
+      "nuclear energy systems": 6,
       "sustainability assessment": 6,
-      "statistical modelling": 5,
-      "nuclear energy systems": 4,
-      "phytochemistry": 4,
-      "materials engineering": 1
+      "survey methods": 6,
+      "service quality": 2,
+      "phytochemistry": 1,
+      "experimental design": 1,
+      "qualitative analysis": 1,
+      "cardiovascular physiology": 1
     },
     "method_concept_frequency": {
       "computational chemistry": 2,
-      "qualitative analysis": 1
+      "qualitative analysis": 2
     },
     "top_openalex_topics": {
       "Phytochemistry and Biological Activities": 10,
@@ -657,18 +312,6 @@
         "abstract_context": "This review examines the role of thin-film antiferromagnetic (AFM) materials and AFM/FM compositions in the development of modern antiferromagnetic-spintronics technologies. Information regarding the crystalline and electronic structures, as well as the magnetic ordering of L 1 0 - and L 1 2 -type Mn– Me intermetallic phases, is systematized. The specific features of forming Mn-containing AFM films via magnetron sputtering and molecular-beam epitaxy are described, along with the influence of various deposition parameters on microstructure and magnetic properties. The problems related to diffusion, phase metastability, and microstructure control in thin films of Mn-based (Mn–Pd, Mn–Pt, Mn–Ir) systems are analysed from the perspectives of lattice symmetry, magnetic configuration, and phase stability. The properties of bulk materials and thin films are compared. Mechanisms of exchange bias "
       },
       {
-        "paper": "Surface Hardening Technologies for Hot Forming Dies",
-        "field": "Materials Science",
-        "statement": "Therefore, the search for methods to improve surface properties and extend the service life of hot-stamping tools is an important challenge in the modern system of studies within the field of condensed matter physics.",
-        "abstract_context": "With the development of economic globalisation and industry restructuring, it has become clear that the level of development of forging and stamping production has become an important indicator of the level of industrial development in the world. Stamping is a basic manufacturing industry, and the level of development of forging and stamping production has become a key indicator of the level of development of the manufacturing base. In recent years, with the rapid development of production, the demand for stamped products has grown, and the requirements for the performance of stamping tools and their working life have increased significantly. Common types of failures in hot stamping of steels and alloys are represented by surface wear of dies and thermal fatigue, which cause the appearance of intergranular cracks. Therefore, the search for methods to improve surface properties and extend"
-      },
-      {
-        "paper": "Critical Current in Superconductors with Strong Pinning of Abrikosov’s Vortice",
-        "field": "Physics and Astronomy",
-        "statement": "One of the most important challenges in applied superconductivity is increasing the current-carrying capacity and, accordingly, the critical current of superconducting materials used in modern electrical engineering and electronics.",
-        "abstract_context": "One of the most important challenges in applied superconductivity is increasing the current-carrying capacity and, accordingly, the critical current of superconducting materials used in modern electrical engineering and electronics. To solve this problem, it is necessary to create conditions for the effective pinning of Abrikosov’s vortices and impede their movement under the influence of the Lorentz force generated by the transport current. Numerous research groups try to solve it in an optimal way by choosing the relevant artificial defect nanostructure implanted inside the superconductor material in order to prevent magnetic-fluxons’ motion and the corresponding resistive state of the superconductor caused by this motion. In the present work, we review mechanisms of effective vortexes’ pinning in moderately anisotropic 3 D superconductors produced by nanosize structural defects of dif"
-      },
-      {
         "paper": "Idiopathic Chondrolysis of the Hip in Two Adolescent Girls After Skeletal Maturity: A Report with Review of the Literature",
         "field": "Medicine",
         "statement": "Both of them presented with pain and limitation of hip movement.",
@@ -679,6 +322,60 @@
         "field": "Social Sciences",
         "statement": "This study maps the publication landscape, thematic clusters, and research gaps characterizing microlearning research in English language education through short-form video platforms.",
         "abstract_context": "Short-form video platforms, particularly TikTok, have altered how second language learners encounter and process linguistic input. Individual studies have examined specific aspects of microlearning in second language contexts, yet, to the authors' knowledge, no bibliometric analysis has mapped the intellectual structure of this emerging subfield. This study maps the publication landscape, thematic clusters, and research gaps characterizing microlearning research in English language education through short-form video platforms. We conducted a hybrid bibliometric analysis of 80 Scopus-indexed documents published between 2004 and 2026. Performance analysis was performed using Biblioshiny (R), and science mapping was executed through VOSviewer. The bibliometric outputs were then interpreted through a qualitative synthesis using the Theory, Context, Characteristics, and Methodology framework."
+      },
+      {
+        "paper": "Assessing Biophilic Design Integration in Rehabilitation Architecture: A Case Study of Amazing Healthcare and Rehabilitation Centre, Abuja",
+        "field": "Engineering",
+        "statement": "Biophilic design provides an architectural approach for introducing contact with natural environmental qualities into healthcare settings, yet its application within rehabilitation architecture in Nigeria remains insufficiently documented.",
+        "abstract_context": "Biophilic design provides an architectural approach for introducing contact with natural environmental qualities into healthcare settings, yet its application within rehabilitation architecture in Nigeria remains insufficiently documented. This study assessed the provision of selected biophilic design attributes at Amazing Healthcare and Rehabilitation Centre, Abuja, and examined their recognition among patients and healthcare staff. A descriptive case study design combining architectural assessment and questionnaire administration was adopted. Six attributes were assessed: indoor plants and green walls, natural light and daylighting, water features, views of outdoor landscapes and gardens, natural materials, and biomorphic forms and organic patterns. A study developed Biophilic Design Assessment Checklist was used to assess observed provision on an ordinal scale from 0 to 100, while 43 "
+      },
+      {
+        "paper": "Supercurrent transport in YBa2Cu3O7−δ epitaxial thin films in a dc magnetic field",
+        "field": "Physics and Astronomy",
+        "statement": "A consistent model of vortex pining and supercurrent limitation is developed and discussed.",
+        "abstract_context": "Magnetic field and angle dependences of the critical current density ${J}_{c}(H,\\ensuremath{\\theta})$ in epitaxial $c$-oriented $\\mathrm{Y}{\\mathrm{Ba}}_{2}{\\mathrm{Cu}}_{3}{\\mathrm{O}}_{7\\ensuremath{-}\\ensuremath{\\delta}}$ thin films are measured by the four-probe transport current technique, low-frequency ac magnetic susceptibility, and superconducting quantum interference device magnetometry. The films under study are deposited by off-axis dc magnetron sputtering onto $r$-cut sapphire substrates buffered with a $\\mathrm{Ce}{\\mathrm{O}}_{2}$ layer. A consistent model of vortex pining and supercurrent limitation is developed and discussed. Rows of growth-induced out-of-plane edge dislocations forming low-angle boundaries (LAB's) are shown to play a key role in achievement of the highest critical current density ${J}_{c}\\ensuremath{\\geqslant}2\\ifmmode\\times\\else\\texttimes\\fi{}{10}^{6}\\ph"
+      }
+    ],
+    "unmapped_method_examples": [
+      {
+        "paper": "The West Asian center of pottery origin",
+        "field": "Arts and Humanities",
+        "statement": "Drawing on archaeological materials from sites in Central Anatolia, the Zagros Mountains, the Northern Levant, and Upper Mesopotamia, the study identifies early experimental approaches to clay recy-cling and the transition to stable ceramic traditions."
+      },
+      {
+        "paper": "The Role of Nuclear Energy in Sustainable Development and Energy Security: A Review",
+        "field": "Energy",
+        "statement": "guided by the Preferred Reporting Items for Systematic Reviews and Meta-Analyses (PRISMA) framework."
+      },
+      {
+        "paper": "The Role of Nuclear Energy in Sustainable Development and Energy Security: A Review",
+        "field": "Energy",
+        "statement": "were excluded based on predefined inclusion and exclusion criteria."
+      },
+      {
+        "paper": "The Role of Nuclear Energy in Sustainable Development and Energy Security: A Review",
+        "field": "Energy",
+        "statement": "study focus, nuclear-energy themes, sustainability and energy-security dimensions, methods, and major"
+      },
+      {
+        "paper": "Synthesis of noncanonical PtdInsP3 by Streptomyces inositol phosphate kinase triggers cell death",
+        "field": "Biochemistry, Genetics and Molecular Biology",
+        "statement": "These changes disrupted membrane organelle morphology and identity, ultimately compromising plasma membrane integrity and causing yeast cell death."
+      },
+      {
+        "paper": "Kwestionariusz Zaangażowania w Diałania Znaczące (KZDZ) B. Goldberg, E. S. Brintnell i J. Goldberga. Adaptacja Polska",
+        "field": "Business, Management and Accounting",
+        "statement": "We present definitions of key concepts, previous research related to the survey, and preliminary research on the Polish version of the survey."
+      },
+      {
+        "paper": "Kwestionariusz Zaangażowania w Diałania Znaczące (KZDZ) B. Goldberg, E. S. Brintnell i J. Goldberga. Adaptacja Polska",
+        "field": "Business, Management and Accounting",
+        "statement": "The study was conducted on a sample of 237 individuals: employees of cultural institutions, care associations, and corporations as well as teachers working in special schools and high schools."
+      },
+      {
+        "paper": "Metapoznanie nasila depresję poprzez cechę lęku: badania w populacji osób zdrowych psychicznie",
+        "field": "Psychology",
+        "statement": "We performed mediation analysis to explore the relationships between metacognition, depression, and trait anxiety as a mediator."
       }
     ],
     "concept_mapping_scope": "Same-paper abstract or extracted full text; exact cue sentences remain separately displayed.",
@@ -1610,17 +1307,17 @@
       },
       {
         "source": "https://openalex.org/W7247647563",
+        "target": "https://openalex.org/W4293075779",
+        "relation": "cites"
+      },
+      {
+        "source": "https://openalex.org/W7247647563",
         "target": "https://openalex.org/W4285684133",
         "relation": "cites"
       },
       {
         "source": "https://openalex.org/W7247647563",
         "target": "https://openalex.org/W4292813782",
-        "relation": "cites"
-      },
-      {
-        "source": "https://openalex.org/W7247647563",
-        "target": "https://openalex.org/W4293075779",
         "relation": "cites"
       },
       {
@@ -1635,22 +1332,22 @@
       },
       {
         "source": "https://openalex.org/W7238762117",
-        "target": "https://openalex.org/W7238825933",
-        "relation": "related_work"
-      },
-      {
-        "source": "https://openalex.org/W7238762117",
         "target": "https://openalex.org/W7238815913",
         "relation": "related_work"
       },
       {
-        "source": "https://openalex.org/W7238792926",
+        "source": "https://openalex.org/W7238762117",
         "target": "https://openalex.org/W7238825933",
         "relation": "related_work"
       },
       {
         "source": "https://openalex.org/W7238792926",
         "target": "https://openalex.org/W7238762117",
+        "relation": "related_work"
+      },
+      {
+        "source": "https://openalex.org/W7238792926",
+        "target": "https://openalex.org/W7238825933",
         "relation": "related_work"
       },
       {
@@ -1670,6 +1367,11 @@
       },
       {
         "source": "https://openalex.org/W7236652412",
+        "target": "https://openalex.org/W180881807",
+        "relation": "cites"
+      },
+      {
+        "source": "https://openalex.org/W7236652412",
         "target": "https://openalex.org/W593212797",
         "relation": "cites"
       },
@@ -1679,18 +1381,8 @@
         "relation": "cites"
       },
       {
-        "source": "https://openalex.org/W7236652412",
-        "target": "https://openalex.org/W180881807",
-        "relation": "cites"
-      },
-      {
         "source": "https://openalex.org/W7236670451",
         "target": "https://openalex.org/W1598157298",
-        "relation": "cites"
-      },
-      {
-        "source": "https://openalex.org/W7236670451",
-        "target": "https://openalex.org/W1497766283",
         "relation": "cites"
       },
       {
@@ -1699,13 +1391,18 @@
         "relation": "cites"
       },
       {
-        "source": "https://openalex.org/W7236720448",
-        "target": "https://openalex.org/W1986495349",
+        "source": "https://openalex.org/W7236670451",
+        "target": "https://openalex.org/W1497766283",
         "relation": "cites"
       },
       {
         "source": "https://openalex.org/W7236720448",
         "target": "https://openalex.org/W2019181115",
+        "relation": "cites"
+      },
+      {
+        "source": "https://openalex.org/W7236720448",
+        "target": "https://openalex.org/W1986495349",
         "relation": "cites"
       },
       {
@@ -1855,12 +1552,7 @@
   "source_errors": [
     {
       "source": "arXiv",
-      "error": "TimeoutError: The read operation timed out"
-    },
-    {
-      "source": "full_text",
-      "paper": "Bionavigator Personalized Learning Package In General Biology 2",
-      "error": "TimeoutError: The read operation timed out"
+      "error": "HTTPError: HTTP Error 500: Internal Server Error"
     }
   ],
   "status": "partial",
@@ -1870,7 +1562,7 @@
     "Scores are deterministic retrieval heuristics, not calibrated probabilities or scientific quality estimates.",
     "Only openly linked PDFs are retrieved; paywalled papers are not bypassed.",
     "PDF extraction can fail for scanned or malformed documents; abstracts remain fallback.",
-    "AI reasoning uses a maximum of four top-ranked pairs per run and only configured free providers.",
+    "AI reasoning uses a maximum of two top-ranked pairs per run and only configured free providers.",
     "Phrase-cue extraction can miss implicit problems or methods; citation and topic metadata are supporting context, not proof.",
     "No candidate is a validated discovery until independently checked and experimentally tested."
   ]
