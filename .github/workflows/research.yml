@@ -38,6 +38,7 @@ jobs:
         run: python -m unittest discover -s tests -v
       - name: Fetch and analyse real research
         env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
         run: |
           DAYS="${{ github.event.inputs.days || '7' }}"
