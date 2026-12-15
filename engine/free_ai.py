@@ -53,7 +53,7 @@ def _openrouter(prompt,key):
     url="https://openrouter.ai/api/v1/chat/completions"
     payload={"model":OPENROUTER_MODEL,"messages":[
       {"role":"system","content":"You are a skeptical scientific analyst. Return valid JSON only. All conclusions are hypotheses."},
-      {"role":"user","content":prompt}],"temperature":0.1,"max_tokens":900}
+      {"role":"user","content":prompt}],"temperature":0.1,"max_tokens":1400}
     req=urllib.request.Request(url,data=json.dumps(payload).encode(),method="POST",headers={
       "Authorization":"Bearer "+key,"Content-Type":"application/json",
       "HTTP-Referer":"https://varmaabhi47-alt.github.io/Agentos/","X-Title":"Agentos Scientific Discovery"})
@@ -93,9 +93,9 @@ def analyse(candidates,papers,max_pairs=2):
     for i,c in enumerate(chosen):
       a=by_url.get(c.get("problem_url"),{}); b=by_url.get(c.get("method_url"),{})
       pairs.append({"id":i,"problem_paper":c.get("problem_paper"),"problem_field":c.get("problem_field"),
-        "problem_sentence":c.get("problem_statement"),"problem_text":(a.get("full_text") or a.get("abstract") or "")[:4000],
+        "problem_sentence":c.get("problem_statement"),"problem_text":(a.get("full_text") or a.get("abstract") or "")[:2500],
         "method_paper":c.get("method_paper"),"method_field":c.get("method_field"),
-        "method_sentence":c.get("candidate_method_statement"),"method_text":(b.get("full_text") or b.get("abstract") or "")[:4000]})
+        "method_sentence":c.get("candidate_method_statement"),"method_text":(b.get("full_text") or b.get("abstract") or "")[:2500]})
     prompt=("Act as an adversarial scientific reviewer. Assess whether each method could plausibly address "
       "the other paper's problem, and actively look for reasons the transfer may fail. Return concise JSON only: "
       "{\"analyses\":[{\"id\":0,\"verdict\":\"reject|investigate\",\"verdict_reason\":\"...\","
@@ -105,8 +105,9 @@ def analyse(candidates,papers,max_pairs=2):
       "\"confidence\":\"low|medium\"}]}. "
       "Reject when the method does not target the actual mechanism, outcome, scale, or bottleneck in the problem paper, "
       "or when the match rests only on broad domain overlap. Investigate only when the supplied evidence supports a "
-      "specific plausible transfer and a discriminating experiment. Do not claim novelty. Do not invent citations, "
-      "results, datasets, or facts. If the supplied papers do not establish a point, label it unknown.\n"
+      "specific plausible transfer and a discriminating experiment. Keep each text field to 1-2 sentences, list fields "
+      "to at most 3 items, and the whole response concise. Do not claim novelty. Do not invent citations, results, "
+      "datasets, or facts. If the supplied papers do not establish a point, label it unknown.\n"
       +json.dumps(pairs,ensure_ascii=False))
     failures=[]
     for provider,key in available:
