@@ -71,4 +71,42 @@ def fetch_all(days=7, limit=100):
         key = p.get("doi") or p.get("id") or p.get("url")
         if key and key not in unique and p.get("title"): unique[key] = p
     return list(unique.values()), errors
-\n\ndef fetch_open_access_full_text(papers, max_documents=15):\n    """Extract text from a bounded number of openly linked PDFs; never bypass paywalls."""\n    errors=[]\n    try:\n        import fitz\n    except ImportError:\n        return papers,[{"source":"full_text","error":"PyMuPDF unavailable; abstract fallback used."}]\n    attempted=0\n    for paper in papers:\n        url=paper.get("full_text_pdf_url")\n        if not url or attempted>=max_documents: continue\n        attempted+=1\n        try:\n            req=urllib.request.Request(url,headers={"User-Agent":USER_AGENT})\n            with urllib.request.urlopen(req,timeout=30) as response: raw=response.read(8_000_001)\n            if len(raw)>8_000_000 or not raw.startswith(b"%PDF"): raise ValueError("Not a valid PDF or file too large")\n            doc=fitz.open(stream=raw,filetype="pdf"); chunks=[]\n            for page in doc:\n                chunks.append(page.get_text("text"))\n                if sum(map(len,chunks))>80000: break\n            doc.close(); extracted="\\n".join(chunks)\n            if len(extracted.strip())<500: raise ValueError("No usable embedded text; likely scanned PDF")\n            paper["full_text"]=extracted[:80000]; paper["full_text_status"]="extracted"\n        except Exception as exc:\n            paper["full_text_status"]="failed"\n            errors.append({"source":"full_text","paper":paper.get("title",""),"error":f"{type(exc).__name__}: {exc}"[:350]})\n        time.sleep(.25)\n    return papers,errors\n
+
+ 
+def fetch_open_access_full_text(papers, max_documents=15):
+    """Extract text from a bounded number of openly linked PDFs; never bypass paywalls."""
+    errors = []
+    try:
+        import fitz
+    except ImportError:
+        return papers, [{"source": "full_text", "error": "PyMuPDF unavailable; abstract fallback used."}]
+    attempted = 0
+    for paper in papers:
+        url = paper.get("full_text_pdf_url")
+        if not url or attempted >= max_documents:
+            continue
+        attempted += 1
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+            with urllib.request.urlopen(req, timeout=30) as response:
+                raw = response.read(8_000_001)
+            if len(raw) > 8_000_000 or not raw.startswith(b"%PDF"):
+                raise ValueError("Not a valid PDF or file too large")
+            doc = fitz.open(stream=raw, filetype="pdf")
+            chunks = []
+            for page in doc:
+                chunks.append(page.get_text("text"))
+                if sum(map(len, chunks)) > 80000:
+                    break
+            doc.close()
+            extracted = "\\n".join(chunks)
+            if len(extracted.strip()) < 500:
+                raise ValueError("No usable embedded text; likely scanned PDF")
+            paper["full_text"] = extracted[:80000]
+            paper["full_text_status"] = "extracted"
+        except Exception as exc:
+            paper["full_text_status"] = "failed"
+            errors.append({"source": "full_text", "paper": paper.get("title", ""),
+                           "error": f"{type(exc).__name__}: {exc}"[:350]})
+        time.sleep(.25)
+    return papers, errors
