@@ -3,7 +3,7 @@ from __future__ import annotations
 import re
 from collections import Counter
 from datetime import datetime,timezone
-from engine.discovery import concepts
+from engine.discovery import concepts, CONCEPTS, ONTOLOGY_VERSION
 from engine.free_ai import analyse
 
 PROBLEM_CUES=("however","remain challenging","remains challenging","remains difficult","challenge",
@@ -69,7 +69,7 @@ def build_problem_solution_report(papers,errors,days):
     candidates=find_problem_solution_candidates(papers)
     candidates,ai_status=analyse(candidates,papers)
     extracted=[extract_statements(p) for p in papers]
-    return {"generated_at":datetime.now(timezone.utc).isoformat(),"window_days":days,"paper_count":len(papers),
+    return {"generated_at":datetime.now(timezone.utc).isoformat(),"window_days":days,"paper_count":len(papers),\n      "ontology_version":ONTOLOGY_VERSION,"concept_count":len(CONCEPTS),\n      "mapped_paper_count":sum(bool(concepts(p.get("abstract") or "")) for p in papers),
       "full_text_paper_count":sum(p.get("full_text_status")=="extracted" for p in papers),
       "papers_with_problem_statements":sum(bool(x["problems"]) for x in extracted),
       "papers_with_method_statements":sum(bool(x["methods"]) for x in extracted),
