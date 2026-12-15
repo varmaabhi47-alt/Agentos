@@ -1,4 +1,4 @@
-"""Zero-cost AI reasoning: Gemini free tier first, OpenRouter free router second.
+"""Zero-cost AI reasoning: Gemini, Groq, then OpenRouter free tiers.
 
 No paid model IDs, paid fallbacks, or billing activation are used. API access and
 quotas depend on the user's eligibility and the provider's current free-tier limits.
