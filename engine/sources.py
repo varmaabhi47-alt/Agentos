@@ -1,112 +1,111 @@
-"""Public research-source adapters; standard library only."""
+"""Free public research-source adapters with bounded open-access PDF extraction."""
 from __future__ import annotations
 import json, time, urllib.parse, urllib.request, xml.etree.ElementTree as ET
 from datetime import date, timedelta
-from typing import Any
 
-OPENALEX = "https://api.openalex.org/works"
-ARXIV = "https://export.arxiv.org/api/query"
-USER_AGENT = "ScientificDiscoveryEngine/0.1 (research metadata client)"
+OPENALEX="https://api.openalex.org/works"
+ARXIV="https://export.arxiv.org/api/query"
+USER_AGENT="ScientificDiscoveryEngine/0.2 (open research metadata client)"
 
-def _get(url: str, timeout: int = 25) -> bytes:
-    req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT, "Accept": "application/json, application/atom+xml"})
-    with urllib.request.urlopen(req, timeout=timeout) as response:
-        return response.read()
+def _get(url, timeout=25, max_bytes=8_000_000):
+    req=urllib.request.Request(url,headers={"User-Agent":USER_AGENT,"Accept":"application/json, application/atom+xml"})
+    with urllib.request.urlopen(req,timeout=timeout) as response:
+        data=response.read(max_bytes+1)
+    if len(data)>max_bytes: raise ValueError("Response exceeded size limit")
+    return data
 
 def _abstract(index):
     if not index: return ""
-    words = {}
-    for word, positions in index.items():
-        for pos in positions: words[int(pos)] = word
+    words={}
+    for word,positions in index.items():
+        for pos in positions: words[int(pos)]=word
     return " ".join(words[i] for i in sorted(words))
 
-def fetch_openalex(days=7, limit=100):
-    since = (date.today() - timedelta(days=days)).isoformat()
-    params = {"filter": f"from_publication_date:{since},type:article|preprint", "sort": "publication_date:desc",
-              "per-page": str(min(max(limit, 1), 100)),
-              "select": "id,doi,title,publication_date,authorships,primary_topic,topics,abstract_inverted_index,ids,open_access,best_oa_location,primary_location,locations"}
-    payload = json.loads(_get(OPENALEX + "?" + urllib.parse.urlencode(params)).decode())
-    output = []
-    for item in payload.get("results", []):
-        authors = [((a.get("author") or {}).get("display_name")) for a in item.get("authorships", [])]
-        topic = item.get("primary_topic") or {}
-        output.append({"id": item.get("id", ""), "source": "OpenAlex", "title": (item.get("title") or "").strip(),
-          "date": item.get("publication_date") or "", "url": (item.get("ids") or {}).get("doi") or item.get("id", ""),
-          "doi": item.get("doi") or "", "authors": [a for a in authors[:8] if a],
-          "field": (topic.get("field") or {}).get("display_name", "Unclassified"),
-          "topics": [t.get("display_name") for t in (item.get("topics") or [])[:8] if t.get("display_name")],
-          "abstract": _abstract(item.get("abstract_inverted_index")),
-          "open_access": (item.get("open_access") or {}).get("is_oa"),\n          "full_text_pdf_url": next((loc.get("pdf_url") for loc in [item.get("best_oa_location") or {}, item.get("primary_location") or {}, *(item.get("locations") or [])] if (loc.get("pdf_url") or "").startswith(("https://","http://"))), ""),\n          "full_text": "", "full_text_status": "not_attempted"})
+def _pdf_url(item):
+    locations=[item.get("best_oa_location") or {},item.get("primary_location") or {}]
+    locations.extend(item.get("locations") or [])
+    for loc in locations:
+        url=(loc.get("pdf_url") or "").strip()
+        if url.startswith(("https://","http://")): return url
+    return ""
+
+def fetch_openalex(days=7,limit=100):
+    since=(date.today()-timedelta(days=days)).isoformat()
+    params={"filter":f"from_publication_date:{since},type:article|preprint",
+      "sort":"publication_date:desc","per-page":str(min(max(limit,1),100)),
+      "select":"id,doi,title,publication_date,authorships,primary_topic,topics,abstract_inverted_index,ids,open_access,best_oa_location,primary_location,locations"}
+    payload=json.loads(_get(OPENALEX+"?"+urllib.parse.urlencode(params)).decode())
+    output=[]
+    for item in payload.get("results",[]):
+        authors=[(a.get("author") or {}).get("display_name") for a in item.get("authorships",[])]
+        topic=item.get("primary_topic") or {}
+        output.append({"id":item.get("id",""),"source":"OpenAlex","title":(item.get("title") or "").strip(),
+          "date":item.get("publication_date") or "","url":(item.get("ids") or {}).get("doi") or item.get("id",""),
+          "doi":item.get("doi") or "","authors":[a for a in authors[:8] if a],
+          "field":(topic.get("field") or {}).get("display_name","Unclassified"),
+          "topics":[t.get("display_name") for t in (item.get("topics") or [])[:8] if t.get("display_name")],
+          "abstract":_abstract(item.get("abstract_inverted_index")),
+          "open_access":(item.get("open_access") or {}).get("is_oa"),
+          "full_text_pdf_url":_pdf_url(item),"full_text":"","full_text_status":"not_attempted"})
     return output
 
-def fetch_arxiv(days=7, limit=100):
-    params = {"search_query": "all:*", "start": "0", "max_results": str(min(max(limit, 1), 100)), "sortBy": "submittedDate", "sortOrder": "descending"}
-    root = ET.fromstring(_get(ARXIV + "?" + urllib.parse.urlencode(params)).decode())
-    ns = {"a": "http://www.w3.org/2005/Atom"}
-    cutoff = date.today() - timedelta(days=days)
-    output = []
-    for entry in root.findall("a:entry", ns):
-        published = (entry.findtext("a:published", default="", namespaces=ns) or "")[:10]
+def fetch_arxiv(days=7,limit=100):
+    params={"search_query":"all:*","start":"0","max_results":str(min(max(limit,1),100)),
+      "sortBy":"submittedDate","sortOrder":"descending"}
+    root=ET.fromstring(_get(ARXIV+"?"+urllib.parse.urlencode(params)).decode())
+    ns={"a":"http://www.w3.org/2005/Atom"}
+    cutoff=date.today()-timedelta(days=days); output=[]
+    for entry in root.findall("a:entry",ns):
+        published=(entry.findtext("a:published",default="",namespaces=ns) or "")[:10]
         try:
-            if date.fromisoformat(published) < cutoff: continue
+            if date.fromisoformat(published)<cutoff: continue
         except ValueError: continue
-        authors = [a.findtext("a:name", default="", namespaces=ns) for a in entry.findall("a:author", ns)]
-        cats = [c.attrib.get("term", "") for c in entry.findall("a:category", ns)]
-        output.append({"id": entry.findtext("a:id", default="", namespaces=ns), "source": "arXiv",
-          "title": " ".join((entry.findtext("a:title", default="", namespaces=ns) or "").split()),
-          "date": published, "url": entry.findtext("a:id", default="", namespaces=ns), "doi": "",
-          "authors": [a for a in authors[:8] if a], "field": cats[0] if cats else "Unclassified",
-          "topics": cats[:8], "abstract": " ".join((entry.findtext("a:summary", default="", namespaces=ns) or "").split()),
-          "open_access": True, "full_text_pdf_url": "https://arxiv.org/pdf/" + (entry.findtext("a:id", default="", namespaces=ns) or "").rsplit("/",1)[-1], "full_text": "", "full_text_status": "not_attempted"})
+        ident=entry.findtext("a:id",default="",namespaces=ns) or ""
+        authors=[a.findtext("a:name",default="",namespaces=ns) for a in entry.findall("a:author",ns)]
+        cats=[c.attrib.get("term","") for c in entry.findall("a:category",ns)]
+        output.append({"id":ident,"source":"arXiv","title":" ".join((entry.findtext("a:title",default="",namespaces=ns) or "").split()),
+          "date":published,"url":ident,"doi":"","authors":[a for a in authors[:8] if a],
+          "field":cats[0] if cats else "Unclassified","topics":cats[:8],
+          "abstract":" ".join((entry.findtext("a:summary",default="",namespaces=ns) or "").split()),
+          "open_access":True,"full_text_pdf_url":"https://arxiv.org/pdf/"+ident.rsplit("/",1)[-1],
+          "full_text":"","full_text_status":"not_attempted"})
     return output
 
-def fetch_all(days=7, limit=100):
-    papers, errors = [], []
-    for name, fn in (("OpenAlex", fetch_openalex), ("arXiv", fetch_arxiv)):
-        try: papers.extend(fn(days=days, limit=limit))
-        except Exception as exc: errors.append({"source": name, "error": f"{type(exc).__name__}: {exc}"})
+def fetch_all(days=7,limit=100):
+    papers=[]; errors=[]
+    for name,fn in (("OpenAlex",fetch_openalex),("arXiv",fetch_arxiv)):
+        try: papers.extend(fn(days=days,limit=limit))
+        except Exception as exc: errors.append({"source":name,"error":f"{type(exc).__name__}: {exc}"})
         time.sleep(1)
-    unique = {}
+    unique={}
     for p in papers:
-        key = p.get("doi") or p.get("id") or p.get("url")
-        if key and key not in unique and p.get("title"): unique[key] = p
-    return list(unique.values()), errors
+        key=p.get("doi") or p.get("id") or p.get("url")
+        if key and key not in unique and p.get("title"): unique[key]=p
+    return list(unique.values()),errors
 
- 
-def fetch_open_access_full_text(papers, max_documents=15):
-    """Extract text from a bounded number of openly linked PDFs; never bypass paywalls."""
-    errors = []
-    try:
-        import fitz
-    except ImportError:
-        return papers, [{"source": "full_text", "error": "PyMuPDF unavailable; abstract fallback used."}]
-    attempted = 0
+def fetch_open_access_full_text(papers,max_documents=15):
+    """Read only openly linked PDFs; bounded size/count and no paywall bypass."""
+    errors=[]
+    try: import fitz
+    except ImportError: return papers,[{"source":"full_text","error":"PyMuPDF unavailable; abstract fallback used."}]
+    attempted=0
     for paper in papers:
-        url = paper.get("full_text_pdf_url")
-        if not url or attempted >= max_documents:
-            continue
-        attempted += 1
+        url=paper.get("full_text_pdf_url")
+        if not url or attempted>=max_documents: continue
+        attempted+=1
         try:
-            req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
-            with urllib.request.urlopen(req, timeout=30) as response:
-                raw = response.read(8_000_001)
-            if len(raw) > 8_000_000 or not raw.startswith(b"%PDF"):
-                raise ValueError("Not a valid PDF or file too large")
-            doc = fitz.open(stream=raw, filetype="pdf")
-            chunks = []
+            req=urllib.request.Request(url,headers={"User-Agent":USER_AGENT})
+            with urllib.request.urlopen(req,timeout=30) as response: raw=response.read(8_000_001)
+            if len(raw)>8_000_000 or not raw.startswith(b"%PDF"): raise ValueError("Not a valid PDF or file too large")
+            doc=fitz.open(stream=raw,filetype="pdf"); chunks=[]
             for page in doc:
                 chunks.append(page.get_text("text"))
-                if sum(map(len, chunks)) > 80000:
-                    break
-            doc.close()
-            extracted = "\\n".join(chunks)
-            if len(extracted.strip()) < 500:
-                raise ValueError("No usable embedded text; likely scanned PDF")
-            paper["full_text"] = extracted[:80000]
-            paper["full_text_status"] = "extracted"
+                if sum(map(len,chunks))>80000: break
+            doc.close(); extracted="\n".join(chunks)
+            if len(extracted.strip())<500: raise ValueError("No usable embedded text; likely scanned PDF")
+            paper["full_text"]=extracted[:80000]; paper["full_text_status"]="extracted"
         except Exception as exc:
-            paper["full_text_status"] = "failed"
-            errors.append({"source": "full_text", "paper": paper.get("title", ""),
-                           "error": f"{type(exc).__name__}: {exc}"[:350]})
+            paper["full_text_status"]="failed"
+            errors.append({"source":"full_text","paper":paper.get("title",""),"error":f"{type(exc).__name__}: {exc}"[:350]})
         time.sleep(.25)
-    return papers, errors
+    return papers,errors
