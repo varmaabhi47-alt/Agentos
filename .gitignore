@@ -1,8 +1,5 @@
-node_modules/
-.wrangler/
-.dev.vars
+__pycache__/
+*.py[cod]
+.venv/
 .env
-.env.*
-!.env.example
-dist/
 .DS_Store

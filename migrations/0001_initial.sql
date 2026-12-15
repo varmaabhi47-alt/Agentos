@@ -1,6 +1,0 @@
-CREATE TABLE IF NOT EXISTS monitored_subreddits (id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT NOT NULL UNIQUE, enabled INTEGER NOT NULL DEFAULT 1 CHECK(enabled IN (0,1)), created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP);
-CREATE TABLE IF NOT EXISTS reddit_tokens (id INTEGER PRIMARY KEY CHECK(id=1), access_token TEXT NOT NULL, refresh_token TEXT, scope TEXT, expires_at INTEGER NOT NULL, updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP);
-CREATE TABLE IF NOT EXISTS collected_posts (id TEXT PRIMARY KEY, subreddit TEXT NOT NULL, title TEXT NOT NULL, permalink TEXT NOT NULL, author TEXT, score INTEGER, num_comments INTEGER, created_utc INTEGER, collected_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP);
-CREATE TABLE IF NOT EXISTS agent_activity (id INTEGER PRIMARY KEY AUTOINCREMENT, event_type TEXT NOT NULL, message TEXT NOT NULL, created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP);
-CREATE INDEX IF NOT EXISTS idx_posts_subreddit_created ON collected_posts(subreddit,created_utc DESC);
-CREATE INDEX IF NOT EXISTS idx_activity_created ON agent_activity(created_at DESC);

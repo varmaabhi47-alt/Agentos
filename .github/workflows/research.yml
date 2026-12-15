@@ -1,0 +1,44 @@
+name: Daily scientific research scan
+on:
+  workflow_dispatch:
+    inputs:
+      days:
+        description: Publication lookback window
+        required: false
+        default: "7"
+      limit:
+        description: Maximum records per source
+        required: false
+        default: "100"
+  schedule:
+    - cron: "17 2 * * *"
+permissions:
+  contents: write
+concurrency:
+  group: scientific-research-scan
+  cancel-in-progress: false
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Fetch and analyse real research
+        run: |
+          DAYS="${{ github.event.inputs.days || '7' }}"
+          LIMIT="${{ github.event.inputs.limit || '100' }}"
+          python run.py --days "$DAYS" --limit "$LIMIT"
+      - name: Commit snapshot only when changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/latest.json
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: update scientific research snapshot"
+            git push
+          else
+            echo "No changes."
+          fi

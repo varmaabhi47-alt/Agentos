@@ -1,0 +1,5 @@
+{
+ "status":"not_run","generated_at":null,"window_days":7,"paper_count":0,"source_counts":{},"papers":[],"candidate_connections":[],
+ "verification":{"warnings":["Initial build is committed. Run the research scan workflow to retrieve real papers."],"metadata_only_count":0,"novelty_verified":false,"claims_verified":false},
+ "source_errors":[],"method":"No scan has run yet; no sample or fabricated research is displayed."
+}
