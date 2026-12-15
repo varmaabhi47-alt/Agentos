@@ -64,6 +64,14 @@ class ProblemSolutionTests(unittest.TestCase):
            "abstract":"This paper discusses psychometric validation and factor analysis. We propose a generic framework for further study."}]
         self.assertEqual(find_problem_solution_candidates(papers),[])
 
+    def test_subject_material_is_not_mistaken_for_a_method(self):
+        papers=[
+          {"title":"Nuclear energy limitation","url":"https://example.org/nuclear","field":"Energy",
+           "abstract":"Nuclear energy systems face challenges in radioactive waste management and reactor safety."},
+          {"title":"Archaeological pottery study","url":"https://example.org/pottery","field":"Arts and Humanities",
+           "abstract":"Drawing on archaeological materials, the study identifies early experimental approaches to clay recycling and ceramic traditions."}]
+        self.assertEqual(find_problem_solution_candidates(papers),[])
+
     def test_corrupted_pdf_cue_is_rejected(self):
         p={"abstract":"§ñî2 b4 .>66B/4 Metodologia bada psychologicznych and a garbled method statement."}
         self.assertEqual(extract_statements(p)["methods"],[])
