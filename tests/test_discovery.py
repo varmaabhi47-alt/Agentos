@@ -25,6 +25,15 @@ class DiscoveryTests(unittest.TestCase):
         self.assertIn("optimal control", first)
         self.assertIn("optimal control", second)
 
+    def test_analytical_chemistry_and_nonparametric_statistics_methods(self):
+        analytical=concepts("GC-MS and UPLC-MS/MS were used to profile plant compounds.")
+        statistical=concepts("Mann-Whitney U tests and Wilcoxon signed-rank tests were applied.")
+        self.assertIn("analytical chemistry",analytical)
+        self.assertIn("statistical modelling",statistical)
+        problem=concepts("Phytochemistry of plant bioactive compounds remains underexplored.")
+        bridges=transfer_bridges(problem,analytical)
+        self.assertTrue(any(x["method_concept"]=="analytical chemistry" for x in bridges))
+
 
     def test_directional_transfer_requires_phrases_on_both_sides(self):
         problem = concepts("Remote sensing imagery has persistent classification errors.")
