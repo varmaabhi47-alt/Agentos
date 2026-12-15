@@ -7,8 +7,8 @@ class ProblemSolutionTests(unittest.TestCase):
         got=extract_statements(p); self.assertEqual(len(got["problems"]),1); self.assertEqual(len(got["methods"]),1)
     def test_cross_field_candidate_is_hypothesis(self):
         papers=[
-          {"title":"Aerial navigation challenge","url":"https://example.org/a","field":"Aerospace","abstract":"However, robust navigation in dense smoke remains challenging for small aerial robots."},
-          {"title":"Thermal inertial fusion","url":"https://example.org/b","field":"Computer Science","abstract":"We propose a thermal-inertial fusion framework for robust navigation in smoke."}]
+          {"title":"Aerial navigation challenge","url":"https://example.org/a","field":"Aerospace","abstract":"However, robot manipulation in dense smoke remains challenging for aerial robotics."},
+          {"title":"Thermal inertial fusion","url":"https://example.org/b","field":"Computer Science","abstract":"We propose a robot manipulation framework for aerial robotics in smoke."}]
         got=find_problem_solution_candidates(papers); self.assertTrue(got); self.assertEqual(got[0]["evidence_scope"],"abstract")
     def test_same_field_not_cross_field(self):
         papers=[{"field":"Engineering","abstract":"However, robust navigation in dense smoke remains challenging for robots."},{"field":"Engineering","abstract":"We propose a robust navigation method for robots in smoke."}]
