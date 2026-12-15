@@ -1,5 +1,11 @@
 name: Daily scientific research scan
 on:
+  push:
+    branches: [main]
+    paths:
+      - "engine/**"
+      - "run.py"
+      - ".github/workflows/research.yml"
   workflow_dispatch:
     inputs:
       days:
@@ -26,6 +32,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
+      - name: Run automated tests
+        run: python -m unittest discover -s tests -v
       - name: Fetch and analyse real research
         run: |
           DAYS="${{ github.event.inputs.days || '7' }}"
@@ -40,5 +48,5 @@ jobs:
             git commit -m "chore: update scientific research snapshot"
             git push
           else
-            echo "No changes."
+            echo "No snapshot changes."
           fi

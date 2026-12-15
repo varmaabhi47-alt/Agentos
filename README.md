@@ -9,7 +9,7 @@ A lean, evidence-first scientific research network. This repository replaces the
 - Find candidate cross-field connections from mapped concepts.
 - Run a sceptic pass that flags weak evidence and missing abstracts.
 - Publish a source-linked dashboard snapshot.
-- Run daily on GitHub Actions or manually.
+- Run daily on GitHub Actions, on code changes, or manually.
 - No meetings, approval chains or self-generated bureaucracy.
 
 ## Run locally
@@ -22,11 +22,16 @@ python run.py --days 7 --limit 100
 python -m unittest discover -s tests -v
 ```
 
-## Dashboard
-Enable GitHub Pages in Settings → Pages → Build and deployment → GitHub Actions. The Pages workflow deploys the repository root.
+## Enable the dashboard once
+1. Open repository Settings → Pages.
+2. Under Build and deployment, select **GitHub Actions**.
+3. Open Actions → Deploy scientific discovery dashboard → Run workflow.
+4. The dashboard will be published at the GitHub Pages URL shown by the deployment.
 
-## Scheduled scans
-The workflow `.github/workflows/research.yml` runs daily and supports manual dispatch. It commits `data/latest.json` only when changed.
+The GitHub connection can push code but does not have permission to create the Pages site automatically. The deployment workflow is therefore manual until Pages is enabled.
+
+## Automated research
+The `.github/workflows/research.yml` workflow runs on relevant code changes, daily at 02:17 UTC, and manually. It commits `data/latest.json` only when the snapshot changes.
 
 ## Sources
 - OpenAlex Works API: https://api.openalex.org/works
