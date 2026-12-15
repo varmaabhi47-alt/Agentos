@@ -8,9 +8,12 @@ from engine.free_ai import analyse
 from engine.opportunity import rank_candidates
 from engine.citation_graph import build_citation_graph
 
-PROBLEM_CUES=("however","remain challenging","remains challenging","remains difficult","challenge",
- "limitation","limitations","gap","lack of","cannot","unable to","poor performance","still difficult",
- "future work","future research","open problem","unsolved","bottleneck")
+PROBLEM_CUES=("remain challenging","remains challenging","remain difficult","remains difficult",
+ "limitation","limitations","research gap","knowledge gap","lack of","cannot","unable to",
+ "poor performance","still difficult","future work","future research","open problem","unsolved",
+ "bottleneck","not yet","has not been","have not been","underexplored","under-explored",
+ "insufficient","inadequate","fails to","failure to","challenge remains","major challenge",
+ "key challenge","significant challenge")
 METHOD_CUES=("we propose","we present","we introduce","we develop","we demonstrate","we apply",
  "our method","our approach","our framework","our model","the proposed","a novel","algorithm","framework","approach","method",
  "we used","we employ","we employed","we conducted","we performed","we implemented",
@@ -62,9 +65,11 @@ def extract_statements(paper):
     problem_candidates=[s for s in readable if any(c in s.casefold() for c in PROBLEM_CUES)]
     method_cue_candidates=[s for s in readable if any(c in s.casefold() for c in METHOD_CUES)]
     methods=[s for s in method_cue_candidates if (set(concepts(s)) & METHOD_CONCEPTS)]
+    rejected_methods=[s for s in method_cue_candidates if not (set(concepts(s)) & METHOD_CONCEPTS)]
     return {"problems":problem_candidates[:6],"methods":methods[:6],
       "method_cue_sentences_seen":len(method_cue_candidates),
-      "method_cues_rejected_without_method_family":sum(not (set(concepts(s)) & METHOD_CONCEPTS) for s in method_cue_candidates),
+      "method_cues_rejected_without_method_family":len(rejected_methods),
+      "method_cue_examples_rejected":rejected_methods[:3],
       "abstract":abstract,"context_text":text,
       "evidence_scope":"open_access_full_text" if full and text is full else "abstract"}
 
@@ -123,7 +128,7 @@ def candidate_generation_diagnostics(papers):
     problem_total=method_total=bridge_statement_pairs=cross_field_paper_pairs=0
     method_cue_sentences_seen=method_cues_rejected=0
     problem_counts=Counter(); method_counts=Counter()
-    topic_counts=Counter(); unmapped_problem_examples=[]
+    topic_counts=Counter(); unmapped_problem_examples=[]; unmapped_method_examples=[]
     extracted=[(p,extract_statements(p)) for p in papers]
     for paper,data in extracted:
         for topic in (paper.get("topics") or []):
@@ -142,6 +147,10 @@ def candidate_generation_diagnostics(papers):
                 })
         method_cue_sentences_seen+=data.get("method_cue_sentences_seen",0)
         method_cues_rejected+=data.get("method_cues_rejected_without_method_family",0)
+        for statement in data.get("method_cue_examples_rejected",[]):
+            if len(unmapped_method_examples)<8:
+                unmapped_method_examples.append({"paper":paper.get("title","Untitled"),
+                  "field":paper.get("field","Unclassified"),"statement":statement[:500]})
         for statement in data["methods"]:
             method_total+=1
             method_counts.update(set(concepts(statement)) & METHOD_CONCEPTS)
@@ -173,6 +182,7 @@ def candidate_generation_diagnostics(papers):
       "method_concept_frequency":dict(method_counts.most_common(12)),
       "top_openalex_topics":dict(topic_counts.most_common(15)),
       "unmapped_problem_examples":unmapped_problem_examples,
+      "unmapped_method_examples":unmapped_method_examples,
       "concept_mapping_scope":"Same-paper abstract or extracted full text; exact cue sentences remain separately displayed.",
       "interpretation":"Counts diagnose retrieval coverage; they are not measures of scientific quality."
     }
@@ -181,6 +191,9 @@ def candidate_generation_diagnostics(papers):
 def build_problem_solution_report(papers,errors,days,opportunity=None):
     candidates=rank_candidates(find_problem_solution_candidates(papers),papers)
     candidates,ai_status=analyse(candidates,papers,max_pairs=2)
+    reviewed=[c for c in candidates if c.get("ai_analysis")]
+    rejected=sum(1 for c in reviewed if c.get("ai_analysis",{}).get("verdict")=="reject")
+    investigate=sum(1 for c in reviewed if c.get("ai_analysis",{}).get("verdict")=="investigate")
     extracted=[extract_statements(p) for p in papers]
     return {"generated_at":datetime.now(timezone.utc).isoformat(),"window_days":days,"paper_count":len(papers),
       "ontology_version":ONTOLOGY_VERSION,"concept_count":len(CONCEPTS),
@@ -188,7 +201,11 @@ def build_problem_solution_report(papers,errors,days,opportunity=None):
       "full_text_paper_count":sum(p.get("full_text_status")=="extracted" for p in papers),
       "papers_with_problem_statements":sum(bool(x["problems"]) for x in extracted),
       "papers_with_method_statements":sum(bool(x["methods"]) for x in extracted),
-      "candidate_count":len(candidates),"problem_solution_candidates":candidates,"ai_reasoning":ai_status,
+      "candidate_count":len(candidates),
+      "candidate_count_after_adversarial_review":len(candidates)-rejected,
+      "adversarial_review":{"reviewed_candidates":len(reviewed),"rejected_candidates":rejected,
+        "investigate_candidates":investigate,"unreviewed_candidates":len(candidates)-len(reviewed)},
+      "problem_solution_candidates":candidates,"ai_reasoning":ai_status,
       "opportunity_screening":opportunity or {},
       "candidate_generation_diagnostics":candidate_generation_diagnostics(papers),
       "citation_graph":build_citation_graph(papers),
