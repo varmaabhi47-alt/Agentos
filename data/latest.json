@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-15T17:32:36.646705+00:00",
+  "generated_at": "2026-12-15T17:37:05.718886+00:00",
   "window_days": 7,
   "paper_count": 100,
   "ontology_version": "2.0",
@@ -37,8 +37,9 @@
     "cross_field_pairs_with_phrase_grounded_bridge": 0,
     "problem_concept_frequency": {},
     "method_concept_frequency": {
-      "materials engineering": 1
+      "materials engineering": 4
     },
+    "concept_mapping_scope": "Same-paper abstract or extracted full text; exact cue sentences remain separately displayed.",
     "interpretation": "Counts diagnose retrieval coverage; they are not measures of scientific quality."
   },
   "source_counts": {
