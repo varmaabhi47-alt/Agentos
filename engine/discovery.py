@@ -1,67 +1,136 @@
-"""Lean specialist passes: scout ranking, connector and sceptic."""
+"""Map concepts and surface evidence-backed cross-field candidate connections.
+
+This module deliberately does not score scientific quality or claim discovery.
+A connection requires abstracts from two distinct OpenAlex/arXiv disciplines and
+at least one explicit shared mapped concept.
+"""
 from __future__ import annotations
+
 import re
 from collections import Counter
-from datetime import date, datetime, timezone
-from typing import Any
+from datetime import datetime, timezone
 
-STOP = set("about above after again against along also among another any are around because been before being between both but can could data dataset different does each few from further had has have having into its itself more most other our out over same should some such than that the their them then there these they this those through under using very was were what when where which while will with within without would".split())
+# Specific phrases only: avoid generic terms such as "data", "model", "control"
+# and "material", which create large numbers of meaningless matches.
 CONCEPTS = {
- "machine learning":{"machine learning","deep learning","neural network","representation learning"},
- "reinforcement learning":{"reinforcement learning","policy learning","reward","robot control"},
- "robotics":{"robot","robotics","manipulation","locomotion","embodied"},
- "materials":{"material","materials","polymer","alloy","crystal","composite"},
- "energy storage":{"battery","electrolyte","energy storage","lithium","sodium-ion"},
- "climate":{"climate","carbon","emissions","warming","atmospheric"},
- "space":{"astronomy","astrophysics","exoplanet","satellite","spacecraft"},
- "aerospace":{"aerodynamics","aircraft","aerospace","propulsion","flight"},
- "biology":{"protein","genome","cellular","biological","enzyme"},
- "quantum":{"quantum","qubit","entanglement","quantum computing"},
- "computer vision":{"computer vision","image recognition","visual perception","segmentation"},
- "optimization":{"optimization","optimisation","optimal control","combinatorial"},
+    "robotics": ("robotics", "robotic", "robot manipulation", "robot locomotion",
+                 "robot grasping", "embodied robotics"),
+    "reinforcement learning": ("reinforcement learning", "deep reinforcement learning",
+                               "policy gradient", "q-learning"),
+    "machine learning": ("machine learning", "deep learning", "neural network",
+                         "representation learning", "self-supervised learning"),
+    "computer vision": ("computer vision", "visual perception", "image segmentation",
+                        "object detection", "image recognition"),
+    "materials engineering": ("polymer", "alloy", "crystal structure", "composite material",
+                               "ceramic", "metamaterial", "thin film"),
+    "energy storage": ("battery", "lithium-ion", "sodium-ion", "solid-state electrolyte",
+                       "energy storage", "supercapacitor"),
+    "climate science": ("climate change", "greenhouse gas", "carbon dioxide emissions",
+                        "atmospheric warming", "climate modelling", "climate modeling"),
+    "aerospace": ("aerodynamics", "aircraft", "spacecraft", "rocket propulsion",
+                  "flight dynamics", "unmanned aerial vehicle"),
+    "astrophysics": ("astrophysics", "exoplanet", "gravitational wave", "dark matter",
+                     "stellar evolution"),
+    "molecular biology": ("protein folding", "gene expression", "genome editing",
+                          "single-cell sequencing", "enzyme kinetics"),
+    "quantum technology": ("quantum computing", "quantum algorithm", "qubit",
+                           "quantum error correction"),
+    "medical imaging": ("magnetic resonance imaging", "computed tomography",
+                        "medical image analysis", "radiology imaging"),
+    "fluid dynamics": ("computational fluid dynamics", "turbulence", "fluid-structure interaction",
+                       "Navier-Stokes"),
 }
-def concepts(text):
-    s=(text or "").lower()
-    return {name for name, phrases in CONCEPTS.items() if any(p in s for p in phrases)}
-def rank_papers(papers):
-    today=date.today()
-    for p in papers:
-        abstract=p.get("abstract") or ""
-        hits=len(concepts((p.get("title") or "")+" "+abstract))
-        try: age=max((today-date.fromisoformat(p.get("date",""))).days,0)
-        except ValueError: age=30
-        p["triage_score"]=round(min(100,45/(1+age/7)+(25 if abstract else 0)+min(hits,3)*10),1)
-        p["concepts"]=sorted(concepts((p.get("title") or "")+" "+abstract))
-        p["evidence_status"]="abstract_available" if abstract else "metadata_only"
-    return sorted(papers,key=lambda p:(p["triage_score"],p.get("date","")),reverse=True)
-def find_connections(papers,max_connections=20):
-    pool=papers[:80]; links=[]
-    for i,left in enumerate(pool):
-        lc=set(left.get("concepts") or [])
-        if not lc: continue
-        for right in pool[i+1:]:
-            if left.get("source")==right.get("source") and left.get("field")==right.get("field"): continue
-            shared=sorted(lc & set(right.get("concepts") or []))
-            if not shared: continue
-            different=left.get("field")!=right.get("field")
-            if not different and not (set(left.get("topics") or []) & set(right.get("topics") or [])): continue
-            links.append({"paper_a":left.get("title"),"url_a":left.get("url"),"field_a":left.get("field"),
-              "paper_b":right.get("title"),"url_b":right.get("url"),"field_b":right.get("field"),
-              "shared_concepts":shared,"connection_type":"cross_field_candidate" if different else "related_topic_candidate",
-              "interpretation":"Shared mapped concepts suggest a lead to inspect; not proof of novelty, causation or a validated discovery."})
-    links.sort(key=lambda x:(x["connection_type"]=="cross_field_candidate",len(x["shared_concepts"])),reverse=True)
-    return links[:max_connections]
-def sceptic_check(papers,connections):
-    missing=sum(1 for p in papers if not p.get("abstract"))
-    warnings=[]
-    if missing: warnings.append(f"{missing} records have metadata only; do not draw abstract-level conclusions from them.")
-    if connections: warnings.append("Cross-field links are concept matches and require full-text and domain-expert validation.")
-    warnings.append("This scan cannot establish that any candidate is novel or scientifically correct.")
-    return {"warnings":warnings,"metadata_only_count":missing,"novelty_verified":False,"claims_verified":False}
-def build_report(papers,errors,days):
-    ranked=rank_papers(papers); links=find_connections(ranked)
-    return {"generated_at":datetime.now(timezone.utc).isoformat(),"window_days":days,"paper_count":len(ranked),
-      "source_counts":dict(Counter(p.get("source","Unknown") for p in ranked)),"papers":ranked[:100],
-      "candidate_connections":links,"verification":sceptic_check(ranked,links),"source_errors":errors,
-      "status":"complete" if ranked and not errors else ("partial" if ranked else "no_data"),
-      "method":"OpenAlex/arXiv metadata + transparent recency/concept triage; novelty is not verified"}
+
+def _contains(text: str, phrase: str) -> bool:
+    pattern = r"(?<![a-z0-9])" + re.escape(phrase.lower()) + r"(?![a-z0-9])"
+    return re.search(pattern, text.lower()) is not None
+
+def concepts(text: str) -> dict[str, list[str]]:
+    """Return mapped concept -> exact matching phrases found in the text."""
+    source = text or ""
+    return {
+        concept: [phrase for phrase in phrases if _contains(source, phrase)]
+        for concept, phrases in CONCEPTS.items()
+        if any(_contains(source, phrase) for phrase in phrases)
+    }
+
+def _field(paper: dict) -> str:
+    return (paper.get("field") or "Unclassified").strip()
+
+def _paper_concepts(paper: dict) -> dict[str, list[str]]:
+    # Abstract-only evidence is intentional: titles and broad metadata alone
+    # are too weak to support a useful cross-disciplinary connection.
+    return concepts(paper.get("abstract") or "")
+
+def find_connections(papers: list[dict], max_connections: int = 30) -> list[dict]:
+    eligible = [
+        p for p in papers
+        if (p.get("abstract") or "").strip()
+        and _field(p).lower() != "unclassified"
+        and _paper_concepts(p)
+    ]
+    links = []
+    for i, left in enumerate(eligible):
+        left_concepts = _paper_concepts(left)
+        for right in eligible[i + 1:]:
+            field_a, field_b = _field(left), _field(right)
+            if field_a.casefold() == field_b.casefold():
+                continue
+            right_concepts = _paper_concepts(right)
+            shared = sorted(set(left_concepts) & set(right_concepts))
+            if not shared:
+                continue
+            evidence = {
+                concept: {
+                    "phrases_a": left_concepts[concept],
+                    "phrases_b": right_concepts[concept],
+                }
+                for concept in shared
+            }
+            links.append({
+                "paper_a": left.get("title") or "Untitled",
+                "url_a": left.get("url") or "",
+                "field_a": field_a,
+                "paper_b": right.get("title") or "Untitled",
+                "url_b": right.get("url") or "",
+                "field_b": field_b,
+                "shared_concepts": shared,
+                "concept_evidence": evidence,
+                "connection_type": "cross_field_candidate",
+                "evidence_basis": "The abstracts contain the listed phrases mapped to the same concept.",
+                "interpretation": (
+                    "A research lead for human review. Shared terminology does not establish "
+                    "a transferable method, causal link, novelty, or a validated discovery."
+                ),
+            })
+    links.sort(key=lambda x: (
+        len(x["shared_concepts"]),
+        sum(len(v["phrases_a"]) + len(v["phrases_b"])
+            for v in x["concept_evidence"].values()),
+        x["field_a"], x["field_b"],
+    ), reverse=True)
+    return links[:max(1, max_connections)]
+
+def build_report(papers: list[dict], errors: list[dict], days: int) -> dict:
+    links = find_connections(papers)
+    mapped_count = sum(bool(_paper_concepts(p)) for p in papers)
+    return {
+        "generated_at": datetime.now(timezone.utc).isoformat(),
+        "window_days": days,
+        "paper_count": len(papers),
+        "mapped_paper_count": mapped_count,
+        "candidate_connection_count": len(links),
+        "candidate_connections": links,
+        "source_counts": dict(Counter(p.get("source", "Unknown") for p in papers)),
+        "source_errors": errors,
+        "status": "complete" if papers and not errors else ("partial" if papers else "no_data"),
+        "method": (
+            "Cross-field pairing from explicit mapped phrases in abstracts; "
+            "unverified candidates, not discovery claims."
+        ),
+        "limitations": [
+            "Only papers with abstracts and a classified discipline can form connections.",
+            "Concept mapping is a transparent lexical heuristic; it can miss synonyms and context.",
+            "Every candidate needs domain-expert review; shared concepts do not prove scientific relevance or novelty.",
+        ],
+    }
