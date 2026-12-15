@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-15T17:25:33.212253+00:00",
+  "generated_at": "2026-12-15T17:26:59.321216+00:00",
   "window_days": 7,
   "paper_count": 100,
   "ontology_version": "2.0",
   "concept_count": 35,
   "mapped_paper_count": 6,
-  "full_text_paper_count": 4,
-  "papers_with_problem_statements": 11,
-  "papers_with_method_statements": 16,
+  "full_text_paper_count": 0,
+  "papers_with_problem_statements": 10,
+  "papers_with_method_statements": 23,
   "candidate_count": 0,
   "problem_solution_candidates": [],
   "ai_reasoning": {
@@ -22,6 +22,14 @@
     ],
     "paid_fallback": false
   },
+  "opportunity_screening": {
+    "metadata_screened_papers": 100,
+    "candidate_pairs_before_full_text": 0,
+    "full_text_papers_selected": 0,
+    "full_text_document_budget": 5,
+    "ranking_method": "Deterministic heuristic: mapped concept bridge, lexical alignment, cross-field status, open-PDF availability, citation-neighbour and OpenAlex topic context.",
+    "scores_are_probabilities": false
+  },
   "source_counts": {
     "OpenAlex": 100
   },
@@ -29,22 +37,17 @@
     {
       "source": "arXiv",
       "error": "HTTPError: HTTP Error 500: Internal Server Error"
-    },
-    {
-      "source": "full_text",
-      "paper": "Synthesis of noncanonical PtdInsP3 by Streptomyces inositol phosphate kinase triggers cell death",
-      "error": "HTTPError: HTTP Error 403: Forbidden"
     }
   ],
   "status": "partial",
-  "method": "Open-access PDF extraction where available, abstract fallback, transparent cross-field candidate retrieval, optional free-model AI reasoning.",
-  "evidence_policy": "Paper snippets are source text; AI analysis is separately labeled as a hypothesis.",
+  "method": "Metadata-first opportunity triage, explicit cross-field problem-to-method evidence, then a bounded open-access PDF stage and optional free-model reasoning.",
+  "evidence_policy": "Paper snippets are source text; heuristic scores rank retrieval opportunities only; AI analysis is separately labeled as a hypothesis.",
   "limitations": [
+    "Scores are deterministic retrieval heuristics, not calibrated probabilities or scientific quality estimates.",
     "Only openly linked PDFs are retrieved; paywalled papers are not bypassed.",
     "PDF extraction can fail for scanned or malformed documents; abstracts remain fallback.",
-    "AI reasoning requires an optional free-provider API key and quota; no paid fallback exists.",
-    "Phrase-cue extraction can miss implicit problems or methods.",
-    "Lexical overlap is a retrieval hint, not proof of technical compatibility.",
+    "AI reasoning uses a maximum of four top-ranked pairs per run and only configured free providers.",
+    "Phrase-cue extraction can miss implicit problems or methods; citation and topic metadata are supporting context, not proof.",
     "No candidate is a validated discovery until independently checked and experimentally tested."
   ]
 }
