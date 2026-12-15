@@ -86,12 +86,15 @@ def analyse(candidates,papers,max_pairs=2):
         "method_sentence":c.get("candidate_method_statement"),"method_text":(b.get("full_text") or b.get("abstract") or "")[:4000]})
     prompt=("Act as an adversarial scientific reviewer. Assess whether each method could plausibly address "
       "the other paper's problem, and actively look for reasons the transfer may fail. Return concise JSON only: "
-      "{\"analyses\":[{\"id\":0,\"mechanism\":\"...\",\"compatibility_checks\":[\"...\"],"
+      "{\"analyses\":[{\"id\":0,\"verdict\":\"reject|investigate\",\"verdict_reason\":\"...\","
+      "\"mechanism\":\"...\",\"compatibility_checks\":[\"...\"],"
       "\"strongest_counterargument\":\"...\",\"hidden_assumptions\":[\"...\"],"
       "\"risks\":[\"...\"],\"experiment\":\"...\",\"kill_condition\":\"...\","
       "\"confidence\":\"low|medium\"}]}. "
-      "Do not claim novelty. Do not invent citations, results, datasets, or facts. If the supplied papers do not "
-      "establish a point, label it unknown. Prefer a concrete reason to reject the transfer over generic optimism.\n"
+      "Reject when the method does not target the actual mechanism, outcome, scale, or bottleneck in the problem paper, "
+      "or when the match rests only on broad domain overlap. Investigate only when the supplied evidence supports a "
+      "specific plausible transfer and a discriminating experiment. Do not claim novelty. Do not invent citations, "
+      "results, datasets, or facts. If the supplied papers do not establish a point, label it unknown.\n"
       +json.dumps(pairs,ensure_ascii=False))
     failures=[]
     for provider,key in available:
@@ -107,7 +110,10 @@ def analyse(candidates,papers,max_pairs=2):
         for i,c in enumerate(chosen):
           x=results.get(i)
           if x:
-            c["ai_analysis"]={"mechanism":str(x.get("mechanism",""))[:1000],
+            verdict=x.get("verdict") if x.get("verdict") in ("reject","investigate") else "unreviewed"
+            c["ai_analysis"]={"verdict":verdict,
+              "verdict_reason":str(x.get("verdict_reason",""))[:700],
+              "mechanism":str(x.get("mechanism",""))[:1000],
               "compatibility_checks":[str(v)[:250] for v in x.get("compatibility_checks",[])[:5]],
               "strongest_counterargument":str(x.get("strongest_counterargument",""))[:700],
               "hidden_assumptions":[str(v)[:250] for v in x.get("hidden_assumptions",[])[:5]],
