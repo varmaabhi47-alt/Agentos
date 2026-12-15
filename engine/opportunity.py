@@ -18,7 +18,7 @@ def score_candidate(candidate, papers_by_url):
     bridge_count=len(candidate.get("mapped_bridges",[]))
     lexical=float(candidate.get("lexical_overlap") or 0)
     score_parts={
-      "explicit_concept_bridge":min(35,bridge_count*20),
+      "explicit_phrase_grounded_transfer_bridge":min(35,bridge_count*20),
       "problem_method_text_alignment":min(15,round(lexical*75)),
       "cross_field_transfer":15 if candidate.get("problem_field","").casefold()!=candidate.get("method_field","").casefold() else 0,
       "problem_and_method_cues":10,
@@ -36,7 +36,9 @@ def score_candidate(candidate, papers_by_url):
     if at & bt or an & bn: score_parts["topic_context"]=8
     score=min(100,sum(score_parts.values()))
     reasons=[]
-    if bridge_count: reasons.append(f"{bridge_count} explicit ontology bridge(s)")
+    if bridge_count: reasons.append(f"{bridge_count} phrase-grounded concept/transfer bridge(s)")
+    transfer_count=sum(1 for path in candidate.get("transfer_paths",[]) if path.get("bridge_type")=="curated_method_transfer")
+    if transfer_count: reasons.append(f"{transfer_count} curated directional method-transfer path(s); expert validation required")
     if score_parts["citation_neighbour_support"]: reasons.append("citation-neighbour relationship in source metadata")
     if score_parts["topic_context"]: reasons.append("shared OpenAlex topic context")
     if score_parts["open_access_full_text_potential"]: reasons.append("both papers expose an open PDF link")
