@@ -1,157 +1,46 @@
 {
-  "generated_at": "2026-12-15T17:59:06.016362+00:00",
+  "generated_at": "2026-12-15T18:04:56.230214+00:00",
   "window_days": 7,
   "paper_count": 100,
   "ontology_version": "2.2",
   "concept_count": 46,
   "mapped_paper_count": 17,
-  "full_text_paper_count": 1,
+  "full_text_paper_count": 0,
   "papers_with_problem_statements": 10,
-  "papers_with_method_statements": 2,
-  "candidate_count": 1,
-  "problem_solution_candidates": [
-    {
-      "problem_paper": "The Role of Nuclear Energy in Sustainable Development and Energy Security: A Review",
-      "problem_url": "https://doi.org/10.51244/ijrsi.2026.1311000203",
-      "problem_field": "Energy",
-      "problem_statement": "However, concerns about safety, radioactive waste, accidents, public",
-      "method_paper": "The West Asian center of pottery origin",
-      "method_url": "https://doi.org/10.20874/2071-0437-2026-75-4-1",
-      "method_field": "Arts and Humanities",
-      "candidate_method_statement": "Drawing on archaeological materials from sites in Central Anatolia, the Zagros Mountains, the Northern Levant, and Upper Mesopotamia, the study identifies early experimental approaches to clay recy-cling and the transition to stable ceramic traditions.",
-      "shared_terms": [],
-      "mapped_bridges": [
-        "nuclear energy systems → materials engineering"
-      ],
-      "transfer_paths": [
-        {
-          "problem_concept": "nuclear energy systems",
-          "method_concept": "materials engineering",
-          "bridge_type": "curated_method_transfer",
-          "problem_phrases": [
-            "nuclear energy",
-            "nuclear power",
-            "nuclear reactor",
-            "small modular reactor",
-            "radioactive waste management"
-          ],
-          "method_phrases": [
-            "ceramic"
-          ],
-          "rationale": "materials engineering is a curated candidate method family for problems involving nuclear energy systems; applicability requires scientific review."
-        }
-      ],
-      "problem_concepts": [
-        "astrophysics",
-        "climate science",
-        "nuclear energy systems",
-        "statistical modelling"
-      ],
-      "method_concepts": [
-        "materials engineering"
-      ],
-      "problem_concept_evidence": {
-        "climate science": [
-          "climate change",
-          "greenhouse gas"
-        ],
-        "astrophysics": [
-          "astrophysics"
-        ],
-        "nuclear energy systems": [
-          "nuclear energy",
-          "nuclear power",
-          "nuclear reactor",
-          "small modular reactor",
-          "radioactive waste management"
-        ],
-        "statistical modelling": [
-          "systematic review"
-        ]
-      },
-      "method_concept_evidence": {
-        "materials engineering": [
-          "ceramic"
-        ]
-      },
-      "concept_evidence_scope": "same_paper_abstract_or_extracted_full_text",
-      "lexical_overlap": 0.0,
-      "evidence_scope": "mixed_full_text_and_abstract",
-      "interpretation": "Unverified cross-field hypothesis. This method has not been shown to solve the target problem.",
-      "validation_needed": [
-        "Verify claims and assumptions in both papers.",
-        "Compare against the target paper's baseline.",
-        "Run a controlled experiment and report negative results too."
-      ],
-      "opportunity_score": 50,
-      "score_components": {
-        "explicit_phrase_grounded_transfer_bridge": 20,
-        "problem_method_text_alignment": 0,
-        "cross_field_transfer": 15,
-        "problem_and_method_cues": 10,
-        "open_access_full_text_potential": 5,
-        "citation_neighbour_support": 0,
-        "topic_context": 0
-      },
-      "score_reasons": [
-        "1 phrase-grounded concept/transfer bridge(s)",
-        "1 curated directional method-transfer path(s); expert validation required",
-        "both papers expose an open PDF link"
-      ],
-      "score_type": "heuristic_retrieval_score_not_probability"
-    }
-  ],
+  "papers_with_method_statements": 0,
+  "candidate_count": 0,
+  "problem_solution_candidates": [],
   "ai_reasoning": {
     "enabled": true,
     "provider": "None",
     "model": "none",
-    "status": "error",
+    "status": "no_candidates",
     "fallback_order": [
       "Gemini free tier",
       "Groq free plan",
       "OpenRouter free router"
     ],
-    "paid_fallback": false,
-    "reason": "All configured free providers failed; no paid fallback was attempted.",
-    "provider_errors": [
-      {
-        "provider": "Gemini free tier",
-        "error": "RuntimeError: HTTP 503: This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."
-      },
-      {
-        "provider": "Groq free plan",
-        "error": "RuntimeError: HTTP 403: error code: 1010\n"
-      },
-      {
-        "provider": "OpenRouter free router",
-        "error": "ValueError: OpenRouter returned no text content"
-      }
-    ]
+    "paid_fallback": false
   },
   "opportunity_screening": {
     "metadata_screened_papers": 100,
-    "candidate_pairs_before_full_text": 1,
-    "full_text_papers_selected": 2,
+    "candidate_pairs_before_full_text": 0,
+    "full_text_papers_selected": 0,
     "full_text_document_budget": 5,
     "ranking_method": "Deterministic heuristic: mapped concept bridge, lexical alignment, cross-field status, open-PDF availability, citation-neighbour and OpenAlex topic context.",
     "scores_are_probabilities": false
   },
   "candidate_generation_diagnostics": {
-    "problem_statements_checked": 22,
-    "method_statements_checked": 3,
-    "cross_field_paper_pairs_considered": 19,
-    "cross_field_pairs_with_phrase_grounded_bridge": 1,
+    "problem_statements_checked": 20,
+    "method_statements_checked": 0,
+    "cross_field_paper_pairs_considered": 0,
+    "cross_field_pairs_with_phrase_grounded_bridge": 0,
     "problem_concept_frequency": {
-      "statistical modelling": 7,
-      "climate science": 6,
-      "astrophysics": 6,
-      "nuclear energy systems": 6,
-      "service quality": 6
+      "service quality": 6,
+      "nuclear energy systems": 4,
+      "statistical modelling": 1
     },
-    "method_concept_frequency": {
-      "service quality": 2,
-      "materials engineering": 1
-    },
+    "method_concept_frequency": {},
     "top_openalex_topics": {
       "Phytochemistry and Biological Activities": 10,
       "Microbial Natural Products and Biosynthesis": 5,
@@ -229,11 +118,6 @@
     {
       "source": "arXiv",
       "error": "TimeoutError: The read operation timed out"
-    },
-    {
-      "source": "full_text",
-      "paper": "The West Asian center of pottery origin",
-      "error": "URLError: <urlopen error [Errno 101] Network is unreachable>"
     }
   ],
   "status": "partial",
