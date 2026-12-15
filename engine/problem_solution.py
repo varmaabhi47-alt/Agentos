@@ -13,7 +13,8 @@ PROBLEM_CUES=("remain challenging","remains challenging","remain difficult","rem
  "poor performance","still difficult","future work","future research","open problem","unsolved",
  "bottleneck","not yet","has not been","have not been","underexplored","under-explored",
  "insufficient","inadequate","fails to","failure to","challenge remains","major challenge",
- "key challenge","significant challenge")
+ "key challenge","significant challenge","face challenges","faces challenges",
+ "face a challenge","faces a challenge","facing challenges")
 METHOD_CUES=("we propose","we present","we introduce","we develop","we demonstrate","we apply",
  "our method","our approach","our framework","our model","the proposed","a novel","algorithm","framework","approach","method",
  "we used","we employ","we employed","we conducted","we performed","we implemented",
