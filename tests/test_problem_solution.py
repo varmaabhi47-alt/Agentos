@@ -28,7 +28,7 @@ class ProblemSolutionTests(unittest.TestCase):
         ]
         self.assertEqual(find_problem_solution_candidates(papers), [])
 
-    def test_report_labels_abstract_limit(self):
+    def test_full_text_preferred_when_available(self):\n        p={"abstract":"Short abstract.","full_text":"The limitation of current methods remains challenging in difficult operating conditions. We propose a new framework to address this challenge."}\n        got=extract_statements(p)\n        self.assertEqual(got["evidence_scope"], "open_access_full_text")\n        self.assertTrue(got["problems"])\n\n    def test_report_labels_abstract_limit(self):
         report = build_problem_solution_report([], [], 7)
         self.assertEqual(report["candidate_count"], 0)
         self.assertIn("abstracts only", " ".join(report["limitations"]))
