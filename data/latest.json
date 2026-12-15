@@ -1,10 +1,13 @@
 {
-  "generated_at": "2026-12-15T17:10:30.212168+00:00",
+  "generated_at": "2026-12-15T17:13:18.206606+00:00",
   "window_days": 7,
   "paper_count": 100,
-  "full_text_paper_count": 2,
-  "papers_with_problem_statements": 10,
-  "papers_with_method_statements": 15,
+  "ontology_version": "2.0",
+  "concept_count": 35,
+  "mapped_paper_count": 6,
+  "full_text_paper_count": 4,
+  "papers_with_problem_statements": 11,
+  "papers_with_method_statements": 16,
   "candidate_count": 0,
   "problem_solution_candidates": [],
   "ai_reasoning": {
@@ -25,22 +28,12 @@
   "source_errors": [
     {
       "source": "arXiv",
-      "error": "HTTPError: HTTP Error 429: Too Many Requests"
-    },
-    {
-      "source": "full_text",
-      "paper": "The West Asian center of pottery origin",
-      "error": "URLError: <urlopen error [Errno 101] Network is unreachable>"
+      "error": "HTTPError: HTTP Error 500: Internal Server Error"
     },
     {
       "source": "full_text",
       "paper": "Synthesis of noncanonical PtdInsP3 by Streptomyces inositol phosphate kinase triggers cell death",
       "error": "HTTPError: HTTP Error 403: Forbidden"
-    },
-    {
-      "source": "full_text",
-      "paper": "امنیت غذایی و مدیریت پایدار منابع آب در پس‌کرانه‌های ساحلی شمال خلیج‌فارس: در پرتو کنوانسیون کویت 19781",
-      "error": "URLError: <urlopen error [Errno 111] Connection refused>"
     }
   ],
   "status": "partial",
