@@ -1,5 +1,5 @@
 import unittest
-from engine.discovery import build_report, concepts, find_connections
+from engine.discovery import ONTOLOGY_VERSION, CONCEPTS, build_report, concepts, find_connections
 
 class DiscoveryTests(unittest.TestCase):
     def test_specific_concept_mapping(self):
@@ -8,8 +8,31 @@ class DiscoveryTests(unittest.TestCase):
         self.assertIn("reinforcement learning", found)
         self.assertNotIn("materials engineering", found)
 
-    def test_generic_word_does_not_create_materials_match(self):
-        self.assertNotIn("materials engineering", concepts("The material was discussed in the report."))
+    def test_new_cross_field_method_concepts_and_synonyms(self):
+        found = concepts(
+            "We use a graph neural network with persistent homology and "
+            "differential privacy for remote sensing."
+        )
+        self.assertIn("graph learning", found)
+        self.assertIn("topological data analysis", found)
+        self.assertIn("privacy-preserving computation", found)
+        self.assertIn("remote sensing", found)
+        self.assertIn("graph neural network", found["graph learning"])
+
+    def test_synonym_variants_map_to_same_concept(self):
+        first = concepts("We use model predictive control for trajectory optimization.")
+        second = concepts("A model predictive control system improves trajectory optimisation.")
+        self.assertIn("optimal control", first)
+        self.assertIn("optimal control", second)
+
+    def test_generic_words_do_not_create_concepts(self):
+        found = concepts("The material, model, control, network, and data were discussed.")
+        for concept in ("materials engineering", "control theory", "network science",
+                        "machine learning", "graph learning"):
+            self.assertNotIn(concept, found)
+
+    def test_phrase_boundaries_avoid_substring_matches(self):
+        self.assertNotIn("remote sensing", concepts("The remote sensingly approach is unclear."))
 
     def test_cross_field_connection_requires_abstract_evidence(self):
         papers = [
@@ -23,12 +46,12 @@ class DiscoveryTests(unittest.TestCase):
         self.assertEqual(links[0]["connection_type"], "cross_field_candidate")
         self.assertIn("reinforcement learning", links[0]["shared_concepts"])
         self.assertIn("concept_evidence", links[0])
+        self.assertEqual(links[0]["ontology_version"], ONTOLOGY_VERSION)
 
     def test_no_abstract_no_connection(self):
         papers = [
             {"title":"Battery research","abstract":"","field":"Chemistry"},
-            {"title":"Battery research","abstract":"Battery performance is measured.",
-             "field":"Engineering"},
+            {"title":"Battery research","abstract":"Battery performance is measured.","field":"Engineering"},
         ]
         self.assertEqual(find_connections(papers), [])
 
@@ -39,10 +62,12 @@ class DiscoveryTests(unittest.TestCase):
         ]
         self.assertEqual(find_connections(papers), [])
 
-    def test_report_is_only_connection_focused(self):
+    def test_report_exposes_ontology_version_and_size(self):
         report = build_report([], [{"source":"arXiv","error":"timeout"}], 7)
         self.assertEqual(report["candidate_connection_count"], 0)
         self.assertEqual(report["status"], "no_data")
+        self.assertEqual(report["ontology_version"], ONTOLOGY_VERSION)
+        self.assertEqual(report["concept_count"], len(CONCEPTS))
         self.assertIn("candidate_connections", report)
         self.assertNotIn("verification", report)
 
