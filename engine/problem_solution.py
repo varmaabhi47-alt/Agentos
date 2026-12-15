@@ -180,7 +180,7 @@ def candidate_generation_diagnostics(papers):
 
 def build_problem_solution_report(papers,errors,days,opportunity=None):
     candidates=rank_candidates(find_problem_solution_candidates(papers),papers)
-    candidates,ai_status=analyse(candidates,papers,max_pairs=4)
+    candidates,ai_status=analyse(candidates,papers,max_pairs=2)
     extracted=[extract_statements(p) for p in papers]
     return {"generated_at":datetime.now(timezone.utc).isoformat(),"window_days":days,"paper_count":len(papers),
       "ontology_version":ONTOLOGY_VERSION,"concept_count":len(CONCEPTS),
