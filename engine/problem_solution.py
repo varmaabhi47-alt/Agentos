@@ -69,6 +69,7 @@ def build_problem_solution_report(papers,errors,days):
     candidates=find_problem_solution_candidates(papers)
     candidates,ai_status=analyse(candidates,papers)
     extracted=[extract_statements(p) for p in papers]
+    # Snapshot metadata makes ontology coverage and version visible to the dashboard.
     return {"generated_at":datetime.now(timezone.utc).isoformat(),"window_days":days,"paper_count":len(papers),
       "ontology_version":ONTOLOGY_VERSION,"concept_count":len(CONCEPTS),
       "mapped_paper_count":sum(bool(concepts(p.get("abstract") or "")) for p in papers),
