@@ -62,7 +62,7 @@ def _openrouter(prompt,key):
     if not isinstance(content,str) or not content.strip(): raise ValueError("OpenRouter returned no text content")
     return content
 
-def analyse(candidates,papers,max_pairs=6):
+def analyse(candidates,papers,max_pairs=2):
     credentials=[
       ("Gemini free tier",os.environ.get("GEMINI_API_KEY","").strip()),
       ("Groq free plan",os.environ.get("GROQ_API_KEY","").strip()),
@@ -84,10 +84,15 @@ def analyse(candidates,papers,max_pairs=6):
         "problem_sentence":c.get("problem_statement"),"problem_text":(a.get("full_text") or a.get("abstract") or "")[:4000],
         "method_paper":c.get("method_paper"),"method_field":c.get("method_field"),
         "method_sentence":c.get("candidate_method_statement"),"method_text":(b.get("full_text") or b.get("abstract") or "")[:4000]})
-    prompt=("Assess whether each method could plausibly address the other paper's problem. Return JSON "
+    prompt=("Act as an adversarial scientific reviewer. Assess whether each method could plausibly address "
+      "the other paper's problem, and actively look for reasons the transfer may fail. Return concise JSON only: "
       "{\"analyses\":[{\"id\":0,\"mechanism\":\"...\",\"compatibility_checks\":[\"...\"],"
-      "\"risks\":[\"...\"],\"experiment\":\"...\",\"confidence\":\"low|medium\"}]}. "
-      "Be skeptical; do not assert a solution or invent results.\n"+json.dumps(pairs,ensure_ascii=False))
+      "\"strongest_counterargument\":\"...\",\"hidden_assumptions\":[\"...\"],"
+      "\"risks\":[\"...\"],\"experiment\":\"...\",\"kill_condition\":\"...\","
+      "\"confidence\":\"low|medium\"}]}. "
+      "Do not claim novelty. Do not invent citations, results, datasets, or facts. If the supplied papers do not "
+      "establish a point, label it unknown. Prefer a concrete reason to reject the transfer over generic optimism.\n"
+      +json.dumps(pairs,ensure_ascii=False))
     failures=[]
     for provider,key in available:
       try:
@@ -104,10 +109,13 @@ def analyse(candidates,papers,max_pairs=6):
           if x:
             c["ai_analysis"]={"mechanism":str(x.get("mechanism",""))[:1000],
               "compatibility_checks":[str(v)[:250] for v in x.get("compatibility_checks",[])[:5]],
+              "strongest_counterargument":str(x.get("strongest_counterargument",""))[:700],
+              "hidden_assumptions":[str(v)[:250] for v in x.get("hidden_assumptions",[])[:5]],
               "risks":[str(v)[:250] for v in x.get("risks",[])[:5]],
               "experiment":str(x.get("experiment",""))[:1000],
+              "kill_condition":str(x.get("kill_condition",""))[:700],
               "confidence":x.get("confidence") if x.get("confidence") in ("low","medium") else "low",
-              "label":"AI-generated hypothesis; independently verify against both papers."}
+              "label":"AI-generated hypothesis and adversarial review; independently verify against both papers."}
         status.update(status="success",provider=provider,model=model,analysed_pairs=len(results))
         if failures: status["fallback_events"]=failures
         return candidates,status
