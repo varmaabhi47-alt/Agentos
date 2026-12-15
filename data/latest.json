@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-15T17:30:07.114744+00:00",
+  "generated_at": "2026-12-15T17:32:36.646705+00:00",
   "window_days": 7,
   "paper_count": 100,
   "ontology_version": "2.0",
@@ -30,13 +30,24 @@
     "ranking_method": "Deterministic heuristic: mapped concept bridge, lexical alignment, cross-field status, open-PDF availability, citation-neighbour and OpenAlex topic context.",
     "scores_are_probabilities": false
   },
+  "candidate_generation_diagnostics": {
+    "problem_statements_checked": 20,
+    "method_statements_checked": 35,
+    "cross_field_paper_pairs_considered": 213,
+    "cross_field_pairs_with_phrase_grounded_bridge": 0,
+    "problem_concept_frequency": {},
+    "method_concept_frequency": {
+      "materials engineering": 1
+    },
+    "interpretation": "Counts diagnose retrieval coverage; they are not measures of scientific quality."
+  },
   "source_counts": {
     "OpenAlex": 100
   },
   "source_errors": [
     {
       "source": "arXiv",
-      "error": "HTTPError: HTTP Error 500: Internal Server Error"
+      "error": "TimeoutError: The read operation timed out"
     }
   ],
   "status": "partial",
