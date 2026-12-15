@@ -59,7 +59,7 @@ def find_problem_solution_candidates(papers,limit=30):
     for x in output:
         key=(x["problem_url"],x["problem_statement"],x["method_url"],x["candidate_method_statement"])
         if key not in seen: seen.add(key); unique.append(x)
-    return unique[:max(1,limit)]
+    return rank_candidates(unique,papers)[:max(1,limit)]
 
 def build_problem_solution_report(papers,errors,days,opportunity=None):
     candidates=rank_candidates(find_problem_solution_candidates(papers),papers)
