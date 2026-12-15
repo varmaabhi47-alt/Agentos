@@ -55,7 +55,7 @@ def _topic_record(topic):
 
 def fetch_openalex(days=7,limit=100):
     since=(date.today()-timedelta(days=days)).isoformat()
-    params={"filter":f"from_publication_date:{since},type:article|preprint",
+    params={"filter":f"from_publication_date:{since},to_publication_date:{date.today().isoformat()},type:article|preprint",
       "sort":"publication_date:desc","per-page":str(min(max(limit,1),100)),
       "select":"id,doi,title,publication_date,authorships,primary_topic,topics,abstract_inverted_index,ids,open_access,best_oa_location,primary_location,locations,referenced_works,related_works,cited_by_count"}
     payload=json.loads(_get(OPENALEX+"?"+urllib.parse.urlencode(params)).decode())
@@ -87,7 +87,8 @@ def fetch_arxiv(days=7,limit=100):
     for entry in root.findall("a:entry",ns):
         published=(entry.findtext("a:published",default="",namespaces=ns) or "")[:10]
         try:
-            if date.fromisoformat(published)<cutoff: continue
+            parsed_date=date.fromisoformat(published)
+            if parsed_date<cutoff or parsed_date>date.today(): continue
         except ValueError: continue
         ident=entry.findtext("a:id",default="",namespaces=ns) or ""
         authors=[a.findtext("a:name",default="",namespaces=ns) for a in entry.findall("a:author",ns)]
@@ -129,11 +130,14 @@ def fetch_openalex_references(papers,max_references=20):
     if not parent_refs:
         return []
     ids=list(parent_refs)
-    params={"filter":"openalex:"+"|".join(ids),"per-page":str(len(ids)),
+    params={"filter":"openalex:"+"|".join(ids)+",to_publication_date:"+date.today().isoformat(),"per-page":str(len(ids)),
       "select":"id,doi,title,publication_date,authorships,primary_topic,topics,abstract_inverted_index,ids,open_access,best_oa_location,primary_location,locations,referenced_works,related_works,cited_by_count"}
     payload=json.loads(_get(OPENALEX+"?"+urllib.parse.urlencode(params)).decode())
     output=[]
     for item in payload.get("results",[]):
+        published=item.get("publication_date") or ""
+        if published and published>date.today().isoformat():
+            continue
         authors=[(a.get("author") or {}).get("display_name") for a in item.get("authorships",[])]
         topic=item.get("primary_topic") or {}
         topic_rows=[_topic_record(t) for t in (item.get("topics") or [])]
