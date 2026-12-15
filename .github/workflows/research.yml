@@ -21,7 +21,7 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: scientific-research-scan
+  group: scientific-research-scan-v2
   cancel-in-progress: false
 jobs:
   scan:
