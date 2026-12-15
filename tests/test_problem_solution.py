@@ -11,6 +11,18 @@ class ProblemSolutionTests(unittest.TestCase):
           {"title":"Aerial navigation challenge","url":"https://example.org/a","field":"Aerospace","abstract":"However, applying reinforcement learning to robot manipulation remains challenging in cluttered environments."},
           {"title":"Thermal inertial fusion","url":"https://example.org/b","field":"Computer Science","abstract":"We propose a reinforcement learning framework for robot manipulation in cluttered environments."}]
         got=find_problem_solution_candidates(papers); self.assertTrue(got); self.assertEqual(got[0]["evidence_scope"],"abstract")
+
+    def test_curated_cross_field_transfer_candidate(self):
+        papers=[
+          {"title":"Remote sensing limitation","url":"https://example.org/remote","field":"Earth Science",
+           "abstract":"However, accurate remote sensing classification remains challenging in cloudy regions."},
+          {"title":"Graph learning method","url":"https://example.org/graph","field":"Computer Science",
+           "abstract":"We propose a graph neural network for spatial feature learning and classification."}]
+        got=find_problem_solution_candidates(papers)
+        self.assertTrue(got)
+        self.assertTrue(any(x["bridge_type"]=="curated_method_transfer" for x in got[0]["transfer_paths"]))
+        self.assertIn("remote sensing → graph learning",got[0]["mapped_bridges"])
+
     def test_same_field_not_cross_field(self):
         papers=[{"field":"Engineering","abstract":"However, robust navigation in dense smoke remains challenging for robots."},{"field":"Engineering","abstract":"We propose a robust navigation method for robots in smoke."}]
         self.assertEqual(find_problem_solution_candidates(papers),[])
