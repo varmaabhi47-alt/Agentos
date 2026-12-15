@@ -35,6 +35,17 @@ def _readable_english_evidence(text):
     ascii_letters = sum(ch.isascii() for ch in letters)
     return ascii_letters / len(letters) >= 0.85 and "\\ufffd" not in value
 
+def _readable_english_evidence(text):
+    """Reject visibly corrupted PDF text before treating it as a method/problem cue."""
+    value = text or ""
+    if any(ord(ch) < 32 and ch not in "\\n\\t\\r" for ch in value):
+        return False
+    letters = [ch for ch in value if ch.isalpha()]
+    if len(letters) < 12:
+        return False
+    ascii_letters = sum(ch.isascii() for ch in letters)
+    return ascii_letters / len(letters) >= 0.85 and "\\ufffd" not in value
+
 def extract_statements(paper):
     abstract=paper.get("abstract") or ""; full=paper.get("full_text") or ""
     text=full if len(full)>=100 else abstract; sentences=_sentences(text)
