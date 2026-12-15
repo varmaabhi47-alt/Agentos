@@ -27,7 +27,9 @@ def score_candidate(candidate, papers_by_url):
       "topic_context":0}
     aid=a.get("id",""); bid=b.get("id","")
     arefs=set(a.get("referenced_works") or []); brefs=set(b.get("referenced_works") or [])
-    if (aid and aid in brefs) or (bid and bid in arefs) or (arefs & brefs):
+    arelated=set(a.get("related_works") or []); brelated=set(b.get("related_works") or [])
+    if ((aid and (aid in brefs or aid in brelated)) or
+        (bid and (bid in arefs or bid in arelated)) or (arefs & brefs) or (arelated & brelated)):
         score_parts["citation_neighbour_support"]=12
     at,bt=_topic_ids(a),_topic_ids(b)
     an,bn=_topic_names(a),_topic_names(b)
