@@ -47,7 +47,9 @@ def find_problem_solution_candidates(papers,limit=30):
                 if fa.casefold()==fb.casefold() or "unclassified" in (fa.casefold(),fb.casefold()): continue
                 for method in db["methods"]:
                     score,shared=_similarity(problem,method); bridge=sorted(set(pconcepts)&set(concepts(method)))
-                    if len(shared)<2 and not bridge: continue
+                    # Only create a candidate when both papers contain an explicit mapped concept.
+                    # Generic shared words are not sufficient evidence of a cross-field bridge.
+                    if not bridge: continue
                     output.append({"problem_paper":pa.get("title","Untitled"),"problem_url":pa.get("url",""),
                       "problem_field":fa,"problem_statement":problem,"method_paper":pb.get("title","Untitled"),
                       "method_url":pb.get("url",""),"method_field":fb,"candidate_method_statement":method,
