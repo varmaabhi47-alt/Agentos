@@ -1,57 +1,244 @@
 {
-  "generated_at": "2026-12-15T16:26:57.590239+00:00",
+  "generated_at": "2026-12-15T16:31:59.945556+00:00",
   "window_days": 7,
   "paper_count": 100,
-  "mapped_paper_count": 3,
-  "candidate_connection_count": 2,
-  "candidate_connections": [
+  "papers_with_problem_statements": 10,
+  "papers_with_method_statements": 15,
+  "candidate_count": 10,
+  "problem_solution_candidates": [
     {
-      "paper_a": "The West Asian center of pottery origin",
-      "url_a": "https://doi.org/10.20874/2071-0437-2026-75-4-1",
-      "field_a": "Arts and Humanities",
-      "paper_b": "Evolution of Approaches to the Formation and Functionalization of Porous Cast Aluminium: from Defectoscopy to Programmable Metamaterials",
-      "url_b": "https://doi.org/10.15407/ufm.27.04.743",
-      "field_b": "Engineering",
-      "shared_concepts": [
-        "materials engineering"
+      "problem_paper": "Integrating Vertical Green Façades to Enhance Energy Efficiency in Mixed-Use Buildings in a Highland Tropical Climate: A Mixed-Methods Study of Jos, Nigeria",
+      "problem_url": "https://doi.org/10.64488/kwmij.v2i2.62",
+      "problem_field": "Environmental Science",
+      "problem_statement": "A mixed-methods design was adopted, combining a structured literature review, field observation and microclimate measurement at a 0.42-hectare site on Rayfield Road (Jos South), a questionnaire survey of 27 architects and allied professionals, the analysis of five case studies (World Trade Center Abuja; One Central Park, Sydney; Bosco Verticale, Milan; Parkroyal on Pickering, Singapore; and Oasia Hotel Downtown, Singapore), and whole-building energy simulation in DesignBuilder/EnergyPlus of a baseline, a VGS-integrated and a fully optimised building model.",
+      "method_paper": "Body Form and Architectural Elements for Conservation-Led Daylight Optimization in Cultural Museum: A Case Study of Ikom, Cross River State, Nigeria",
+      "method_url": "https://doi.org/10.64488/kwmij.v2i2.63",
+      "method_field": "Arts and Humanities",
+      "candidate_method_statement": "Using an exploratory, mixed-methods, design-based approach, and the study integrates literature review, climate and site analysis, cultural heritage assessment, case-study review, and daylight-performance simulation.",
+      "shared_terms": [
+        "analysis",
+        "literature",
+        "mixed-methods",
+        "review",
+        "simulation",
+        "site"
       ],
-      "concept_evidence": {
-        "materials engineering": {
-          "phrases_a": [
-            "ceramic"
-          ],
-          "phrases_b": [
-            "metamaterial"
-          ]
-        }
-      },
-      "connection_type": "cross_field_candidate",
-      "evidence_basis": "The abstracts contain the listed phrases mapped to the same concept.",
-      "interpretation": "A research lead for human review. Shared terminology does not establish a transferable method, causal link, novelty, or a validated discovery."
+      "mapped_bridges": [],
+      "lexical_overlap": 0.0968,
+      "evidence_scope": "abstract",
+      "interpretation": "Hypothesis only: the second paper's method may be relevant to the first paper's stated challenge. The abstracts do not establish that it solves it.",
+      "validation_needed": [
+        "Read both full papers and verify the extracted statements in context.",
+        "Check whether the method's assumptions match the target problem.",
+        "Design a controlled experiment against the target paper's baseline."
+      ]
     },
     {
-      "paper_a": "Body Form and Architectural Elements for Conservation-Led Daylight Optimization in Cultural Museum: A Case Study of Ikom, Cross River State, Nigeria",
-      "url_a": "https://doi.org/10.64488/kwmij.v2i2.63",
-      "field_a": "Arts and Humanities",
-      "paper_b": "Evolution of Approaches to the Formation and Functionalization of Porous Cast Aluminium: from Defectoscopy to Programmable Metamaterials",
-      "url_b": "https://doi.org/10.15407/ufm.27.04.743",
-      "field_b": "Engineering",
-      "shared_concepts": [
-        "materials engineering"
+      "problem_paper": "The Role of Nuclear Energy in Sustainable Development and Energy Security: A Review",
+      "problem_url": "https://doi.org/10.51244/ijrsi.2026.1311000203",
+      "problem_field": "Energy",
+      "problem_statement": "The review identifies limited integration of environmental, technological, economic, and social dimensions as a key research gap.",
+      "method_paper": "Kwestionariusz Zaangażowania w Diałania Znaczące (KZDZ) B. Goldberg, E. S. Brintnell i J. Goldberga. Adaptacja Polska",
+      "method_url": "https://doi.org/10.18290/rpsych.2017.20.4-6pl",
+      "method_field": "Business, Management and Accounting",
+      "candidate_method_statement": "We present definitions of key concepts, previous research related to the survey, and preliminary research on the Polish version of the survey.",
+      "shared_terms": [
+        "key",
+        "research"
       ],
-      "concept_evidence": {
-        "materials engineering": {
-          "phrases_a": [
-            "ceramic"
-          ],
-          "phrases_b": [
-            "metamaterial"
-          ]
-        }
-      },
-      "connection_type": "cross_field_candidate",
-      "evidence_basis": "The abstracts contain the listed phrases mapped to the same concept.",
-      "interpretation": "A research lead for human review. Shared terminology does not establish a transferable method, causal link, novelty, or a validated discovery."
+      "mapped_bridges": [],
+      "lexical_overlap": 0.1,
+      "evidence_scope": "abstract",
+      "interpretation": "Hypothesis only: the second paper's method may be relevant to the first paper's stated challenge. The abstracts do not establish that it solves it.",
+      "validation_needed": [
+        "Read both full papers and verify the extracted statements in context.",
+        "Check whether the method's assumptions match the target problem.",
+        "Design a controlled experiment against the target paper's baseline."
+      ]
+    },
+    {
+      "problem_paper": "The Role of Nuclear Energy in Sustainable Development and Energy Security: A Review",
+      "problem_url": "https://doi.org/10.51244/ijrsi.2026.1311000203",
+      "problem_field": "Energy",
+      "problem_statement": "The review identifies limited integration of environmental, technological, economic, and social dimensions as a key research gap.",
+      "method_paper": "The Polish adaptation of the engagement in meaningful activities survey (EMAS)",
+      "method_url": "https://doi.org/10.18290/rpsych.2017.20.4-6en",
+      "method_field": "Psychology",
+      "candidate_method_statement": "We present definitions of key concepts, previous research related to the survey, and preliminary research on the Polish version of the survey.",
+      "shared_terms": [
+        "key",
+        "research"
+      ],
+      "mapped_bridges": [],
+      "lexical_overlap": 0.1,
+      "evidence_scope": "abstract",
+      "interpretation": "Hypothesis only: the second paper's method may be relevant to the first paper's stated challenge. The abstracts do not establish that it solves it.",
+      "validation_needed": [
+        "Read both full papers and verify the extracted statements in context.",
+        "Check whether the method's assumptions match the target problem.",
+        "Design a controlled experiment against the target paper's baseline."
+      ]
+    },
+    {
+      "problem_paper": "The Role of Nuclear Energy in Sustainable Development and Energy Security: A Review",
+      "problem_url": "https://doi.org/10.51244/ijrsi.2026.1311000203",
+      "problem_field": "Energy",
+      "problem_statement": "Future research should address integrated energy systems, waste management, public participation, advanced technologies, and nuclear–renewable energy integration",
+      "method_paper": "Dynamic Deformation of Polycrystalline Alloys",
+      "method_url": "https://doi.org/10.15407/ufm.27.04.840",
+      "method_field": "Engineering",
+      "candidate_method_statement": "To address these challenges, researchers are globally leveraging a synergistic approach, combining sophisticated experimental techniques with advanced computational constitutive modelling.",
+      "shared_terms": [
+        "address",
+        "advanced"
+      ],
+      "mapped_bridges": [],
+      "lexical_overlap": 0.0741,
+      "evidence_scope": "abstract",
+      "interpretation": "Hypothesis only: the second paper's method may be relevant to the first paper's stated challenge. The abstracts do not establish that it solves it.",
+      "validation_needed": [
+        "Read both full papers and verify the extracted statements in context.",
+        "Check whether the method's assumptions match the target problem.",
+        "Design a controlled experiment against the target paper's baseline."
+      ]
+    },
+    {
+      "problem_paper": "The Role of Nuclear Energy in Sustainable Development and Energy Security: A Review",
+      "problem_url": "https://doi.org/10.51244/ijrsi.2026.1311000203",
+      "problem_field": "Energy",
+      "problem_statement": "Future research should address integrated energy systems, waste management, public participation, advanced technologies, and nuclear–renewable energy integration",
+      "method_paper": "Dynamic Deformation of Polycrystalline Alloys",
+      "method_url": "https://doi.org/10.15407/ufm.27.04.840",
+      "method_field": "Engineering",
+      "candidate_method_statement": "It synthesizes current literature regarding both empirical observations and theoretical frameworks, focusing on the fundamental mechanisms of dynamic deformation, energy dissipation, and fracture evolution in modern polycrystalline systems.",
+      "shared_terms": [
+        "energy",
+        "systems"
+      ],
+      "mapped_bridges": [],
+      "lexical_overlap": 0.0588,
+      "evidence_scope": "abstract",
+      "interpretation": "Hypothesis only: the second paper's method may be relevant to the first paper's stated challenge. The abstracts do not establish that it solves it.",
+      "validation_needed": [
+        "Read both full papers and verify the extracted statements in context.",
+        "Check whether the method's assumptions match the target problem.",
+        "Design a controlled experiment against the target paper's baseline."
+      ]
+    },
+    {
+      "problem_paper": "Service Quality Priorities in Culinary Booth Customer Satisfaction",
+      "problem_url": "https://doi.org/10.21070/acopen.12.2027.14318",
+      "problem_field": "Business, Management and Accounting",
+      "problem_statement": "Knowledge Gap: Previous studies generally used only a single method to measure customer satisfaction, resulting in a lack of comprehensive analysis regarding satisfaction levels, service gaps, and priority service improvements specifically for each booth.",
+      "method_paper": "Descriptive Approaches to Crystallization and Recrystallization Front Transformations",
+      "method_url": "https://doi.org/10.15407/ufm.27.04.767",
+      "method_field": "Materials Science",
+      "candidate_method_statement": "The paper presents a comprehensive analysis of physical, mathematical, and computational approaches used to describe the transformation and propagation of crystallization and recrystallization fronts.",
+      "shared_terms": [
+        "analysis",
+        "comprehensive"
+      ],
+      "mapped_bridges": [],
+      "lexical_overlap": 0.0588,
+      "evidence_scope": "abstract",
+      "interpretation": "Hypothesis only: the second paper's method may be relevant to the first paper's stated challenge. The abstracts do not establish that it solves it.",
+      "validation_needed": [
+        "Read both full papers and verify the extracted statements in context.",
+        "Check whether the method's assumptions match the target problem.",
+        "Design a controlled experiment against the target paper's baseline."
+      ]
+    },
+    {
+      "problem_paper": "Critical Current in Superconductors with Strong Pinning of Abrikosov’s Vortice",
+      "problem_url": "https://doi.org/10.15407/ufm.27.04.673",
+      "problem_field": "Physics and Astronomy",
+      "problem_statement": "One of the most important challenges in applied superconductivity is increasing the current-carrying capacity and, accordingly, the critical current of superconducting materials used in modern electrical engineering and electronics.",
+      "method_paper": "Dynamic Deformation of Polycrystalline Alloys",
+      "method_url": "https://doi.org/10.15407/ufm.27.04.840",
+      "method_field": "Engineering",
+      "candidate_method_statement": "It synthesizes current literature regarding both empirical observations and theoretical frameworks, focusing on the fundamental mechanisms of dynamic deformation, energy dissipation, and fracture evolution in modern polycrystalline systems.",
+      "shared_terms": [
+        "current",
+        "modern"
+      ],
+      "mapped_bridges": [],
+      "lexical_overlap": 0.0541,
+      "evidence_scope": "abstract",
+      "interpretation": "Hypothesis only: the second paper's method may be relevant to the first paper's stated challenge. The abstracts do not establish that it solves it.",
+      "validation_needed": [
+        "Read both full papers and verify the extracted statements in context.",
+        "Check whether the method's assumptions match the target problem.",
+        "Design a controlled experiment against the target paper's baseline."
+      ]
+    },
+    {
+      "problem_paper": "Service Quality Priorities in Culinary Booth Customer Satisfaction",
+      "problem_url": "https://doi.org/10.21070/acopen.12.2027.14318",
+      "problem_field": "Business, Management and Accounting",
+      "problem_statement": "Aims: This research intends to evaluate the satisfaction levels of customers, identify the gaps between customer expectations and perceived performance, and ascertain which service features should take precedence for enhancement at Es Puter Soerabaja by utilizing the Customer Satisfaction Index (CSI), GAP Analysis, and Importance Performance Analysis (IPA) techniques.",
+      "method_paper": "Descriptive Approaches to Crystallization and Recrystallization Front Transformations",
+      "method_url": "https://doi.org/10.15407/ufm.27.04.767",
+      "method_field": "Materials Science",
+      "candidate_method_statement": "The thin-interface analysis is presented as a mathematical framework ensuring quantitative consistency between phase-field simulations and sharp-interface models.",
+      "shared_terms": [
+        "analysis",
+        "between"
+      ],
+      "mapped_bridges": [],
+      "lexical_overlap": 0.0513,
+      "evidence_scope": "abstract",
+      "interpretation": "Hypothesis only: the second paper's method may be relevant to the first paper's stated challenge. The abstracts do not establish that it solves it.",
+      "validation_needed": [
+        "Read both full papers and verify the extracted statements in context.",
+        "Check whether the method's assumptions match the target problem.",
+        "Design a controlled experiment against the target paper's baseline."
+      ]
+    },
+    {
+      "problem_paper": "Integrating Vertical Green Façades to Enhance Energy Efficiency in Mixed-Use Buildings in a Highland Tropical Climate: A Mixed-Methods Study of Jos, Nigeria",
+      "problem_url": "https://doi.org/10.64488/kwmij.v2i2.62",
+      "problem_field": "Environmental Science",
+      "problem_statement": "A mixed-methods design was adopted, combining a structured literature review, field observation and microclimate measurement at a 0.42-hectare site on Rayfield Road (Jos South), a questionnaire survey of 27 architects and allied professionals, the analysis of five case studies (World Trade Center Abuja; One Central Park, Sydney; Bosco Verticale, Milan; Parkroyal on Pickering, Singapore; and Oasia Hotel Downtown, Singapore), and whole-building energy simulation in DesignBuilder/EnergyPlus of a baseline, a VGS-integrated and a fully optimised building model.",
+      "method_paper": "The Role of Nuclear Energy in Sustainable Development and Energy Security: A Review",
+      "method_url": "https://doi.org/10.51244/ijrsi.2026.1311000203",
+      "method_field": "Energy",
+      "candidate_method_statement": "This study conducted a systematic literature review guided by the Preferred Reporting Items for Systematic Reviews and Meta-Analyses (PRISMA) framework.",
+      "shared_terms": [
+        "literature",
+        "review"
+      ],
+      "mapped_bridges": [],
+      "lexical_overlap": 0.0323,
+      "evidence_scope": "abstract",
+      "interpretation": "Hypothesis only: the second paper's method may be relevant to the first paper's stated challenge. The abstracts do not establish that it solves it.",
+      "validation_needed": [
+        "Read both full papers and verify the extracted statements in context.",
+        "Check whether the method's assumptions match the target problem.",
+        "Design a controlled experiment against the target paper's baseline."
+      ]
+    },
+    {
+      "problem_paper": "Integrating Vertical Green Façades to Enhance Energy Efficiency in Mixed-Use Buildings in a Highland Tropical Climate: A Mixed-Methods Study of Jos, Nigeria",
+      "problem_url": "https://doi.org/10.64488/kwmij.v2i2.62",
+      "problem_field": "Environmental Science",
+      "problem_statement": "A mixed-methods design was adopted, combining a structured literature review, field observation and microclimate measurement at a 0.42-hectare site on Rayfield Road (Jos South), a questionnaire survey of 27 architects and allied professionals, the analysis of five case studies (World Trade Center Abuja; One Central Park, Sydney; Bosco Verticale, Milan; Parkroyal on Pickering, Singapore; and Oasia Hotel Downtown, Singapore), and whole-building energy simulation in DesignBuilder/EnergyPlus of a baseline, a VGS-integrated and a fully optimised building model.",
+      "method_paper": "Dynamic Deformation of Polycrystalline Alloys",
+      "method_url": "https://doi.org/10.15407/ufm.27.04.840",
+      "method_field": "Engineering",
+      "candidate_method_statement": "It synthesizes current literature regarding both empirical observations and theoretical frameworks, focusing on the fundamental mechanisms of dynamic deformation, energy dissipation, and fracture evolution in modern polycrystalline systems.",
+      "shared_terms": [
+        "energy",
+        "literature"
+      ],
+      "mapped_bridges": [],
+      "lexical_overlap": 0.0278,
+      "evidence_scope": "abstract",
+      "interpretation": "Hypothesis only: the second paper's method may be relevant to the first paper's stated challenge. The abstracts do not establish that it solves it.",
+      "validation_needed": [
+        "Read both full papers and verify the extracted statements in context.",
+        "Check whether the method's assumptions match the target problem.",
+        "Design a controlled experiment against the target paper's baseline."
+      ]
     }
   ],
   "source_counts": {
@@ -64,10 +251,12 @@
     }
   ],
   "status": "partial",
-  "method": "Cross-field pairing from explicit mapped phrases in abstracts; unverified candidates, not discovery claims.",
+  "method": "Rule-based extraction and cross-field matching of abstract sentences; hypotheses require full-paper and experimental validation.",
+  "evidence_policy": "No generated claims are presented as paper findings. Extracted sentences are verbatim snippets from source abstracts.",
   "limitations": [
-    "Only papers with abstracts and a classified discipline can form connections.",
-    "Concept mapping is a transparent lexical heuristic; it can miss synonyms and context.",
-    "Every candidate needs domain-expert review; shared concepts do not prove scientific relevance or novelty."
+    "This release reads abstracts only, not full paper text.",
+    "Problem and method extraction uses transparent phrase cues and will miss implicit statements or paraphrases.",
+    "Lexical overlap is a retrieval hint, not proof of technical compatibility or a solution.",
+    "No candidate is a validated scientific discovery; full-text review and experiments are required."
   ]
 }
