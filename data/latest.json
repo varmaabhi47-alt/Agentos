@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-15T16:48:15.913678+00:00",
+  "generated_at": "2026-12-15T17:03:47.982364+00:00",
   "window_days": 7,
   "paper_count": 100,
   "full_text_paper_count": 4,
@@ -312,17 +312,31 @@
     }
   ],
   "ai_reasoning": {
-    "enabled": false,
+    "enabled": true,
     "provider": "None",
     "model": "none",
-    "status": "not_configured",
+    "status": "error",
     "fallback_order": [
       "Gemini free tier",
       "Groq free plan",
       "OpenRouter free router"
     ],
     "paid_fallback": false,
-    "reason": "Add GEMINI_API_KEY, GROQ_API_KEY, or OPENROUTER_API_KEY as GitHub Actions secrets. No paid fallback."
+    "reason": "All configured free providers failed; no paid fallback was attempted.",
+    "provider_errors": [
+      {
+        "provider": "Gemini free tier",
+        "error": "HTTPError: HTTP Error 503: Service Unavailable"
+      },
+      {
+        "provider": "Groq free plan",
+        "error": "HTTPError: HTTP Error 403: Forbidden"
+      },
+      {
+        "provider": "OpenRouter free router",
+        "error": "JSONDecodeError: Unterminated string starting at: line 1 column 4833 (char 4832)"
+      }
+    ]
   },
   "source_counts": {
     "OpenAlex": 100
@@ -330,7 +344,7 @@
   "source_errors": [
     {
       "source": "arXiv",
-      "error": "HTTPError: HTTP Error 500: Internal Server Error"
+      "error": "HTTPError: HTTP Error 429: Too Many Requests"
     },
     {
       "source": "full_text",
