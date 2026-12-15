@@ -12,6 +12,19 @@ PROBLEM_CUES=("however","remain challenging","remains challenging","remains diff
  "future work","future research","open problem","unsolved","bottleneck")
 METHOD_CUES=("we propose","we present","we introduce","we develop","we demonstrate","we apply",
  "our method","our approach","our framework","our model","the proposed","a novel","algorithm","framework","approach","method")
+# Only technique/method families qualify as transferable methods.
+# Broad subject or material categories are intentionally excluded.
+METHOD_CONCEPTS = frozenset({
+    "reinforcement learning", "machine learning", "computer vision", "graph learning",
+    "bayesian inference", "causal inference", "optimal control", "control theory",
+    "signal processing", "information theory", "optimization", "operations research",
+    "network science", "topological data analysis", "federated learning",
+    "privacy-preserving computation", "remote sensing", "geospatial analysis",
+    "computational chemistry", "finite element analysis", "digital twins",
+    "formal verification", "sensor fusion", "decision analysis", "statistical modelling",
+    "psychometrics", "epidemiological modelling", "ecological modelling",
+})
+
 STOP=set("""a an the and or but if while with without in on at by for from of to into via is are was were
 be been being this that these those it its we our they their can could may might will would should
 have has had do does did using use used based study paper method methods results show shows shown
@@ -39,7 +52,7 @@ def extract_statements(paper):
     abstract=paper.get("abstract") or ""; full=paper.get("full_text") or ""
     text=full if len(full)>=100 else abstract; sentences=_sentences(text)
     return {"problems":[s for s in sentences if _readable_english_evidence(s) and any(c in s.casefold() for c in PROBLEM_CUES)][:6],
-      "methods":[s for s in sentences if _readable_english_evidence(s) and any(c in s.casefold() for c in METHOD_CUES) and concepts(s)][:6],
+      "methods":[s for s in sentences if _readable_english_evidence(s) and any(c in s.casefold() for c in METHOD_CUES) and (set(concepts(s)) & METHOD_CONCEPTS)][:6],
       "abstract":abstract,"context_text":text,
       "evidence_scope":"open_access_full_text" if full and text is full else "abstract"}
 
@@ -60,7 +73,7 @@ def find_problem_solution_candidates(papers,limit=30):
                 if fa.casefold()==fb.casefold() or "unclassified" in (fa.casefold(),fb.casefold()): continue
                 for method in db["methods"]:
                     score,shared=_similarity(problem,method)
-                    mconcepts=concepts(method)
+                    mconcepts={k:v for k,v in concepts(method).items() if k in METHOD_CONCEPTS}
                     bridges=transfer_bridges(pconcepts,mconcepts)
                     if not bridges: continue
                     bridge=sorted({x["problem_concept"]+" → "+x["method_concept"] for x in bridges})
@@ -125,7 +138,7 @@ def candidate_generation_diagnostics(papers):
             for problem in da["problems"]:
                 pc=concepts(da["context_text"])
                 for method in db["methods"]:
-                    if transfer_bridges(pc,concepts(method)):
+                    if transfer_bridges(pc,{k:v for k,v in concepts(method).items() if k in METHOD_CONCEPTS}):
                         found=True
                         break
                 if found: break
