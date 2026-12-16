@@ -7,7 +7,7 @@ from engine.sources import fetch_all, fetch_openalex_method_backfill, fetch_open
 from engine.structural_abstractor import abstract_problem, select_diverse_structural_abstractions
 from engine.method_index import load_method_index, refresh_method_index, write_method_index, load_method_index_state, write_method_index_state
 from engine.problem_solution import extract_statements
-
+from engine.historical_problem_library import (load_library, load_state, write_library, write_state,\n    next_historical_slice, fetch_historical_problem_slice, refresh_problem_library)\n
 def write_checkpoint(root, stage, papers, errors, **extra):
     """Persist a small, source-grounded progress marker for interrupted scans."""
     payload = {
@@ -56,6 +56,44 @@ def main():
         if key and key not in recent_keys:
             papers.append(method_paper)
             recent_keys.add(key)
+    # Historical problem discovery is a separate, rotating, evidence-gated library.
+    # It does not change the established method/solution discovery path above.
+    problem_library_path=root/"data"/"problem_library.jsonl"
+    problem_state_path=root/"data"/"problem_library_state.json"
+    problem_library=load_library(problem_library_path)
+    problem_state=load_state(problem_state_path)
+    problem_slice_stats={"problem_library_records":len(problem_library),"added":0,"updated":0,
+                         "rejected_without_strong_evidence":0}
+    try:
+        start_year,end_year,search_term,next_state=next_historical_slice(problem_state)
+        historical_problem_hits=fetch_historical_problem_slice(
+            start_year,end_year,search_term,limit=100)
+        problem_library,problem_slice_stats=refresh_problem_library(
+            problem_library,historical_problem_hits,max_records=500)
+        write_library(problem_library_path,problem_library)
+        write_state(problem_state_path,next_state)
+        problem_slice_stats.update({"searched_start_year":start_year,
+          "searched_end_year":end_year,"search_term":search_term,
+          "records_returned":len(historical_problem_hits),"status":"completed"})
+    except Exception as exc:
+        problem_slice_stats["error"]=f"{type(exc).__name__}: {str(exc)[:250]}"
+        problem_slice_stats["status"]="error"
+        errors.append({"source":"OpenAlex historical problem library",
+                       "error":problem_slice_stats["error"]})
+        write_library(problem_library_path,problem_library)
+        write_state(problem_state_path,problem_state)
+    # Only the best 500 evidence-gated historical problem papers enter matching.
+    existing_keys={(p.get("doi") or p.get("id") or p.get("url")) for p in papers}
+    injected_problem_papers=0
+    for problem_paper in problem_library:
+        key=problem_paper.get("doi") or problem_paper.get("id") or problem_paper.get("url")
+        if key and key not in existing_keys:
+            papers.append(problem_paper)
+            existing_keys.add(key)
+            injected_problem_papers+=1
+    problem_slice_stats["historical_problem_papers_added_to_matching_pool"]=injected_problem_papers
+    problem_slice_stats["library_target"]=500
+    problem_slice_stats["selection_policy"]="Historical year-slice retrieval; local limitation/future-work evidence extraction; structural bottleneck required; no AI review during library curation."
     # Recent problem retrieval remains 7 days by default; established methods
     # are supplied by the separately persisted 6-36 month method index.
     # Limitations-first: spend the bounded PDF budget before generic pair ranking.
@@ -156,9 +194,13 @@ def main():
       "hard_pdf_budget":5
     }
     screening["persistent_method_index"]=index_stats
+    screening["historical_problem_library"]=problem_slice_stats
     screening["structural_query_retrieval"]=structural_stats
     screening["recent_problem_source_records"]=max(0,len(papers)-len(indexed)-len(accepted_structural))
     report=build_problem_solution_report(papers,errors,days,screening,generated_candidates)
+    report["historical_problem_library"]=problem_slice_stats
+    report["selection_scope"]["description"]=("Recent problem-paper retrieval is retained, supplemented by a persistent, evidence-gated historical problem library. "
+      "The existing historical method index, structural method searches, survey-to-primary-method expansion and AI routing remain unchanged.")
     write_checkpoint(root, "report_generated", papers, errors,
       candidate_count=len(report.get("problem_solution_candidates", [])),
       ontology_version=report.get("ontology_version"))
