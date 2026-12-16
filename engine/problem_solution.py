@@ -81,19 +81,64 @@ def _is_result_only_problem(sentence):
     )
     return any(re.search(pattern,value) for pattern in patterns)
 
+def extract_named_research_sections(full_text):
+    """Extract explicitly headed Limitations/Future Work/Discussion/Conclusion sections.
+
+    Headings are detected conservatively on standalone lines so ordinary prose
+    mentioning a limitation is not mislabeled as a dedicated section.
+    """
+    lines=(full_text or "").splitlines()
+    heading=re.compile(r"^\\s{0,3}(?:#{1,6}\\s*)?(?:(?:\\d+(?:\\.\\d+)*|[A-Z])\\s*[.)]\\s*)?(limitations?(?: and future work)?|future work|future research|discussion|conclusions?)\\s*[:.]?\\s*$",re.I)
+    boundaries=[]
+    for i,line in enumerate(lines):
+        match=heading.match(line.strip())
+        if match:
+            name=match.group(1).casefold()
+            kind="limitations" if name.startswith("limitation") else ("future_work" if name.startswith("future") else name.rstrip("s"))
+            boundaries.append((i,kind))
+    sections={}
+    for pos,(start,kind) in enumerate(boundaries):
+        end=boundaries[pos+1][0] if pos+1<len(boundaries) else len(lines)
+        body="\\n".join(lines[start+1:end]).strip()
+        if body:
+            sections.setdefault(kind,[]).append(body)
+    return {kind:"\\n".join(parts) for kind,parts in sections.items()}
+
+
 def extract_statements(paper):
     abstract=paper.get("abstract") or ""; full=paper.get("full_text") or ""
-    text=full if len(full)>=100 else abstract; sentences=_sentences(text)
-    readable=[s for s in sentences if _readable_english_evidence(s)]
-    problem_candidates=[s for s in readable if any(c in s.casefold() for c in PROBLEM_CUES) and not _is_result_only_problem(s)]
-    method_cue_candidates=[s for s in readable if any(c in s.casefold() for c in METHOD_CUES)]
+    text=full if len(full)>=100 else abstract
+    named_sections=extract_named_research_sections(full) if full else {}
+    # Dedicated limitations/future-work sections are first-class evidence.
+    # Discussion/conclusion sections are secondary; the whole text/abstract
+    # remains a fallback so papers without explicit headings are still usable.
+    priority_text="\\n".join(named_sections.get(k,"") for k in
+      ("limitations","future_work","discussion","conclusion"))
+    priority_sentences=[s for s in _sentences(priority_text) if _readable_english_evidence(s)]
+    all_sentences=[s for s in _sentences(text) if _readable_english_evidence(s)]
+    problem_pool=priority_sentences+all_sentences
+    problem_candidates=[]
+    for sentence in problem_pool:
+        if any(c in sentence.casefold() for c in PROBLEM_CUES) and not _is_result_only_problem(sentence):
+            if sentence.casefold() not in {x.casefold() for x in problem_candidates}:
+                problem_candidates.append(sentence)
+    method_cue_candidates=[s for s in all_sentences if any(c in s.casefold() for c in METHOD_CUES)]
     methods=[s for s in method_cue_candidates if (set(concepts(s)) & METHOD_CONCEPTS)]
     rejected_methods=[s for s in method_cue_candidates if not (set(concepts(s)) & METHOD_CONCEPTS)]
+    problem_sources={}
+    for sentence in problem_candidates[:6]:
+        section_source=next((k for k in ("limitations","future_work","discussion","conclusion")
+          if sentence.casefold() in {x.casefold() for x in _sentences(named_sections.get(k,""))}),None)
+        problem_sources[sentence]="dedicated_"+section_source if section_source else ("full_text_or_abstract_cue")
     return {"problems":problem_candidates[:6],"methods":methods[:6],
+      "problem_evidence_sources":problem_sources,
+      "dedicated_limitations_sections_found":len(named_sections.get("limitations",""))>0,
+      "named_research_sections_found":sorted(named_sections),
       "method_cue_sentences_seen":len(method_cue_candidates),
       "method_cues_rejected_without_method_family":len(rejected_methods),
       "method_cue_examples_rejected":rejected_methods[:3],
       "abstract":abstract,"context_text":text,
+      "named_research_sections":named_sections,
       "evidence_scope":"open_access_full_text" if full and text is full else "abstract"}
 
 def _similarity(a,b):
