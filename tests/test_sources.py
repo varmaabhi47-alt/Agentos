@@ -121,6 +121,11 @@ class SourceRetryTests(unittest.TestCase):
         self.assertIn("FIRST_PDATE",query["query"][0])
         self.assertEqual(query["sort"],["P_PDATE_D desc"])
 
+    def test_europe_pmc_rejects_incomplete_success_payload(self):
+        with mock.patch("engine.sources._get",return_value=b'{"version":"6.9"}'):
+            with self.assertRaisesRegex(RuntimeError,"incomplete search response"):
+                fetch_europe_pmc(days=7,limit=10)
+
     def test_europe_pmc_does_not_expose_subscription_pdf(self):
         payload={"resultList":{"result":[{
           "id":"1","source":"MED","title":"Paywalled paper",
