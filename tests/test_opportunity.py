@@ -11,7 +11,8 @@ class OpportunityTests(unittest.TestCase):
         ranked=rank_candidates([candidate],papers)
         self.assertGreaterEqual(ranked[0]["transfer_plausibility_score"],0)
         self.assertEqual(ranked[0]["cross_field_distance_score"],50)
-        self.assertEqual(ranked[0]["score_components"]["citation_neighbour_support"],12)
+        self.assertEqual(ranked[0]["score_components"]["distance_penalty_direct_citation"],35)
+        self.assertEqual(ranked[0]["score_components"]["distance_penalty_shared_topics"],15)
         self.assertEqual(ranked[0]["score_type"],"two_axis_heuristic_not_probability")
         self.assertTrue(ranked[0]["citation_context"]["problem_paper_cites_method_paper"])
         self.assertTrue(ranked[0]["citation_context"]["support_is_context_not_proof"])
@@ -38,7 +39,7 @@ class OpportunityTests(unittest.TestCase):
           "mapped_bridges":["nuclear energy systems → simulation methods"],
           "lexical_overlap":0.1}],papers)
         self.assertEqual(ranked[0]["citation_context"]["shared_reference_count"],2)
-        self.assertEqual(ranked[0]["score_components"]["citation_neighbour_support"],12)
+        self.assertEqual(ranked[0]["score_components"]["distance_penalty_shared_references"],10)
 
     def test_pdf_selection_is_bounded_and_deduplicated(self):
         papers=[{"url":x,"full_text_pdf_url":"https://x/"+x+".pdf"} for x in "abcdef"]
