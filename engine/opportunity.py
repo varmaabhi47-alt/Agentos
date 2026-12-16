@@ -11,13 +11,26 @@ def _topic_ids(paper):
 def _topic_names(paper):
     return {t.get("name","").casefold() for t in paper.get("topics",[]) if isinstance(t,dict) and t.get("name")}
 
+def _title_task_alignment(problem_title, method_title):
+    """Count concrete shared task/population terms in paper titles, not generic method words."""
+    ignored={"the","and","for","with","from","into","among","using","study","analysis",
+      "effect","impact","empirical","evidence","research","new","based","approach",
+      "method","methods","model","models","paper","case","a","an","of","in","on","to"}
+    left={w for w in __import__("re").findall(r"[a-z][a-z0-9-]{2,}",(problem_title or "").casefold()) if w not in ignored}
+    right={w for w in __import__("re").findall(r"[a-z][a-z0-9-]{2,}",(method_title or "").casefold()) if w not in ignored}
+    shared=left & right
+    return min(20,len(shared)*4),sorted(shared)
+
 def score_candidate(candidate, papers_by_url):
     """Attach a 0-100 heuristic score and explicit score components."""
     a=papers_by_url.get(candidate.get("problem_url"),{})
     b=papers_by_url.get(candidate.get("method_url"),{})
     bridge_count=len(candidate.get("mapped_bridges",[]))
     lexical=float(candidate.get("lexical_overlap") or 0)
+    title_alignment, shared_title_terms = _title_task_alignment(a.get("title") or candidate.get("problem_paper"),
+                                                                  b.get("title") or candidate.get("method_paper"))
     score_parts={
+      "specific_problem_method_title_alignment":title_alignment,
       "explicit_phrase_grounded_transfer_bridge":min(35,bridge_count*20),
       "problem_method_text_alignment":min(15,round(lexical*75)),
       "cross_field_transfer":15 if candidate.get("problem_field","").casefold()!=candidate.get("method_field","").casefold() else 0,
@@ -67,6 +80,7 @@ def score_candidate(candidate, papers_by_url):
     if score_parts["topic_context"]: reasons.append("shared OpenAlex topic context")
     if score_parts["open_access_full_text_potential"]: reasons.append("both papers expose an open PDF link")
     if not reasons: reasons.append("abstract cue and cross-field match only")
+    candidate["shared_title_task_terms"]=shared_title_terms
     candidate["opportunity_score"]=score
     candidate["score_components"]=score_parts
     candidate["score_reasons"]=reasons
