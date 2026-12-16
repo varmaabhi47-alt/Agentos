@@ -146,8 +146,14 @@ def select_full_text_papers(candidates,papers,max_documents=5):
             if len(selected)>=max(0,max_documents): return selected
     return selected
 
-def opportunity_stats(papers,candidates,selected):
+def opportunity_stats(papers,candidates,selected,source_limit=100):
+    cap=max(1,min(int(source_limit),100))
     return {"metadata_screened_papers":len(papers),"candidate_pairs_before_full_text":len(candidates),
       "full_text_papers_selected":len(selected),"full_text_document_budget":5,
-      "ranking_method":"Deterministic heuristic: mapped concept bridge, lexical alignment, cross-field status, open-PDF availability, citation-neighbour and OpenAlex topic context.",
+      "retrieval_scope":{"publication_window_days":"configured per run (default 7)",
+        "per_source_result_cap":cap,"sources":["OpenAlex","arXiv","Europe PMC"],
+        "citation_expansion_cap":20,"is_exhaustive_global_corpus":False,
+        "coverage_note":"This is a bounded recent-literature sample, not a crawl or search of hundreds of thousands of papers."},
+      "ranking_method":"Deterministic heuristic: phrase-grounded problem/method concept bridge, concrete task-term alignment, cross-field status, lexical alignment, open-PDF availability, citation-neighbour and OpenAlex topic context.",
+      "ai_review_gate":"A bridge plus at least two shared concrete task terms or strong title-task alignment; broad shared labels alone are not eligible.",
       "scores_are_probabilities":False}
