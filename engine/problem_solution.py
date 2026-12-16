@@ -84,7 +84,7 @@ def _is_result_only_problem(sentence):
 def extract_named_research_sections(full_text):
     """Extract explicitly headed Limitations/Future Work/Discussion/Conclusion sections."""
     lines=(full_text or "").splitlines()
-    heading=re.compile(r"^\\s{0,3}(?:#{1,6}\\s*)?(?:(?:\\d+(?:\\.\\d+)*|[A-Z])\\s*[.)]\\s*)?(research limitations(?:/implications)?|study limitations(?: and implications)?|strengths and limitations|limitations?(?: and future (?:work|research|directions))?|future (?:work|research|directions)|directions for future research|discussion|concluding remarks|conclusions?|references|acknowledgements?|appendix)\\s*[:.]?\\s*$",re.I)
+    heading=re.compile(r"^\s{0,3}(?:#{1,6}\s*)?(?:(?:\d+(?:\.\d+)*|[A-Z])\s*[.)]\s*)?(research limitations(?:/implications)?|study limitations(?: and implications)?|strengths and limitations|limitations?(?: and future (?:work|research|directions))?|future (?:work|research|directions)|directions for future research|discussion|concluding remarks|conclusions?|references|acknowledgements?|appendix)\s*[:.]?\s*$",re.I)
     boundaries=[]
     for i,line in enumerate(lines):
         match=heading.match(line.strip())
