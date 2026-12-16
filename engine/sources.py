@@ -52,11 +52,18 @@ def _abstract(index):
     return " ".join(words[i] for i in sorted(words))
 
 def _pdf_url(item):
-    locations=[item.get("best_oa_location") or {},item.get("primary_location") or {}]
-    locations.extend(item.get("locations") or [])
+    """Return a PDF URL only when the source explicitly marks the location open access."""
+    open_access=(item.get("open_access") or {}).get("is_oa") is True
+    locations=[]
+    best=item.get("best_oa_location") or {}
+    if best and open_access:
+        locations.append(best)
+    locations.extend(loc for loc in (item.get("locations") or [])
+      if isinstance(loc,dict) and loc.get("is_oa") is True)
     for loc in locations:
         url=(loc.get("pdf_url") or "").strip()
-        if url.startswith(("https://","http://")): return url
+        if url.startswith("https://"):
+            return url
     return ""
 
 def _topic_record(topic):
