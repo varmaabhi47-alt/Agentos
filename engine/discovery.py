@@ -13,7 +13,7 @@ from datetime import datetime, timezone
 # Versioned, phrase-based ontology. Keep entries specific enough to avoid
 # generic word collisions. Add synonyms only when they refer to the same
 # technical concept; do not infer concepts from isolated broad words.
-ONTOLOGY_VERSION = "2.5"
+ONTOLOGY_VERSION = "2.6"
 CONCEPTS = {
     "robotics": (
         "robotics", "robotic manipulation", "robot manipulation",
@@ -205,6 +205,12 @@ CONCEPTS = {
         "microbial natural products", "microbial metabolites", "microbial biosynthesis",
         "secondary metabolite biosynthesis", "biosynthetic gene cluster",
     ),
+    # Narrow problem-domain concept observed in the live corpus. Keep the
+    # phrases specific to transfusion safety rather than mapping generic health gaps.
+    "hemovigilance": (
+        "hemovigilance", "transfusion safety", "transfusion reaction reporting",
+        "blood transfusion safety",
+    ),
     "cardiovascular physiology": (
         "cardiovascular physiology", "cardiorespiratory fitness", "heart rate variability",
         "blood pressure", "cardiovascular health", "vascular function",
@@ -294,6 +300,7 @@ TRANSFER_COMPATIBILITY = {
     "service quality": ("psychometrics","decision analysis","statistical modelling","causal inference","operations research","optimization","survey methods","qualitative analysis","experimental design"),
     "phytochemistry": ("computational chemistry","analytical chemistry","machine learning","bayesian inference","causal inference","graph learning","experimental design","statistical modelling","simulation methods"),
     "microbial natural products": ("computational chemistry","analytical chemistry","machine learning","graph learning","bayesian inference","optimization","experimental design","statistical modelling"),
+    "hemovigilance": ("psychometrics","statistical modelling","survey methods","experimental design"),
     "cardiovascular physiology": ("signal processing","causal inference","bayesian inference","machine learning","optimization","experimental design","statistical modelling","simulation methods"),
     "psychometrics": ("bayesian inference","causal inference","optimization","statistical modelling","machine learning","survey methods","qualitative analysis","experimental design"),
     "marine ecology": ("remote sensing","geospatial analysis","network science","bayesian inference","machine learning","simulation methods","experimental design","statistical modelling"),
