@@ -47,7 +47,8 @@ def main():
             paper["full_text_status"]=fetched.get("full_text_status","not_attempted")
     final_candidates=rank_candidates(find_problem_solution_candidates(papers),papers)
     screening=opportunity_stats(papers,abstract_candidates,selected,source_limit=limit)
-    screening["persistent_method_index"]=index_stats\n    screening["recent_problem_source_records"]=max(0,len(papers)-len(indexed))
+    screening["persistent_method_index"]=index_stats
+    screening["recent_problem_source_records"]=max(0,len(papers)-len(indexed))
     report=build_problem_solution_report(papers,errors,days,screening)
     out=root/"data"/"latest.json"; out.parent.mkdir(parents=True,exist_ok=True)
     out.write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding="utf-8")
