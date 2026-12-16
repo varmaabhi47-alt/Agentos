@@ -406,6 +406,38 @@ def candidate_generation_diagnostics(papers):
 
 def build_problem_solution_report(papers,errors,days,opportunity=None,candidates=None):
     candidates=rank_candidates(candidates if candidates is not None else find_problem_solution_candidates(papers),papers)
+    # Survey/review method papers are discovery hubs, not terminal candidates.
+    # Expand their named techniques into primary-study leads, then rerun the
+    # ordinary phrase-grounded candidate pipeline on the enlarged corpus.
+    from engine.sources import fetch_openalex_underlying_methods
+    survey_expansion={"surveys_detected":0,"primary_method_records_returned":0,"surveys":[],
+      "errors":[],"interpretation":"No survey expansion attempted."}
+    by_url={p.get("url"):p for p in papers if p.get("url")}
+    survey_candidates=[]
+    for candidate in candidates:
+        method_paper=by_url.get(candidate.get("method_url"),{})
+        descriptor=" ".join((candidate.get("method_paper") or "",method_paper.get("title") or ""))
+        if re.search(r"\\b(review|survey|systematic review|meta-analysis|bibliometric)\\b",descriptor,re.I):
+            survey_candidates.append(method_paper)
+    if survey_candidates:
+        survey_expansion.update(surveys_detected=len(survey_candidates),interpretation=
+          "Survey papers triggered bounded named-method searches; retrieved records are leads, not validated methods.")
+        expanded=list(papers); seen_urls={p.get("url") for p in papers}
+        for survey in survey_candidates[:3]:
+            try:
+                primary,diag=fetch_openalex_underlying_methods(survey,max_methods=5,per_method=4)
+                survey_expansion["surveys"].append(diag)
+                for paper in primary:
+                    if paper.get("url") and paper["url"] not in seen_urls:
+                        expanded.append(paper); seen_urls.add(paper["url"])
+                survey_expansion["primary_method_records_returned"]+=len(primary)
+                survey_expansion["errors"].extend(diag.get("errors",[]))
+            except Exception as exc:
+                survey_expansion["errors"].append({"survey":survey.get("title",""),
+                  "error":f"{type(exc).__name__}: {str(exc)[:200]}"})
+        if len(expanded)>len(papers):
+            papers=expanded
+            candidates=rank_candidates(find_problem_solution_candidates(papers),papers)
     prior_art_errors=[]
     # One bounded phrase-combination OpenAlex query per deterministic-gated pair;
     # cap at two per run to match the AI-review budget and bound source retries.
@@ -437,6 +469,7 @@ def build_problem_solution_report(papers,errors,days,opportunity=None,candidates
     mapped_papers=sum(bool(concepts(p.get("abstract") or "")) for p in papers)
     selection_funnel={
       "retrieved_records":len(papers),
+      "survey_method_expansion":survey_expansion,
       "records_with_abstract":abstract_papers,
       "records_with_ontology_phrases":mapped_papers,
       "papers_with_unresolved_problem_cues":problem_papers,
