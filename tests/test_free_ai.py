@@ -10,7 +10,7 @@ class GroqProviderTests(unittest.TestCase):
     def test_groq_uses_free_plan_model_and_auth(self, mocked):
         response = MagicMock()
         response.__enter__.return_value.read.return_value = json.dumps({
-            "choices": [{"message": {"content": "{\\"analyses\\": []}"}}]
+            "choices": [{"message": {"content": '{"analyses": []}'}}]
         }).encode()
         mocked.return_value = response
         raw, model = free_ai._groq("test prompt", "test-secret")
@@ -27,7 +27,7 @@ class GroqProviderTests(unittest.TestCase):
     def test_unknown_model_is_forced_to_free_allowlist(self, mocked):
         response = MagicMock()
         response.__enter__.return_value.read.return_value = json.dumps({
-            "choices": [{"message": {"content": "{}"}}]
+            "choices": [{"message": {"content": '{"analyses": []}'}}]
         }).encode()
         mocked.return_value = response
         _, model = free_ai._groq("test", "key")
@@ -45,8 +45,6 @@ class GroqProviderTests(unittest.TestCase):
           {"problem_paper":"Duplicate","problem_url":"c","method_paper":"Method two","method_url":"m2","ai_review_eligible":True,"transfer_plausibility_score":80}]
         papers=[{"url":u,"abstract":"Paper evidence text"} for u in ("a","b","c","m1","m2")]
         got,status=free_ai.analyse(candidates,papers,max_pairs=2)
-        gemini_pair=json.loads(gemini.call_args.args[0].rsplit("\\n",1)[-1])["analyses"][0]
-        groq_pair=json.loads(groq.call_args.args[0].rsplit("\\n",1)[-1])["analyses"][0]
         self.assertIn("Strongest",gemini.call_args.args[0])
         self.assertIn("Lower",groq.call_args.args[0])
         self.assertEqual(status["providers_used"],["Gemini","Groq"])
