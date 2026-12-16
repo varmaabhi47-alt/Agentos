@@ -118,6 +118,7 @@ def main():
       "pdf_documents_selected":len(selected),
       "full_text_extracted":sum(1 for p in selected if p.get("full_text_status")=="extracted"),
       "dedicated_limitations_sections_found":sum(1 for x in section_audits if x.get("dedicated_limitations_sections_found")),
+      "dedicated_limitations_statements_found":sum(1 for x in section_audits for source in x.get("problem_evidence_sources",{}).values() if source=="dedicated_limitations"),
       "future_work_sections_found":sum(1 for x in section_audits if "future_work" in x.get("named_research_sections_found",[])),
       "discussion_sections_found":sum(1 for x in section_audits if "discussion" in x.get("named_research_sections_found",[])),
       "papers_without_targeted_sections":sum(1 for p in selected if p.get("full_text_status")=="extracted_no_target_sections"),
