@@ -66,8 +66,8 @@ def score_candidate(candidate, papers_by_url):
     method_evidence_score=int(candidate.get("method_evidence_score") or 0)
     method_title=(candidate.get("method_paper") or "").casefold()
     review_title=bool(__import__("re").search(
-      r"\\b(?:systematic review|literature review|scoping review|meta-analysis|bibliometric|"
-      r"survey|overview|tutorial|perspective)\\b",method_title))
+      r"\b(?:systematic review|literature review|scoping review|meta-analysis|bibliometric review|"
+      r"survey of|survey on|overview of|tutorial on|perspective on)\b",method_title))
     # A bridge is only a retrieval hint. AI review requires locally supported
     # problem evidence and a concrete method statement from a primary-method paper.
     evidence_gate=(problem_evidence_score>=4 and method_evidence_score>=4 and not review_title
