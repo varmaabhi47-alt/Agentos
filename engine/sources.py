@@ -2,29 +2,45 @@
 from __future__ import annotations
 import json, time, urllib.error, urllib.parse, urllib.request, xml.etree.ElementTree as ET
 from datetime import date, timedelta
+from email.utils import parsedate_to_datetime
 
 OPENALEX="https://api.openalex.org/works"
 ARXIV="https://export.arxiv.org/api/query"
 USER_AGENT="ScientificDiscoveryEngine/0.3 (open research metadata client)"
 
-def _get(url, timeout=25, max_bytes=8_000_000):
-    """Fetch a public source with bounded backoff for transient throttling."""
+def _get(url, timeout=40, max_bytes=8_000_000):
+    """Fetch a public source with conservative retries for transient failures.
+
+    arXiv can intermittently return 5xx even for valid requests. Retry those
+    responses more patiently, honour Retry-After (seconds or HTTP-date), and
+    never retry permanent 4xx responses.
+    """
     req=urllib.request.Request(url,headers={"User-Agent":USER_AGENT,"Accept":"application/json, application/atom+xml"})
-    for attempt in range(4):
+    transient=(429,500,502,503,504)
+    for attempt in range(5):
         try:
             with urllib.request.urlopen(req,timeout=timeout) as response:
                 data=response.read(max_bytes+1)
             if len(data)>max_bytes: raise ValueError("Response exceeded size limit")
             return data
         except urllib.error.HTTPError as exc:
-            if exc.code not in (429,500,502,503,504) or attempt==3: raise
+            if exc.code not in transient or attempt==4: raise
             retry_after=exc.headers.get("Retry-After") if exc.headers else None
-            try: delay=float(retry_after) if retry_after else 2**attempt
-            except (TypeError,ValueError): delay=2**attempt
-            time.sleep(min(max(delay,1),30))
+            delay=None
+            if retry_after:
+                try:
+                    delay=float(retry_after)
+                except (TypeError,ValueError):
+                    try:
+                        delay=max(0,(parsedate_to_datetime(retry_after)-__import__("datetime").datetime.now(parsedate_to_datetime(retry_after).tzinfo)).total_seconds())
+                    except (TypeError,ValueError,OverflowError):
+                        delay=None
+            if delay is None:
+                delay=3*(2**attempt)
+            time.sleep(min(max(delay,3),120))
         except (TimeoutError, urllib.error.URLError):
-            if attempt==3: raise
-            time.sleep(min(2**attempt,30))
+            if attempt==4: raise
+            time.sleep(min(3*(2**attempt),30))
     raise RuntimeError("Source retry loop ended unexpectedly")
 
 def _abstract(index):
@@ -82,11 +98,24 @@ def fetch_openalex(days=7,limit=100):
     return output
 
 def fetch_arxiv(days=7,limit=100):
-    params={"search_query":"all:*","start":"0","max_results":str(min(max(limit,1),100)),
+    # Bound the server-side search to the requested publication window. A
+    # catalogue-wide all:* query can be needlessly expensive and has been
+    # associated with intermittent arXiv 5xx responses.
+    cutoff=date.today()-timedelta(days=max(1,days))
+    start=cutoff.strftime("%Y%m%d")+"0000"
+    end=date.today().strftime("%Y%m%d")+"2359"
+    params={"search_query":f"submittedDate:[{start} TO {end}]","start":"0",
+      "max_results":str(min(max(limit,1),100)),
       "sortBy":"submittedDate","sortOrder":"descending"}
-    root=ET.fromstring(_get(ARXIV+"?"+urllib.parse.urlencode(params)).decode())
+    root=ET.fromstring(_get(ARXIV+"?"+urllib.parse.urlencode(params),timeout=60).decode())
     ns={"a":"http://www.w3.org/2005/Atom"}
-    cutoff=date.today()-timedelta(days=days); output=[]
+    first=root.find("a:entry",ns)
+    if first is not None:
+        ident=first.findtext("a:id",default="",namespaces=ns) or ""
+        if "/api/errors" in ident:
+            message=first.findtext("a:summary",default="Unknown arXiv API error",namespaces=ns)
+            raise RuntimeError("arXiv API query error: "+message)
+    output=[]
     for entry in root.findall("a:entry",ns):
         published=(entry.findtext("a:published",default="",namespaces=ns) or "")[:10]
         try:
