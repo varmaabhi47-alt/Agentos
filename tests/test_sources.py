@@ -209,8 +209,8 @@ class SourceRetryTests(unittest.TestCase):
     def test_limitations_first_pdf_selection_prioritizes_explicit_cues(self):
         from engine.sources import select_limitations_full_text_papers
         papers=[
-          {"title":"Generic paper","abstract":"A general study of modelling.","full_text_pdf_url":"https://x/generic.pdf","open_access":True,"date":"2026-12-16"},
-          {"title":"Study with limitations","abstract":"The study is limited by cross-sectional design and self-reported measures.","full_text_pdf_url":"https://x/limited.pdf","open_access":True,"date":"2026-12-15"},
+          {"source":"OpenAlex","title":"Generic paper","abstract":"A general study of modelling.","full_text_pdf_url":"https://x/generic.pdf","open_access":True,"date":"2026-12-16"},
+          {"source":"OpenAlex","title":"Study with limitations","abstract":"The study is limited by cross-sectional design and self-reported measures.","full_text_pdf_url":"https://x/limited.pdf","open_access":True,"date":"2026-12-15"},
           {"title":"No PDF","abstract":"Several limitations remain.","full_text_pdf_url":"","open_access":True}]
         selected=select_limitations_full_text_papers(papers,max_documents=2)
         self.assertEqual(selected[0]["title"],"Study with limitations")
