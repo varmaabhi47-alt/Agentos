@@ -152,7 +152,7 @@ class ProblemSolutionTests(unittest.TestCase):
 
     def test_dedicated_limitations_section_is_prioritized_over_abstract(self):
         paper={"abstract":"The study examines aircraft monitoring. However, image classification remains challenging in haze.",
-          "full_text":"Introduction\\nThis paper studies aircraft image classification.\\n\\nLimitations\\nAccurate aircraft image classification remains challenging under severe haze because observations are degraded.\\n\\nReferences\\nA limitation of this citation format is its length.",
+          "full_text":"Introduction\nThis paper studies aircraft image classification.\n\nLimitations\nAccurate aircraft image classification remains challenging under severe haze because observations are degraded.\n\nReferences\nA limitation of this citation format is its length.",
           "field":"Aerospace"}
         got=extract_statements(paper)
         self.assertTrue(got["dedicated_limitations_sections_found"])
@@ -163,7 +163,7 @@ class ProblemSolutionTests(unittest.TestCase):
     def test_named_section_parser_stops_at_next_heading(self):
         from engine.problem_solution import extract_named_research_sections
         sections=extract_named_research_sections(
-          "Limitations\\nMissing observations reduce accuracy in remote sensing scenes.\\n\\nFuture Work\\nWe will evaluate additional datasets.\\n\\nReferences\\nA limitation of this bibliography is its format.")
+          "Limitations\nMissing observations reduce accuracy in remote sensing scenes.\n\nFuture Work\nWe will evaluate additional datasets.\n\nReferences\nA limitation of this bibliography is its format.")
         self.assertIn("Missing observations",sections["limitations"])
         self.assertIn("additional datasets",sections["future_work"])
         self.assertNotIn("bibliography",sections["future_work"])
