@@ -46,7 +46,7 @@ class GroqProviderTests(unittest.TestCase):
         papers=[{"url":u,"abstract":"Paper evidence text"} for u in ("a","b","m1","m2")]
         got,status=free_ai.analyse(candidates,papers,max_pairs=2)
         prompt=mocked.call_args.args[0]
-        sent=json.loads(prompt.rsplit("\\n",1)[-1])
+        sent=json.loads(prompt.rsplit("\n",1)[-1])
         self.assertEqual([x["method_paper"] for x in sent],["Method one","Method two"])
         self.assertEqual([x["problem_paper"] for x in sent],["Problem A","Problem A"])
         self.assertEqual(status["skipped_reused_method_paper_pairs"],1)
