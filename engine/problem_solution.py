@@ -85,18 +85,18 @@ def extract_named_research_sections(full_text):
     """Extract explicit limitations/future-work sections without swallowing references."""
     lines=(full_text or "").splitlines()
     heading=re.compile(
-      r"^\\s{0,3}(?:#{1,6}\\s*)?(?:(?:\\d+(?:\\.\\d+)*|[A-Z])\\s*[.)]\\s*)?"
-      r"(?P<title>(?:(?:research|study|methodological|practical)\\s+)?"
-      r"(?:limitations?(?:\\s+(?:and|&)\\s+(?:implications|future\\s+(?:work|research|directions)|recommendations))?"
-      r"|future\\s+(?:work|research|directions)(?:\\s+(?:and|for)\\s+research)?"
-      r"|directions\\s+for\\s+future\\s+research|discussion|conclusions?|concluding\\s+remarks"
+      r"^\s{0,3}(?:#{1,6}\s*)?(?:(?:\d+(?:\.\d+)*|[A-Z])\s*[.)]\s*)?"
+      r"(?P<title>(?:(?:research|study|methodological|practical)\s+)?"
+      r"(?:limitations?(?:\s+(?:and|&)\s+(?:implications|future\s+(?:work|research|directions)|recommendations))?"
+      r"|future\s+(?:work|research|directions)(?:\s+(?:and|for)\s+research)?"
+      r"|directions\s+for\s+future\s+research|discussion|conclusions?|concluding\s+remarks"
       r"|references|bibliography|acknowledgements?|acknowledgments?|appendix(?:es)?)"
-      r")\\s*(?::|[-–—])?\\s*(?P<inline>.*)$",re.I)
+      r")\s*(?::|[-–—])?\s*(?P<inline>.*)$",re.I)
     boundaries=[]; inline_sections={}
     for i,line in enumerate(lines):
         match=heading.match(line.strip())
         if not match: continue
-        name=re.sub(r"\\s+"," ",match.group("title").casefold()).strip()
+        name=re.sub(r"\s+"," ",match.group("title").casefold()).strip()
         if name.startswith(("references","bibliography","acknowledgement","acknowledgment","appendix")):
             kind="stop"
         elif "limitation" in name:
@@ -113,11 +113,11 @@ def extract_named_research_sections(full_text):
     sections={}
     for pos,(line_start,kind) in enumerate(boundaries):
         line_end=boundaries[pos+1][0] if pos+1<len(boundaries) else len(lines)
-        body="\\n".join(lines[line_start+1:line_end]).strip()
+        body="\n".join(lines[line_start+1:line_end]).strip()
         if body and kind!="stop": sections.setdefault(kind,[]).append(body)
-    result={kind:"\\n".join(parts) for kind,parts in sections.items()}
+    result={kind:"\n".join(parts) for kind,parts in sections.items()}
     for kind,parts in inline_sections.items():
-        result[kind]="\\n".join([*parts,result.get(kind,"")]).strip()
+        result[kind]="\n".join([*parts,result.get(kind,"")]).strip()
     return result
 
 def _is_genuine_problem_sentence(sentence, source_kind=None):
@@ -126,18 +126,18 @@ def _is_genuine_problem_sentence(sentence, source_kind=None):
     if len(value)<35 or _is_result_only_problem(value): return False
     if source_kind=="limitations":
         return bool(re.search(
-          r"\\b(?:limitation|limited by|constrain(?:ed|s|ing)?|restrict(?:ed|s|ing)?|"
+          r"\b(?:limitation|limited by|constrain(?:ed|s|ing)?|restrict(?:ed|s|ing)?|"
           r"cannot|unable to|lack(?:s|ing)?|insufficient|inadequate|bias|"
           r"not (?:been )?(?:validated|tested|examined|measured|addressed|captured)|"
-          r"single[- ](?:site|center|centre|region)|small sample|short follow[- ]up)\\b",value))
+          r"single[- ](?:site|center|centre|region)|small sample|short follow[- ]up)\b",value))
     if source_kind=="future_work":
         return bool(re.search(
-          r"\\b(?:future (?:work|research|stud(?:y|ies)|investigation)|"
+          r"\b(?:future (?:work|research|stud(?:y|ies)|investigation)|"
           r"further (?:research|work|investigation|validation|study)|"
           r"should (?:be )?(?:investigated|examined|tested|validated|explored|evaluated)|"
           r"need(?:s)? to (?:be )?(?:investigated|examined|tested|validated|explored|evaluated)|"
           r"remain(?:s)? (?:unclear|unknown|unresolved|underexplored)|"
-          r"warrant(?:s)? further|await(?:s)? further|additional (?:studies|research|validation))\\b",value))
+          r"warrant(?:s)? further|await(?:s)? further|additional (?:studies|research|validation))\b",value))
     return any(cue in value for cue in PROBLEM_CUES) and not re.match(
       r"^(?:in this paper|this paper|this study) (?:we )?(?:propose|present|introduce|develop)",value)
 
