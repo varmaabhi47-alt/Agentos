@@ -95,6 +95,20 @@ class CandidateSelectionBenchmarkTests(unittest.TestCase):
         self.assertEqual(precision, 1.0)
         self.assertEqual(recall, 1.0)
 
+    def test_broad_shared_machine_learning_label_is_not_ai_review_eligible(self):
+        papers = [
+            {"title":"Monoclonal antibody viscosity prediction","url":"problem","field":"Life Sciences",
+             "abstract":"Deep learning models for predicting monoclonal antibody viscosity remain challenging when molecular interaction data are scarce."},
+            {"title":"Spatial voice conversion","url":"method","field":"Computer Science",
+             "abstract":"We propose a deep learning model for spatial voice conversion using graph neural networks."},
+        ]
+        candidates = find_problem_solution_candidates(papers)
+        self.assertTrue(candidates, "A broad shared concept may remain visible for audit")
+        ranked = rank_candidates(candidates, papers)
+        self.assertFalse(ranked[0]["ai_review_eligible"])
+        self.assertEqual(ranked[0]["transfer_evidence_tier"], "direct_shared_concept_only")
+        self.assertIn("insufficient task-specific overlap", ranked[0]["ai_review_eligibility_reason"])
+
     def test_broad_curated_bridge_is_not_ai_review_eligible(self):
         papers = [
             {"title":"Hemovigilance education problem","url":"problem","field":"Medicine",
