@@ -206,7 +206,7 @@ def candidate_generation_diagnostics(papers):
                 problem_statements_with_grounded_concept+=1
             else:
                 problem_statements_without_grounded_concept+=1
-            if not mapped and len(unmapped_problem_examples)<8:
+            if not mapped and len(unmapped_problem_examples)<50:
                 unmapped_problem_examples.append({
                   "paper":paper.get("title","Untitled"),
                   "field":paper.get("field","Unclassified"),
@@ -216,7 +216,7 @@ def candidate_generation_diagnostics(papers):
         method_cue_sentences_seen+=data.get("method_cue_sentences_seen",0)
         method_cues_rejected+=data.get("method_cues_rejected_without_method_family",0)
         for statement in data.get("method_cue_examples_rejected",[]):
-            if len(unmapped_method_examples)<8:
+            if len(unmapped_method_examples)<50:
                 unmapped_method_examples.append({"paper":paper.get("title","Untitled"),
                   "field":paper.get("field","Unclassified"),"statement":statement[:500]})
         for statement in data["methods"]:
