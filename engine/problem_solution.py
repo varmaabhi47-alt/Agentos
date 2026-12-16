@@ -5,7 +5,7 @@ from collections import Counter
 from datetime import datetime,timezone
 from engine.discovery import concepts, transfer_bridges, CONCEPTS, ONTOLOGY_VERSION
 from engine.free_ai import analyse
-from engine.opportunity import rank_candidates
+from engine.opportunity import rank_candidates, _task_terms
 from engine.citation_graph import build_citation_graph
 from engine.sources import fetch_openalex_prior_art
 
@@ -96,7 +96,8 @@ def extract_statements(paper):
       "evidence_scope":"open_access_full_text" if full and text is full else "abstract"}
 
 def _similarity(a,b):
-    x,y=_terms(a),_terms(b); shared=sorted(x&y)
+    """Measure sentence overlap after removing generic ML/research vocabulary."""
+    x,y=_task_terms(a),_task_terms(b); shared=sorted(x&y)
     return len(shared)/max(1,len(x|y)),shared
 
 _ANAPHORIC_PROBLEM_CUES = (
