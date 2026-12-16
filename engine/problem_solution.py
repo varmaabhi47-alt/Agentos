@@ -82,53 +82,53 @@ def _is_result_only_problem(sentence):
     return any(re.search(pattern,value) for pattern in patterns)
 
 def extract_named_research_sections(full_text):
-    """Extract explicit limitations/future-work sections without swallowing references."""
+    """Extract explicit research sections using normalized, conservative heading matching."""
     lines=(full_text or "").splitlines()
-    heading=re.compile(
-      r"^\s{0,3}(?:#{1,6}\s*)?(?:(?:\d+(?:\.\d+)*[.)]?|[A-Z][.)])\s*)?"
-      r"(?P<title>(?:(?:research|study|methodological|practical)\s+)?"
-      r"(?:limitations?(?:\s+(?:and|&)\s+(?:implications|future\s+(?:work|research|directions)|recommendations))?"
-      r"|future\s+(?:work|research|directions)(?:\s+(?:and|for)\s+research)?"
-      r"|directions\s+for\s+future\s+research|discussion|conclusions?|concluding\s+remarks"
-      r"|references|bibliography|acknowledgements?|acknowledgments?|appendix(?:es)?)"
-      r")\s*(?::|[-–—])?\s*(?P<inline>.*)$",re.I)
     boundaries=[]; inline_sections={}
     for i,line in enumerate(lines):
-        match=heading.match(line.strip())
-        if not match: continue
-        name=re.sub(r"\s+"," ",match.group("title").casefold()).strip()
-        if name.startswith(("references","bibliography","acknowledgement","acknowledgment","appendix")):
-            kind="stop"
-        elif "limitation" in name and "future" in name:
-            kind="limitations_and_future"
-        elif "limitation" in name:
-            kind="limitations"
-        elif "future" in name or name.startswith("directions for future"):
+        candidate=line.strip()
+        candidate=re.sub(r"^#{1,6}\\s*","",candidate)
+        candidate=re.sub(r"^\\d+(?:\\.\\d+)*[.)]?\\s*","",candidate)
+        candidate=re.sub(r"^[A-Z][.)]\\s*","",candidate)
+        title,separator,inline=candidate.partition(":")
+        if not separator:
+            title=candidate
+            inline=""
+        name=re.sub(r"\\s+"," ",title.casefold()).strip(" .-–—")
+        if re.fullmatch(r"(?:(?:research|study|methodological|practical) )?limitations?(?: (?:and|&) (?:implications|future (?:work|research|directions)|recommendations))?",name):
+            kind="limitations_and_future" if "future" in name else "limitations"
+        elif re.fullmatch(r"future (?:work|research|directions)|directions for future research",name):
             kind="future_work"
-        elif name.startswith("discussion"):
+        elif name=="discussion":
             kind="discussion"
-        else:
+        elif name in ("conclusion","conclusions","concluding remarks"):
             kind="conclusion"
+        elif name in ("references","bibliography","works cited","literature cited","acknowledgements","acknowledgments","appendix","appendices"):
+            kind="stop"
+        else:
+            continue
         boundaries.append((i,kind))
-        if match.group("inline").strip() and kind!="stop":
-            inline_sections.setdefault(kind,[]).append(match.group("inline").strip())
+        if inline.strip() and kind!="stop":
+            inline_sections.setdefault(kind,[]).append(inline.strip())
     sections={}
     for pos,(line_start,kind) in enumerate(boundaries):
         line_end=boundaries[pos+1][0] if pos+1<len(boundaries) else len(lines)
-        body="\n".join(lines[line_start+1:line_end]).strip()
-        if body and kind!="stop":
-            if kind=="limitations_and_future":
-                sections.setdefault("limitations",[]).append(body)
-                sections.setdefault("future_work",[]).append(body)
-            else: sections.setdefault(kind,[]).append(body)
-    result={kind:"\n".join(parts) for kind,parts in sections.items()}
-    for kind,parts in inline_sections.items():
-        inline="\n".join(parts)
+        body="\\n".join(lines[line_start+1:line_end]).strip()
+        if not body or kind=="stop":
+            continue
         if kind=="limitations_and_future":
-            result["limitations"]="\n".join([inline,result.get("limitations","")]).strip()
-            result["future_work"]="\n".join([inline,result.get("future_work","")]).strip()
+            sections.setdefault("limitations",[]).append(body)
+            sections.setdefault("future_work",[]).append(body)
         else:
-            result[kind]="\n".join([inline,result.get(kind,"")]).strip()
+            sections.setdefault(kind,[]).append(body)
+    result={kind:"\\n".join(parts) for kind,parts in sections.items()}
+    for kind,parts in inline_sections.items():
+        inline="\\n".join(parts)
+        if kind=="limitations_and_future":
+            result["limitations"]="\\n".join([inline,result.get("limitations","")]).strip()
+            result["future_work"]="\\n".join([inline,result.get("future_work","")]).strip()
+        else:
+            result[kind]="\\n".join([inline,result.get(kind,"")]).strip()
     return result
 
 def _is_genuine_problem_sentence(sentence, source_kind=None):
@@ -175,7 +175,10 @@ def extract_statements(paper):
     for sentence in all_sentences:
         if not _is_genuine_problem_sentence(sentence,None): continue
         if sentence.casefold() not in {x.casefold() for x in problem_candidates}:
-            problem_candidates.append(sentence); problem_sources[sentence]="full_text_or_abstract_cue"
+            problem_candidates.append(sentence)
+            section_source=next((kind for kind in ("limitations","future_work","discussion","conclusion")
+              if sentence.casefold() in {x.casefold() for x in _sentences(named_sections.get(kind,""))}),None)
+            problem_sources[sentence]="dedicated_"+section_source if section_source else "full_text_or_abstract_cue"
     method_cue_candidates=[s for s in all_sentences if any(c in s.casefold() for c in METHOD_CUES)]
     methods=[s for s in method_cue_candidates if (set(concepts(s)) & METHOD_CONCEPTS)]
     rejected_methods=[s for s in method_cue_candidates if not (set(concepts(s)) & METHOD_CONCEPTS)]
