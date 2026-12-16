@@ -51,6 +51,8 @@ def main():
         if fetched:
             paper["full_text"]=fetched.get("full_text","")
             paper["full_text_status"]=fetched.get("full_text_status","not_attempted")
+            paper["full_text_sections"]=fetched.get("full_text_sections",{})
+            paper["full_text_extraction_mode"]=fetched.get("full_text_extraction_mode","")
     # Structural retrieval runs only for explicitly abstractable problem cues.
     # Semantic and Boolean queries are separate OpenAlex requests, capped at
     # three problem sentences (six requests maximum) and eight records/request.
@@ -109,6 +111,19 @@ def main():
     abstract_candidates=rank_candidates(find_problem_solution_candidates(papers),papers)
     final_candidates=rank_candidates(find_problem_solution_candidates(papers),papers)
     screening=opportunity_stats(papers,abstract_candidates,selected,source_limit=limit)
+    section_audits=[extract_statements(p) for p in selected]
+    screening["limitations_first"]={
+      "selection_policy":"Open-access full-text problem papers are selected before pair ranking; explicit abstract limitation cues rank first.",
+      "pdf_candidates_available":sum(1 for p in papers if p.get("source") in {"OpenAlex","arXiv","Europe PMC"} and p.get("full_text_pdf_url")),
+      "pdf_documents_selected":len(selected),
+      "full_text_extracted":sum(1 for p in selected if p.get("full_text_status")=="extracted"),
+      "dedicated_limitations_sections_found":sum(1 for x in section_audits if x.get("dedicated_limitations_sections_found")),
+      "future_work_sections_found":sum(1 for x in section_audits if "future_work" in x.get("named_research_sections_found",[])),
+      "discussion_sections_found":sum(1 for x in section_audits if "discussion" in x.get("named_research_sections_found",[])),
+      "papers_without_targeted_sections":sum(1 for p in selected if p.get("full_text_status")=="extracted_no_target_sections"),
+      "pdf_errors":len(pdf_errors),
+      "hard_pdf_budget":5
+    }
     screening["persistent_method_index"]=index_stats
     screening["structural_query_retrieval"]=structural_stats
     screening["recent_problem_source_records"]=max(0,len(papers)-len(indexed)-len(accepted_structural))
