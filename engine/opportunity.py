@@ -12,7 +12,7 @@ def _topic_names(paper):
     return {t.get("name","").casefold() for t in paper.get("topics",[]) if isinstance(t,dict) and t.get("name")}
 
 def _title_task_alignment(problem_title, method_title):
-    """Count concrete shared task/population terms in paper titles, not generic method words."""
+    """Reward concrete task overlap; ignore broad population, outcome and geography terms."""
     ignored={"the","and","for","with","from","into","among","using","study","analysis",
       "effect","impact","empirical","evidence","research","new","based","approach",
       "method","methods","model","models","paper","case","a","an","of","in","on","to",
