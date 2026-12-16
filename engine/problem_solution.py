@@ -181,7 +181,7 @@ def _method_evidence_score(sentence, source_kind=None):
     """Prioritize concrete, implemented or evaluated methods over vague mentions."""
     value=(sentence or "").casefold()
     score=5 if source_kind=="methods" else 1
-    if re.search(r"\b(?:we propose|we introduce|we develop|we implement|we apply|we employ|we use|we evaluate|we validate|we compare)\b",value): score+=3
+    if re.search(r"\b(?:we propose|we introduce|we develop|we implement|we apply|we employ|we use|we train|we fit|we estimate|we evaluate|we validate|we compare)\b",value): score+=3
     if re.search(r"\b(?:algorithm|architecture|estimator|solver|optimizer|optimiser|filter|controller|protocol|pipeline|framework|model)\b",value): score+=1
     if re.search(r"\b(?:outperform|improv(?:e|ed|es)|reduce[sd]?|increase[sd]?|validated|benchmark|ablation|compared with|baseline)\b",value): score+=1
     if len(value.split())>=12: score+=1
