@@ -26,7 +26,7 @@ def main():
             paper["full_text"]=fetched.get("full_text","")
             paper["full_text_status"]=fetched.get("full_text_status","not_attempted")
     final_candidates=rank_candidates(find_problem_solution_candidates(papers),papers)
-    screening=opportunity_stats(papers,abstract_candidates,selected)
+    screening=opportunity_stats(papers,abstract_candidates,selected,source_limit=limit)
     report=build_problem_solution_report(papers,errors,days,screening)
     out=Path(__file__).parent/"data"/"latest.json"; out.parent.mkdir(parents=True,exist_ok=True)
     out.write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding="utf-8")
