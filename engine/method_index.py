@@ -9,7 +9,8 @@ def _key(paper):
     return (paper.get("doi") or "").casefold() or paper.get("id") or paper.get("url") or ""
 
 def _payload_hash(paper):
-    raw=json.dumps(paper,sort_keys=True,ensure_ascii=False,separators=(",",":"))
+    stable={k:v for k,v in paper.items() if k not in ("method_index_validated_at","payload_sha256")}
+    raw=json.dumps(stable,sort_keys=True,ensure_ascii=False,separators=(",",":"))
     return hashlib.sha256(raw.encode("utf-8")).hexdigest()
 
 def load_method_index(path):
