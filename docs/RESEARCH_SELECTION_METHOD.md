@@ -20,7 +20,7 @@ Three sources are queried independently:
 | arXiv API | Recent preprints, abstracts, categories, authors and PDF links | Submitted-date window; newest first; maximum 100 |
 | Europe PMC REST API | Biomedical and life-science records, abstracts, DOI/PMID/PMCID, cited-by count and explicitly open-access PDF links | First publication date window; maximum 100 |
 
-The default problem-paper lookback is seven days, configurable up to 30 days. Method retrieval is decoupled: a bounded OpenAlex historical query covers roughly 6–36 month-old records, and only papers with extracted method statements are upserted into data/method_index.jsonl with stable source-payload hashes. The workflow commits this persistent JSONL index and pairs it against new problem papers. It is bounded, not a complete historical corpus.
+The default problem-paper lookback is seven days, configurable up to 30 days. Method retrieval is decoupled: a bounded OpenAlex historical query covers roughly 6–36 month-old records, and only papers with extracted method statements are upserted into data/method_index.jsonl with stable source-payload hashes. The workflow commits this persistent JSONL index and a page cursor; each successful run rotates through bounded OpenAlex result pages rather than repeatedly retrieving only the same top 100 records. It pairs indexed methods against new problem papers. It is bounded, not a complete historical corpus.
 
 ### Citation expansion
 
