@@ -31,7 +31,12 @@ def _task_terms(text):
       "problem","problems","challenge","challenges","remain","remains","difficult",
       "challenging","lack","limited","significant","results","result","proposed",
       "used","use","using","we","our","their","this","that","these","those",
-      "data","paper","study","work","also","can","may","could","would","should"}
+      "data","paper","study","work","also","can","may","could","would","should",
+      # Broad ML vocabulary is not task/mechanism evidence by itself.
+      "deep","learning","machine","neural","network","networks","algorithm","algorithms",
+      "framework","approach","approaches","modeling","modelling","prediction","predictive",
+      "classification","feature","features","methodology","system","systems","based",
+      "application","applications","performance","effective","novel","proposed"}
     return {w for w in __import__("re").findall(r"[a-z][a-z0-9-]{3,}",(text or "").casefold()) if w not in ignored}
 
 def score_candidate(candidate, papers_by_url):
@@ -46,13 +51,14 @@ def score_candidate(candidate, papers_by_url):
     method_task_terms=_task_terms(candidate.get("candidate_method_statement",""))
     shared_task_terms=sorted(problem_task_terms & method_task_terms)
     direct_bridge=any(path.get("bridge_type")=="shared_concept" for path in candidate.get("transfer_paths",[]))
-    # A curated bridge is a search lead, not evidence of a usable transfer.
-    # Give it full weight only when the actual task wording also aligns.
     curated_bridge=any(path.get("bridge_type")=="curated_method_transfer" for path in candidate.get("transfer_paths",[]))
-    grounded_bridge_points=(20 if direct_bridge else (20 if curated_bridge and
-      (len(shared_task_terms)>=2 or title_alignment>=4) else (8 if curated_bridge else 0)))
-    ai_review_eligible=bool(direct_bridge or (curated_bridge and
-      (len(shared_task_terms)>=2 or title_alignment>=4)))
+    # A broad shared ontology label (e.g. "machine learning") is not enough.
+    # Require independent task-specific wording in both papers before spending
+    # an AI call, regardless of whether the ontology link is direct or curated.
+    task_alignment_ok=(len(shared_task_terms)>=2 or title_alignment>=4)
+    grounded_bridge_points=(20 if task_alignment_ok and (direct_bridge or curated_bridge)
+      else (8 if direct_bridge or curated_bridge else 0))
+    ai_review_eligible=bool((direct_bridge or curated_bridge) and task_alignment_ok)
     score_parts={
       "specific_problem_method_title_alignment":title_alignment,
       "problem_method_task_term_alignment":min(15,len(shared_task_terms)*5),
@@ -107,13 +113,16 @@ def score_candidate(candidate, papers_by_url):
     if not reasons: reasons.append("abstract cue and cross-field match only")
     candidate["shared_title_task_terms"]=shared_title_terms
     candidate["shared_problem_method_task_terms"]=shared_task_terms
-    candidate["transfer_evidence_tier"]=("direct_shared_concept" if direct_bridge else
-      ("curated_bridge_with_task_alignment" if ai_review_eligible else
-       ("curated_bridge_only" if curated_bridge else "unclassified")))
+    candidate["transfer_evidence_tier"]=(
+      "direct_shared_concept_with_task_alignment" if direct_bridge and ai_review_eligible else
+      "curated_bridge_with_task_alignment" if curated_bridge and ai_review_eligible else
+      "direct_shared_concept_only" if direct_bridge else
+      "curated_bridge_only" if curated_bridge else "unclassified")
     candidate["ai_review_eligible"]=ai_review_eligible
-    candidate["ai_review_eligibility_reason"]=("direct phrase-grounded shared method concept" if direct_bridge else
-      ("curated bridge plus concrete task overlap" if ai_review_eligible else
-       "insufficient task-specific overlap; retain as a low-priority lead without spending an AI call"))
+    candidate["ai_review_eligibility_reason"]=(
+      "phrase-grounded bridge plus at least two shared concrete task terms or strong title-task alignment"
+      if ai_review_eligible else
+      "bridge exists, but broad method vocabulary or insufficient task-specific overlap; retain as a lead without spending an AI call")
     candidate["opportunity_score"]=score
     candidate["score_components"]=score_parts
     candidate["score_reasons"]=reasons
