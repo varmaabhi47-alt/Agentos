@@ -40,9 +40,9 @@ class GroqProviderTests(unittest.TestCase):
           {"id":0,"verdict":"investigate","confidence":"low"},
           {"id":1,"verdict":"reject","confidence":"low"}]})
         candidates=[
-          {"problem_paper":"Problem A","problem_url":"a","method_paper":"Method one","method_url":"m1"},
-          {"problem_paper":"Problem A","problem_url":"a","method_paper":"Method two","method_url":"m2"},
-          {"problem_paper":"Problem B","problem_url":"b","method_paper":"Method two","method_url":"m2"}]
+          {"problem_paper":"Problem A","problem_url":"a","method_paper":"Method one","method_url":"m1","ai_review_eligible":True},
+          {"problem_paper":"Problem A","problem_url":"a","method_paper":"Method two","method_url":"m2","ai_review_eligible":True},
+          {"problem_paper":"Problem B","problem_url":"b","method_paper":"Method two","method_url":"m2","ai_review_eligible":True}]
         papers=[{"url":u,"abstract":"Paper evidence text"} for u in ("a","b","m1","m2")]
         got,status=free_ai.analyse(candidates,papers,max_pairs=2)
         prompt=mocked.call_args.args[0]
@@ -55,6 +55,21 @@ class GroqProviderTests(unittest.TestCase):
 
     @patch.dict(os.environ, {"GEMINI_API_KEY": "test-key", "GROQ_API_KEY": "", "OPENROUTER_API_KEY": ""})
     @patch("engine.free_ai._gemini")
+    def test_low_evidence_pairs_do_not_consume_ai_budget(self, mocked):
+        candidates=[
+          {"problem_url":"a","method_url":"weak","ai_review_eligible":False},
+          {"problem_url":"a","method_url":"strong","ai_review_eligible":True}]
+        papers=[{"url":u,"abstract":"Paper evidence text"} for u in ("a","weak","strong")]
+        mocked.return_value=json.dumps({"analyses":[{"id":0,"verdict":"investigate","confidence":"low"}]})
+        got,status=free_ai.analyse(candidates,papers,max_pairs=1)
+        self.assertEqual(status["ai_review_eligible_pairs"],1)
+        self.assertEqual(status["skipped_insufficient_task_specific_evidence"],1)
+        self.assertEqual(status["analysed_pairs"],1)
+        self.assertNotIn("ai_analysis",got[0])
+        self.assertEqual(got[1]["ai_analysis"]["verdict"],"investigate")
+
+    @patch.dict(os.environ, {"GEMINI_API_KEY": "test-key", "GROQ_API_KEY": "", "OPENROUTER_API_KEY": ""})
+    @patch("engine.free_ai._gemini")
     def test_ai_review_keeps_adversarial_counterargument_and_kill_condition(self, mocked):
         mocked.return_value=json.dumps({"analyses":[{
           "id":0,"verdict":"reject","verdict_reason":"The method does not target the measured outcome.",
@@ -63,7 +78,7 @@ class GroqProviderTests(unittest.TestCase):
           "hidden_assumptions":["Sufficient data quality"],"risks":["Distribution shift"],
           "experiment":"Compare with baseline","kill_condition":"Reject if baseline remains better.",
           "confidence":"low"}]})
-        candidates=[{"problem_url":"a","method_url":"b"}]
+        candidates=[{"problem_url":"a","method_url":"b","ai_review_eligible":True}]
         papers=[{"url":"a","abstract":"Problem paper text"},{"url":"b","abstract":"Method paper text"}]
         got,status=free_ai.analyse(candidates,papers)
         self.assertEqual(status["status"],"success")
