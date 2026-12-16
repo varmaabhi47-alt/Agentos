@@ -332,8 +332,8 @@ def candidate_generation_diagnostics(papers):
     }
 
 
-def build_problem_solution_report(papers,errors,days,opportunity=None):
-    candidates=rank_candidates(find_problem_solution_candidates(papers),papers)
+def build_problem_solution_report(papers,errors,days,opportunity=None,candidates=None):
+    candidates=rank_candidates(candidates if candidates is not None else find_problem_solution_candidates(papers),papers)
     prior_art_errors=[]
     # One bounded phrase-combination OpenAlex query per deterministic-gated pair;
     # cap at two per run to match the AI-review budget and bound source retries.
