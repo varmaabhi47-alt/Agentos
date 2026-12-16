@@ -138,6 +138,14 @@ class SourceRetryTests(unittest.TestCase):
         self.assertEqual(got[0]["full_text_pdf_url"],"")
         self.assertFalse(got[0]["open_access"])
 
+    def test_historical_method_backfill_uses_rotating_page_and_age_window(self):
+        with mock.patch.object(sources,"_get",return_value=b'{"results":[]}') as get:
+            self.assertEqual(sources.fetch_openalex_method_backfill(limit=10,page=3),[])
+        query=urllib.parse.parse_qs(urllib.parse.urlparse(get.call_args.args[0]).query)
+        self.assertEqual(query["page"],["3"])
+        self.assertIn("from_publication_date",query["filter"][0])
+        self.assertEqual(query["sort"],["publication_date:desc"])
+
     def test_openalex_pdf_url_requires_explicit_open_access(self):
         self.assertEqual(sources._pdf_url({"open_access":{"is_oa":False},
           "locations":[{"is_oa":False,"pdf_url":"https://example.org/paywall.pdf"}]}),"")
