@@ -190,9 +190,9 @@ def _method_evidence_score(sentence, source_kind=None):
 def _structured_abstract_problem_kind(sentence):
     """Recognize explicit structured-abstract labels as evidence provenance."""
     value=(sentence or "").strip()
-    if re.match(r"^(?:research\\s+)?limitations?(?:\\s*/\\s*implications)?\\b",value,re.I):
+    if re.match(r"^(?:research\s+)?limitations?(?:\s*/\s*implications)?\b",value,re.I):
         return "limitations"
-    if re.match(r"^(?:future\\s+(?:work|research|directions)|directions\\s+for\\s+future\\s+research)\\b",value,re.I):
+    if re.match(r"^(?:future\s+(?:work|research|directions)|directions\s+for\s+future\s+research)\b",value,re.I):
         return "future_work"
     return None
 
