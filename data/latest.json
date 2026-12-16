@@ -1,76 +1,73 @@
 {
-  "generated_at": "2026-12-16T02:49:19.173516+00:00",
+  "generated_at": "2026-12-16T03:00:53.504487+00:00",
   "window_days": 7,
   "paper_count": 315,
   "ontology_version": "2.6",
   "concept_count": 52,
   "mapped_paper_count": 55,
-  "full_text_paper_count": 4,
-  "papers_with_problem_statements": 65,
+  "full_text_paper_count": 5,
+  "papers_with_problem_statements": 66,
   "papers_with_method_statements": 24,
-  "candidate_count": 27,
+  "candidate_count": 28,
   "candidate_count_after_adversarial_review": 27,
   "adversarial_review": {
-    "reviewed_candidates": 0,
-    "rejected_candidates": 0,
+    "reviewed_candidates": 1,
+    "rejected_candidates": 1,
     "investigate_candidates": 0,
     "unreviewed_candidates": 27
   },
   "problem_solution_candidates": [
     {
-      "problem_paper": "Decoding monoclonal antibody viscosities via chemical interaction fingerprints.",
-      "problem_url": "https://doi.org/10.1080/19420862.2026.2773817",
+      "problem_paper": "Mechanisms for Detecting and Resolving Interactions in Computer-Interpretable Guidelines: A Systematic Review.",
+      "problem_url": "https://doi.org/10.1002/lrh2.70142",
       "problem_field": "Life Sciences",
-      "problem_date": "2026-12-12",
+      "problem_date": "2026-12-14",
       "problem_source": "Europe PMC",
-      "problem_statement": "Existing computational screening methods struggle to alleviate this bottleneck, restricted by an unviable trade-off between the prohibitive computational cost of molecular dynamics, the limited accuracy of property-based heuristics, and the black-box nature of deep learning models trained on scarce experimental data.",
-      "method_paper": "Observation-Only Spatial Voice Conversion: Joint Source and Propagation Estimation with Graph Neural Networks for SVC",
-      "method_url": "http://arxiv.org/abs/2612.23586v1",
-      "method_field": "cs.SD",
-      "method_date": "2026-12-15",
-      "method_source": "arXiv",
+      "problem_statement": "This systematic review aims to identify and categorize the computational methods used to detect and resolve interactions between CIGs, the types of conflicts addressed, and the challenges and opportunities for future research.",
+      "method_paper": "Intellectual capital as a driver of new product performance: examining entrepreneurial, learning and competitive mechanisms",
+      "method_url": "https://doi.org/10.1108/vjikms-11-2024-0393",
+      "method_field": "Business, Management and Accounting",
+      "method_date": "2026-12-16",
+      "method_source": "OpenAlex",
       "method_citation_parents": [],
-      "candidate_method_statement": "on a known steering vector, and deep learning approaches without it",
-      "shared_terms": [
-        "deep",
-        "learning"
-      ],
+      "candidate_method_statement": "Partial least squares structural equation modeling (PLS-SEM) is used to examine the direct and indirect relationships among intellectual capital, entrepreneurial orientation, organizational learning capability, new product competitive advantage and new product performance, enabling a rigorous assessment of the proposed capability-based value-creation mechanisms.",
+      "shared_terms": [],
       "mapped_bridges": [
-        "machine learning → machine learning"
+        "statistical modelling → statistical modelling"
       ],
       "transfer_paths": [
         {
-          "problem_concept": "machine learning",
-          "method_concept": "machine learning",
+          "problem_concept": "statistical modelling",
+          "method_concept": "statistical modelling",
           "bridge_type": "shared_concept",
           "problem_phrases": [
-            "deep learning"
+            "systematic review"
           ],
           "method_phrases": [
-            "deep learning"
+            "structural equation modeling"
           ],
           "rationale": "Both statements explicitly mention the same mapped technical concept."
         }
       ],
       "problem_concepts": [
-        "machine learning"
+        "statistical modelling"
       ],
       "method_concepts": [
-        "machine learning"
+        "statistical modelling"
       ],
       "problem_concept_evidence": {
-        "machine learning": [
-          "deep learning"
+        "statistical modelling": [
+          "systematic review"
         ]
       },
       "method_concept_evidence": {
-        "machine learning": [
-          "deep learning"
+        "statistical modelling": [
+          "structural equation modeling"
         ]
       },
       "concept_evidence_scope": "same_paper_abstract_or_extracted_full_text",
-      "lexical_overlap": 0.0667,
-      "evidence_scope": "mixed_full_text_and_abstract",
+      "lexical_overlap": 0.0,
+      "evidence_scope": "abstract",
       "interpretation": "Unverified cross-field hypothesis. This method has not been shown to solve the target problem.",
       "validation_needed": [
         "Verify claims and assumptions in both papers.",
@@ -92,20 +89,19 @@
         "related_work_link": false,
         "caveat": "This is a citation-screening warning only. No direct link does not establish novelty; the search is incomplete."
       },
-      "shared_title_task_terms": [],
-      "shared_problem_method_task_terms": [
-        "deep",
-        "learning"
+      "shared_title_task_terms": [
+        "mechanisms"
       ],
-      "transfer_evidence_tier": "direct_shared_concept",
+      "shared_problem_method_task_terms": [],
+      "transfer_evidence_tier": "direct_shared_concept_with_task_alignment",
       "ai_review_eligible": true,
-      "ai_review_eligibility_reason": "direct phrase-grounded shared method concept",
-      "opportunity_score": 60,
+      "ai_review_eligibility_reason": "phrase-grounded bridge plus at least two shared concrete task terms or strong title-task alignment",
+      "opportunity_score": 49,
       "score_components": {
-        "specific_problem_method_title_alignment": 0,
-        "problem_method_task_term_alignment": 10,
+        "specific_problem_method_title_alignment": 4,
+        "problem_method_task_term_alignment": 0,
         "explicit_phrase_grounded_transfer_bridge": 20,
-        "problem_method_text_alignment": 5,
+        "problem_method_text_alignment": 0,
         "cross_field_transfer": 15,
         "problem_and_method_cues": 10,
         "open_access_full_text_potential": 0,
@@ -115,7 +111,30 @@
       "score_reasons": [
         "1 phrase-grounded concept/transfer bridge(s)"
       ],
-      "score_type": "heuristic_retrieval_score_not_probability"
+      "score_type": "heuristic_retrieval_score_not_probability",
+      "ai_analysis": {
+        "verdict": "reject",
+        "verdict_reason": "Partial least squares structural equation modeling (PLS-SEM) assesses organizational capabilities and survey-based latent variables for new product performance, whereas CIG interaction detection requires real-time, logic- or knowledge-driven reasoning for patient safety.",
+        "mechanism": "Statistical path analysis using survey data to evaluate organizational resource transformations.",
+        "compatibility_checks": [
+          "Does the method parse clinical guideline logic? No.",
+          "Does it handle patient-specific rule interactions? No.",
+          "Is it designed for automated real-time reasoning? No."
+        ],
+        "strongest_counterargument": "PLS-SEM can model complex multi-variable pathways, but it operates on macro-level organizational metrics rather than symbolic patient rules or clinical logic.",
+        "hidden_assumptions": [
+          "Assumes the problem domain can be reduced to linear structural equations among latent survey constructs.",
+          "Assumes static population-level relationships apply to individual patient-level clinical decision support."
+        ],
+        "risks": [
+          "Inability to detect concrete logical contradictions or drug-drug interactions in individual care plans.",
+          "Lack of executable representation for computer-interpretable guidelines."
+        ],
+        "experiment": "Apply PLS-SEM to a dataset of multimorbid patient scenarios to see if it can flag explicit contraindications between concurrent clinical guidelines.",
+        "kill_condition": "Failure of structural equation modeling to output discrete, verifiable clinical interaction alerts.",
+        "confidence": "low",
+        "label": "AI-generated hypothesis and adversarial review; independently verify against both papers."
+      }
     },
     {
       "problem_paper": "Parental prenatal attachment and termination decisions after a fetal anomaly diagnosis.",
@@ -203,14 +222,14 @@
       "shared_problem_method_task_terms": [
         "content"
       ],
-      "transfer_evidence_tier": "direct_shared_concept",
-      "ai_review_eligible": true,
-      "ai_review_eligibility_reason": "direct phrase-grounded shared method concept",
-      "opportunity_score": 53,
+      "transfer_evidence_tier": "direct_shared_concept_only",
+      "ai_review_eligible": false,
+      "ai_review_eligibility_reason": "bridge exists, but broad method vocabulary or insufficient task-specific overlap; retain as a lead without spending an AI call",
+      "opportunity_score": 41,
       "score_components": {
         "specific_problem_method_title_alignment": 0,
         "problem_method_task_term_alignment": 5,
-        "explicit_phrase_grounded_transfer_bridge": 20,
+        "explicit_phrase_grounded_transfer_bridge": 8,
         "problem_method_text_alignment": 3,
         "cross_field_transfer": 15,
         "problem_and_method_cues": 10,
@@ -301,14 +320,14 @@
       "shared_problem_method_task_terms": [
         "between"
       ],
-      "transfer_evidence_tier": "direct_shared_concept",
-      "ai_review_eligible": true,
-      "ai_review_eligibility_reason": "direct phrase-grounded shared method concept",
-      "opportunity_score": 53,
+      "transfer_evidence_tier": "direct_shared_concept_only",
+      "ai_review_eligible": false,
+      "ai_review_eligibility_reason": "bridge exists, but broad method vocabulary or insufficient task-specific overlap; retain as a lead without spending an AI call",
+      "opportunity_score": 41,
       "score_components": {
         "specific_problem_method_title_alignment": 0,
         "problem_method_task_term_alignment": 5,
-        "explicit_phrase_grounded_transfer_bridge": 20,
+        "explicit_phrase_grounded_transfer_bridge": 8,
         "problem_method_text_alignment": 3,
         "cross_field_transfer": 15,
         "problem_and_method_cues": 10,
@@ -399,112 +418,14 @@
       "shared_problem_method_task_terms": [
         "between"
       ],
-      "transfer_evidence_tier": "direct_shared_concept",
-      "ai_review_eligible": true,
-      "ai_review_eligibility_reason": "direct phrase-grounded shared method concept",
-      "opportunity_score": 53,
+      "transfer_evidence_tier": "direct_shared_concept_only",
+      "ai_review_eligible": false,
+      "ai_review_eligibility_reason": "bridge exists, but broad method vocabulary or insufficient task-specific overlap; retain as a lead without spending an AI call",
+      "opportunity_score": 41,
       "score_components": {
         "specific_problem_method_title_alignment": 0,
         "problem_method_task_term_alignment": 5,
-        "explicit_phrase_grounded_transfer_bridge": 20,
-        "problem_method_text_alignment": 3,
-        "cross_field_transfer": 15,
-        "problem_and_method_cues": 10,
-        "open_access_full_text_potential": 0,
-        "citation_neighbour_support": 0,
-        "topic_context": 0
-      },
-      "score_reasons": [
-        "1 phrase-grounded concept/transfer bridge(s)"
-      ],
-      "score_type": "heuristic_retrieval_score_not_probability"
-    },
-    {
-      "problem_paper": "Decoding monoclonal antibody viscosities via chemical interaction fingerprints.",
-      "problem_url": "https://doi.org/10.1080/19420862.2026.2773817",
-      "problem_field": "Life Sciences",
-      "problem_date": "2026-12-12",
-      "problem_source": "Europe PMC",
-      "problem_statement": "Existing computational screening methods struggle to alleviate this bottleneck, restricted by an unviable trade-off between the prohibitive computational cost of molecular dynamics, the limited accuracy of property-based heuristics, and the black-box nature of deep learning models trained on scarce experimental data.",
-      "method_paper": "Semiparametric Transfer Learning for Competing Risks under Label Shift",
-      "method_url": "http://arxiv.org/abs/2612.23673v1",
-      "method_field": "stat.ME",
-      "method_date": "2026-12-15",
-      "method_source": "arXiv",
-      "method_citation_parents": [],
-      "candidate_method_statement": "We develop a semiparametric transfer learning framework for the model inference and",
-      "shared_terms": [
-        "learning"
-      ],
-      "mapped_bridges": [
-        "machine learning → machine learning"
-      ],
-      "transfer_paths": [
-        {
-          "problem_concept": "machine learning",
-          "method_concept": "machine learning",
-          "bridge_type": "shared_concept",
-          "problem_phrases": [
-            "deep learning"
-          ],
-          "method_phrases": [
-            "transfer learning"
-          ],
-          "rationale": "Both statements explicitly mention the same mapped technical concept."
-        }
-      ],
-      "problem_concepts": [
-        "machine learning"
-      ],
-      "method_concepts": [
-        "machine learning"
-      ],
-      "problem_concept_evidence": {
-        "machine learning": [
-          "deep learning"
-        ]
-      },
-      "method_concept_evidence": {
-        "machine learning": [
-          "transfer learning"
-        ]
-      },
-      "concept_evidence_scope": "same_paper_abstract_or_extracted_full_text",
-      "lexical_overlap": 0.0345,
-      "evidence_scope": "mixed_full_text_and_abstract",
-      "interpretation": "Unverified cross-field hypothesis. This method has not been shown to solve the target problem.",
-      "validation_needed": [
-        "Verify claims and assumptions in both papers.",
-        "Compare against the target paper's baseline.",
-        "Run a controlled experiment and report negative results too."
-      ],
-      "citation_context": {
-        "problem_paper_cites_method_paper": false,
-        "method_paper_cites_problem_paper": false,
-        "direct_related_work_link": false,
-        "shared_reference_count": 0,
-        "shared_related_work_count": 0,
-        "support_is_context_not_proof": true
-      },
-      "novelty_audit": {
-        "status": "no_direct_link_detected_in_bounded_graph",
-        "problem_paper_cites_method_paper": false,
-        "citation_expansion_parent_match": false,
-        "related_work_link": false,
-        "caveat": "This is a citation-screening warning only. No direct link does not establish novelty; the search is incomplete."
-      },
-      "shared_title_task_terms": [],
-      "shared_problem_method_task_terms": [
-        "learning"
-      ],
-      "transfer_evidence_tier": "direct_shared_concept",
-      "ai_review_eligible": true,
-      "ai_review_eligibility_reason": "direct phrase-grounded shared method concept",
-      "opportunity_score": 53,
-      "score_components": {
-        "specific_problem_method_title_alignment": 0,
-        "problem_method_task_term_alignment": 5,
-        "explicit_phrase_grounded_transfer_bridge": 20,
+        "explicit_phrase_grounded_transfer_bridge": 8,
         "problem_method_text_alignment": 3,
         "cross_field_transfer": 15,
         "problem_and_method_cues": 10,
@@ -530,7 +451,7 @@
       "method_date": "2026-12-16",
       "method_source": "OpenAlex",
       "method_citation_parents": [],
-      "candidate_method_statement": "Grounded in Porter's (1993) theoretical framework stakeholder perceptions are compared between two stakeholder groups using Mann–Whitney U test and t-test.",
+      "candidate_method_statement": "compared between two stakeholder groups using Mann–Whitney U test and t-test.",
       "shared_terms": [
         "between"
       ],
@@ -568,8 +489,8 @@
         ]
       },
       "concept_evidence_scope": "same_paper_abstract_or_extracted_full_text",
-      "lexical_overlap": 0.0333,
-      "evidence_scope": "abstract",
+      "lexical_overlap": 0.0385,
+      "evidence_scope": "mixed_full_text_and_abstract",
       "interpretation": "Unverified cross-field hypothesis. This method has not been shown to solve the target problem.",
       "validation_needed": [
         "Verify claims and assumptions in both papers.",
@@ -595,15 +516,15 @@
       "shared_problem_method_task_terms": [
         "between"
       ],
-      "transfer_evidence_tier": "direct_shared_concept",
-      "ai_review_eligible": true,
-      "ai_review_eligibility_reason": "direct phrase-grounded shared method concept",
-      "opportunity_score": 52,
+      "transfer_evidence_tier": "direct_shared_concept_only",
+      "ai_review_eligible": false,
+      "ai_review_eligibility_reason": "bridge exists, but broad method vocabulary or insufficient task-specific overlap; retain as a lead without spending an AI call",
+      "opportunity_score": 41,
       "score_components": {
         "specific_problem_method_title_alignment": 0,
         "problem_method_task_term_alignment": 5,
-        "explicit_phrase_grounded_transfer_bridge": 20,
-        "problem_method_text_alignment": 2,
+        "explicit_phrase_grounded_transfer_bridge": 8,
+        "problem_method_text_alignment": 3,
         "cross_field_transfer": 15,
         "problem_and_method_cues": 10,
         "open_access_full_text_potential": 0,
@@ -697,589 +618,15 @@
       "shared_problem_method_task_terms": [
         "between"
       ],
-      "transfer_evidence_tier": "direct_shared_concept",
-      "ai_review_eligible": true,
-      "ai_review_eligibility_reason": "direct phrase-grounded shared method concept",
-      "opportunity_score": 52,
+      "transfer_evidence_tier": "direct_shared_concept_only",
+      "ai_review_eligible": false,
+      "ai_review_eligibility_reason": "bridge exists, but broad method vocabulary or insufficient task-specific overlap; retain as a lead without spending an AI call",
+      "opportunity_score": 40,
       "score_components": {
         "specific_problem_method_title_alignment": 0,
         "problem_method_task_term_alignment": 5,
-        "explicit_phrase_grounded_transfer_bridge": 20,
+        "explicit_phrase_grounded_transfer_bridge": 8,
         "problem_method_text_alignment": 2,
-        "cross_field_transfer": 15,
-        "problem_and_method_cues": 10,
-        "open_access_full_text_potential": 0,
-        "citation_neighbour_support": 0,
-        "topic_context": 0
-      },
-      "score_reasons": [
-        "1 phrase-grounded concept/transfer bridge(s)"
-      ],
-      "score_type": "heuristic_retrieval_score_not_probability"
-    },
-    {
-      "problem_paper": "Decoding monoclonal antibody viscosities via chemical interaction fingerprints.",
-      "problem_url": "https://doi.org/10.1080/19420862.2026.2773817",
-      "problem_field": "Life Sciences",
-      "problem_date": "2026-12-12",
-      "problem_source": "Europe PMC",
-      "problem_statement": "Existing computational screening methods struggle to alleviate this bottleneck, restricted by an unviable trade-off between the prohibitive computational cost of molecular dynamics, the limited accuracy of property-based heuristics, and the black-box nature of deep learning models trained on scarce experimental data.",
-      "method_paper": "Computed Torque Controls Any Chain Through Implicit Force-Sensorless Actuation Models",
-      "method_url": "http://arxiv.org/abs/2612.23672v1",
-      "method_field": "cs.RO",
-      "method_date": "2026-12-15",
-      "method_source": "arXiv",
-      "method_citation_parents": [],
-      "candidate_method_statement": "We present a self-supervised learning framework that bridges computed torques and hardware commands without force/torque sensors.",
-      "shared_terms": [
-        "learning"
-      ],
-      "mapped_bridges": [
-        "machine learning → machine learning"
-      ],
-      "transfer_paths": [
-        {
-          "problem_concept": "machine learning",
-          "method_concept": "machine learning",
-          "bridge_type": "shared_concept",
-          "problem_phrases": [
-            "deep learning"
-          ],
-          "method_phrases": [
-            "self-supervised learning"
-          ],
-          "rationale": "Both statements explicitly mention the same mapped technical concept."
-        }
-      ],
-      "problem_concepts": [
-        "machine learning"
-      ],
-      "method_concepts": [
-        "machine learning"
-      ],
-      "problem_concept_evidence": {
-        "machine learning": [
-          "deep learning"
-        ]
-      },
-      "method_concept_evidence": {
-        "machine learning": [
-          "self-supervised learning"
-        ]
-      },
-      "concept_evidence_scope": "same_paper_abstract_or_extracted_full_text",
-      "lexical_overlap": 0.0286,
-      "evidence_scope": "abstract",
-      "interpretation": "Unverified cross-field hypothesis. This method has not been shown to solve the target problem.",
-      "validation_needed": [
-        "Verify claims and assumptions in both papers.",
-        "Compare against the target paper's baseline.",
-        "Run a controlled experiment and report negative results too."
-      ],
-      "citation_context": {
-        "problem_paper_cites_method_paper": false,
-        "method_paper_cites_problem_paper": false,
-        "direct_related_work_link": false,
-        "shared_reference_count": 0,
-        "shared_related_work_count": 0,
-        "support_is_context_not_proof": true
-      },
-      "novelty_audit": {
-        "status": "no_direct_link_detected_in_bounded_graph",
-        "problem_paper_cites_method_paper": false,
-        "citation_expansion_parent_match": false,
-        "related_work_link": false,
-        "caveat": "This is a citation-screening warning only. No direct link does not establish novelty; the search is incomplete."
-      },
-      "shared_title_task_terms": [],
-      "shared_problem_method_task_terms": [
-        "learning"
-      ],
-      "transfer_evidence_tier": "direct_shared_concept",
-      "ai_review_eligible": true,
-      "ai_review_eligibility_reason": "direct phrase-grounded shared method concept",
-      "opportunity_score": 52,
-      "score_components": {
-        "specific_problem_method_title_alignment": 0,
-        "problem_method_task_term_alignment": 5,
-        "explicit_phrase_grounded_transfer_bridge": 20,
-        "problem_method_text_alignment": 2,
-        "cross_field_transfer": 15,
-        "problem_and_method_cues": 10,
-        "open_access_full_text_potential": 0,
-        "citation_neighbour_support": 0,
-        "topic_context": 0
-      },
-      "score_reasons": [
-        "1 phrase-grounded concept/transfer bridge(s)"
-      ],
-      "score_type": "heuristic_retrieval_score_not_probability"
-    },
-    {
-      "problem_paper": "Mechanisms for Detecting and Resolving Interactions in Computer-Interpretable Guidelines: A Systematic Review.",
-      "problem_url": "https://doi.org/10.1002/lrh2.70142",
-      "problem_field": "Life Sciences",
-      "problem_date": "2026-12-14",
-      "problem_source": "Europe PMC",
-      "problem_statement": "This systematic review aims to identify and categorize the computational methods used to detect and resolve interactions between CIGs, the types of conflicts addressed, and the challenges and opportunities for future research.",
-      "method_paper": "Intellectual capital as a driver of new product performance: examining entrepreneurial, learning and competitive mechanisms",
-      "method_url": "https://doi.org/10.1108/vjikms-11-2024-0393",
-      "method_field": "Business, Management and Accounting",
-      "method_date": "2026-12-16",
-      "method_source": "OpenAlex",
-      "method_citation_parents": [],
-      "candidate_method_statement": "Partial least squares structural equation modeling (PLS-SEM) is used to examine the direct and indirect relationships among intellectual capital, entrepreneurial orientation, organizational learning capability, new product competitive advantage and new product performance, enabling a rigorous assessment of the proposed capability-based value-creation mechanisms.",
-      "shared_terms": [],
-      "mapped_bridges": [
-        "statistical modelling → statistical modelling"
-      ],
-      "transfer_paths": [
-        {
-          "problem_concept": "statistical modelling",
-          "method_concept": "statistical modelling",
-          "bridge_type": "shared_concept",
-          "problem_phrases": [
-            "systematic review"
-          ],
-          "method_phrases": [
-            "structural equation modeling"
-          ],
-          "rationale": "Both statements explicitly mention the same mapped technical concept."
-        }
-      ],
-      "problem_concepts": [
-        "statistical modelling"
-      ],
-      "method_concepts": [
-        "statistical modelling"
-      ],
-      "problem_concept_evidence": {
-        "statistical modelling": [
-          "systematic review"
-        ]
-      },
-      "method_concept_evidence": {
-        "statistical modelling": [
-          "structural equation modeling"
-        ]
-      },
-      "concept_evidence_scope": "same_paper_abstract_or_extracted_full_text",
-      "lexical_overlap": 0.0,
-      "evidence_scope": "abstract",
-      "interpretation": "Unverified cross-field hypothesis. This method has not been shown to solve the target problem.",
-      "validation_needed": [
-        "Verify claims and assumptions in both papers.",
-        "Compare against the target paper's baseline.",
-        "Run a controlled experiment and report negative results too."
-      ],
-      "citation_context": {
-        "problem_paper_cites_method_paper": false,
-        "method_paper_cites_problem_paper": false,
-        "direct_related_work_link": false,
-        "shared_reference_count": 0,
-        "shared_related_work_count": 0,
-        "support_is_context_not_proof": true
-      },
-      "novelty_audit": {
-        "status": "no_direct_link_detected_in_bounded_graph",
-        "problem_paper_cites_method_paper": false,
-        "citation_expansion_parent_match": false,
-        "related_work_link": false,
-        "caveat": "This is a citation-screening warning only. No direct link does not establish novelty; the search is incomplete."
-      },
-      "shared_title_task_terms": [
-        "mechanisms"
-      ],
-      "shared_problem_method_task_terms": [],
-      "transfer_evidence_tier": "direct_shared_concept",
-      "ai_review_eligible": true,
-      "ai_review_eligibility_reason": "direct phrase-grounded shared method concept",
-      "opportunity_score": 49,
-      "score_components": {
-        "specific_problem_method_title_alignment": 4,
-        "problem_method_task_term_alignment": 0,
-        "explicit_phrase_grounded_transfer_bridge": 20,
-        "problem_method_text_alignment": 0,
-        "cross_field_transfer": 15,
-        "problem_and_method_cues": 10,
-        "open_access_full_text_potential": 0,
-        "citation_neighbour_support": 0,
-        "topic_context": 0
-      },
-      "score_reasons": [
-        "1 phrase-grounded concept/transfer bridge(s)"
-      ],
-      "score_type": "heuristic_retrieval_score_not_probability"
-    },
-    {
-      "problem_paper": "Decoding monoclonal antibody viscosities via chemical interaction fingerprints.",
-      "problem_url": "https://doi.org/10.1080/19420862.2026.2773817",
-      "problem_field": "Life Sciences",
-      "problem_date": "2026-12-12",
-      "problem_source": "Europe PMC",
-      "problem_statement": "Existing computational screening methods struggle to alleviate this bottleneck, restricted by an unviable trade-off between the prohibitive computational cost of molecular dynamics, the limited accuracy of property-based heuristics, and the black-box nature of deep learning models trained on scarce experimental data.",
-      "method_paper": "GNN-based Structured Bayesian Inference for Multi-grid Localized Statistical Channel Modeling",
-      "method_url": "http://arxiv.org/abs/2612.23614v1",
-      "method_field": "eess.SP",
-      "method_date": "2026-12-15",
-      "method_source": "arXiv",
-      "method_citation_parents": [],
-      "candidate_method_statement": "To this end, we consider the LSCM in a manner of multiple geographical grids and further propose a novel graph-based approach for the multi-grid LSCM, called the accelerated Markovian variational Bayesian graph neural network (AMVB-GNN).",
-      "shared_terms": [],
-      "mapped_bridges": [
-        "machine learning → machine learning"
-      ],
-      "transfer_paths": [
-        {
-          "problem_concept": "machine learning",
-          "method_concept": "machine learning",
-          "bridge_type": "shared_concept",
-          "problem_phrases": [
-            "deep learning"
-          ],
-          "method_phrases": [
-            "neural network"
-          ],
-          "rationale": "Both statements explicitly mention the same mapped technical concept."
-        }
-      ],
-      "problem_concepts": [
-        "machine learning"
-      ],
-      "method_concepts": [
-        "graph learning",
-        "machine learning"
-      ],
-      "problem_concept_evidence": {
-        "machine learning": [
-          "deep learning"
-        ]
-      },
-      "method_concept_evidence": {
-        "machine learning": [
-          "neural network"
-        ],
-        "graph learning": [
-          "graph neural network"
-        ]
-      },
-      "concept_evidence_scope": "same_paper_abstract_or_extracted_full_text",
-      "lexical_overlap": 0.0,
-      "evidence_scope": "abstract",
-      "interpretation": "Unverified cross-field hypothesis. This method has not been shown to solve the target problem.",
-      "validation_needed": [
-        "Verify claims and assumptions in both papers.",
-        "Compare against the target paper's baseline.",
-        "Run a controlled experiment and report negative results too."
-      ],
-      "citation_context": {
-        "problem_paper_cites_method_paper": false,
-        "method_paper_cites_problem_paper": false,
-        "direct_related_work_link": false,
-        "shared_reference_count": 0,
-        "shared_related_work_count": 0,
-        "support_is_context_not_proof": true
-      },
-      "novelty_audit": {
-        "status": "no_direct_link_detected_in_bounded_graph",
-        "problem_paper_cites_method_paper": false,
-        "citation_expansion_parent_match": false,
-        "related_work_link": false,
-        "caveat": "This is a citation-screening warning only. No direct link does not establish novelty; the search is incomplete."
-      },
-      "shared_title_task_terms": [],
-      "shared_problem_method_task_terms": [],
-      "transfer_evidence_tier": "direct_shared_concept",
-      "ai_review_eligible": true,
-      "ai_review_eligibility_reason": "direct phrase-grounded shared method concept",
-      "opportunity_score": 45,
-      "score_components": {
-        "specific_problem_method_title_alignment": 0,
-        "problem_method_task_term_alignment": 0,
-        "explicit_phrase_grounded_transfer_bridge": 20,
-        "problem_method_text_alignment": 0,
-        "cross_field_transfer": 15,
-        "problem_and_method_cues": 10,
-        "open_access_full_text_potential": 0,
-        "citation_neighbour_support": 0,
-        "topic_context": 0
-      },
-      "score_reasons": [
-        "1 phrase-grounded concept/transfer bridge(s)"
-      ],
-      "score_type": "heuristic_retrieval_score_not_probability"
-    },
-    {
-      "problem_paper": "Mechanisms for Detecting and Resolving Interactions in Computer-Interpretable Guidelines: A Systematic Review.",
-      "problem_url": "https://doi.org/10.1002/lrh2.70142",
-      "problem_field": "Life Sciences",
-      "problem_date": "2026-12-14",
-      "problem_source": "Europe PMC",
-      "problem_statement": "This systematic review aims to identify and categorize the computational methods used to detect and resolve interactions between CIGs, the types of conflicts addressed, and the challenges and opportunities for future research.",
-      "method_paper": "Forging a new path: path–goal leader behaviors, satisfaction, employee engagement and change confidence in law enforcement",
-      "method_url": "https://doi.org/10.1108/pijpsm-07-2026-0219",
-      "method_field": "Business, Management and Accounting",
-      "method_date": "2026-12-16",
-      "method_source": "OpenAlex",
-      "method_citation_parents": [],
-      "candidate_method_statement": "Design/methodology/approach Structural equation modeling (SEM) was used to examine the relationships among path–goal leadership behaviors (directive, supportive, participative, achievement-oriented), satisfaction with leadership, employee engagement and change confidence with data collected from 522 employees representing 31 law enforcement agencies in the United States.",
-      "shared_terms": [],
-      "mapped_bridges": [
-        "statistical modelling → statistical modelling"
-      ],
-      "transfer_paths": [
-        {
-          "problem_concept": "statistical modelling",
-          "method_concept": "statistical modelling",
-          "bridge_type": "shared_concept",
-          "problem_phrases": [
-            "systematic review"
-          ],
-          "method_phrases": [
-            "structural equation modeling"
-          ],
-          "rationale": "Both statements explicitly mention the same mapped technical concept."
-        }
-      ],
-      "problem_concepts": [
-        "statistical modelling"
-      ],
-      "method_concepts": [
-        "statistical modelling"
-      ],
-      "problem_concept_evidence": {
-        "statistical modelling": [
-          "systematic review"
-        ]
-      },
-      "method_concept_evidence": {
-        "statistical modelling": [
-          "structural equation modeling"
-        ]
-      },
-      "concept_evidence_scope": "same_paper_abstract_or_extracted_full_text",
-      "lexical_overlap": 0.0,
-      "evidence_scope": "abstract",
-      "interpretation": "Unverified cross-field hypothesis. This method has not been shown to solve the target problem.",
-      "validation_needed": [
-        "Verify claims and assumptions in both papers.",
-        "Compare against the target paper's baseline.",
-        "Run a controlled experiment and report negative results too."
-      ],
-      "citation_context": {
-        "problem_paper_cites_method_paper": false,
-        "method_paper_cites_problem_paper": false,
-        "direct_related_work_link": false,
-        "shared_reference_count": 0,
-        "shared_related_work_count": 0,
-        "support_is_context_not_proof": true
-      },
-      "novelty_audit": {
-        "status": "no_direct_link_detected_in_bounded_graph",
-        "problem_paper_cites_method_paper": false,
-        "citation_expansion_parent_match": false,
-        "related_work_link": false,
-        "caveat": "This is a citation-screening warning only. No direct link does not establish novelty; the search is incomplete."
-      },
-      "shared_title_task_terms": [],
-      "shared_problem_method_task_terms": [],
-      "transfer_evidence_tier": "direct_shared_concept",
-      "ai_review_eligible": true,
-      "ai_review_eligibility_reason": "direct phrase-grounded shared method concept",
-      "opportunity_score": 45,
-      "score_components": {
-        "specific_problem_method_title_alignment": 0,
-        "problem_method_task_term_alignment": 0,
-        "explicit_phrase_grounded_transfer_bridge": 20,
-        "problem_method_text_alignment": 0,
-        "cross_field_transfer": 15,
-        "problem_and_method_cues": 10,
-        "open_access_full_text_potential": 0,
-        "citation_neighbour_support": 0,
-        "topic_context": 0
-      },
-      "score_reasons": [
-        "1 phrase-grounded concept/transfer bridge(s)"
-      ],
-      "score_type": "heuristic_retrieval_score_not_probability"
-    },
-    {
-      "problem_paper": "Mechanisms for Detecting and Resolving Interactions in Computer-Interpretable Guidelines: A Systematic Review.",
-      "problem_url": "https://doi.org/10.1002/lrh2.70142",
-      "problem_field": "Life Sciences",
-      "problem_date": "2026-12-14",
-      "problem_source": "Europe PMC",
-      "problem_statement": "This systematic review aims to identify and categorize the computational methods used to detect and resolve interactions between CIGs, the types of conflicts addressed, and the challenges and opportunities for future research.",
-      "method_paper": "Leveraging AI capability into sustainable performance: integrating circular economy and organizational green culture in firm-level hospitality",
-      "method_url": "https://doi.org/10.1108/jhti-04-2026-0555",
-      "method_field": "Business, Management and Accounting",
-      "method_date": "2026-12-16",
-      "method_source": "OpenAlex",
-      "method_citation_parents": [],
-      "candidate_method_statement": "Partial least squares structural equation modeling (PLS-SEM) was employed to test the hypothesized relationships, including mediation and moderation effects.",
-      "shared_terms": [],
-      "mapped_bridges": [
-        "statistical modelling → statistical modelling"
-      ],
-      "transfer_paths": [
-        {
-          "problem_concept": "statistical modelling",
-          "method_concept": "statistical modelling",
-          "bridge_type": "shared_concept",
-          "problem_phrases": [
-            "systematic review"
-          ],
-          "method_phrases": [
-            "structural equation modeling"
-          ],
-          "rationale": "Both statements explicitly mention the same mapped technical concept."
-        }
-      ],
-      "problem_concepts": [
-        "statistical modelling"
-      ],
-      "method_concepts": [
-        "statistical modelling"
-      ],
-      "problem_concept_evidence": {
-        "statistical modelling": [
-          "systematic review"
-        ]
-      },
-      "method_concept_evidence": {
-        "statistical modelling": [
-          "structural equation modeling"
-        ]
-      },
-      "concept_evidence_scope": "same_paper_abstract_or_extracted_full_text",
-      "lexical_overlap": 0.0,
-      "evidence_scope": "abstract",
-      "interpretation": "Unverified cross-field hypothesis. This method has not been shown to solve the target problem.",
-      "validation_needed": [
-        "Verify claims and assumptions in both papers.",
-        "Compare against the target paper's baseline.",
-        "Run a controlled experiment and report negative results too."
-      ],
-      "citation_context": {
-        "problem_paper_cites_method_paper": false,
-        "method_paper_cites_problem_paper": false,
-        "direct_related_work_link": false,
-        "shared_reference_count": 0,
-        "shared_related_work_count": 0,
-        "support_is_context_not_proof": true
-      },
-      "novelty_audit": {
-        "status": "no_direct_link_detected_in_bounded_graph",
-        "problem_paper_cites_method_paper": false,
-        "citation_expansion_parent_match": false,
-        "related_work_link": false,
-        "caveat": "This is a citation-screening warning only. No direct link does not establish novelty; the search is incomplete."
-      },
-      "shared_title_task_terms": [],
-      "shared_problem_method_task_terms": [],
-      "transfer_evidence_tier": "direct_shared_concept",
-      "ai_review_eligible": true,
-      "ai_review_eligibility_reason": "direct phrase-grounded shared method concept",
-      "opportunity_score": 45,
-      "score_components": {
-        "specific_problem_method_title_alignment": 0,
-        "problem_method_task_term_alignment": 0,
-        "explicit_phrase_grounded_transfer_bridge": 20,
-        "problem_method_text_alignment": 0,
-        "cross_field_transfer": 15,
-        "problem_and_method_cues": 10,
-        "open_access_full_text_potential": 0,
-        "citation_neighbour_support": 0,
-        "topic_context": 0
-      },
-      "score_reasons": [
-        "1 phrase-grounded concept/transfer bridge(s)"
-      ],
-      "score_type": "heuristic_retrieval_score_not_probability"
-    },
-    {
-      "problem_paper": "Mechanisms for Detecting and Resolving Interactions in Computer-Interpretable Guidelines: A Systematic Review.",
-      "problem_url": "https://doi.org/10.1002/lrh2.70142",
-      "problem_field": "Life Sciences",
-      "problem_date": "2026-12-14",
-      "problem_source": "Europe PMC",
-      "problem_statement": "This systematic review aims to identify and categorize the computational methods used to detect and resolve interactions between CIGs, the types of conflicts addressed, and the challenges and opportunities for future research.",
-      "method_paper": "Semiparametric Transfer Learning for Competing Risks under Label Shift",
-      "method_url": "http://arxiv.org/abs/2612.23673v1",
-      "method_field": "stat.ME",
-      "method_date": "2026-12-15",
-      "method_source": "arXiv",
-      "method_citation_parents": [],
-      "candidate_method_statement": "Table 14: Sensitivity analysis results of the proposed method under the PO/PH links for",
-      "shared_terms": [],
-      "mapped_bridges": [
-        "statistical modelling → statistical modelling"
-      ],
-      "transfer_paths": [
-        {
-          "problem_concept": "statistical modelling",
-          "method_concept": "statistical modelling",
-          "bridge_type": "shared_concept",
-          "problem_phrases": [
-            "systematic review"
-          ],
-          "method_phrases": [
-            "sensitivity analysis"
-          ],
-          "rationale": "Both statements explicitly mention the same mapped technical concept."
-        }
-      ],
-      "problem_concepts": [
-        "statistical modelling"
-      ],
-      "method_concepts": [
-        "statistical modelling"
-      ],
-      "problem_concept_evidence": {
-        "statistical modelling": [
-          "systematic review"
-        ]
-      },
-      "method_concept_evidence": {
-        "statistical modelling": [
-          "sensitivity analysis"
-        ]
-      },
-      "concept_evidence_scope": "same_paper_abstract_or_extracted_full_text",
-      "lexical_overlap": 0.0,
-      "evidence_scope": "mixed_full_text_and_abstract",
-      "interpretation": "Unverified cross-field hypothesis. This method has not been shown to solve the target problem.",
-      "validation_needed": [
-        "Verify claims and assumptions in both papers.",
-        "Compare against the target paper's baseline.",
-        "Run a controlled experiment and report negative results too."
-      ],
-      "citation_context": {
-        "problem_paper_cites_method_paper": false,
-        "method_paper_cites_problem_paper": false,
-        "direct_related_work_link": false,
-        "shared_reference_count": 0,
-        "shared_related_work_count": 0,
-        "support_is_context_not_proof": true
-      },
-      "novelty_audit": {
-        "status": "no_direct_link_detected_in_bounded_graph",
-        "problem_paper_cites_method_paper": false,
-        "citation_expansion_parent_match": false,
-        "related_work_link": false,
-        "caveat": "This is a citation-screening warning only. No direct link does not establish novelty; the search is incomplete."
-      },
-      "shared_title_task_terms": [],
-      "shared_problem_method_task_terms": [],
-      "transfer_evidence_tier": "direct_shared_concept",
-      "ai_review_eligible": true,
-      "ai_review_eligibility_reason": "direct phrase-grounded shared method concept",
-      "opportunity_score": 45,
-      "score_components": {
-        "specific_problem_method_title_alignment": 0,
-        "problem_method_task_term_alignment": 0,
-        "explicit_phrase_grounded_transfer_bridge": 20,
-        "problem_method_text_alignment": 0,
         "cross_field_transfer": 15,
         "problem_and_method_cues": 10,
         "open_access_full_text_potential": 0,
@@ -1375,7 +722,7 @@
       ],
       "transfer_evidence_tier": "curated_bridge_only",
       "ai_review_eligible": false,
-      "ai_review_eligibility_reason": "insufficient task-specific overlap; retain as a low-priority lead without spending an AI call",
+      "ai_review_eligibility_reason": "bridge exists, but broad method vocabulary or insufficient task-specific overlap; retain as a lead without spending an AI call",
       "opportunity_score": 40,
       "score_components": {
         "specific_problem_method_title_alignment": 0,
@@ -1470,7 +817,7 @@
       "shared_problem_method_task_terms": [],
       "transfer_evidence_tier": "curated_bridge_only",
       "ai_review_eligible": false,
-      "ai_review_eligibility_reason": "insufficient task-specific overlap; retain as a low-priority lead without spending an AI call",
+      "ai_review_eligibility_reason": "bridge exists, but broad method vocabulary or insufficient task-specific overlap; retain as a lead without spending an AI call",
       "opportunity_score": 38,
       "score_components": {
         "specific_problem_method_title_alignment": 0,
@@ -1503,7 +850,7 @@
       "method_date": "2026-12-16",
       "method_source": "OpenAlex",
       "method_citation_parents": [],
-      "candidate_method_statement": "A structured questionnaire consisting of 48 suggested duties was used to collect data from 220 audit practitioners and 292 financial statement users (N = 512).",
+      "candidate_method_statement": "A structured questionnaire consisting of 48 suggested duties was used to collect data from",
       "shared_terms": [],
       "mapped_bridges": [
         "hemovigilance → survey methods"
@@ -1540,7 +887,7 @@
       },
       "concept_evidence_scope": "same_paper_abstract_or_extracted_full_text",
       "lexical_overlap": 0.0,
-      "evidence_scope": "mixed_full_text_and_abstract",
+      "evidence_scope": "open_access_full_text",
       "interpretation": "Unverified cross-field hypothesis. This method has not been shown to solve the target problem.",
       "validation_needed": [
         "Verify claims and assumptions in both papers.",
@@ -1566,7 +913,7 @@
       "shared_problem_method_task_terms": [],
       "transfer_evidence_tier": "curated_bridge_only",
       "ai_review_eligible": false,
-      "ai_review_eligibility_reason": "insufficient task-specific overlap; retain as a low-priority lead without spending an AI call",
+      "ai_review_eligibility_reason": "bridge exists, but broad method vocabulary or insufficient task-specific overlap; retain as a lead without spending an AI call",
       "opportunity_score": 38,
       "score_components": {
         "specific_problem_method_title_alignment": 0,
@@ -1599,30 +946,30 @@
       "method_date": "2026-12-16",
       "method_source": "OpenAlex",
       "method_citation_parents": [],
-      "candidate_method_statement": "Data were collected through a structured questionnaire and analysed using frequency, percentage and statistical techniques.",
+      "candidate_method_statement": "Frequency, percentage, cross-tabulation and Chi-square tests were used for data",
       "shared_terms": [],
       "mapped_bridges": [
-        "hemovigilance → survey methods"
+        "hemovigilance → statistical modelling"
       ],
       "transfer_paths": [
         {
           "problem_concept": "hemovigilance",
-          "method_concept": "survey methods",
+          "method_concept": "statistical modelling",
           "bridge_type": "curated_method_transfer",
           "problem_phrases": [
             "transfusion reaction reporting"
           ],
           "method_phrases": [
-            "structured questionnaire"
+            "chi-square tests"
           ],
-          "rationale": "survey methods is a curated candidate method family for problems involving hemovigilance; applicability requires scientific review."
+          "rationale": "statistical modelling is a curated candidate method family for problems involving hemovigilance; applicability requires scientific review."
         }
       ],
       "problem_concepts": [
         "hemovigilance"
       ],
       "method_concepts": [
-        "survey methods"
+        "statistical modelling"
       ],
       "problem_concept_evidence": {
         "hemovigilance": [
@@ -1630,13 +977,13 @@
         ]
       },
       "method_concept_evidence": {
-        "survey methods": [
-          "structured questionnaire"
+        "statistical modelling": [
+          "chi-square tests"
         ]
       },
       "concept_evidence_scope": "same_paper_abstract_or_extracted_full_text",
       "lexical_overlap": 0.0,
-      "evidence_scope": "mixed_full_text_and_abstract",
+      "evidence_scope": "open_access_full_text",
       "interpretation": "Unverified cross-field hypothesis. This method has not been shown to solve the target problem.",
       "validation_needed": [
         "Verify claims and assumptions in both papers.",
@@ -1662,7 +1009,7 @@
       "shared_problem_method_task_terms": [],
       "transfer_evidence_tier": "curated_bridge_only",
       "ai_review_eligible": false,
-      "ai_review_eligibility_reason": "insufficient task-specific overlap; retain as a low-priority lead without spending an AI call",
+      "ai_review_eligibility_reason": "bridge exists, but broad method vocabulary or insufficient task-specific overlap; retain as a lead without spending an AI call",
       "opportunity_score": 38,
       "score_components": {
         "specific_problem_method_title_alignment": 0,
@@ -1758,7 +1105,7 @@
       "shared_problem_method_task_terms": [],
       "transfer_evidence_tier": "curated_bridge_only",
       "ai_review_eligible": false,
-      "ai_review_eligibility_reason": "insufficient task-specific overlap; retain as a low-priority lead without spending an AI call",
+      "ai_review_eligibility_reason": "bridge exists, but broad method vocabulary or insufficient task-specific overlap; retain as a lead without spending an AI call",
       "opportunity_score": 38,
       "score_components": {
         "specific_problem_method_title_alignment": 0,
@@ -1854,7 +1201,7 @@
       "shared_problem_method_task_terms": [],
       "transfer_evidence_tier": "curated_bridge_only",
       "ai_review_eligible": false,
-      "ai_review_eligibility_reason": "insufficient task-specific overlap; retain as a low-priority lead without spending an AI call",
+      "ai_review_eligibility_reason": "bridge exists, but broad method vocabulary or insufficient task-specific overlap; retain as a lead without spending an AI call",
       "opportunity_score": 38,
       "score_components": {
         "specific_problem_method_title_alignment": 0,
@@ -1871,6 +1218,295 @@
         "1 phrase-grounded concept/transfer bridge(s)",
         "1 curated directional method-transfer path(s); expert validation required",
         "both papers expose an open PDF link"
+      ],
+      "score_type": "heuristic_retrieval_score_not_probability"
+    },
+    {
+      "problem_paper": "Decoding monoclonal antibody viscosities via chemical interaction fingerprints.",
+      "problem_url": "https://doi.org/10.1080/19420862.2026.2773817",
+      "problem_field": "Life Sciences",
+      "problem_date": "2026-12-12",
+      "problem_source": "Europe PMC",
+      "problem_statement": "Existing computational screening methods struggle to alleviate this bottleneck, restricted by an unviable trade-off between the prohibitive computational cost of molecular dynamics, the limited accuracy of property-based heuristics, and the black-box nature of deep learning models trained on scarce experimental data.",
+      "method_paper": "Observation-Only Spatial Voice Conversion: Joint Source and Propagation Estimation with Graph Neural Networks for SVC",
+      "method_url": "http://arxiv.org/abs/2612.23586v1",
+      "method_field": "cs.SD",
+      "method_date": "2026-12-15",
+      "method_source": "arXiv",
+      "method_citation_parents": [],
+      "candidate_method_statement": "However, it relies on a known steering vector, and deep learning approaches without it remain largely unexplored.",
+      "shared_terms": [
+        "deep",
+        "learning"
+      ],
+      "mapped_bridges": [
+        "machine learning → machine learning"
+      ],
+      "transfer_paths": [
+        {
+          "problem_concept": "machine learning",
+          "method_concept": "machine learning",
+          "bridge_type": "shared_concept",
+          "problem_phrases": [
+            "deep learning"
+          ],
+          "method_phrases": [
+            "deep learning"
+          ],
+          "rationale": "Both statements explicitly mention the same mapped technical concept."
+        }
+      ],
+      "problem_concepts": [
+        "machine learning"
+      ],
+      "method_concepts": [
+        "machine learning"
+      ],
+      "problem_concept_evidence": {
+        "machine learning": [
+          "deep learning"
+        ]
+      },
+      "method_concept_evidence": {
+        "machine learning": [
+          "deep learning"
+        ]
+      },
+      "concept_evidence_scope": "same_paper_abstract_or_extracted_full_text",
+      "lexical_overlap": 0.0571,
+      "evidence_scope": "abstract",
+      "interpretation": "Unverified cross-field hypothesis. This method has not been shown to solve the target problem.",
+      "validation_needed": [
+        "Verify claims and assumptions in both papers.",
+        "Compare against the target paper's baseline.",
+        "Run a controlled experiment and report negative results too."
+      ],
+      "citation_context": {
+        "problem_paper_cites_method_paper": false,
+        "method_paper_cites_problem_paper": false,
+        "direct_related_work_link": false,
+        "shared_reference_count": 0,
+        "shared_related_work_count": 0,
+        "support_is_context_not_proof": true
+      },
+      "novelty_audit": {
+        "status": "no_direct_link_detected_in_bounded_graph",
+        "problem_paper_cites_method_paper": false,
+        "citation_expansion_parent_match": false,
+        "related_work_link": false,
+        "caveat": "This is a citation-screening warning only. No direct link does not establish novelty; the search is incomplete."
+      },
+      "shared_title_task_terms": [],
+      "shared_problem_method_task_terms": [],
+      "transfer_evidence_tier": "direct_shared_concept_only",
+      "ai_review_eligible": false,
+      "ai_review_eligibility_reason": "bridge exists, but broad method vocabulary or insufficient task-specific overlap; retain as a lead without spending an AI call",
+      "opportunity_score": 37,
+      "score_components": {
+        "specific_problem_method_title_alignment": 0,
+        "problem_method_task_term_alignment": 0,
+        "explicit_phrase_grounded_transfer_bridge": 8,
+        "problem_method_text_alignment": 4,
+        "cross_field_transfer": 15,
+        "problem_and_method_cues": 10,
+        "open_access_full_text_potential": 0,
+        "citation_neighbour_support": 0,
+        "topic_context": 0
+      },
+      "score_reasons": [
+        "1 phrase-grounded concept/transfer bridge(s)"
+      ],
+      "score_type": "heuristic_retrieval_score_not_probability"
+    },
+    {
+      "problem_paper": "Decoding monoclonal antibody viscosities via chemical interaction fingerprints.",
+      "problem_url": "https://doi.org/10.1080/19420862.2026.2773817",
+      "problem_field": "Life Sciences",
+      "problem_date": "2026-12-12",
+      "problem_source": "Europe PMC",
+      "problem_statement": "Existing computational screening methods struggle to alleviate this bottleneck, restricted by an unviable trade-off between the prohibitive computational cost of molecular dynamics, the limited accuracy of property-based heuristics, and the black-box nature of deep learning models trained on scarce experimental data.",
+      "method_paper": "Semiparametric Transfer Learning for Competing Risks under Label Shift",
+      "method_url": "http://arxiv.org/abs/2612.23673v1",
+      "method_field": "stat.ME",
+      "method_date": "2026-12-15",
+      "method_source": "arXiv",
+      "method_citation_parents": [],
+      "candidate_method_statement": "We develop a semiparametric transfer learning framework for the model inference and",
+      "shared_terms": [
+        "learning"
+      ],
+      "mapped_bridges": [
+        "machine learning → machine learning"
+      ],
+      "transfer_paths": [
+        {
+          "problem_concept": "machine learning",
+          "method_concept": "machine learning",
+          "bridge_type": "shared_concept",
+          "problem_phrases": [
+            "deep learning"
+          ],
+          "method_phrases": [
+            "transfer learning"
+          ],
+          "rationale": "Both statements explicitly mention the same mapped technical concept."
+        }
+      ],
+      "problem_concepts": [
+        "machine learning"
+      ],
+      "method_concepts": [
+        "machine learning"
+      ],
+      "problem_concept_evidence": {
+        "machine learning": [
+          "deep learning"
+        ]
+      },
+      "method_concept_evidence": {
+        "machine learning": [
+          "transfer learning"
+        ]
+      },
+      "concept_evidence_scope": "same_paper_abstract_or_extracted_full_text",
+      "lexical_overlap": 0.0345,
+      "evidence_scope": "mixed_full_text_and_abstract",
+      "interpretation": "Unverified cross-field hypothesis. This method has not been shown to solve the target problem.",
+      "validation_needed": [
+        "Verify claims and assumptions in both papers.",
+        "Compare against the target paper's baseline.",
+        "Run a controlled experiment and report negative results too."
+      ],
+      "citation_context": {
+        "problem_paper_cites_method_paper": false,
+        "method_paper_cites_problem_paper": false,
+        "direct_related_work_link": false,
+        "shared_reference_count": 0,
+        "shared_related_work_count": 0,
+        "support_is_context_not_proof": true
+      },
+      "novelty_audit": {
+        "status": "no_direct_link_detected_in_bounded_graph",
+        "problem_paper_cites_method_paper": false,
+        "citation_expansion_parent_match": false,
+        "related_work_link": false,
+        "caveat": "This is a citation-screening warning only. No direct link does not establish novelty; the search is incomplete."
+      },
+      "shared_title_task_terms": [],
+      "shared_problem_method_task_terms": [],
+      "transfer_evidence_tier": "direct_shared_concept_only",
+      "ai_review_eligible": false,
+      "ai_review_eligibility_reason": "bridge exists, but broad method vocabulary or insufficient task-specific overlap; retain as a lead without spending an AI call",
+      "opportunity_score": 36,
+      "score_components": {
+        "specific_problem_method_title_alignment": 0,
+        "problem_method_task_term_alignment": 0,
+        "explicit_phrase_grounded_transfer_bridge": 8,
+        "problem_method_text_alignment": 3,
+        "cross_field_transfer": 15,
+        "problem_and_method_cues": 10,
+        "open_access_full_text_potential": 0,
+        "citation_neighbour_support": 0,
+        "topic_context": 0
+      },
+      "score_reasons": [
+        "1 phrase-grounded concept/transfer bridge(s)"
+      ],
+      "score_type": "heuristic_retrieval_score_not_probability"
+    },
+    {
+      "problem_paper": "Decoding monoclonal antibody viscosities via chemical interaction fingerprints.",
+      "problem_url": "https://doi.org/10.1080/19420862.2026.2773817",
+      "problem_field": "Life Sciences",
+      "problem_date": "2026-12-12",
+      "problem_source": "Europe PMC",
+      "problem_statement": "Existing computational screening methods struggle to alleviate this bottleneck, restricted by an unviable trade-off between the prohibitive computational cost of molecular dynamics, the limited accuracy of property-based heuristics, and the black-box nature of deep learning models trained on scarce experimental data.",
+      "method_paper": "Computed Torque Controls Any Chain Through Implicit Force-Sensorless Actuation Models",
+      "method_url": "http://arxiv.org/abs/2612.23672v1",
+      "method_field": "cs.RO",
+      "method_date": "2026-12-15",
+      "method_source": "arXiv",
+      "method_citation_parents": [],
+      "candidate_method_statement": "We present a self-supervised learning framework that bridges computed torques and hardware commands without force/torque sensors.",
+      "shared_terms": [
+        "learning"
+      ],
+      "mapped_bridges": [
+        "machine learning → machine learning"
+      ],
+      "transfer_paths": [
+        {
+          "problem_concept": "machine learning",
+          "method_concept": "machine learning",
+          "bridge_type": "shared_concept",
+          "problem_phrases": [
+            "deep learning"
+          ],
+          "method_phrases": [
+            "self-supervised learning"
+          ],
+          "rationale": "Both statements explicitly mention the same mapped technical concept."
+        }
+      ],
+      "problem_concepts": [
+        "machine learning"
+      ],
+      "method_concepts": [
+        "machine learning"
+      ],
+      "problem_concept_evidence": {
+        "machine learning": [
+          "deep learning"
+        ]
+      },
+      "method_concept_evidence": {
+        "machine learning": [
+          "self-supervised learning"
+        ]
+      },
+      "concept_evidence_scope": "same_paper_abstract_or_extracted_full_text",
+      "lexical_overlap": 0.0286,
+      "evidence_scope": "abstract",
+      "interpretation": "Unverified cross-field hypothesis. This method has not been shown to solve the target problem.",
+      "validation_needed": [
+        "Verify claims and assumptions in both papers.",
+        "Compare against the target paper's baseline.",
+        "Run a controlled experiment and report negative results too."
+      ],
+      "citation_context": {
+        "problem_paper_cites_method_paper": false,
+        "method_paper_cites_problem_paper": false,
+        "direct_related_work_link": false,
+        "shared_reference_count": 0,
+        "shared_related_work_count": 0,
+        "support_is_context_not_proof": true
+      },
+      "novelty_audit": {
+        "status": "no_direct_link_detected_in_bounded_graph",
+        "problem_paper_cites_method_paper": false,
+        "citation_expansion_parent_match": false,
+        "related_work_link": false,
+        "caveat": "This is a citation-screening warning only. No direct link does not establish novelty; the search is incomplete."
+      },
+      "shared_title_task_terms": [],
+      "shared_problem_method_task_terms": [],
+      "transfer_evidence_tier": "direct_shared_concept_only",
+      "ai_review_eligible": false,
+      "ai_review_eligibility_reason": "bridge exists, but broad method vocabulary or insufficient task-specific overlap; retain as a lead without spending an AI call",
+      "opportunity_score": 35,
+      "score_components": {
+        "specific_problem_method_title_alignment": 0,
+        "problem_method_task_term_alignment": 0,
+        "explicit_phrase_grounded_transfer_bridge": 8,
+        "problem_method_text_alignment": 2,
+        "cross_field_transfer": 15,
+        "problem_and_method_cues": 10,
+        "open_access_full_text_potential": 0,
+        "citation_neighbour_support": 0,
+        "topic_context": 0
+      },
+      "score_reasons": [
+        "1 phrase-grounded concept/transfer bridge(s)"
       ],
       "score_type": "heuristic_retrieval_score_not_probability"
     },
@@ -1954,7 +1590,7 @@
       "shared_problem_method_task_terms": [],
       "transfer_evidence_tier": "curated_bridge_only",
       "ai_review_eligible": false,
-      "ai_review_eligibility_reason": "insufficient task-specific overlap; retain as a low-priority lead without spending an AI call",
+      "ai_review_eligibility_reason": "bridge exists, but broad method vocabulary or insufficient task-specific overlap; retain as a lead without spending an AI call",
       "opportunity_score": 33,
       "score_components": {
         "specific_problem_method_title_alignment": 0,
@@ -2049,7 +1685,7 @@
       "shared_problem_method_task_terms": [],
       "transfer_evidence_tier": "curated_bridge_only",
       "ai_review_eligible": false,
-      "ai_review_eligibility_reason": "insufficient task-specific overlap; retain as a low-priority lead without spending an AI call",
+      "ai_review_eligibility_reason": "bridge exists, but broad method vocabulary or insufficient task-specific overlap; retain as a lead without spending an AI call",
       "opportunity_score": 33,
       "score_components": {
         "specific_problem_method_title_alignment": 0,
@@ -2144,7 +1780,7 @@
       "shared_problem_method_task_terms": [],
       "transfer_evidence_tier": "curated_bridge_only",
       "ai_review_eligible": false,
-      "ai_review_eligibility_reason": "insufficient task-specific overlap; retain as a low-priority lead without spending an AI call",
+      "ai_review_eligibility_reason": "bridge exists, but broad method vocabulary or insufficient task-specific overlap; retain as a lead without spending an AI call",
       "opportunity_score": 33,
       "score_components": {
         "specific_problem_method_title_alignment": 0,
@@ -2239,7 +1875,7 @@
       "shared_problem_method_task_terms": [],
       "transfer_evidence_tier": "curated_bridge_only",
       "ai_review_eligible": false,
-      "ai_review_eligibility_reason": "insufficient task-specific overlap; retain as a low-priority lead without spending an AI call",
+      "ai_review_eligibility_reason": "bridge exists, but broad method vocabulary or insufficient task-specific overlap; retain as a lead without spending an AI call",
       "opportunity_score": 33,
       "score_components": {
         "specific_problem_method_title_alignment": 0,
@@ -2336,7 +1972,7 @@
       "shared_problem_method_task_terms": [],
       "transfer_evidence_tier": "curated_bridge_only",
       "ai_review_eligible": false,
-      "ai_review_eligibility_reason": "insufficient task-specific overlap; retain as a low-priority lead without spending an AI call",
+      "ai_review_eligibility_reason": "bridge exists, but broad method vocabulary or insufficient task-specific overlap; retain as a lead without spending an AI call",
       "opportunity_score": 33,
       "score_components": {
         "specific_problem_method_title_alignment": 0,
@@ -2431,7 +2067,7 @@
       "shared_problem_method_task_terms": [],
       "transfer_evidence_tier": "curated_bridge_only",
       "ai_review_eligible": false,
-      "ai_review_eligibility_reason": "insufficient task-specific overlap; retain as a low-priority lead without spending an AI call",
+      "ai_review_eligibility_reason": "bridge exists, but broad method vocabulary or insufficient task-specific overlap; retain as a lead without spending an AI call",
       "opportunity_score": 33,
       "score_components": {
         "specific_problem_method_title_alignment": 0,
@@ -2447,6 +2083,104 @@
       "score_reasons": [
         "1 phrase-grounded concept/transfer bridge(s)",
         "1 curated directional method-transfer path(s); expert validation required"
+      ],
+      "score_type": "heuristic_retrieval_score_not_probability"
+    },
+    {
+      "problem_paper": "Decoding monoclonal antibody viscosities via chemical interaction fingerprints.",
+      "problem_url": "https://doi.org/10.1080/19420862.2026.2773817",
+      "problem_field": "Life Sciences",
+      "problem_date": "2026-12-12",
+      "problem_source": "Europe PMC",
+      "problem_statement": "Existing computational screening methods struggle to alleviate this bottleneck, restricted by an unviable trade-off between the prohibitive computational cost of molecular dynamics, the limited accuracy of property-based heuristics, and the black-box nature of deep learning models trained on scarce experimental data.",
+      "method_paper": "GNN-based Structured Bayesian Inference for Multi-grid Localized Statistical Channel Modeling",
+      "method_url": "http://arxiv.org/abs/2612.23614v1",
+      "method_field": "eess.SP",
+      "method_date": "2026-12-15",
+      "method_source": "arXiv",
+      "method_citation_parents": [],
+      "candidate_method_statement": "To this end, we consider the LSCM in a manner of multiple geographical grids and further propose a novel graph-based approach for the multi-grid LSCM, called the accelerated Markovian variational Bayesian graph neural network (AMVB-GNN).",
+      "shared_terms": [],
+      "mapped_bridges": [
+        "machine learning → machine learning"
+      ],
+      "transfer_paths": [
+        {
+          "problem_concept": "machine learning",
+          "method_concept": "machine learning",
+          "bridge_type": "shared_concept",
+          "problem_phrases": [
+            "deep learning"
+          ],
+          "method_phrases": [
+            "neural network"
+          ],
+          "rationale": "Both statements explicitly mention the same mapped technical concept."
+        }
+      ],
+      "problem_concepts": [
+        "machine learning"
+      ],
+      "method_concepts": [
+        "graph learning",
+        "machine learning"
+      ],
+      "problem_concept_evidence": {
+        "machine learning": [
+          "deep learning"
+        ]
+      },
+      "method_concept_evidence": {
+        "machine learning": [
+          "neural network"
+        ],
+        "graph learning": [
+          "graph neural network"
+        ]
+      },
+      "concept_evidence_scope": "same_paper_abstract_or_extracted_full_text",
+      "lexical_overlap": 0.0,
+      "evidence_scope": "abstract",
+      "interpretation": "Unverified cross-field hypothesis. This method has not been shown to solve the target problem.",
+      "validation_needed": [
+        "Verify claims and assumptions in both papers.",
+        "Compare against the target paper's baseline.",
+        "Run a controlled experiment and report negative results too."
+      ],
+      "citation_context": {
+        "problem_paper_cites_method_paper": false,
+        "method_paper_cites_problem_paper": false,
+        "direct_related_work_link": false,
+        "shared_reference_count": 0,
+        "shared_related_work_count": 0,
+        "support_is_context_not_proof": true
+      },
+      "novelty_audit": {
+        "status": "no_direct_link_detected_in_bounded_graph",
+        "problem_paper_cites_method_paper": false,
+        "citation_expansion_parent_match": false,
+        "related_work_link": false,
+        "caveat": "This is a citation-screening warning only. No direct link does not establish novelty; the search is incomplete."
+      },
+      "shared_title_task_terms": [],
+      "shared_problem_method_task_terms": [],
+      "transfer_evidence_tier": "direct_shared_concept_only",
+      "ai_review_eligible": false,
+      "ai_review_eligibility_reason": "bridge exists, but broad method vocabulary or insufficient task-specific overlap; retain as a lead without spending an AI call",
+      "opportunity_score": 33,
+      "score_components": {
+        "specific_problem_method_title_alignment": 0,
+        "problem_method_task_term_alignment": 0,
+        "explicit_phrase_grounded_transfer_bridge": 8,
+        "problem_method_text_alignment": 0,
+        "cross_field_transfer": 15,
+        "problem_and_method_cues": 10,
+        "open_access_full_text_potential": 0,
+        "citation_neighbour_support": 0,
+        "topic_context": 0
+      },
+      "score_reasons": [
+        "1 phrase-grounded concept/transfer bridge(s)"
       ],
       "score_type": "heuristic_retrieval_score_not_probability"
     },
@@ -2526,7 +2260,7 @@
       "shared_problem_method_task_terms": [],
       "transfer_evidence_tier": "curated_bridge_only",
       "ai_review_eligible": false,
-      "ai_review_eligibility_reason": "insufficient task-specific overlap; retain as a low-priority lead without spending an AI call",
+      "ai_review_eligibility_reason": "bridge exists, but broad method vocabulary or insufficient task-specific overlap; retain as a lead without spending an AI call",
       "opportunity_score": 33,
       "score_components": {
         "specific_problem_method_title_alignment": 0,
@@ -2558,7 +2292,7 @@
       "method_date": "2026-12-15",
       "method_source": "arXiv",
       "method_citation_parents": [],
-      "candidate_method_statement": "In this paper, we propose graph neural network-based model-",
+      "candidate_method_statement": "In this paper, we propose graph neural network-based modeling for SVC.",
       "shared_terms": [],
       "mapped_bridges": [
         "molecular biology → graph learning"
@@ -2599,7 +2333,7 @@
       },
       "concept_evidence_scope": "same_paper_abstract_or_extracted_full_text",
       "lexical_overlap": 0.0,
-      "evidence_scope": "mixed_full_text_and_abstract",
+      "evidence_scope": "abstract",
       "interpretation": "Unverified cross-field hypothesis. This method has not been shown to solve the target problem.",
       "validation_needed": [
         "Verify claims and assumptions in both papers.",
@@ -2625,7 +2359,7 @@
       "shared_problem_method_task_terms": [],
       "transfer_evidence_tier": "curated_bridge_only",
       "ai_review_eligible": false,
-      "ai_review_eligibility_reason": "insufficient task-specific overlap; retain as a low-priority lead without spending an AI call",
+      "ai_review_eligibility_reason": "bridge exists, but broad method vocabulary or insufficient task-specific overlap; retain as a lead without spending an AI call",
       "opportunity_score": 33,
       "score_components": {
         "specific_problem_method_title_alignment": 0,
@@ -2643,62 +2377,455 @@
         "1 curated directional method-transfer path(s); expert validation required"
       ],
       "score_type": "heuristic_retrieval_score_not_probability"
+    },
+    {
+      "problem_paper": "Mechanisms for Detecting and Resolving Interactions in Computer-Interpretable Guidelines: A Systematic Review.",
+      "problem_url": "https://doi.org/10.1002/lrh2.70142",
+      "problem_field": "Life Sciences",
+      "problem_date": "2026-12-14",
+      "problem_source": "Europe PMC",
+      "problem_statement": "This systematic review aims to identify and categorize the computational methods used to detect and resolve interactions between CIGs, the types of conflicts addressed, and the challenges and opportunities for future research.",
+      "method_paper": "An Empirical Analysis of the Effectiveness of Women and Child Development Schemes in Gujarat",
+      "method_url": "https://doi.org/10.5281/zenodo.25017188",
+      "method_field": "Social Sciences",
+      "method_date": "2026-12-16",
+      "method_source": "OpenAlex",
+      "method_citation_parents": [],
+      "candidate_method_statement": "Frequency, percentage, cross-tabulation and Chi-square tests were used for data",
+      "shared_terms": [],
+      "mapped_bridges": [
+        "statistical modelling → statistical modelling"
+      ],
+      "transfer_paths": [
+        {
+          "problem_concept": "statistical modelling",
+          "method_concept": "statistical modelling",
+          "bridge_type": "shared_concept",
+          "problem_phrases": [
+            "systematic review"
+          ],
+          "method_phrases": [
+            "chi-square tests"
+          ],
+          "rationale": "Both statements explicitly mention the same mapped technical concept."
+        }
+      ],
+      "problem_concepts": [
+        "statistical modelling"
+      ],
+      "method_concepts": [
+        "statistical modelling"
+      ],
+      "problem_concept_evidence": {
+        "statistical modelling": [
+          "systematic review"
+        ]
+      },
+      "method_concept_evidence": {
+        "statistical modelling": [
+          "chi-square tests"
+        ]
+      },
+      "concept_evidence_scope": "same_paper_abstract_or_extracted_full_text",
+      "lexical_overlap": 0.0,
+      "evidence_scope": "mixed_full_text_and_abstract",
+      "interpretation": "Unverified cross-field hypothesis. This method has not been shown to solve the target problem.",
+      "validation_needed": [
+        "Verify claims and assumptions in both papers.",
+        "Compare against the target paper's baseline.",
+        "Run a controlled experiment and report negative results too."
+      ],
+      "citation_context": {
+        "problem_paper_cites_method_paper": false,
+        "method_paper_cites_problem_paper": false,
+        "direct_related_work_link": false,
+        "shared_reference_count": 0,
+        "shared_related_work_count": 0,
+        "support_is_context_not_proof": true
+      },
+      "novelty_audit": {
+        "status": "no_direct_link_detected_in_bounded_graph",
+        "problem_paper_cites_method_paper": false,
+        "citation_expansion_parent_match": false,
+        "related_work_link": false,
+        "caveat": "This is a citation-screening warning only. No direct link does not establish novelty; the search is incomplete."
+      },
+      "shared_title_task_terms": [],
+      "shared_problem_method_task_terms": [],
+      "transfer_evidence_tier": "direct_shared_concept_only",
+      "ai_review_eligible": false,
+      "ai_review_eligibility_reason": "bridge exists, but broad method vocabulary or insufficient task-specific overlap; retain as a lead without spending an AI call",
+      "opportunity_score": 33,
+      "score_components": {
+        "specific_problem_method_title_alignment": 0,
+        "problem_method_task_term_alignment": 0,
+        "explicit_phrase_grounded_transfer_bridge": 8,
+        "problem_method_text_alignment": 0,
+        "cross_field_transfer": 15,
+        "problem_and_method_cues": 10,
+        "open_access_full_text_potential": 0,
+        "citation_neighbour_support": 0,
+        "topic_context": 0
+      },
+      "score_reasons": [
+        "1 phrase-grounded concept/transfer bridge(s)"
+      ],
+      "score_type": "heuristic_retrieval_score_not_probability"
+    },
+    {
+      "problem_paper": "Mechanisms for Detecting and Resolving Interactions in Computer-Interpretable Guidelines: A Systematic Review.",
+      "problem_url": "https://doi.org/10.1002/lrh2.70142",
+      "problem_field": "Life Sciences",
+      "problem_date": "2026-12-14",
+      "problem_source": "Europe PMC",
+      "problem_statement": "This systematic review aims to identify and categorize the computational methods used to detect and resolve interactions between CIGs, the types of conflicts addressed, and the challenges and opportunities for future research.",
+      "method_paper": "Forging a new path: path–goal leader behaviors, satisfaction, employee engagement and change confidence in law enforcement",
+      "method_url": "https://doi.org/10.1108/pijpsm-07-2026-0219",
+      "method_field": "Business, Management and Accounting",
+      "method_date": "2026-12-16",
+      "method_source": "OpenAlex",
+      "method_citation_parents": [],
+      "candidate_method_statement": "Design/methodology/approach Structural equation modeling (SEM) was used to examine the relationships among path–goal leadership behaviors (directive, supportive, participative, achievement-oriented), satisfaction with leadership, employee engagement and change confidence with data collected from 522 employees representing 31 law enforcement agencies in the United States.",
+      "shared_terms": [],
+      "mapped_bridges": [
+        "statistical modelling → statistical modelling"
+      ],
+      "transfer_paths": [
+        {
+          "problem_concept": "statistical modelling",
+          "method_concept": "statistical modelling",
+          "bridge_type": "shared_concept",
+          "problem_phrases": [
+            "systematic review"
+          ],
+          "method_phrases": [
+            "structural equation modeling"
+          ],
+          "rationale": "Both statements explicitly mention the same mapped technical concept."
+        }
+      ],
+      "problem_concepts": [
+        "statistical modelling"
+      ],
+      "method_concepts": [
+        "statistical modelling"
+      ],
+      "problem_concept_evidence": {
+        "statistical modelling": [
+          "systematic review"
+        ]
+      },
+      "method_concept_evidence": {
+        "statistical modelling": [
+          "structural equation modeling"
+        ]
+      },
+      "concept_evidence_scope": "same_paper_abstract_or_extracted_full_text",
+      "lexical_overlap": 0.0,
+      "evidence_scope": "abstract",
+      "interpretation": "Unverified cross-field hypothesis. This method has not been shown to solve the target problem.",
+      "validation_needed": [
+        "Verify claims and assumptions in both papers.",
+        "Compare against the target paper's baseline.",
+        "Run a controlled experiment and report negative results too."
+      ],
+      "citation_context": {
+        "problem_paper_cites_method_paper": false,
+        "method_paper_cites_problem_paper": false,
+        "direct_related_work_link": false,
+        "shared_reference_count": 0,
+        "shared_related_work_count": 0,
+        "support_is_context_not_proof": true
+      },
+      "novelty_audit": {
+        "status": "no_direct_link_detected_in_bounded_graph",
+        "problem_paper_cites_method_paper": false,
+        "citation_expansion_parent_match": false,
+        "related_work_link": false,
+        "caveat": "This is a citation-screening warning only. No direct link does not establish novelty; the search is incomplete."
+      },
+      "shared_title_task_terms": [],
+      "shared_problem_method_task_terms": [],
+      "transfer_evidence_tier": "direct_shared_concept_only",
+      "ai_review_eligible": false,
+      "ai_review_eligibility_reason": "bridge exists, but broad method vocabulary or insufficient task-specific overlap; retain as a lead without spending an AI call",
+      "opportunity_score": 33,
+      "score_components": {
+        "specific_problem_method_title_alignment": 0,
+        "problem_method_task_term_alignment": 0,
+        "explicit_phrase_grounded_transfer_bridge": 8,
+        "problem_method_text_alignment": 0,
+        "cross_field_transfer": 15,
+        "problem_and_method_cues": 10,
+        "open_access_full_text_potential": 0,
+        "citation_neighbour_support": 0,
+        "topic_context": 0
+      },
+      "score_reasons": [
+        "1 phrase-grounded concept/transfer bridge(s)"
+      ],
+      "score_type": "heuristic_retrieval_score_not_probability"
+    },
+    {
+      "problem_paper": "Mechanisms for Detecting and Resolving Interactions in Computer-Interpretable Guidelines: A Systematic Review.",
+      "problem_url": "https://doi.org/10.1002/lrh2.70142",
+      "problem_field": "Life Sciences",
+      "problem_date": "2026-12-14",
+      "problem_source": "Europe PMC",
+      "problem_statement": "This systematic review aims to identify and categorize the computational methods used to detect and resolve interactions between CIGs, the types of conflicts addressed, and the challenges and opportunities for future research.",
+      "method_paper": "Leveraging AI capability into sustainable performance: integrating circular economy and organizational green culture in firm-level hospitality",
+      "method_url": "https://doi.org/10.1108/jhti-04-2026-0555",
+      "method_field": "Business, Management and Accounting",
+      "method_date": "2026-12-16",
+      "method_source": "OpenAlex",
+      "method_citation_parents": [],
+      "candidate_method_statement": "Partial least squares structural equation modeling (PLS-SEM) was employed to test the hypothesized relationships, including mediation and moderation effects.",
+      "shared_terms": [],
+      "mapped_bridges": [
+        "statistical modelling → statistical modelling"
+      ],
+      "transfer_paths": [
+        {
+          "problem_concept": "statistical modelling",
+          "method_concept": "statistical modelling",
+          "bridge_type": "shared_concept",
+          "problem_phrases": [
+            "systematic review"
+          ],
+          "method_phrases": [
+            "structural equation modeling"
+          ],
+          "rationale": "Both statements explicitly mention the same mapped technical concept."
+        }
+      ],
+      "problem_concepts": [
+        "statistical modelling"
+      ],
+      "method_concepts": [
+        "statistical modelling"
+      ],
+      "problem_concept_evidence": {
+        "statistical modelling": [
+          "systematic review"
+        ]
+      },
+      "method_concept_evidence": {
+        "statistical modelling": [
+          "structural equation modeling"
+        ]
+      },
+      "concept_evidence_scope": "same_paper_abstract_or_extracted_full_text",
+      "lexical_overlap": 0.0,
+      "evidence_scope": "abstract",
+      "interpretation": "Unverified cross-field hypothesis. This method has not been shown to solve the target problem.",
+      "validation_needed": [
+        "Verify claims and assumptions in both papers.",
+        "Compare against the target paper's baseline.",
+        "Run a controlled experiment and report negative results too."
+      ],
+      "citation_context": {
+        "problem_paper_cites_method_paper": false,
+        "method_paper_cites_problem_paper": false,
+        "direct_related_work_link": false,
+        "shared_reference_count": 0,
+        "shared_related_work_count": 0,
+        "support_is_context_not_proof": true
+      },
+      "novelty_audit": {
+        "status": "no_direct_link_detected_in_bounded_graph",
+        "problem_paper_cites_method_paper": false,
+        "citation_expansion_parent_match": false,
+        "related_work_link": false,
+        "caveat": "This is a citation-screening warning only. No direct link does not establish novelty; the search is incomplete."
+      },
+      "shared_title_task_terms": [],
+      "shared_problem_method_task_terms": [],
+      "transfer_evidence_tier": "direct_shared_concept_only",
+      "ai_review_eligible": false,
+      "ai_review_eligibility_reason": "bridge exists, but broad method vocabulary or insufficient task-specific overlap; retain as a lead without spending an AI call",
+      "opportunity_score": 33,
+      "score_components": {
+        "specific_problem_method_title_alignment": 0,
+        "problem_method_task_term_alignment": 0,
+        "explicit_phrase_grounded_transfer_bridge": 8,
+        "problem_method_text_alignment": 0,
+        "cross_field_transfer": 15,
+        "problem_and_method_cues": 10,
+        "open_access_full_text_potential": 0,
+        "citation_neighbour_support": 0,
+        "topic_context": 0
+      },
+      "score_reasons": [
+        "1 phrase-grounded concept/transfer bridge(s)"
+      ],
+      "score_type": "heuristic_retrieval_score_not_probability"
+    },
+    {
+      "problem_paper": "Mechanisms for Detecting and Resolving Interactions in Computer-Interpretable Guidelines: A Systematic Review.",
+      "problem_url": "https://doi.org/10.1002/lrh2.70142",
+      "problem_field": "Life Sciences",
+      "problem_date": "2026-12-14",
+      "problem_source": "Europe PMC",
+      "problem_statement": "This systematic review aims to identify and categorize the computational methods used to detect and resolve interactions between CIGs, the types of conflicts addressed, and the challenges and opportunities for future research.",
+      "method_paper": "Semiparametric Transfer Learning for Competing Risks under Label Shift",
+      "method_url": "http://arxiv.org/abs/2612.23673v1",
+      "method_field": "stat.ME",
+      "method_date": "2026-12-15",
+      "method_source": "arXiv",
+      "method_citation_parents": [],
+      "candidate_method_statement": "Table 14: Sensitivity analysis results of the proposed method under the PO/PH links for",
+      "shared_terms": [],
+      "mapped_bridges": [
+        "statistical modelling → statistical modelling"
+      ],
+      "transfer_paths": [
+        {
+          "problem_concept": "statistical modelling",
+          "method_concept": "statistical modelling",
+          "bridge_type": "shared_concept",
+          "problem_phrases": [
+            "systematic review"
+          ],
+          "method_phrases": [
+            "sensitivity analysis"
+          ],
+          "rationale": "Both statements explicitly mention the same mapped technical concept."
+        }
+      ],
+      "problem_concepts": [
+        "statistical modelling"
+      ],
+      "method_concepts": [
+        "statistical modelling"
+      ],
+      "problem_concept_evidence": {
+        "statistical modelling": [
+          "systematic review"
+        ]
+      },
+      "method_concept_evidence": {
+        "statistical modelling": [
+          "sensitivity analysis"
+        ]
+      },
+      "concept_evidence_scope": "same_paper_abstract_or_extracted_full_text",
+      "lexical_overlap": 0.0,
+      "evidence_scope": "mixed_full_text_and_abstract",
+      "interpretation": "Unverified cross-field hypothesis. This method has not been shown to solve the target problem.",
+      "validation_needed": [
+        "Verify claims and assumptions in both papers.",
+        "Compare against the target paper's baseline.",
+        "Run a controlled experiment and report negative results too."
+      ],
+      "citation_context": {
+        "problem_paper_cites_method_paper": false,
+        "method_paper_cites_problem_paper": false,
+        "direct_related_work_link": false,
+        "shared_reference_count": 0,
+        "shared_related_work_count": 0,
+        "support_is_context_not_proof": true
+      },
+      "novelty_audit": {
+        "status": "no_direct_link_detected_in_bounded_graph",
+        "problem_paper_cites_method_paper": false,
+        "citation_expansion_parent_match": false,
+        "related_work_link": false,
+        "caveat": "This is a citation-screening warning only. No direct link does not establish novelty; the search is incomplete."
+      },
+      "shared_title_task_terms": [],
+      "shared_problem_method_task_terms": [],
+      "transfer_evidence_tier": "direct_shared_concept_only",
+      "ai_review_eligible": false,
+      "ai_review_eligibility_reason": "bridge exists, but broad method vocabulary or insufficient task-specific overlap; retain as a lead without spending an AI call",
+      "opportunity_score": 33,
+      "score_components": {
+        "specific_problem_method_title_alignment": 0,
+        "problem_method_task_term_alignment": 0,
+        "explicit_phrase_grounded_transfer_bridge": 8,
+        "problem_method_text_alignment": 0,
+        "cross_field_transfer": 15,
+        "problem_and_method_cues": 10,
+        "open_access_full_text_potential": 0,
+        "citation_neighbour_support": 0,
+        "topic_context": 0
+      },
+      "score_reasons": [
+        "1 phrase-grounded concept/transfer bridge(s)"
+      ],
+      "score_type": "heuristic_retrieval_score_not_probability"
     }
   ],
   "ai_reasoning": {
     "enabled": true,
-    "provider": "None",
-    "model": "none",
-    "status": "error",
+    "provider": "Gemini free tier",
+    "model": "gemini-3.5-flash-lite",
+    "status": "success",
     "fallback_order": [
       "Gemini free tier",
       "Groq free plan",
       "OpenRouter free router"
     ],
     "paid_fallback": false,
-    "candidate_pairs_available": 27,
-    "ai_review_eligible_pairs": 12,
-    "skipped_insufficient_task_specific_evidence": 14,
-    "skipped_reused_method_paper_pairs": 1,
+    "candidate_pairs_available": 28,
+    "ai_review_eligible_pairs": 1,
+    "skipped_insufficient_task_specific_evidence": 27,
+    "skipped_reused_method_paper_pairs": 0,
     "skipped_reused_problem_paper_pairs": 0,
-    "skipped_by_ai_budget": 10,
-    "reason": "All configured free providers failed; no paid fallback was attempted.",
-    "provider_errors": [
-      {
-        "provider": "Gemini free tier",
-        "error": "RuntimeError: HTTP 503: This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."
-      },
-      {
-        "provider": "Groq free plan",
-        "error": "RuntimeError: HTTP 403: error code: 1010\n"
-      },
-      {
-        "provider": "OpenRouter free router",
-        "error": "ValueError: OpenRouter returned no text content"
-      }
-    ]
+    "skipped_by_ai_budget": 0,
+    "analysed_pairs": 1
   },
   "opportunity_screening": {
     "metadata_screened_papers": 315,
     "candidate_pairs_before_full_text": 25,
     "full_text_papers_selected": 5,
     "full_text_document_budget": 5,
-    "ranking_method": "Deterministic heuristic: mapped concept bridge, lexical alignment, cross-field status, open-PDF availability, citation-neighbour and OpenAlex topic context.",
+    "retrieval_scope": {
+      "publication_window_days": "configured per run (default 7)",
+      "per_source_result_cap": 100,
+      "sources": [
+        "OpenAlex",
+        "arXiv",
+        "Europe PMC"
+      ],
+      "citation_expansion_cap": 20,
+      "is_exhaustive_global_corpus": false,
+      "coverage_note": "This is a bounded recent-literature sample, not a crawl or search of hundreds of thousands of papers."
+    },
+    "ranking_method": "Deterministic heuristic: phrase-grounded problem/method concept bridge, concrete task-term alignment, cross-field status, lexical alignment, open-PDF availability, citation-neighbour and OpenAlex topic context.",
+    "ai_review_gate": "A bridge plus at least two shared concrete task terms or strong title-task alignment; broad shared labels alone are not eligible.",
     "scores_are_probabilities": false
   },
+  "selection_funnel": {
+    "retrieved_records": 315,
+    "records_with_abstract": 287,
+    "records_with_ontology_phrases": 55,
+    "papers_with_unresolved_problem_cues": 66,
+    "papers_with_eligible_method_statements": 24,
+    "problem_statements_checked": 97,
+    "problem_statements_grounded_to_concepts": 7,
+    "cross_field_paper_pairs_considered": 1301,
+    "pairs_without_grounded_problem_concept": 1167,
+    "pairs_without_compatible_bridge": 106,
+    "pairs_with_phrase_grounded_bridge": 28,
+    "unique_candidate_pairs": 28,
+    "eligible_for_ai_review": 1,
+    "actually_ai_reviewed": 1,
+    "open_access_full_text_selected": 5,
+    "interpretation": "Stage counts are retrieval funnel diagnostics, not scientific quality or discovery rates."
+  },
   "candidate_generation_diagnostics": {
-    "problem_statements_checked": 90,
+    "problem_statements_checked": 97,
     "problem_statements_with_grounded_concept": 7,
-    "problem_statements_without_grounded_concept": 83,
-    "method_statements_checked": 44,
+    "problem_statements_without_grounded_concept": 90,
+    "method_statements_checked": 47,
     "method_statements_without_method_family": 0,
-    "method_cue_sentences_seen": 605,
-    "method_cues_rejected_without_mapped_method_family": 558,
-    "cross_field_paper_pairs_considered": 1282,
-    "pairs_rejected_without_grounded_problem_concept": 1148,
-    "pairs_rejected_without_compatible_transfer_bridge": 107,
-    "pairs_with_compatible_transfer_bridge": 27,
-    "cross_field_pairs_with_phrase_grounded_bridge": 27,
+    "method_cue_sentences_seen": 634,
+    "method_cues_rejected_without_mapped_method_family": 582,
+    "cross_field_paper_pairs_considered": 1301,
+    "pairs_rejected_without_grounded_problem_concept": 1167,
+    "pairs_rejected_without_compatible_transfer_bridge": 106,
+    "pairs_with_compatible_transfer_bridge": 28,
+    "cross_field_pairs_with_phrase_grounded_bridge": 28,
     "problem_concept_frequency": {
       "hemovigilance": 1,
       "causal inference": 1,
@@ -2709,10 +2836,10 @@
       "statistical modelling": 1
     },
     "method_concept_frequency": {
-      "statistical modelling": 21,
+      "statistical modelling": 26,
       "machine learning": 12,
-      "survey methods": 4,
-      "graph learning": 3,
+      "survey methods": 3,
+      "graph learning": 2,
       "qualitative analysis": 2,
       "computational chemistry": 1,
       "finite element analysis": 1,
@@ -5042,7 +5169,7 @@
     "edges": [
       {
         "source": "https://openalex.org/W7220892613",
-        "target": "https://openalex.org/W7220959516",
+        "target": "https://openalex.org/W7220951317",
         "relation": "related_work"
       },
       {
@@ -5052,6 +5179,11 @@
       },
       {
         "source": "https://openalex.org/W7220892613",
+        "target": "https://openalex.org/W7220959516",
+        "relation": "related_work"
+      },
+      {
+        "source": "https://openalex.org/W7220933817",
         "target": "https://openalex.org/W7220951317",
         "relation": "related_work"
       },
@@ -5071,23 +5203,18 @@
         "relation": "related_work"
       },
       {
-        "source": "https://openalex.org/W7220933817",
-        "target": "https://openalex.org/W7220951317",
-        "relation": "related_work"
-      },
-      {
-        "source": "https://openalex.org/W7220946253",
-        "target": "https://openalex.org/W7220892613",
-        "relation": "related_work"
-      },
-      {
         "source": "https://openalex.org/W7220946253",
         "target": "https://openalex.org/W7220959516",
         "relation": "related_work"
       },
       {
         "source": "https://openalex.org/W7220946253",
-        "target": "https://openalex.org/W7221029331",
+        "target": "https://openalex.org/W7220951317",
+        "relation": "related_work"
+      },
+      {
+        "source": "https://openalex.org/W7220946253",
+        "target": "https://openalex.org/W7220892613",
         "relation": "related_work"
       },
       {
@@ -5102,17 +5229,17 @@
       },
       {
         "source": "https://openalex.org/W7220946253",
+        "target": "https://openalex.org/W7221029331",
+        "relation": "related_work"
+      },
+      {
+        "source": "https://openalex.org/W7220948830",
         "target": "https://openalex.org/W7220951317",
         "relation": "related_work"
       },
       {
         "source": "https://openalex.org/W7220948830",
         "target": "https://openalex.org/W7220946253",
-        "relation": "related_work"
-      },
-      {
-        "source": "https://openalex.org/W7220948830",
-        "target": "https://openalex.org/W7220951317",
         "relation": "related_work"
       },
       {
@@ -5123,6 +5250,11 @@
       {
         "source": "https://openalex.org/W7220951317",
         "target": "https://openalex.org/W7220946253",
+        "relation": "related_work"
+      },
+      {
+        "source": "https://openalex.org/W7220951317",
+        "target": "https://openalex.org/W7220933817",
         "relation": "related_work"
       },
       {
@@ -5131,8 +5263,8 @@
         "relation": "related_work"
       },
       {
-        "source": "https://openalex.org/W7220951317",
-        "target": "https://openalex.org/W7220933817",
+        "source": "https://openalex.org/W7220959516",
+        "target": "https://openalex.org/W7220951317",
         "relation": "related_work"
       },
       {
@@ -5148,11 +5280,6 @@
       {
         "source": "https://openalex.org/W7220959516",
         "target": "https://openalex.org/W7220933817",
-        "relation": "related_work"
-      },
-      {
-        "source": "https://openalex.org/W7220959516",
-        "target": "https://openalex.org/W7220951317",
         "relation": "related_work"
       },
       {
@@ -5162,6 +5289,11 @@
       },
       {
         "source": "https://openalex.org/W7221029331",
+        "target": "https://openalex.org/W7220951317",
+        "relation": "related_work"
+      },
+      {
+        "source": "https://openalex.org/W7221029331",
         "target": "https://openalex.org/W7220946253",
         "relation": "related_work"
       },
@@ -5171,7 +5303,7 @@
         "relation": "related_work"
       },
       {
-        "source": "https://openalex.org/W7221029331",
+        "source": "https://openalex.org/W7221037842",
         "target": "https://openalex.org/W7220951317",
         "relation": "related_work"
       },
@@ -5181,9 +5313,9 @@
         "relation": "related_work"
       },
       {
-        "source": "https://openalex.org/W7221037842",
-        "target": "https://openalex.org/W7220951317",
-        "relation": "related_work"
+        "source": "https://openalex.org/W7250241878",
+        "target": "https://openalex.org/W1984844785",
+        "relation": "cites"
       },
       {
         "source": "https://openalex.org/W7250241878",
@@ -5197,13 +5329,13 @@
       },
       {
         "source": "https://openalex.org/W7250241878",
-        "target": "https://openalex.org/W1984844785",
-        "relation": "cites"
-      },
-      {
-        "source": "https://openalex.org/W7250241878",
         "target": "https://openalex.org/W2064793105",
         "relation": "related_work"
+      },
+      {
+        "source": "https://openalex.org/W7250342356",
+        "target": "https://openalex.org/W2896041025",
+        "relation": "cites"
       },
       {
         "source": "https://openalex.org/W7250342356",
@@ -5216,18 +5348,8 @@
         "relation": "cites"
       },
       {
-        "source": "https://openalex.org/W7250342356",
-        "target": "https://openalex.org/W2896041025",
-        "relation": "cites"
-      },
-      {
         "source": "https://openalex.org/W7250400693",
         "target": "https://openalex.org/W1963394997",
-        "relation": "cites"
-      },
-      {
-        "source": "https://openalex.org/W7250400693",
-        "target": "https://openalex.org/W4285020871",
         "relation": "cites"
       },
       {
@@ -5236,8 +5358,13 @@
         "relation": "cites"
       },
       {
+        "source": "https://openalex.org/W7250400693",
+        "target": "https://openalex.org/W4285020871",
+        "relation": "cites"
+      },
+      {
         "source": "https://openalex.org/W7251601395",
-        "target": "https://openalex.org/W2144497308",
+        "target": "https://openalex.org/W2580068344",
         "relation": "cites"
       },
       {
@@ -5247,7 +5374,7 @@
       },
       {
         "source": "https://openalex.org/W7251601395",
-        "target": "https://openalex.org/W2580068344",
+        "target": "https://openalex.org/W2144497308",
         "relation": "cites"
       },
       {
@@ -5348,21 +5475,21 @@
     "Europe PMC": 100,
     "OpenAlex citation expansion": 15
   },
-  "source_errors": [
-    {
-      "source": "full_text",
-      "paper": "External Contestations of Europe: Russia and Turkey as Normative Challengers?*",
-      "error": "HTTPError: HTTP Error 403: Forbidden"
-    }
-  ],
-  "status": "partial",
-  "method": "Metadata-first opportunity triage, explicit cross-field problem-to-method evidence, then a bounded open-access PDF stage and optional free-model reasoning.",
+  "source_errors": [],
+  "status": "complete",
+  "method": "Bounded recent-paper retrieval, metadata/abstract normalization and deduplication, phrase-grounded problem/method extraction, cross-field ontology bridge screening, task-specific ranking, a capped open-access full-text stage, then optional free-model adversarial review.",
+  "selection_scope": {
+    "is_exhaustive_global_search": false,
+    "description": "The current workflow queries bounded recent windows from three public APIs. It does not crawl or search hundreds of thousands of records per run.",
+    "scale_path": "To cover hundreds of thousands of papers, add paginated historical ingestion, persistent metadata indexing, incremental updates and inverted-index candidate retrieval before increasing AI review."
+  },
   "evidence_policy": "Paper snippets are source text; heuristic scores rank retrieval opportunities only; AI analysis is separately labeled as a hypothesis.",
   "limitations": [
     "Scores are deterministic retrieval heuristics, not calibrated probabilities or scientific quality estimates.",
     "Only openly linked PDFs are retrieved; paywalled papers are not bypassed.",
     "PDF extraction can fail for scanned or malformed documents; abstracts remain fallback.",
-    "AI reasoning uses a maximum of two top-ranked pairs per run and only configured free providers.",
+    "AI reasoning uses a maximum of two eligible pairs per run and only configured free providers; eligible means a bridge plus concrete task alignment.",
+    "The current scan is a bounded sample (up to the configured per-source cap), not a comprehensive search of the global literature.",
     "Phrase-cue extraction can miss implicit problems or methods; citation and topic metadata are supporting context, not proof.",
     "No candidate is a validated discovery until independently checked and experimentally tested."
   ]
