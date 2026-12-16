@@ -187,6 +187,16 @@ def _method_evidence_score(sentence, source_kind=None):
     if len(value.split())>=12: score+=1
     return score
 
+def _structured_abstract_problem_kind(sentence):
+    """Recognize explicit structured-abstract labels as evidence provenance."""
+    value=(sentence or "").strip()
+    if re.match(r"^(?:research\\s+)?limitations?(?:\\s*/\\s*implications)?\\b",value,re.I):
+        return "limitations"
+    if re.match(r"^(?:future\\s+(?:work|research|directions)|directions\\s+for\\s+future\\s+research)\\b",value,re.I):
+        return "future_work"
+    return None
+
+
 def extract_statements(paper):
     abstract=paper.get("abstract") or ""; full=paper.get("full_text") or ""
     used_full_text=bool(full and len(full)>=100)
@@ -208,14 +218,18 @@ def extract_statements(paper):
     # Abstract/full-text fallback catches limitations not placed under a formal heading.
     all_sentences=[s for s in _sentences(text) if _readable_english_evidence(s)]
     for sentence in all_sentences:
-        if not _is_genuine_problem_sentence(sentence,None): continue
+        structured_kind=_structured_abstract_problem_kind(sentence)
+        if not _is_genuine_problem_sentence(sentence,structured_kind): continue
         if sentence.casefold() not in {x.casefold() for x in problem_candidates}:
             problem_candidates.append(sentence)
             section_source=next((kind for kind in ("limitations","future_work","discussion","conclusion")
               if sentence.casefold() in {x.casefold() for x in _sentences(named_sections.get(kind,""))}),None)
-            source="dedicated_"+section_source if section_source else "full_text_or_abstract_cue"
+            evidence_kind=section_source or structured_kind
+            source=("dedicated_"+section_source if section_source else
+                    "structured_abstract_"+structured_kind if structured_kind else
+                    "full_text_or_abstract_cue")
             problem_sources[sentence]=source
-            problem_scores[sentence]=_problem_evidence_score(sentence,section_source)
+            problem_scores[sentence]=_problem_evidence_score(sentence,evidence_kind)
     # Explicit Methods sections expand coverage beyond abstract-only method cues.
     method_candidates=[]; method_sources={}; method_scores={}
     for sentence in _sentences(named_sections.get("methods","")):
