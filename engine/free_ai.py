@@ -80,7 +80,11 @@ def analyse(candidates,papers,max_pairs=2):
     # would waste the budget when one strong problem has several candidate methods.
     diversified=[]; seen_method_papers=set()
     skipped_methods=0
+    skipped_low_evidence=0
     for candidate in candidates:
+      if not candidate.get("ai_review_eligible",False):
+        skipped_low_evidence+=1
+        continue
       method_key=candidate.get("method_url") or candidate.get("method_paper")
       if method_key in seen_method_papers:
         skipped_methods+=1
@@ -89,6 +93,8 @@ def analyse(candidates,papers,max_pairs=2):
       diversified.append(candidate)
     chosen=diversified[:max_pairs]
     status["candidate_pairs_available"]=len(candidates)
+    status["ai_review_eligible_pairs"]=len(diversified)
+    status["skipped_insufficient_task_specific_evidence"]=skipped_low_evidence
     status["skipped_reused_method_paper_pairs"]=skipped_methods
     status["skipped_reused_problem_paper_pairs"]=0
     status["skipped_by_ai_budget"]=max(0,len(diversified)-len(chosen))
