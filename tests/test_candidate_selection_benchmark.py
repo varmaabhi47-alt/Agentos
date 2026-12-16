@@ -95,6 +95,20 @@ class CandidateSelectionBenchmarkTests(unittest.TestCase):
         self.assertEqual(precision, 1.0)
         self.assertEqual(recall, 1.0)
 
+    def test_broad_curated_bridge_is_not_ai_review_eligible(self):
+        papers = [
+            {"title":"Hemovigilance education problem","url":"problem","field":"Medicine",
+             "abstract":"Transfusion reaction reporting remains difficult because reporting channels are poorly understood."},
+            {"title":"Generic questionnaire method","url":"method","field":"Education",
+             "abstract":"A structured questionnaire was used to measure employee satisfaction and workplace engagement."},
+        ]
+        candidates = find_problem_solution_candidates(papers)
+        self.assertTrue(candidates, "The broad bridge may remain visible as a low-priority lead")
+        ranked = rank_candidates(candidates, papers)
+        self.assertFalse(ranked[0]["ai_review_eligible"])
+        self.assertEqual(ranked[0]["transfer_evidence_tier"], "curated_bridge_only")
+        self.assertIn("insufficient task-specific overlap", ranked[0]["ai_review_eligibility_reason"])
+
     def test_specific_population_and_task_title_alignment_ranks_first(self):
         papers = [
             {"title":"Effect of a Brief Educational Intervention on Hemovigilance Knowledge among Nursing and Allied Health Students in India",
