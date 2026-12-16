@@ -107,6 +107,7 @@ class CandidateSelectionBenchmarkTests(unittest.TestCase):
         ranked = rank_candidates(candidates, papers)
         self.assertFalse(ranked[0]["ai_review_eligible"])
         self.assertEqual(ranked[0]["transfer_evidence_tier"], "direct_shared_concept_only")
+        self.assertEqual(ranked[0]["lexical_overlap"], 0.0)
         self.assertIn("insufficient task-specific overlap", ranked[0]["ai_review_eligibility_reason"])
 
     def test_broad_curated_bridge_is_not_ai_review_eligible(self):
