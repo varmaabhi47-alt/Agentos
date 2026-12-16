@@ -1,0 +1,81 @@
+"""Small labelled regression benchmark for cross-paper candidate selection.
+
+These are controlled, human-labelled test pairs, not a representative estimate
+of real-world precision or recall. Positives encode an explicit problem-to-method
+transfer; negatives encode tempting but unsupported pairings.
+"""
+import unittest
+
+from engine.problem_solution import find_problem_solution_candidates
+
+
+BENCHMARK = [
+    ("robotics_to_reinforcement_learning", True, [
+        {"title":"Robot manipulation problem","url":"https://benchmark.invalid/robot-problem","field":"Robotics",
+         "abstract":"Applying reinforcement learning to robot manipulation remains challenging in cluttered environments."},
+        {"title":"Reinforcement learning method","url":"https://benchmark.invalid/robot-method","field":"Computer Science",
+         "abstract":"We propose a reinforcement learning framework for robot manipulation in cluttered environments."},
+    ]),
+    ("remote_sensing_to_graph_learning", True, [
+        {"title":"Remote sensing problem","url":"https://benchmark.invalid/remote-problem","field":"Earth Science",
+         "abstract":"Accurate remote sensing classification remains challenging in cloudy coastal regions."},
+        {"title":"Graph learning method","url":"https://benchmark.invalid/graph-method","field":"Computer Science",
+         "abstract":"We propose a graph neural network for spatial feature learning and classification."},
+    ]),
+    ("nuclear_waste_to_simulation", True, [
+        {"title":"Nuclear energy problem","url":"https://benchmark.invalid/nuclear-problem","field":"Energy",
+         "abstract":"Nuclear energy systems face challenges in radioactive waste management and reactor safety."},
+        {"title":"Simulation method","url":"https://benchmark.invalid/simulation-method","field":"Computer Science",
+         "abstract":"A Monte Carlo simulation was conducted to estimate uncertainty across operating conditions."},
+    ]),
+    ("generic_gap_unrelated_topic", False, [
+        {"title":"Generic knowledge gap","url":"https://benchmark.invalid/generic-gap","field":"Health",
+         "abstract":"This study discusses remote sensing classification. However, the knowledge gap remains difficult to address."},
+        {"title":"Graph learning method","url":"https://benchmark.invalid/unrelated-graph","field":"Computer Science",
+         "abstract":"We propose a graph neural network for spatial feature learning and classification."},
+    ]),
+    ("method_family_only_in_neighbouring_context", False, [
+        {"title":"Remote sensing problem","url":"https://benchmark.invalid/remote-generic","field":"Earth Science",
+         "abstract":"Remote sensing classification remains challenging in cloudy regions."},
+        {"title":"Generic framework","url":"https://benchmark.invalid/generic-framework","field":"Computer Science",
+         "abstract":"This paper discusses graph neural networks. We propose a generic framework for future study."},
+    ]),
+    ("same_field_pair", False, [
+        {"title":"Remote sensing problem same field","url":"https://benchmark.invalid/same-a","field":"Earth Science",
+         "abstract":"Accurate remote sensing classification remains challenging in cloudy regions."},
+        {"title":"Graph method same field","url":"https://benchmark.invalid/same-b","field":"Earth Science",
+         "abstract":"We propose a graph neural network for spatial feature learning and classification."},
+    ]),
+    ("subject_material_not_method", False, [
+        {"title":"Nuclear energy problem","url":"https://benchmark.invalid/nuclear-material","field":"Energy",
+         "abstract":"Nuclear energy systems face challenges in radioactive waste management and reactor safety."},
+        {"title":"Archaeological material","url":"https://benchmark.invalid/material","field":"Arts and Humanities",
+         "abstract":"The study examines archaeological materials and ceramic traditions."},
+    ]),
+]
+
+
+class CandidateSelectionBenchmarkTests(unittest.TestCase):
+    def test_labelled_pair_precision_and_recall(self):
+        tp = fp = fn = tn = 0
+        for name, expected_positive, papers in BENCHMARK:
+            predicted_positive = bool(find_problem_solution_candidates(papers))
+            if expected_positive and predicted_positive:
+                tp += 1
+            elif expected_positive and not predicted_positive:
+                fn += 1
+                self.fail(f"Missed labelled useful transfer: {name}")
+            elif not expected_positive and predicted_positive:
+                fp += 1
+                self.fail(f"Accepted labelled false connection: {name}")
+            else:
+                tn += 1
+        precision = tp / (tp + fp) if tp + fp else 0.0
+        recall = tp / (tp + fn) if tp + fn else 0.0
+        self.assertEqual((tp, fp, fn, tn), (3, 0, 0, 4))
+        self.assertEqual(precision, 1.0)
+        self.assertEqual(recall, 1.0)
+
+
+if __name__ == "__main__":
+    unittest.main()
