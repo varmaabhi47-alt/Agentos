@@ -62,7 +62,7 @@ class GroqProviderTests(unittest.TestCase):
         self.assertEqual(model, free_ai.GROQ_FREE_MODELS[0])
 
     def test_parser_accepts_gemini_verdict_alias_and_markdown_fence(self):
-        raw='\u0060\u0060\u0060json\\n{"analyses":[{"id":0,"verdict":"investigate","reason":"Mechanism is plausible.","full_text_verdict":"none"}]}\\n\u0060\u0060\u0060'
+        raw='\u0060\u0060\u0060json\n{"analyses":[{"id":0,"verdict":"investigate","reason":"Mechanism is plausible.","full_text_verdict":"none"}]}\n\u0060\u0060\u0060'
         parsed=free_ai._parse_review(raw)
         self.assertEqual(parsed[0]["abstract_only_verdict"],"investigate")
         self.assertEqual(parsed[0]["verdict_reason"],"Mechanism is plausible.")
@@ -159,7 +159,7 @@ class GroqProviderTests(unittest.TestCase):
           "id":0,"abstract_only_verdict":"investigate","full_text_verdict":"reject",
           "verdict_reason":"Methods section reveals incompatible input requirements.","confidence":"low"}]}),free_ai.GROQ_FREE_MODELS[0])
         candidates=[{"problem_url":"a","method_url":"b","ai_review_eligible":True}]
-        papers=[{"url":"a","abstract":"Problem abstract","full_text":"## Methods\\nMethod detail"},
+        papers=[{"url":"a","abstract":"Problem abstract","full_text":"## Methods\nMethod detail"},
           {"url":"b","abstract":"Method abstract"}]
         got,status=free_ai.analyse(candidates,papers,max_pairs=1)
         analysis=got[0]["ai_analysis"]
