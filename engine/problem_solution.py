@@ -414,11 +414,13 @@ def build_problem_solution_report(papers,errors,days,opportunity=None,candidates
       "errors":[],"interpretation":"No survey expansion attempted."}
     by_url={p.get("url"):p for p in papers if p.get("url")}
     survey_candidates=[]
+    survey_leads=[]
     for candidate in candidates:
         method_paper=by_url.get(candidate.get("method_url"),{})
         descriptor=" ".join((candidate.get("method_paper") or "",method_paper.get("title") or ""))
         if re.search(r"\b(review|survey|systematic review|meta-analysis|bibliometric)\b",descriptor,re.I):
             survey_candidates.append(method_paper)
+            survey_leads.append(dict(candidate))
     if survey_candidates:
         survey_expansion.update(surveys_detected=len(survey_candidates),interpretation=
           "Survey papers triggered bounded named-method searches; retrieved records are leads, not validated methods.")
@@ -437,8 +439,13 @@ def build_problem_solution_report(papers,errors,days,opportunity=None,candidates
                   "error":f"{type(exc).__name__}: {str(exc)[:200]}"})
         if len(expanded)>len(papers):
             papers=expanded
-            candidates=rank_candidates(find_problem_solution_candidates(papers),papers)
-        expanded_urls={paper.get("url") for paper in expanded[len(papers):] if paper.get("url")}
+            regenerated=rank_candidates(find_problem_solution_candidates(papers),papers)
+            regenerated_keys={(x.get("problem_url"),x.get("method_url")) for x in regenerated}
+            for lead in survey_leads:
+                key=(lead.get("problem_url"),lead.get("method_url"))
+                if key not in regenerated_keys:
+                    regenerated.append(lead)
+            candidates=rank_candidates(regenerated,papers)
         for candidate in candidates:
             if candidate.get("method_url") in {paper.get("url") for paper in survey_candidates}:
                 candidate["survey_expansion_status"]="primary_methods_searched"
