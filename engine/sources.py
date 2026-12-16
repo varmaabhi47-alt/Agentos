@@ -98,6 +98,47 @@ def fetch_openalex(days=7,limit=100):
           "cited_by_count":item.get("cited_by_count",0)})
     return output
 
+def fetch_openalex_method_backfill(limit=100,min_age_days=180,max_age_days=1095):
+    """Fetch a bounded historical method-paper pool, separate from the recent problem window."""
+    today=date.today()
+    newer=(today-timedelta(days=max(1,min_age_days))).isoformat()
+    older=(today-timedelta(days=max(min_age_days+1,max_age_days))).isoformat()
+    params={"filter":f"from_publication_date:{older},to_publication_date:{newer},type:article|preprint",
+      "search":"method OR framework OR algorithm OR estimation OR optimization",
+      "sort":"cited_by_count:desc","per-page":str(min(max(int(limit),1),100)),
+      "select":"id,doi,title,publication_date,authorships,primary_topic,topics,abstract_inverted_index,ids,open_access,best_oa_location,primary_location,locations,referenced_works,related_works,cited_by_count"}
+    payload=json.loads(_get(OPENALEX+"?"+urllib.parse.urlencode(params)).decode())
+    output=[]
+    for item in payload.get("results",[]):
+        authors=[(a.get("author") or {}).get("display_name") for a in item.get("authorships",[])]
+        topic=item.get("primary_topic") or {}; rows=[_topic_record(t) for t in (item.get("topics") or [])]
+        output.append({"id":item.get("id",""),"source":"OpenAlex method backfill",
+          "title":(item.get("title") or "").strip(),"date":item.get("publication_date") or "",
+          "url":(item.get("ids") or {}).get("doi") or item.get("id",""),"doi":item.get("doi") or "",
+          "pmid":str((item.get("ids") or {}).get("pmid","")).rstrip("/").rsplit("/",1)[-1],
+          "pmcid":str((item.get("ids") or {}).get("pmcid","")).rstrip("/").rsplit("/",1)[-1],
+          "authors":[x for x in authors[:8] if x],"field":(topic.get("field") or {}).get("display_name","Unclassified"),
+          "primary_topic":_topic_record(topic),"topics":rows,"topic_names":[x["name"] for x in rows if x.get("name")],
+          "abstract":_abstract(item.get("abstract_inverted_index")),
+          "open_access":(item.get("open_access") or {}).get("is_oa"),
+          "full_text_pdf_url":_pdf_url(item),"full_text":"","full_text_status":"not_attempted",
+          "referenced_works":(item.get("referenced_works") or [])[:30],
+          "related_works":(item.get("related_works") or [])[:10],"cited_by_count":item.get("cited_by_count",0)})
+    return output
+
+def fetch_openalex_prior_art(problem_phrase,method_phrase,limit=5):
+    """Run one bounded phrase-combination query; hits are warning signals, not novelty proof."""
+    query=" ".join(x.strip() for x in (problem_phrase,method_phrase) if x and x.strip())
+    if not query: return {"count":0,"work_ids":[]}
+    params={"search":query,"per-page":str(min(max(int(limit),1),5)),
+      "select":"id,title,doi,publication_date"}
+    payload=json.loads(_get(OPENALEX+"?"+urllib.parse.urlencode(params)).decode())
+    rows=payload.get("results",[])
+    return {"count":int(payload.get("meta",{}).get("count",len(rows))),
+      "work_ids":[x.get("id") for x in rows if x.get("id")][:5],
+      "query_terms":[x for x in (problem_phrase,method_phrase) if x]}
+
+
 def fetch_arxiv(days=7,limit=100):
     # Bound the server-side search to the requested publication window. A
     # catalogue-wide all:* query can be needlessly expensive and has been
@@ -274,15 +315,39 @@ def fetch_all(days=7,limit=100):
           "error":f"{type(exc).__name__}: {exc}"[:350]})
     return list(unique.values()),errors
 
+def _target_pdf_sections(text):
+    """Extract and prioritize Methods, Limitations and Discussion sections from PDF text."""
+    headings={"methods":("methods","materials and methods","methodology","experimental methods"),
+      "limitations":("limitations","study limitations","limitations and future work"),
+      "discussion":("discussion","results and discussion")}
+    lines=(text or "").splitlines()
+    found={key:[] for key in headings}
+    current=None
+    for line in lines:
+        value=" ".join(line.strip().split()).strip(" .:-")
+        low=value.casefold()
+        matched=None
+        for section,names in headings.items():
+            if low in names or any(low.startswith(name+" ") for name in names):
+                matched=section; break
+        if matched:
+            current=matched
+            continue
+        if re.match(r"^(references|bibliography|acknowledg(e)?ments|appendix)\\b",low):
+            current=None
+        if current and value:
+            found[current].append(value)
+    return {k:"\\n".join(v)[:12000] for k,v in found.items() if v}
+
 def fetch_open_access_full_text(papers,max_documents=5):
-    """Read only openly linked PDFs; bounded size/count and no paywall bypass."""
+    """Read only openly linked PDFs and retain targeted scientific sections."""
     errors=[]
     try: import fitz
     except ImportError: return papers,[{"source":"full_text","error":"PyMuPDF unavailable; abstract fallback used."}]
     attempted=0
     for paper in papers:
         url=paper.get("full_text_pdf_url")
-        if not url or attempted>=max_documents: continue
+        if not url or attempted>=min(5,max(0,int(max_documents))): continue
         attempted+=1
         try:
             req=urllib.request.Request(url,headers={"User-Agent":USER_AGENT})
@@ -292,9 +357,14 @@ def fetch_open_access_full_text(papers,max_documents=5):
             for page in doc:
                 chunks.append(page.get_text("text"))
                 if sum(map(len,chunks))>80000: break
-            doc.close(); extracted="\n".join(chunks)
+            doc.close(); extracted="\\n".join(chunks)
             if len(extracted.strip())<500: raise ValueError("No usable embedded text; likely scanned PDF")
-            paper["full_text"]=extracted[:80000]; paper["full_text_status"]="extracted"
+            sections=_target_pdf_sections(extracted)
+            paper["full_text_sections"]=sections
+            targeted="\\n\\n".join("## "+k.title()+"\\n"+v for k,v in sections.items())
+            paper["full_text"]=targeted[:30000] if targeted else extracted[:8000]
+            paper["full_text_status"]="extracted"
+            paper["full_text_extraction_mode"]="targeted_sections" if targeted else "bounded_fallback"
         except Exception as exc:
             paper["full_text_status"]="failed"
             errors.append({"source":"full_text","paper":paper.get("title",""),"error":f"{type(exc).__name__}: {exc}"[:350]})
