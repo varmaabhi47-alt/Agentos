@@ -23,7 +23,7 @@ _PATTERNS = [
         r"low signal.to.noise", r"sparse observations?", r"corrupted measurements?",
     ], ["robust estimation", "signal denoising", "sparse reconstruction"]),
     ("small_sample_regime", [
-        r"small sample(?: size)?", r"few (?:dozen|hundred|tens of) (?:samples|observations|cases|variants)",
+        r"small sample(?: size)?", r"few (?:dozen|hundred|tens of) (?:sequence )?(?:samples|observations|cases|variants)",
         r"limited (?:training )?data", r"scarce labeled data", r"data scarcity",
     ], ["regularized estimation", "Bayesian inference", "small-sample validation"]),
     ("high_dimensional_predictors", [
@@ -50,7 +50,7 @@ _PATTERNS = [
 
 _DOMAIN_PATTERNS = [
     r"\b(?:wearable|ecg|electrocardiogra\w*|arrhythmia|antibody|protein|sequence variant|"
-    r"viscosity|patient|clinical|crop|satellite|aircraft|vessel|tumou?r)\b"
+    r"viscosity|patient|clinical|crop|satellite|aircraft|vessel|tumou?r|bluetooth|variants?)\b"
 ]
 _GENERIC = {"the","and","for","with","from","into","among","using","study","analysis","effect",
  "impact","research","paper","problem","problems","challenge","challenges","remain","remains",
