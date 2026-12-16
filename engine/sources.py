@@ -112,7 +112,8 @@ def fetch_openalex_method_backfill(limit=100,min_age_days=180,max_age_days=1095,
     older=(today-timedelta(days=max(min_age_days+1,max_age_days))).isoformat()
     params={"filter":f"from_publication_date:{older},to_publication_date:{newer},type:article|preprint",
       "search":"method OR framework OR algorithm OR estimation OR optimization",
-      "sort":"publication_date:desc","per-page":str(min(max(int(limit),1),100)),\n      "page":str(min(max(int(page),1),100)),
+      "sort":"publication_date:desc","per-page":str(min(max(int(limit),1),100)),
+      "page":str(min(max(int(page),1),100)),
       "select":"id,doi,title,publication_date,authorships,primary_topic,topics,abstract_inverted_index,ids,open_access,best_oa_location,primary_location,locations,referenced_works,related_works,cited_by_count"}
     payload=json.loads(_get(OPENALEX+"?"+urllib.parse.urlencode(params)).decode())
     output=[]
