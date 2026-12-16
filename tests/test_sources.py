@@ -228,6 +228,21 @@ class SourceRetryTests(unittest.TestCase):
         self.assertNotIn("citation",str(sections))
 
 
+    def test_xml_section_extractor_reads_europe_pmc_limitations(self):
+        xml=b"""<article><body><sec><title>Introduction</title><p>Background text.</p></sec>
+        <sec><title>Study limitations</title><p>The single-site sample limits generalizability.</p></sec>
+        <sec><title>Future research</title><p>Longitudinal validation is needed.</p></sec></body></article>"""
+        sections=sources._target_xml_sections(xml)
+        self.assertIn("generalizability",sections["limitations"])
+        self.assertIn("Longitudinal validation",sections["future_work"])
+
+    def test_pdf_selector_accepts_open_europe_pmc_xml_without_pdf(self):
+        from engine.sources import select_limitations_full_text_papers
+        papers=[{"source":"Europe PMC","title":"OA article","abstract":"Study limitations.","full_text_pdf_url":"",
+          "full_text_xml_url":"https://www.ebi.ac.uk/europepmc/webservices/rest/PMC123/fullTextXML",
+          "open_access":True}]
+        self.assertEqual(len(select_limitations_full_text_papers(papers)),1)
+
     def test_pdf_selection_excludes_historical_method_index_records(self):
         from engine.sources import select_limitations_full_text_papers
         papers=[
