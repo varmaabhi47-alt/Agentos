@@ -66,6 +66,14 @@ class ProblemSolutionTests(unittest.TestCase):
         self.assertEqual(got[0]["problem_url"],"https://example.org/remote-pair")
         self.assertEqual(got[0]["method_url"],"https://example.org/graph-pair")
 
+    def test_unrelated_abstract_topic_does_not_leak_into_generic_problem_cue(self):
+        papers=[
+          {"title":"Generic training knowledge gap","url":"https://example.org/training-gap","field":"Health",
+           "abstract":"This study evaluates an educational training module for nursing students. Educational interventions have been identified as an effective tool for bridging this knowledge gap. The programme also discusses medicinal plants."},
+          {"title":"Graph learning method","url":"https://example.org/gnn-method","field":"Computer Science",
+           "abstract":"We propose a graph neural network for spatial feature learning and classification."}]
+        self.assertEqual(find_problem_solution_candidates(papers),[])
+
     def test_method_concept_must_appear_in_method_cue_sentence(self):
         papers=[
           {"title":"Remote sensing limitation","url":"https://example.org/remote-strict","field":"Earth Science",
