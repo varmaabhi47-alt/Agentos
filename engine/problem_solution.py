@@ -85,7 +85,7 @@ def extract_named_research_sections(full_text):
     """Extract explicit limitations/future-work sections without swallowing references."""
     lines=(full_text or "").splitlines()
     heading=re.compile(
-      r"^\s{0,3}(?:#{1,6}\s*)?(?:(?:\d+(?:\.\d+)*[.)]?|[A-Z])\s*)?"
+      r"^\s{0,3}(?:#{1,6}\s*)?(?:(?:\d+(?:\.\d+)*[.)]?|[A-Z][.)])\s*)?"
       r"(?P<title>(?:(?:research|study|methodological|practical)\s+)?"
       r"(?:limitations?(?:\s+(?:and|&)\s+(?:implications|future\s+(?:work|research|directions)|recommendations))?"
       r"|future\s+(?:work|research|directions)(?:\s+(?:and|for)\s+research)?"
