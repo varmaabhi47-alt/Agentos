@@ -7,6 +7,7 @@ from engine.discovery import concepts, transfer_bridges, CONCEPTS, ONTOLOGY_VERS
 from engine.free_ai import analyse
 from engine.opportunity import rank_candidates
 from engine.citation_graph import build_citation_graph
+from engine.sources import fetch_openalex_prior_art
 
 PROBLEM_CUES=("remain challenging","remains challenging","remain difficult","remains difficult","remain difficult to overcome",
  "limitation","limitations","research gap","knowledge gap","lack of","cannot","unable to",
@@ -278,6 +279,24 @@ def candidate_generation_diagnostics(papers):
 
 def build_problem_solution_report(papers,errors,days,opportunity=None):
     candidates=rank_candidates(find_problem_solution_candidates(papers),papers)
+    prior_art_errors=[]
+    # One bounded phrase-combination OpenAlex query per deterministic-gated pair;
+    # cap at five per run to protect source budgets and preserve retry handling.
+    checked=0
+    for candidate in candidates:
+        if not candidate.get("ai_review_eligible") or checked>=5: continue
+        checked+=1
+        try:
+            prior=fetch_openalex_prior_art(candidate.get("problem_statement","")[:180],
+              candidate.get("candidate_method_statement","")[:180],limit=5)
+            candidate["prior_art_hit_count"]=prior.get("count",0)
+            candidate["prior_art_work_ids"]=prior.get("work_ids",[])
+            candidate["prior_art_query_status"]="completed"
+        except Exception as exc:
+            candidate["prior_art_query_status"]="error"
+            candidate["prior_art_query_error"]=f"{type(exc).__name__}: {str(exc)[:200]}"
+            prior_art_errors.append(candidate["prior_art_query_error"])
+    candidates=rank_candidates(candidates,papers)
     candidates,ai_status=analyse(candidates,papers,max_pairs=2)
     reviewed=[c for c in candidates if c.get("ai_analysis")]
     rejected=sum(1 for c in reviewed if c.get("ai_analysis",{}).get("verdict")=="reject")
@@ -304,7 +323,12 @@ def build_problem_solution_report(papers,errors,days,opportunity=None):
       "unique_candidate_pairs":len(candidates),
       "eligible_for_ai_review":eligible_ai,
       "actually_ai_reviewed":len(reviewed),
+      "prior_art_queries_completed":sum(c.get("prior_art_query_status")=="completed" for c in candidates),
+      "prior_art_queries_failed":sum(c.get("prior_art_query_status")=="error" for c in candidates),
+      "gated_out_pairs":sum(not c.get("ai_review_eligible") for c in candidates),
       "open_access_full_text_selected":(opportunity or {}).get("full_text_papers_selected",0),
+      "full_text_verdict_flips":sum(bool(c.get("ai_analysis",{}).get("verdict_flipped_by_full_text")) for c in reviewed),
+      "abstract_only_investigate_full_text_reject":sum(c.get("abstract_only_verdict")=="investigate" and c.get("full_text_verdict")=="reject" for c in reviewed),
       "interpretation":"Stage counts are retrieval funnel diagnostics, not scientific quality or discovery rates."
     }
     return {"generated_at":datetime.now(timezone.utc).isoformat(),"window_days":days,"paper_count":len(papers),
@@ -318,6 +342,7 @@ def build_problem_solution_report(papers,errors,days,opportunity=None):
       "adversarial_review":{"reviewed_candidates":len(reviewed),"rejected_candidates":rejected,
         "investigate_candidates":investigate,"unreviewed_candidates":len(candidates)-len(reviewed)},
       "problem_solution_candidates":candidates,"ai_reasoning":ai_status,
+      "prior_art_query_errors":prior_art_errors,
       "opportunity_screening":opportunity or {},
       "selection_funnel":selection_funnel,
       "candidate_generation_diagnostics":diagnostics,
