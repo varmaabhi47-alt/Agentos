@@ -11,7 +11,10 @@ class StructuralAbstractorTests(unittest.TestCase):
         self.assertIn("missing_or_incomplete_observations",names)
         self.assertIn("ecg",result["stripped_domain_terms"])
         self.assertLessEqual(len(result["semantic_query"]),300)
+        self.assertGreaterEqual(len(result["semantic_query"].split()),15)
+        self.assertLessEqual(len(result["semantic_query"].split()),35)
         self.assertLessEqual(result["query_constraints"]["boolean_operator_count"],3)
+        self.assertRegex(result["boolean_query"],r'"[^"]+?"')
 
     def test_small_sample_does_not_infer_high_dimensionality(self):
         result=abstract_problem("Antibody viscosity prediction","Biophysics",
@@ -21,6 +24,9 @@ class StructuralAbstractorTests(unittest.TestCase):
         self.assertIn("small_sample_regime",names)
         self.assertNotIn("high_dimensional_predictors",names)
         self.assertIn("viscosity",result["stripped_domain_terms"])
+        self.assertGreaterEqual(len(result["semantic_query"].split()),15)
+        self.assertLessEqual(len(result["semantic_query"].split()),35)
+        self.assertIn('"small sample"',result["boolean_query"])
 
     def test_high_dimensionality_requires_explicit_evidence(self):
         result=abstract_problem("Property prediction","Materials Science",
