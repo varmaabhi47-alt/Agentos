@@ -154,8 +154,9 @@ def _is_genuine_problem_sentence(sentence, source_kind=None):
 
 def extract_statements(paper):
     abstract=paper.get("abstract") or ""; full=paper.get("full_text") or ""
-    text=full if len(full)>=100 else abstract
-    if full and text is full:
+    used_full_text=bool(full and len(full)>=100)
+    text=full if used_full_text else abstract
+    if used_full_text:
         lines=text.splitlines()
         for index,line in enumerate(lines):
             if re.match(r"^\s*(?:#{1,6}\s*)?(?:\d+(?:\.\d+)*[.)]?\s*)?(?:references|bibliography|works cited|literature cited)\s*$",line.strip(),re.I):
@@ -187,7 +188,7 @@ def extract_statements(paper):
       "method_cues_rejected_without_method_family":len(rejected_methods),
       "method_cue_examples_rejected":rejected_methods[:3],
       "abstract":abstract,"context_text":text,"named_research_sections":named_sections,
-      "evidence_scope":"open_access_full_text" if full and text is full else "abstract"}
+      "evidence_scope":"open_access_full_text" if used_full_text else "abstract"}
 
 def _similarity(a,b):
     """Measure sentence overlap after removing generic ML/research vocabulary."""
