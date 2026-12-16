@@ -147,7 +147,7 @@ def fetch_europe_pmc(days=7,limit=100):
     since=today-timedelta(days=max(1,days))
     query=f"FIRST_PDATE:[{since.isoformat()} TO {today.isoformat()}]"
     params={"query":query,"format":"json","resultType":"core",
-      "pageSize":str(min(max(int(limit),1),100)),"sort":"FIRST_PDATE desc"}
+      "pageSize":str(min(max(int(limit),1),100)),"sort":"P_PDATE_D desc"}
     payload=json.loads(_get("https://www.ebi.ac.uk/europepmc/webservices/rest/search?"+
       urllib.parse.urlencode(params)).decode())
     output=[]
