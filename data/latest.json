@@ -1,20 +1,20 @@
 {
-  "generated_at": "2026-12-16T07:24:02.555232+00:00",
+  "generated_at": "2026-12-16T08:16:45.308125+00:00",
   "window_days": 7,
-  "paper_count": 474,
+  "paper_count": 489,
   "ontology_version": "3.2",
   "concept_count": 63,
-  "mapped_paper_count": 222,
-  "full_text_paper_count": 2,
-  "papers_with_problem_statements": 125,
-  "papers_with_method_statements": 185,
+  "mapped_paper_count": 237,
+  "full_text_paper_count": 3,
+  "papers_with_problem_statements": 129,
+  "papers_with_method_statements": 200,
   "candidate_count": 30,
-  "candidate_count_after_adversarial_review": 28,
+  "candidate_count_after_adversarial_review": 17,
   "adversarial_review": {
-    "reviewed_candidates": 2,
-    "rejected_candidates": 2,
+    "reviewed_candidates": 13,
+    "rejected_candidates": 13,
     "investigate_candidates": 0,
-    "unreviewed_candidates": 28
+    "unreviewed_candidates": 17
   },
   "problem_solution_candidates": [
     {
@@ -273,23 +273,23 @@
         "abstract_only_verdict": "reject",
         "full_text_verdict": null,
         "verdict_flipped_by_full_text": false,
-        "verdict_reason": "The problem paper uses hierarchical cluster analysis on cross-sectional survey data of student psychological profiles (anxiety, mindfulness, self-efficacy). The method paper evaluates multivariate causal inference methods (like PCMCI and Liang-Kleeman Information Flow) designed for dynamic earth systems and time-series climate tipping points. Applying climate-focused dynamical causal inference to cross-sectional educational survey data is fundamentally mismatched in data types, temporal structure, and underlying assumptions.",
+        "verdict_reason": "The target paper performs a static cluster analysis on cross-sectional self-reported psychometric questionnaires, whereas the method paper provides dynamic multivariate causal inference techniques designed for time-series and dynamical systems such as climate tipping points. Applying time-series causal inference to static survey profiles is fundamentally mismatched.",
         "mechanism": "Unknown",
         "compatibility_checks": [
-          "Cross-sectional survey data lack the temporal resolution and time-series structure required by dynamic causal inference algorithms such as PCMCI or state-space Granger causality.",
-          "Psychological traits measured via self-reporting are subject to measurement error and confounding structures very different from physical climate data."
+          "Data type mismatch: static cross-sectional questionnaire responses versus dynamic climate time-series data.",
+          "Methodological mismatch: hierarchical clustering/ANOVA versus Liang-Kleeman Information Flow and PCMCI."
         ],
-        "strongest_counterargument": "Causal inference frameworks can theoretically be adapted to cross-sectional data using structural causal models and instrumental variables, but the specific methods tested in the paper rely heavily on dynamic time-series observations.",
+        "strongest_counterargument": "Causal inference techniques could theoretically be adapted to cross-sectional structural equation modeling or network psychometrics if directed acyclic graphs are assumed.",
         "hidden_assumptions": [
-          "Assumes educational survey responses contain continuous temporal dynamics analogous to climate systems.",
-          "Assumes causal inference tools from environmental science are directly generalizable to psychometric constructs without validation."
+          "Assumes cross-sectional survey data can represent dynamic temporal states.",
+          "Assumes psychometric variables possess continuous physical dimensions analogous to climate system variables."
         ],
         "risks": [
-          "Spurious causal claims derived from cross-sectional correlations due to unobserved confounding.",
-          "Misapplication of complex multivariate time-series algorithms to static cluster profiles."
+          "Spurious causal relationships inferred from static data.",
+          "Violation of temporal precedence assumptions required by causal discovery algorithms."
         ],
-        "experiment": "Attempt to apply PCMCI to the cross-sectional survey responses of student anxiety profiles by artificially ordering respondents.",
-        "kill_condition": "Failure of the time-series algorithms to execute due to lack of temporal dimensions in the dataset.",
+        "experiment": "Attempt to apply PCMCI to the student questionnaire matrix after artificially ordering respondents, and measure the rate of false positive feedback loops.",
+        "kill_condition": "Failure of the causal discovery algorithms to run on non-timeseries cross-sectional tabular data without arbitrary row-ordering assumptions.",
         "confidence": "medium",
         "label": "AI-generated hypothesis and adversarial review; independently verify against both papers.",
         "provider": "Gemini",
@@ -770,23 +770,21 @@
         "abstract_only_verdict": "reject",
         "full_text_verdict": null,
         "verdict_flipped_by_full_text": false,
-        "verdict_reason": "The method paper is a high-level, methods-centric overview of existing interpretable machine learning approaches, providing general conceptual categories like rule-based, sparse, and additive models or post-hoc explanations. It does not provide an actionable, specific algorithmic architecture or training paradigm capable of solving the complex multimodal vision-language reinforcement learning requirements described in the problem paper.",
-        "mechanism": "Application of overview-level interpretable ML techniques (such as rule-based, sparse, additive models, or post-hoc explanations) to attempt clinical transparency for ECG waveform analysis.",
+        "verdict_reason": "The method paper provides a high-level, general overview of existing interpretable machine learning concepts rather than offering a concrete computational algorithm or a multimodal reinforcement learning framework that can directly resolve the specific task of differentiating ischemic from nonischemic T-wave inversions using ECG images and clinical text.",
+        "mechanism": "unknown",
         "compatibility_checks": [
-          "Does the method offer a specific architecture transfer? No, it is a review overview.",
-          "Does the method address multimodal vision-language reinforcement learning? No."
+          "input_format_mismatch",
+          "task_specificity_mismatch"
         ],
-        "strongest_counterargument": "A review of interpretable machine learning can guide the selection of inherently interpretable model classes instead of relying on black-box deep learning.",
+        "strongest_counterargument": "A general review of interpretable ML methodologies might inspire the choice of post-hoc explanation methods for clinical decision support.",
         "hidden_assumptions": [
-          "Assuming that general interpretability reviews contain directly transferable training algorithms.",
-          "Assuming that post-hoc or sparse models can match the diagnostic performance of vision-language reinforcement learning models on complex multimodal ECG data."
+          "Review-level frameworks can substitute for operational model architectures"
         ],
         "risks": [
-          "Adopting a generic overview taxonomy without specific algorithmic implementations yields no working model.",
-          "Replacing deep models with overly simplistic sparse or rule-based models could degrade classification performance on subtle T-wave inversions."
+          "Applying overly broad interpretability taxonomies without domain-specific validation"
         ],
-        "experiment": "Compare the diagnostic performance and human-rated interpretability of the ECG-R1 vision-language model against traditional sparse or rule-based models cited in the review.",
-        "kill_condition": "If applying the broad model categories from the overview results in a complete lack of concrete training code or architecture details, the transfer fails.",
+        "experiment": "unknown",
+        "kill_condition": "Method offers no executable code, architecture, or training pipeline.",
         "confidence": "medium",
         "label": "AI-generated hypothesis and adversarial review; independently verify against both papers.",
         "provider": "Gemini",
@@ -967,7 +965,36 @@
         "structural bottleneck bridge",
         "prior-art/citation proximity lowers distance, not transfer plausibility"
       ],
-      "score_type": "two_axis_heuristic_not_probability"
+      "score_type": "two_axis_heuristic_not_probability",
+      "abstract_only_verdict": "reject",
+      "full_text_verdict": null,
+      "ai_analysis": {
+        "verdict": "reject",
+        "abstract_only_verdict": "reject",
+        "full_text_verdict": null,
+        "verdict_flipped_by_full_text": false,
+        "verdict_reason": "The business study’s core problem is common method bias from single‑source, cross‑sectional surveys. The Ayushvigilance paper only reports a pre‑post educational intervention evaluated with Wilcoxon signed‑rank tests; it does not propose a method for detecting or correcting measurement bias in survey data.",
+        "mechanism": "Assumes that applying non‑parametric significance tests can mitigate or reveal common method bias, which is unsupported.",
+        "compatibility_checks": [
+          "Both papers use statistical analysis, but the contexts differ (survey bias vs. knowledge gain).",
+          "The method requires paired observations on the same construct, which the business study lacks."
+        ],
+        "strongest_counterargument": "Wilcoxon tests assess differences between pre‑ and post‑scores, not the presence of systematic bias in self‑reported survey items.",
+        "hidden_assumptions": [
+          "Statistical significance testing can substitute for methodological controls against common method bias.",
+          "The same questionnaire structure can be treated as a pre‑post design."
+        ],
+        "risks": [
+          "Misapplying a significance test may give a false sense of bias mitigation.",
+          "Overlooking the need for procedural or statistical remedies (e.g., Harman’s test, marker variables)."
+        ],
+        "experiment": "Apply the Ayushvigilance pre‑post design to a subset of the startup survey, then test whether Wilcoxon detects bias‑related variance; compare against established bias diagnostics.",
+        "kill_condition": "If the Wilcoxon analysis shows no reduction in bias indicators or fails to detect known injected bias, the approach is invalid.",
+        "confidence": "low",
+        "label": "AI-generated hypothesis and adversarial review; independently verify against both papers.",
+        "provider": "Groq",
+        "model": "openai/gpt-oss-120b"
+      }
     },
     {
       "problem_paper": "Work autonomy as a moderator of coaching leadership's impact on job satisfaction and employee performance in Vietnamese startups",
@@ -1326,7 +1353,37 @@
         "structural bottleneck bridge",
         "prior-art/citation proximity lowers distance, not transfer plausibility"
       ],
-      "score_type": "two_axis_heuristic_not_probability"
+      "score_type": "two_axis_heuristic_not_probability",
+      "abstract_only_verdict": "reject",
+      "full_text_verdict": null,
+      "ai_analysis": {
+        "verdict": "reject",
+        "abstract_only_verdict": "reject",
+        "full_text_verdict": null,
+        "verdict_flipped_by_full_text": false,
+        "verdict_reason": "The problem abstract highlights self‑reported measurement bias, while the method abstract only describes Bayesian multilevel modeling and MCMC without explicit mechanisms for bias correction or measurement‑error modeling.",
+        "mechanism": "Bayesian hierarchical models can, in principle, incorporate latent variables to account for measurement error, but the abstract provides no evidence that such a model is proposed or validated for self‑report bias.",
+        "compatibility_checks": [
+          "Method requires sufficient sample size for stable posterior estimates (problem sample = 101 may be marginal).",
+          "Method assumes data are amenable to multilevel structure; problem data are cross‑sectional survey responses.",
+          "Method addresses missing data via imputation, not systematic self‑report bias."
+        ],
+        "strongest_counterargument": "Even if Bayesian modeling were applied, it does not automatically eliminate bias from self‑reported measures without a dedicated measurement‑error component.",
+        "hidden_assumptions": [
+          "Self‑report bias can be treated as random error captured by the model.",
+          "The available sample provides enough information to identify latent true scores."
+        ],
+        "risks": [
+          "Model misspecification could amplify bias.",
+          "Over‑reliance on Bayesian outputs may give false confidence in corrected estimates."
+        ],
+        "experiment": "Simulate survey data with known self‑report bias, apply the described Bayesian multilevel model, and compare bias reduction against the original t‑test approach.",
+        "kill_condition": "If the Bayesian model fails to reduce bias relative to the baseline analysis, the transfer is deemed ineffective.",
+        "confidence": "low",
+        "label": "AI-generated hypothesis and adversarial review; independently verify against both papers.",
+        "provider": "Groq",
+        "model": "openai/gpt-oss-120b"
+      }
     },
     {
       "problem_paper": "Differentiating Ischemic From Nonischemic T-Wave Inversion Using a Multimodal Vision-Language Model With Reinforcement Learning (ECG-R1): Development and Validation Study",
@@ -1838,7 +1895,36 @@
         "task-specific alignment evaluated",
         "prior-art/citation proximity lowers distance, not transfer plausibility"
       ],
-      "score_type": "two_axis_heuristic_not_probability"
+      "score_type": "two_axis_heuristic_not_probability",
+      "abstract_only_verdict": "reject",
+      "full_text_verdict": null,
+      "ai_analysis": {
+        "verdict": "reject",
+        "abstract_only_verdict": "reject",
+        "full_text_verdict": null,
+        "verdict_flipped_by_full_text": false,
+        "verdict_reason": "The method paper targets biomechanical facial deformation prediction, not causal subgroup detection or Simpson’s paradox resolution described in the problem abstract.",
+        "mechanism": "Method relies on interlayer mixture‑of‑experts for bone‑to‑soft‑tissue mapping; problem requires causal partitioning and confounder adjustment.",
+        "compatibility_checks": [
+          "Both use machine learning and claim interpretability – insufficient for causal inference needs.",
+          "No mention of confounder handling, effect heterogeneity, or partition criteria relevant to Simpson’s paradox."
+        ],
+        "strongest_counterargument": "Interpretability alone does not provide the causal adjustment mechanisms required to detect paradoxical subgroup effects.",
+        "hidden_assumptions": [
+          "Assumes that any interpretable ML model can be repurposed for causal subgroup analysis.",
+          "Assumes biomechanical priors are analogous to causal priors."
+        ],
+        "risks": [
+          "Applying a facial deformation model to causal inference could yield misleading subgroup splits.",
+          "Misinterpretation of biomechanical features as causal variables."
+        ],
+        "experiment": "None provided linking the facial prediction network to Simpson’s paradox detection; no cross‑domain validation.",
+        "kill_condition": "If the method cannot incorporate confounder adjustment or causal graph information, it fails to address the problem.",
+        "confidence": "medium",
+        "label": "AI-generated hypothesis and adversarial review; independently verify against both papers.",
+        "provider": "Groq",
+        "model": "openai/gpt-oss-120b"
+      }
     },
     {
       "problem_paper": "Intelligent Browser-Extension For Real-Time Phishing Detection Using Hybrid Machine Learning Models",
@@ -1980,7 +2066,37 @@
         "task-specific alignment evaluated",
         "prior-art/citation proximity lowers distance, not transfer plausibility"
       ],
-      "score_type": "two_axis_heuristic_not_probability"
+      "score_type": "two_axis_heuristic_not_probability",
+      "abstract_only_verdict": "reject",
+      "full_text_verdict": null,
+      "ai_analysis": {
+        "verdict": "reject",
+        "abstract_only_verdict": "reject",
+        "full_text_verdict": null,
+        "verdict_flipped_by_full_text": false,
+        "verdict_reason": "Both abstracts mention machine‑learning‑based detection and accuracy, but the method paper focuses on visual inspection of silicon wafers using a biomimetic hardware system and image‑based neural networks, whereas the problem paper requires lightweight, client‑side URL analysis for phishing detection. The domains, data modalities, and deployment constraints are mismatched.",
+        "mechanism": "The method relies on bio‑inspired visual perception, multi‑degree‑of‑freedom inspection hardware, and a self‑attention multimodal neural network for image data; the problem needs a rule‑weighted, browser‑extension model operating on URL features.",
+        "compatibility_checks": [
+          "ML model type: neural network with self‑attention vs Random Forest rule‑based model",
+          "Data modality: image/optical data vs textual/URL features",
+          "Deployment environment: hardware inspection line vs client‑side browser extension"
+        ],
+        "strongest_counterargument": "The self‑attention multimodal architecture could, in principle, be retrained on URL feature vectors, but the paper provides no evidence of such adaptation.",
+        "hidden_assumptions": [
+          "Assumes that any ML detection technique can be transferred across unrelated data domains",
+          "Assumes comparable computational budgets between wafer inspection hardware and browser extensions"
+        ],
+        "risks": [
+          "Introducing a heavyweight image‑oriented model could exceed client‑side resource limits",
+          "Potential privacy leakage if visual‑inspection hardware concepts are misapplied to web traffic"
+        ],
+        "experiment": "Retrain the self‑attention network on a labeled phishing URL dataset, embed it in a prototype extension, and measure detection latency and accuracy against the Random Forest baseline.",
+        "kill_condition": "If the prototype exceeds 100 ms per URL or drops below 90 % detection accuracy, the transfer is deemed infeasible.",
+        "confidence": "low",
+        "label": "AI-generated hypothesis and adversarial review; independently verify against both papers.",
+        "provider": "Groq",
+        "model": "openai/gpt-oss-120b"
+      }
     },
     {
       "problem_paper": "Effect of a Brief Educational Intervention on Hemovigilance Knowledge among Nursing and Allied Health Students in India: A Quasi Experimental Study",
@@ -2252,7 +2368,37 @@
         "task-specific alignment evaluated",
         "prior-art/citation proximity lowers distance, not transfer plausibility"
       ],
-      "score_type": "two_axis_heuristic_not_probability"
+      "score_type": "two_axis_heuristic_not_probability",
+      "abstract_only_verdict": "reject",
+      "full_text_verdict": null,
+      "ai_analysis": {
+        "verdict": "reject",
+        "abstract_only_verdict": "reject",
+        "full_text_verdict": null,
+        "verdict_flipped_by_full_text": false,
+        "verdict_reason": "The method paper proposes adaptive tracking of a predicted trajectory using GRNN and Nussbaum functions, but provides no mechanism for safety‑critical guarantees, barrier functions, or handling bounded additive disturbances required by the problem paper.",
+        "mechanism": "Adaptive neural prediction + event‑triggered control for trajectory tracking; no explicit safety‑filter or robustness to actuator disturbances.",
+        "compatibility_checks": [
+          "Both address unknown dynamics (shared control theory concept).",
+          "Method assumes unknown control direction, not limited control authority or safety set invariance.",
+          "Problem requires explicit error bounds and R‑DTCBF constraints, absent in method."
+        ],
+        "strongest_counterargument": "Even if the adaptive controller can handle unknown gains, it does not ensure forward invariance of a safe set under bounded disturbances.",
+        "hidden_assumptions": [
+          "Assumes prediction errors are negligible for safety.",
+          "Assumes event‑triggered updates suffice for disturbance rejection."
+        ],
+        "risks": [
+          "Applying the method could violate safety constraints in safety‑critical systems.",
+          "Lack of formal robustness guarantees may lead to instability under disturbances."
+        ],
+        "experiment": "Simulation of vehicle platoon tracking; no safety‑critical benchmark or disturbance analysis reported.",
+        "kill_condition": "If the method cannot be extended to enforce a control barrier function with provable disturbance robustness, it should be discarded for this problem.",
+        "confidence": "low",
+        "label": "AI-generated hypothesis and adversarial review; independently verify against both papers.",
+        "provider": "Groq",
+        "model": "openai/gpt-oss-120b"
+      }
     },
     {
       "problem_paper": "Intelligent Browser-Extension For Real-Time Phishing Detection Using Hybrid Machine Learning Models",
@@ -2524,7 +2670,36 @@
         "task-specific alignment evaluated",
         "prior-art/citation proximity lowers distance, not transfer plausibility"
       ],
-      "score_type": "two_axis_heuristic_not_probability"
+      "score_type": "two_axis_heuristic_not_probability",
+      "abstract_only_verdict": "reject",
+      "full_text_verdict": null,
+      "ai_analysis": {
+        "verdict": "reject",
+        "abstract_only_verdict": "reject",
+        "full_text_verdict": null,
+        "verdict_flipped_by_full_text": false,
+        "verdict_reason": "The abstract of the method paper describes a physics‑guided deep‑learning framework for GNSS time‑series prediction, focusing on accuracy and physical consistency. It does not provide any mechanism for explaining individual model predictions or for improving interpretability of machine‑learning outputs, which is the core problem in the target paper.",
+        "mechanism": "None of the described components (Gaussian process with plate‑motion priors, harmonic seasonal extraction, Transformer residual modeling) are designed to generate human‑readable explanations of predictions.",
+        "compatibility_checks": [
+          "Domain mismatch: geodesy vs. general ML interpretability",
+          "Task mismatch: forecasting accuracy vs. explanation generation"
+        ],
+        "strongest_counterargument": "Even though the method incorporates physical priors, it still relies on a black‑box Transformer for residuals and offers no interpretability tools such as feature importance or local surrogate models.",
+        "hidden_assumptions": [
+          "Assuming that physical priors automatically yield interpretable predictions",
+          "Assuming that improved accuracy implies better interpretability"
+        ],
+        "risks": [
+          "Misleading claim that the method solves interpretability problems",
+          "Potential over‑reliance on physics priors without explanation mechanisms"
+        ],
+        "experiment": "No experiment in the abstract addresses explanation quality or user trust.",
+        "kill_condition": "Absence of any explanation or interpretability component in the method description.",
+        "confidence": "low",
+        "label": "AI-generated hypothesis and adversarial review; independently verify against both papers.",
+        "provider": "Groq",
+        "model": "openai/gpt-oss-20b"
+      }
     },
     {
       "problem_paper": "Decoding monoclonal antibody viscosities via chemical interaction fingerprints.",
@@ -2709,7 +2884,37 @@
         "task-specific alignment evaluated",
         "prior-art/citation proximity lowers distance, not transfer plausibility"
       ],
-      "score_type": "two_axis_heuristic_not_probability"
+      "score_type": "two_axis_heuristic_not_probability",
+      "abstract_only_verdict": "reject",
+      "full_text_verdict": null,
+      "ai_analysis": {
+        "verdict": "reject",
+        "abstract_only_verdict": "reject",
+        "full_text_verdict": null,
+        "verdict_flipped_by_full_text": false,
+        "verdict_reason": "The problem paper focuses on predicting monoclonal antibody viscosity using physics‑grounded chemical interaction fingerprints, whereas the method paper proposes a fault‑diagnosis model for rotating machinery signals. The abstracts contain only generic machine‑learning terminology (e.g., “deep learning”, “Transformer”) without any indication that the fault‑diagnosis architecture, data modalities, or feature extraction strategies are relevant to antibody physicochemical property prediction. Consequently, there is no plausible mechanism by which the rotating‑machinery method could address the antibody viscosity problem.",
+        "mechanism": "None identified – the two domains (biopharmaceutical formulation vs. industrial fault diagnosis) involve fundamentally different data types (protein sequences/structures vs. vibration time‑series) and objectives (predicting a physical property vs. classifying fault states).",
+        "compatibility_checks": [
+          "Domain mismatch (life sciences vs. engineering), data modality mismatch (protein vs. vibration signals), task mismatch (regression of viscosity vs. classification of faults)."
+        ],
+        "strongest_counterargument": "The method’s multi‑scale dilated convolutions and Mamba‑inspired attention are designed to suppress high‑frequency noise in time‑series data; antibody viscosity prediction requires modeling residue‑level interaction potentials, not temporal signal denoising.",
+        "hidden_assumptions": [
+          "Assuming that any machine‑learning model can be transferred across domains without domain‑specific adaptation.",
+          "Assuming that performance gains in fault diagnosis imply generalizability to biophysical property prediction.",
+          "Assuming that the abstract’s mention of “accuracy” suffices to claim relevance."
+        ],
+        "risks": [
+          "Misleading stakeholders into believing the fault‑diagnosis model can predict antibody viscosity.",
+          "Potential waste of resources if the method is applied to the wrong problem.",
+          "Risk of overfitting to the limited antibody datasets if the model is naively repurposed."
+        ],
+        "experiment": "None provided that demonstrates cross‑domain applicability.",
+        "kill_condition": "Absence of any evidence that the method’s architecture, loss functions, or training data can be adapted to protein‑based physicochemical property prediction.",
+        "confidence": "low",
+        "label": "AI-generated hypothesis and adversarial review; independently verify against both papers.",
+        "provider": "Groq",
+        "model": "openai/gpt-oss-20b"
+      }
     },
     {
       "problem_paper": "Continuous-variable quantum teleportation based on microring resonator entanglement",
@@ -2844,7 +3049,34 @@
         "task-specific alignment evaluated",
         "prior-art/citation proximity lowers distance, not transfer plausibility"
       ],
-      "score_type": "two_axis_heuristic_not_probability"
+      "score_type": "two_axis_heuristic_not_probability",
+      "abstract_only_verdict": "reject",
+      "full_text_verdict": null,
+      "ai_analysis": {
+        "verdict": "reject",
+        "abstract_only_verdict": "reject",
+        "full_text_verdict": null,
+        "verdict_flipped_by_full_text": false,
+        "verdict_reason": "The method paper focuses on ultrasonic wave propagation in nitrile butadiene rubber for defect detection in blowout preventers, a mechanical engineering problem. The problem paper addresses quantum teleportation using silicon nitride microring resonators to generate entangled photon pairs, a quantum optics problem. No shared task, no transferable mechanism, and no evidence that ultrasonic propagation can generate or manipulate quantum entanglement.",
+        "mechanism": "None identified; the two domains involve fundamentally different physical phenomena (classical acoustic waves vs. quantum optical fields).",
+        "compatibility_checks": [
+          "Domain mismatch (engineering vs. quantum physics)",
+          "No common experimental platform",
+          "No overlap in required materials or measurement techniques"
+        ],
+        "strongest_counterargument": "Ultrasonic attenuation in rubber cannot produce or preserve quantum entanglement required for teleportation.",
+        "hidden_assumptions": [],
+        "risks": [
+          "Misinterpretation of simulation results",
+          "Overestimation of cross-domain applicability"
+        ],
+        "experiment": "None applicable",
+        "kill_condition": "None applicable",
+        "confidence": "low",
+        "label": "AI-generated hypothesis and adversarial review; independently verify against both papers.",
+        "provider": "Groq",
+        "model": "openai/gpt-oss-20b"
+      }
     },
     {
       "problem_paper": "A perspective on the role of multi-criteria decision-making in assessing the sustainability of alternative shipping fuels",
@@ -2979,7 +3211,33 @@
         "task-specific alignment evaluated",
         "prior-art/citation proximity lowers distance, not transfer plausibility"
       ],
-      "score_type": "two_axis_heuristic_not_probability"
+      "score_type": "two_axis_heuristic_not_probability",
+      "abstract_only_verdict": "reject",
+      "full_text_verdict": null,
+      "ai_analysis": {
+        "verdict": "reject",
+        "abstract_only_verdict": "reject",
+        "full_text_verdict": null,
+        "verdict_flipped_by_full_text": false,
+        "verdict_reason": "The method paper focuses on high‑voltage pulse discharge (HVPD) effects on rock fracturing, employing numerical simulation of stress waves and experimental fracture observation. The problem paper requires life‑cycle assessment, process simulation of fuel production pathways, objective weighting, stakeholder input, and infrastructure analysis for shipping fuels. No evidence in the abstracts indicates that HVPD simulation techniques can be adapted to model fuel production processes, environmental impacts, or stakeholder preferences. Thus the method cannot plausibly address the problem.",
+        "mechanism": "None identified – the numerical simulation of rock stress waves does not map onto LCA or MCDM frameworks.",
+        "compatibility_checks": [
+          "No shared methodological concepts (rock fracturing vs. fuel life‑cycle analysis).",
+          "Different scientific domains (geomechanics vs. environmental engineering).",
+          "No overlap in target outcomes (fracture patterns vs. sustainability metrics)."
+        ],
+        "strongest_counterargument": "HVPD simulation is specific to physical rock behavior under electrical discharge; it lacks the capability to model chemical processes, emissions, or stakeholder trade‑offs required for shipping fuel sustainability assessment.",
+        "hidden_assumptions": [],
+        "risks": [
+          "Misapplication of HVPD simulation could lead to incorrect conclusions about fuel sustainability."
+        ],
+        "experiment": "None applicable.",
+        "kill_condition": "None applicable.",
+        "confidence": "low",
+        "label": "AI-generated hypothesis and adversarial review; independently verify against both papers.",
+        "provider": "Groq",
+        "model": "openai/gpt-oss-20b"
+      }
     },
     {
       "problem_paper": "The Case for Machine Cognition",
@@ -3122,7 +3380,32 @@
         "task-specific alignment evaluated",
         "prior-art/citation proximity lowers distance, not transfer plausibility"
       ],
-      "score_type": "two_axis_heuristic_not_probability"
+      "score_type": "two_axis_heuristic_not_probability",
+      "abstract_only_verdict": "reject",
+      "full_text_verdict": null,
+      "ai_analysis": {
+        "verdict": "reject",
+        "abstract_only_verdict": "reject",
+        "full_text_verdict": null,
+        "verdict_flipped_by_full_text": false,
+        "verdict_reason": "The problem paper seeks methods to study cognitive processes in learned machines, whereas the method paper proposes ML-based track-finders for high-energy physics data reconstruction. The abstract and source sentences reveal no overlap in objectives, tasks, or evaluation metrics beyond a generic mention of machine learning.",
+        "mechanism": "None – the method does not provide a framework for cognitive analysis.",
+        "compatibility_checks": [
+          "conceptual mismatch (cognition vs. particle tracking)",
+          "domain mismatch (AI research vs. experimental physics)"
+        ],
+        "strongest_counterargument": "The method’s evaluation focuses on track reconstruction efficiency in simulated collider events, which is unrelated to measuring or interpreting cognitive phenomena in artificial systems.",
+        "hidden_assumptions": [],
+        "risks": [
+          "potential misapplication of ML techniques to cognitive claims without appropriate validation"
+        ],
+        "experiment": "None",
+        "kill_condition": "None",
+        "confidence": "low",
+        "label": "AI-generated hypothesis and adversarial review; independently verify against both papers.",
+        "provider": "Groq",
+        "model": "openai/gpt-oss-20b"
+      }
     },
     {
       "problem_paper": "Quantitative comparison of causal inference methods for climate tipping points",
@@ -3254,7 +3537,38 @@
         "task-specific alignment evaluated",
         "prior-art/citation proximity lowers distance, not transfer plausibility"
       ],
-      "score_type": "two_axis_heuristic_not_probability"
+      "score_type": "two_axis_heuristic_not_probability",
+      "abstract_only_verdict": "reject",
+      "full_text_verdict": null,
+      "ai_analysis": {
+        "verdict": "reject",
+        "abstract_only_verdict": "reject",
+        "full_text_verdict": null,
+        "verdict_flipped_by_full_text": false,
+        "verdict_reason": "Both papers share the generic concept of causal inference, but the method paper focuses on high‑frequency financial time‑series and counterfactual scenario generation, whereas the problem paper requires handling climate‑specific challenges such as strong nonlinearity, delayed interactions, and limited observational data. No concrete mechanism linking the financial framework to climate tipping‑point analysis is presented in the abstracts.",
+        "mechanism": "The method paper builds a counterfactual causal model for daily stock returns using volatility, yields, and macro‑economic controls; the problem paper needs methods that can cope with sparse, delayed, and nonlinear climate variables.",
+        "compatibility_checks": [
+          "Shared concept: causal inference",
+          "Domain mismatch: finance vs climate science",
+          "Data granularity: high‑frequency daily vs often monthly/seasonal climate records",
+          "Model focus: counterfactual trajectories for market crashes, not detection of tipping‑point interactions"
+        ],
+        "strongest_counterargument": "The counterfactual framework could, in principle, be re‑engineered for climate variables, but the abstract provides no evidence that it handles delayed effects or the severe nonlinearity typical of climate tipping points.",
+        "hidden_assumptions": [
+          "Assumes that causal inference techniques are directly transferable across domains without adaptation.",
+          "Assumes availability of high‑frequency, low‑noise climate data comparable to financial tick data."
+        ],
+        "risks": [
+          "Misapplying a finance‑tuned causal model to climate data could yield misleading causal claims.",
+          "Overlooking domain‑specific confounders (e.g., external forcings) may invalidate results."
+        ],
+        "experiment": "None described that tests the financial causal framework on climate datasets.",
+        "kill_condition": "If the method cannot incorporate delayed interactions or nonlinear climate responses, it fails to address the problem.",
+        "confidence": "medium",
+        "label": "AI-generated hypothesis and adversarial review; independently verify against both papers.",
+        "provider": "Groq",
+        "model": "openai/gpt-oss-120b"
+      }
     },
     {
       "problem_paper": "CanadaFireSat: Towards high-resolution wildfire forecasting with multiple modalities",
@@ -4869,8 +5183,8 @@
   ],
   "ai_reasoning": {
     "enabled": true,
-    "provider": "Gemini",
-    "model": "gemini-3.5-flash-lite",
+    "provider": "Gemini+Groq",
+    "model": "mixed",
     "status": "success",
     "routing_policy": "Gemini reviews up to the two strongest eligible pairs; Groq reviews every remaining selected pair. Failed Gemini pairs fall back to Groq. Groq rotates across configured free models on quota/service/model errors. Free-tier keys only.",
     "providers_configured": [
@@ -4878,7 +5192,8 @@
       "Groq"
     ],
     "providers_used": [
-      "Gemini"
+      "Gemini",
+      "Groq"
     ],
     "provider_by_pair": {
       "0": {
@@ -4888,6 +5203,50 @@
       "1": {
         "provider": "Gemini",
         "model": "gemini-3.5-flash-lite"
+      },
+      "2": {
+        "provider": "Groq",
+        "model": "openai/gpt-oss-120b"
+      },
+      "3": {
+        "provider": "Groq",
+        "model": "openai/gpt-oss-120b"
+      },
+      "4": {
+        "provider": "Groq",
+        "model": "openai/gpt-oss-120b"
+      },
+      "5": {
+        "provider": "Groq",
+        "model": "openai/gpt-oss-120b"
+      },
+      "6": {
+        "provider": "Groq",
+        "model": "openai/gpt-oss-120b"
+      },
+      "7": {
+        "provider": "Groq",
+        "model": "openai/gpt-oss-20b"
+      },
+      "8": {
+        "provider": "Groq",
+        "model": "openai/gpt-oss-20b"
+      },
+      "9": {
+        "provider": "Groq",
+        "model": "openai/gpt-oss-20b"
+      },
+      "10": {
+        "provider": "Groq",
+        "model": "openai/gpt-oss-20b"
+      },
+      "11": {
+        "provider": "Groq",
+        "model": "openai/gpt-oss-20b"
+      },
+      "12": {
+        "provider": "Groq",
+        "model": "openai/gpt-oss-120b"
       }
     },
     "provider_errors": [],
@@ -4901,14 +5260,14 @@
     "skipped_insufficient_task_specific_evidence": 11,
     "skipped_reused_method_paper_pairs": 1,
     "skipped_reused_problem_paper_pairs": 5,
-    "skipped_by_ai_budget": 11,
+    "skipped_by_ai_budget": 0,
     "gemini_strongest_pair_budget": 2,
-    "groq_remaining_pair_budget": 0,
-    "analysed_pairs": 2
+    "groq_remaining_pair_budget": 11,
+    "analysed_pairs": 13
   },
   "prior_art_query_errors": [],
   "opportunity_screening": {
-    "metadata_screened_papers": 474,
+    "metadata_screened_papers": 489,
     "candidate_pairs_before_full_text": 30,
     "full_text_papers_selected": 5,
     "full_text_document_budget": 5,
@@ -4941,29 +5300,29 @@
       "pdf_candidates_available": 174,
       "pdf_documents_selected": 5,
       "full_text_documents_selected": 5,
-      "full_text_extracted": 2,
-      "dedicated_limitations_sections_found": 1,
-      "dedicated_limitations_statements_found": 0,
+      "full_text_extracted": 3,
+      "dedicated_limitations_sections_found": 2,
+      "dedicated_limitations_statements_found": 2,
       "future_work_sections_found": 0,
-      "discussion_sections_found": 0,
+      "discussion_sections_found": 1,
       "papers_without_targeted_sections": 2,
-      "pdf_errors": 1,
+      "pdf_errors": 0,
       "hard_pdf_budget": 5
     },
     "persistent_method_index": {
-      "indexed_method_papers": 152,
-      "added": 20,
+      "indexed_method_papers": 166,
+      "added": 14,
       "updated": 0
     },
     "historical_problem_library": {
       "problem_library_records": 1,
-      "added": 1,
+      "added": 0,
       "updated": 0,
-      "rejected_without_strong_evidence": 90,
+      "rejected_without_strong_evidence": 96,
       "searched_start_year": 2026,
       "searched_end_year": 2026,
-      "search_term": "limitations",
-      "records_returned": 91,
+      "search_term": "\"future work\"",
+      "records_returned": 96,
       "status": "completed",
       "historical_problem_papers_added_to_matching_pool": 1,
       "historical_problem_papers_selected_for_matching": 1,
@@ -4977,7 +5336,7 @@
       "errors": [],
       "strategy": "Separate OpenAlex search.semantic and search requests; deduplicated by OpenAlex work ID.",
       "interpretation": "Search results are candidates, not confirmed method papers or evidence of transfer.",
-      "problem_sentences_examined": 87,
+      "problem_sentences_examined": 88,
       "abstractable_sentences_found": 2,
       "selected_problem_sentences": 2,
       "selected_bottleneck_types": [
@@ -4988,16 +5347,16 @@
         "self_report_measurement_bias"
       ],
       "rejections_by_reason": {
-        "no_supported_structural_bottleneck": 85
+        "no_supported_structural_bottleneck": 86
       },
       "selection_policy": "Recent problem sources only; deterministic bottleneck-diverse selection, maximum three sentences.",
-      "method_statement_records_accepted": 7,
-      "returned_records_rejected_without_method_statement": 25
+      "method_statement_records_accepted": 8,
+      "returned_records_rejected_without_method_statement": 24
     },
     "recent_problem_source_records": 315
   },
   "selection_funnel": {
-    "retrieved_records": 474,
+    "retrieved_records": 489,
     "survey_method_expansion": {
       "surveys_detected": 0,
       "primary_method_records_returned": 0,
@@ -5005,33 +5364,33 @@
       "errors": [],
       "interpretation": "No survey expansion attempted."
     },
-    "records_with_abstract": 447,
-    "records_with_ontology_phrases": 222,
-    "papers_with_unresolved_problem_cues": 125,
-    "papers_with_dedicated_limitations_sections": 1,
-    "problem_statements_from_dedicated_limitations_or_future_work": 0,
+    "records_with_abstract": 462,
+    "records_with_ontology_phrases": 237,
+    "papers_with_unresolved_problem_cues": 129,
+    "papers_with_dedicated_limitations_sections": 2,
+    "problem_statements_from_dedicated_limitations_or_future_work": 2,
     "papers_with_dedicated_future_work_sections": 0,
     "papers_with_dedicated_methods_sections": 1,
     "method_statements_from_dedicated_methods_sections": 0,
-    "high_specificity_problem_statements": 0,
+    "high_specificity_problem_statements": 1,
     "high_evidence_method_statements": 0,
     "problem_statements_from_dedicated_discussion_or_conclusion": 1,
-    "papers_with_eligible_method_statements": 185,
-    "method_index_papers": 152,
+    "papers_with_eligible_method_statements": 200,
+    "method_index_papers": 166,
     "structural_queries_attempted": 4,
     "structural_search_records_returned": 32,
-    "structural_method_records_accepted": 7,
-    "historical_method_index_added": 20,
-    "problem_statements_checked": 154,
+    "structural_method_records_accepted": 8,
+    "historical_method_index_added": 14,
+    "problem_statements_checked": 160,
     "problem_statements_grounded_to_concepts": 20,
-    "rejected_method_cue_sentences": 843,
-    "cross_field_paper_pairs_considered": 21762,
-    "pairs_without_grounded_problem_concept": 18324,
-    "pairs_without_compatible_bridge": 2535,
-    "pairs_with_phrase_grounded_bridge": 903,
+    "rejected_method_cue_sentences": 888,
+    "cross_field_paper_pairs_considered": 24195,
+    "pairs_without_grounded_problem_concept": 20482,
+    "pairs_without_compatible_bridge": 2743,
+    "pairs_with_phrase_grounded_bridge": 970,
     "unique_candidate_pairs": 30,
     "eligible_for_ai_review": 19,
-    "actually_ai_reviewed": 2,
+    "actually_ai_reviewed": 13,
     "prior_art_queries_completed": 2,
     "prior_art_queries_failed": 0,
     "prior_art_query_budget": 2,
@@ -5042,18 +5401,18 @@
     "interpretation": "Stage counts are retrieval funnel diagnostics, not scientific quality or discovery rates."
   },
   "candidate_generation_diagnostics": {
-    "problem_statements_checked": 154,
+    "problem_statements_checked": 160,
     "problem_statements_with_grounded_concept": 20,
-    "problem_statements_without_grounded_concept": 134,
-    "method_statements_checked": 238,
+    "problem_statements_without_grounded_concept": 140,
+    "method_statements_checked": 255,
     "method_statements_without_method_family": 0,
-    "method_cue_sentences_seen": 1081,
-    "method_cues_rejected_without_mapped_method_family": 843,
-    "cross_field_paper_pairs_considered": 21762,
-    "pairs_rejected_without_grounded_problem_concept": 18324,
-    "pairs_rejected_without_compatible_transfer_bridge": 2535,
-    "pairs_with_compatible_transfer_bridge": 903,
-    "cross_field_pairs_with_phrase_grounded_bridge": 903,
+    "method_cue_sentences_seen": 1143,
+    "method_cues_rejected_without_mapped_method_family": 888,
+    "cross_field_paper_pairs_considered": 24195,
+    "pairs_rejected_without_grounded_problem_concept": 20482,
+    "pairs_rejected_without_compatible_transfer_bridge": 2743,
+    "pairs_with_compatible_transfer_bridge": 970,
+    "cross_field_pairs_with_phrase_grounded_bridge": 970,
     "problem_concept_frequency": {
       "machine learning": 7,
       "causal inference": 3,
@@ -5069,18 +5428,18 @@
       "survey methods": 1
     },
     "method_concept_frequency": {
-      "statistical modelling": 76,
-      "machine learning": 76,
+      "statistical modelling": 82,
+      "machine learning": 81,
       "qualitative analysis": 14,
       "survey methods": 10,
       "reinforcement learning": 9,
+      "experimental design": 9,
+      "simulation methods": 8,
       "causal inference": 7,
-      "simulation methods": 7,
-      "experimental design": 7,
       "computer vision": 6,
+      "remote sensing": 5,
       "computational chemistry": 5,
-      "graph learning": 4,
-      "federated learning": 4
+      "graph learning": 4
     },
     "top_openalex_topics": {
       "Brazilian Legal Issues": 9,
@@ -5385,20 +5744,20 @@
       {
         "paper": "The Impact of a Theraplay&lt;sup&gt;®&lt;/sup&gt; and Alert&lt;sup&gt;®&lt;/sup&gt; Informed Therapeutic Package on Trauma and Attachment Difficulties in Children with Prenatal Alcohol Exposure vs. a Non-Exposed Control Group: a Retrospective Analysis of Routinely Collected Data.",
         "field": "Life Sciences",
-        "statement": "The impact, experiences of, and best therapeutic support systems for PPNA remain poorly understood, particularly for the co-occurrence of PAE, developmental trauma, and attachment disruption.",
-        "abstract_context": "Prenatal alcohol exposure (PAE) can result in cognitive, behavioural, and neurobiological difficulties. Post-natal developmental trauma can also result in cognitive, behavioural, and neurobiological difficulties. There is therefore a high risk of diagnostic overshadowing and intervention uncertainty for therapy seeking families with children who have experienced these specific pre and post-natal adversities (PPNA). The impact, experiences of, and best therapeutic support systems for PPNA remain poorly understood, particularly for the co-occurrence of PAE, developmental trauma, and attachment disruption. This retrospective analysis of routinely collected data evaluated the impact of a 30-hour neurocollaborative Theraplay ® -informed, Alert Program ® -informed, and carer support intervention on the presentations of developmental trauma and attachment difficulties in prenatally alcohol expo"
+        "statement": "At this stage, it cannot be determined whether improvements observed were due to the combination of all three intervention components (attachment intervention, sensory intervention, and parent intervention), or whether one or two of these components were more effective than others.",
+        "abstract_context": "## Limitations\nThis study represents a real-life, service-based response to a looked after population with PAE who have experienced complex trauma and attachment disruption. The service has a history of working therapeutically with children facing various forms of trauma but has become increasingly aware of the specific needs of children with PAE. The therapeutic approach is thus a dynamic and flexible intervention that is adapted based on the unique and varying needs of the child in the therapy room. While this flexibility allowed the service to tailor interventions more effectively, it also introduced complexities, including challenges in determining the specific impact/effectiveness of each component. At this stage, it cannot be determined whether improvements observed were due to the combination of all three intervention components (attachment intervention, sensory intervention, and "
+      },
+      {
+        "paper": "The Impact of a Theraplay&lt;sup&gt;®&lt;/sup&gt; and Alert&lt;sup&gt;®&lt;/sup&gt; Informed Therapeutic Package on Trauma and Attachment Difficulties in Children with Prenatal Alcohol Exposure vs. a Non-Exposed Control Group: a Retrospective Analysis of Routinely Collected Data.",
+        "field": "Life Sciences",
+        "statement": "A further limitation is the constellation of assessment measures which were all based on caregiver report of the child’s presentations and experiences.",
+        "abstract_context": "## Limitations\nThis study represents a real-life, service-based response to a looked after population with PAE who have experienced complex trauma and attachment disruption. The service has a history of working therapeutically with children facing various forms of trauma but has become increasingly aware of the specific needs of children with PAE. The therapeutic approach is thus a dynamic and flexible intervention that is adapted based on the unique and varying needs of the child in the therapy room. While this flexibility allowed the service to tailor interventions more effectively, it also introduced complexities, including challenges in determining the specific impact/effectiveness of each component. At this stage, it cannot be determined whether improvements observed were due to the combination of all three intervention components (attachment intervention, sensory intervention, and "
       },
       {
         "paper": "Associations Among Trauma Symptoms, Neighborhood Socioeconomic Disadvantage, and Suicidal Ideation and Behavior in Youth Receiving Trauma-Focused Cognitive Behavioral Therapy (TF-CBT).",
         "field": "Life Sciences",
         "statement": "Future research using larger, longitudinal samples is needed to further clarify these associations and inform multilevel intervention strategies.",
         "abstract_context": "Suicide is a leading cause of death among youth in the United States, and racially and ethnically minoritized youth experience disproportionate risk. Trauma exposure and neighborhood socioeconomic disadvantage have each been associated with suicidal ideation and behavior; however, their interactive effects in treatment-seeking youth remain understudied. This study examined associations between trauma symptom severity, neighborhood socioeconomic disadvantage, and suicide outcomes among a sample of predominantly racially and ethnically minoritized youth ( N = 85, ages 4-21) receiving trauma-focused cognitive behavioral therapy (TF-CBT) in Philadelphia. Using baseline evaluation data, trauma symptoms were assessed using validated age-appropriate measures, neighborhood socioeconomic disadvantage was operationalized using the Area Deprivation Index (ADI), and suicidal ideation and behavior we"
-      },
-      {
-        "paper": "Resilience Under War Stress: The Role of Maternal and Infant Biobehavioral Regulation.",
-        "field": "Life Sciences",
-        "statement": "Specifically, it remains unclear how children's and caregivers' regulatory capacities jointly contribute to resilience following exposure to war.",
-        "abstract_context": "Exposure to war and armed conflict constitutes a significant adverse context with profound implications for children's emerging self-regulation abilities. Although prior research links war exposure to regulatory difficulties among children, less is understood about the mechanisms that can support adaptive functioning under such conditions. Specifically, it remains unclear how children's and caregivers' regulatory capacities jointly contribute to resilience following exposure to war. In the current longitudinal study, we examined the associations between exposure to war-related stressors and their perceived impact (hereafter referred to as \"war-related stress\"), and children's self-regulation when children were 5 years old, while testing whether indicators of children's and mothers' earlier bio-behavioral regulation moderated these associations. Participants were 120 Israeli mother-child "
       }
     ],
     "unmapped_method_examples": [
@@ -8333,6 +8692,27 @@
         "source": "OpenAlex method backfill"
       },
       {
+        "id": "https://openalex.org/W7165112963",
+        "title": "Predictors of unacceptable pain and the impact of sociodemographic factors and comorbidities—results from a large, nationwide cohort of early rheumatoid arthritis",
+        "field": "Medicine",
+        "date": "2026-06-19",
+        "source": "OpenAlex method backfill"
+      },
+      {
+        "id": "https://openalex.org/W7165113045",
+        "title": "Long-term coupling coordination analysis between urbanization and the ecological environment in global cities: insights from remote sensing",
+        "field": "Environmental Science",
+        "date": "2026-06-19",
+        "source": "OpenAlex method backfill"
+      },
+      {
+        "id": "https://openalex.org/W7165113701",
+        "title": "Intermittent theta burst stimulation enhances the efficacy of brain–computer interface in upper limb rehabilitation post-stroke",
+        "field": "Medicine",
+        "date": "2026-06-19",
+        "source": "OpenAlex method backfill"
+      },
+      {
         "id": "https://openalex.org/W4399437863",
         "title": "Professionals’ perspectives on trusted persons in French nursing homes",
         "field": "Medicine",
@@ -8921,11 +9301,95 @@
         "source": "OpenAlex method backfill"
       },
       {
+        "id": "https://openalex.org/W7165111960",
+        "title": "Distributional Characterization of CBC-Derived Inflammatory Indices in Hospitalized Patients with Schizophrenia",
+        "field": "Medicine",
+        "date": "2026-06-19",
+        "source": "OpenAlex method backfill"
+      },
+      {
+        "id": "https://openalex.org/W7165112474",
+        "title": "lsA secure federated cloud storage protection through F-backend attribute based access and blockchain",
+        "field": "Computer Science",
+        "date": "2026-06-19",
+        "source": "OpenAlex method backfill"
+      },
+      {
+        "id": "https://openalex.org/W7165112553",
+        "title": "In-Field Assessment of Olive Fruit Quality Using a Low-Cost Multispectral Sensor and ANN Models",
+        "field": "Chemistry",
+        "date": "2026-06-19",
+        "source": "OpenAlex method backfill"
+      },
+      {
+        "id": "https://openalex.org/W7165112588",
+        "title": "NANOTECHNOLOGY ASSISTED CONCOCTION OF BIONANOMATERIAL FOR THE INSTIGATION OF NANO MEDICINE AND THE BIOCHEMICAL REVELATION RELIABLE ANTI-BACTERIOLOGICAL ACTIVITY",
+        "field": "Materials Science",
+        "date": "2026-06-19",
+        "source": "OpenAlex method backfill"
+      },
+      {
+        "id": "https://openalex.org/W7165112636",
+        "title": "Temporal Feature Engineering for Melody Similarity Analysis: A Comparative Study of Recurrent, Ensemble, and Transformer Model",
+        "field": "Computer Science",
+        "date": "2026-06-19",
+        "source": "OpenAlex method backfill"
+      },
+      {
+        "id": "https://openalex.org/W7165112691",
+        "title": "Magnesium isoglycyrrhizinate remodels the inflammatory tumor microenvironment in gastric cancer through inhibition of the phospholipase A2 (PLA2)/nuclear factor κB (NF-κB) signaling axis",
+        "field": "Immunology and Microbiology",
+        "date": "2026-06-19",
+        "source": "OpenAlex method backfill"
+      },
+      {
+        "id": "https://openalex.org/W7165112976",
+        "title": "Modeling of Crop Biomass Dynamics Under Winter Wheat–Maize Rotation and Erosion Control Agrotechnologies on Epicalcic Chernozem",
+        "field": "Environmental Science",
+        "date": "2026-06-19",
+        "source": "OpenAlex method backfill"
+      },
+      {
+        "id": "https://openalex.org/W7165113174",
+        "title": "Correlation of Placental Morphological changes with Neonatal Outcomes: An Observational Study of Normotensive and Preeclampsia",
+        "field": "Medicine",
+        "date": "2026-06-19",
+        "source": "OpenAlex method backfill"
+      },
+      {
+        "id": "https://openalex.org/W7165113756",
+        "title": "Estimated glucose disposal rate and severe abdominal aortic calcification: evidence from a nationally representative study with external validation",
+        "field": "Medicine",
+        "date": "2026-06-19",
+        "source": "OpenAlex method backfill"
+      },
+      {
+        "id": "https://openalex.org/W7165113775",
+        "title": "The Maximal Almost Sure Lyapunov Exponent of Three-Dimensional Linear Stratonovich Stochastic Differential Equations",
+        "field": "Mathematics",
+        "date": "2026-06-19",
+        "source": "OpenAlex method backfill"
+      },
+      {
+        "id": "https://openalex.org/W7165113890",
+        "title": "To develop and validate a simple, rapid, accurate, precise, and stability-indicating RP-HPLC method for the estimation of Avacopan in bulk drug and pharmaceutical dosage forms",
+        "field": "Chemistry",
+        "date": "2026-06-19",
+        "source": "OpenAlex method backfill"
+      },
+      {
         "id": "https://openalex.org/W4403661556",
         "title": "Deep Multimodal Learning with Missing Modality: A Survey",
         "field": "Computer Science",
         "date": "2026-02-01",
         "source": "OpenAlex historical problem library"
+      },
+      {
+        "id": "https://openalex.org/W1966842282",
+        "title": "Cross-Sectional versus Longitudinal Survey Research: Concepts, Findings, and Guidelines",
+        "field": "Social Sciences",
+        "date": "2008-06-01",
+        "source": "OpenAlex structural semantic retrieval"
       },
       {
         "id": "https://openalex.org/W2013505909",
@@ -8995,6 +9459,11 @@
       },
       {
         "source": "https://openalex.org/W7220933817",
+        "target": "https://openalex.org/W7220951317",
+        "relation": "related_work"
+      },
+      {
+        "source": "https://openalex.org/W7220933817",
         "target": "https://openalex.org/W7220892613",
         "relation": "related_work"
       },
@@ -9005,22 +9474,7 @@
       },
       {
         "source": "https://openalex.org/W7220933817",
-        "target": "https://openalex.org/W7220951317",
-        "relation": "related_work"
-      },
-      {
-        "source": "https://openalex.org/W7220933817",
         "target": "https://openalex.org/W7220959516",
-        "relation": "related_work"
-      },
-      {
-        "source": "https://openalex.org/W7220946253",
-        "target": "https://openalex.org/W7220933817",
-        "relation": "related_work"
-      },
-      {
-        "source": "https://openalex.org/W7220946253",
-        "target": "https://openalex.org/W7220892613",
         "relation": "related_work"
       },
       {
@@ -9030,7 +9484,17 @@
       },
       {
         "source": "https://openalex.org/W7220946253",
+        "target": "https://openalex.org/W7220933817",
+        "relation": "related_work"
+      },
+      {
+        "source": "https://openalex.org/W7220946253",
         "target": "https://openalex.org/W7220951317",
+        "relation": "related_work"
+      },
+      {
+        "source": "https://openalex.org/W7220946253",
+        "target": "https://openalex.org/W7220892613",
         "relation": "related_work"
       },
       {
@@ -9045,12 +9509,12 @@
       },
       {
         "source": "https://openalex.org/W7220948830",
-        "target": "https://openalex.org/W7220946253",
+        "target": "https://openalex.org/W7220951317",
         "relation": "related_work"
       },
       {
         "source": "https://openalex.org/W7220948830",
-        "target": "https://openalex.org/W7220951317",
+        "target": "https://openalex.org/W7220946253",
         "relation": "related_work"
       },
       {
@@ -9080,27 +9544,22 @@
       },
       {
         "source": "https://openalex.org/W7220959516",
+        "target": "https://openalex.org/W7220951317",
+        "relation": "related_work"
+      },
+      {
+        "source": "https://openalex.org/W7220959516",
         "target": "https://openalex.org/W7220892613",
         "relation": "related_work"
       },
       {
         "source": "https://openalex.org/W7220959516",
         "target": "https://openalex.org/W7220946253",
-        "relation": "related_work"
-      },
-      {
-        "source": "https://openalex.org/W7220959516",
-        "target": "https://openalex.org/W7220951317",
         "relation": "related_work"
       },
       {
         "source": "https://openalex.org/W7221010493",
         "target": "https://openalex.org/W7220892613",
-        "relation": "related_work"
-      },
-      {
-        "source": "https://openalex.org/W7221029331",
-        "target": "https://openalex.org/W7220946253",
         "relation": "related_work"
       },
       {
@@ -9114,6 +9573,11 @@
         "relation": "related_work"
       },
       {
+        "source": "https://openalex.org/W7221029331",
+        "target": "https://openalex.org/W7220946253",
+        "relation": "related_work"
+      },
+      {
         "source": "https://openalex.org/W7221037842",
         "target": "https://openalex.org/W7220892613",
         "relation": "related_work"
@@ -9125,17 +9589,17 @@
       },
       {
         "source": "https://openalex.org/W7250241878",
-        "target": "https://openalex.org/W1480663984",
-        "relation": "cites"
-      },
-      {
-        "source": "https://openalex.org/W7250241878",
         "target": "https://openalex.org/W1984844785",
         "relation": "cites"
       },
       {
         "source": "https://openalex.org/W7250241878",
         "target": "https://openalex.org/W2064793105",
+        "relation": "cites"
+      },
+      {
+        "source": "https://openalex.org/W7250241878",
+        "target": "https://openalex.org/W1480663984",
         "relation": "cites"
       },
       {
@@ -9150,12 +9614,12 @@
       },
       {
         "source": "https://openalex.org/W7250342356",
-        "target": "https://openalex.org/W2044851203",
+        "target": "https://openalex.org/W2896041025",
         "relation": "cites"
       },
       {
         "source": "https://openalex.org/W7250342356",
-        "target": "https://openalex.org/W2896041025",
+        "target": "https://openalex.org/W2044851203",
         "relation": "cites"
       },
       {
@@ -9180,22 +9644,22 @@
       },
       {
         "source": "https://openalex.org/W7251601395",
-        "target": "https://openalex.org/W2580068344",
-        "relation": "cites"
-      },
-      {
-        "source": "https://openalex.org/W7251601395",
         "target": "https://openalex.org/W2144497308",
         "relation": "cites"
       },
       {
-        "source": "https://openalex.org/W7251843349",
-        "target": "https://openalex.org/W1641003075",
+        "source": "https://openalex.org/W7251601395",
+        "target": "https://openalex.org/W2580068344",
         "relation": "cites"
       },
       {
         "source": "https://openalex.org/W7251843349",
         "target": "https://openalex.org/W1205215586",
+        "relation": "cites"
+      },
+      {
+        "source": "https://openalex.org/W7251843349",
+        "target": "https://openalex.org/W1641003075",
         "relation": "cites"
       },
       {
@@ -9417,8 +9881,8 @@
       }
     ],
     "stats": {
-      "retrieved_paper_nodes": 474,
-      "papers_with_reference_lists": 205,
+      "retrieved_paper_nodes": 489,
+      "papers_with_reference_lists": 219,
       "internal_citation_edges": 17,
       "internal_related_work_edges": 32,
       "shared_reference_pairs_with_at_least_two_ids": 29,
@@ -9432,20 +9896,14 @@
     "arXiv": 100,
     "Europe PMC": 99,
     "OpenAlex citation expansion": 15,
-    "OpenAlex method backfill": 152,
+    "OpenAlex method backfill": 166,
     "OpenAlex historical problem library": 1,
-    "OpenAlex structural boolean retrieval": 2,
-    "OpenAlex structural semantic retrieval": 5
+    "OpenAlex structural semantic retrieval": 6,
+    "OpenAlex structural boolean retrieval": 2
   },
-  "source_errors": [
-    {
-      "source": "full_text",
-      "paper": "The Impact of a Theraplay&lt;sup&gt;®&lt;/sup&gt; and Alert&lt;sup&gt;®&lt;/sup&gt; Informed Therapeutic Package on Trauma and Attachment Difficulties in Children with Prenatal Alcohol Exposure vs. a Non-Exposed Control Group: a Retrospective Analysis of Routinely Collected Data.",
-      "error": "TimeoutError: The read operation timed out"
-    }
-  ],
-  "status": "partial",
-  "method": "Bounded recent-paper retrieval, metadata/abstract normalization and deduplication, phrase-grounded problem/method extraction, cross-field ontology bridge screening, task-specific ranking, a capped open-access full-text stage, then optional free-model adversarial review.",
+  "source_errors": [],
+  "status": "complete",
+  "method": "Bounded recent-paper retrieval, metadata/abstract normalization and deduplication, phrase-grounded problem/method extraction, cross-field ontology bridge screening, task-specific ranking, a capped open-access full-text stage, then free-model adversarial review of all eligible distinct pairs (two strongest with Gemini; remaining pairs with Groq).",
   "selection_scope": {
     "is_exhaustive_global_search": false,
     "description": "Recent problem-paper retrieval is retained, supplemented by a persistent, evidence-gated historical problem library. The existing historical method index, structural method searches, survey-to-primary-method expansion and AI routing remain unchanged.",
@@ -9456,20 +9914,20 @@
     "Scores are deterministic retrieval heuristics, not calibrated probabilities or scientific quality estimates.",
     "Only openly linked PDFs are retrieved; paywalled papers are not bypassed.",
     "PDF extraction can fail for scanned or malformed documents; abstracts remain fallback.",
-    "AI reasoning uses a maximum of two eligible pairs per run and only configured free providers; eligible means a bridge plus concrete task alignment.",
+    "AI reasoning reviews every eligible distinct pair using only configured free providers; the two strongest go to Gemini and remaining pairs go to Groq. Provider quotas or failures may still leave some pairs unreviewed, which is reported explicitly; eligible means a bridge plus concrete task alignment.",
     "The current scan is a bounded sample (up to the configured per-source cap), not a comprehensive search of the global literature.",
     "Phrase-cue extraction can miss implicit problems or methods; citation and topic metadata are supporting context, not proof.",
     "No candidate is a validated discovery until independently checked and experimentally tested."
   ],
   "historical_problem_library": {
     "problem_library_records": 1,
-    "added": 1,
+    "added": 0,
     "updated": 0,
-    "rejected_without_strong_evidence": 90,
+    "rejected_without_strong_evidence": 96,
     "searched_start_year": 2026,
     "searched_end_year": 2026,
-    "search_term": "limitations",
-    "records_returned": 91,
+    "search_term": "\"future work\"",
+    "records_returned": 96,
     "status": "completed",
     "historical_problem_papers_added_to_matching_pool": 1,
     "historical_problem_papers_selected_for_matching": 1,
