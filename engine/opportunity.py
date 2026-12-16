@@ -17,7 +17,9 @@ def _title_task_alignment(problem_title, method_title):
       "effect","impact","empirical","evidence","research","new","based","approach",
       "method","methods","model","models","paper","case","a","an","of","in","on","to",
       # Population, geography and broad outcomes are not task/mechanism alignment.
-      "india","nursing","student","students","allied","health","knowledge","intervention","training","education"}
+      "india","nursing","student","students","allied","health","knowledge","intervention","training","education",
+      # Generic cross-domain nouns are not evidence of task equivalence.
+      "mechanism","mechanisms","driver","drivers","capability","capabilities","competitive","performance","learning"}
     left={w for w in __import__("re").findall(r"[a-z][a-z0-9-]{2,}",(problem_title or "").casefold()) if w not in ignored}
     right={w for w in __import__("re").findall(r"[a-z][a-z0-9-]{2,}",(method_title or "").casefold()) if w not in ignored}
     shared=left & right
@@ -36,7 +38,8 @@ def _task_terms(text):
       "deep","learning","machine","neural","network","networks","algorithm","algorithms",
       "framework","approach","approaches","modeling","modelling","prediction","predictive",
       "classification","feature","features","methodology","system","systems","based",
-      "application","applications","performance","effective","novel","proposed"}
+      "application","applications","performance","effective","novel","proposed",
+      "between","across","within","mechanism","mechanisms","driver","drivers","capability","capabilities"}
     return {w for w in __import__("re").findall(r"[a-z][a-z0-9-]{3,}",(text or "").casefold()) if w not in ignored}
 
 def score_candidate(candidate, papers_by_url):
@@ -55,7 +58,7 @@ def score_candidate(candidate, papers_by_url):
     # A broad shared ontology label (e.g. "machine learning") is not enough.
     # Require independent task-specific wording in both papers before spending
     # an AI call, regardless of whether the ontology link is direct or curated.
-    task_alignment_ok=(len(shared_task_terms)>=2 or title_alignment>=4)
+    task_alignment_ok=(len(shared_task_terms)>=2 or (len(shared_title_terms)>=2 and title_alignment>=8))
     grounded_bridge_points=(20 if task_alignment_ok and (direct_bridge or curated_bridge)
       else (8 if direct_bridge or curated_bridge else 0))
     ai_review_eligible=bool((direct_bridge or curated_bridge) and task_alignment_ok)
