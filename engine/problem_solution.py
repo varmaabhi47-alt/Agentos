@@ -123,7 +123,12 @@ def extract_named_research_sections(full_text):
             else: sections.setdefault(kind,[]).append(body)
     result={kind:"\n".join(parts) for kind,parts in sections.items()}
     for kind,parts in inline_sections.items():
-        result[kind]="\n".join([*parts,result.get(kind,"")]).strip()
+        inline="\n".join(parts)
+        if kind=="limitations_and_future":
+            result["limitations"]="\n".join([inline,result.get("limitations","")]).strip()
+            result["future_work"]="\n".join([inline,result.get("future_work","")]).strip()
+        else:
+            result[kind]="\n".join([inline,result.get(kind,"")]).strip()
     return result
 
 def _is_genuine_problem_sentence(sentence, source_kind=None):
@@ -133,7 +138,7 @@ def _is_genuine_problem_sentence(sentence, source_kind=None):
     if source_kind=="limitations":
         return bool(re.search(
           r"\b(?:limitation|limited by|constrain(?:ed|s|ing)?|restrict(?:ed|s|ing)?|"
-          r"cannot|unable to|lack(?:s|ing)?|insufficient|inadequate|bias|"
+          r"cannot|unable to|lack(?:s|ing)?|insufficient|inadequate|bias|remain(?:s)? challenging|remain(?:s)? difficult|not well understood|"
           r"not (?:been )?(?:validated|tested|examined|measured|addressed|captured)|"
           r"single[- ](?:site|center|centre|region)|small sample|short follow[- ]up)\b",value))
     if source_kind=="future_work":
