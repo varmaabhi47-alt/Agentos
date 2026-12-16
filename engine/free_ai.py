@@ -151,9 +151,11 @@ def analyse(candidates,papers,max_pairs=2):
               abstract_verdict=x.get("verdict") if x.get("verdict") in ("reject","investigate") else "unreviewed"
             full_verdict=x.get("full_text_verdict")
             has_full_text=bool(a.get("full_text") or b.get("full_text"))
-            if not has_full_text or full_verdict not in ("reject","investigate"):
+            if not has_full_text:
               full_verdict=None
-            verdict=full_verdict or abstract_verdict
+            elif full_verdict not in ("reject","investigate"):
+              full_verdict="unreviewed"
+            verdict=full_verdict if full_verdict in ("reject","investigate") else abstract_verdict
             c["abstract_only_verdict"]=abstract_verdict
             c["full_text_verdict"]=full_verdict
             c["ai_analysis"]={"verdict":verdict,"abstract_only_verdict":abstract_verdict,
