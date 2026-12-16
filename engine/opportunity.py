@@ -160,7 +160,9 @@ def select_full_text_papers(candidates,papers,max_documents=5):
     """Select distinct OA papers participating in the best pairs, within a hard cap."""
     by_url={p.get("url"):p for p in papers if p.get("url")}
     selected=[]; seen=set()
-    for candidate in candidates:
+    ordered=sorted(candidates,key=lambda c:(c.get("transfer_plausibility_score",c.get("opportunity_score",0)),
+      bool(c.get("both_papers_open_access_pdf"))),reverse=True)
+    for candidate in ordered:
         for key in ("problem_url","method_url"):
             url=candidate.get(key); paper=by_url.get(url)
             if not paper or url in seen or not paper.get("full_text_pdf_url"): continue
