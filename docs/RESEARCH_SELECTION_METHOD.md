@@ -30,6 +30,14 @@ The engine also performs a small, bounded OpenAlex expansion. It looks for up to
 
 Transient source errors (429 and selected 5xx responses) receive bounded retries and respect Retry-After when available. Permanent errors are not retried indefinitely. Source errors are retained in the output; a partial source response does not silently become a complete scan.
 
+### Structural-query method retrieval
+
+For up to three recent problem sentences per scan, the deterministic structural abstractor emits two independent query forms when it has explicit evidence: a natural-language query for OpenAlex `search.semantic`, and a Boolean phrase query for ordinary OpenAlex `search`. These are separate HTTP requests because OpenAlex semantic search is not combined with ordinary search parameters. The retrieval stage is bounded to at most six requests per scan and eight works per request (48 raw result slots before deduplication). Returned works are deduplicated by OpenAlex work ID.
+
+Search results are not assumed to be methods. A result enters the method-candidate pool only when the existing deterministic statement extractor finds an eligible method statement in its title/abstract. The query mode, exact query, request count, returned count, accepted method count and request errors are retained in the scan's `opportunity_screening.structural_query_retrieval` diagnostics. This is an additional discovery route, not a replacement for the persistent historical method index or the existing phrase-grounded transfer gate. The retrieval stage does not call Groq; only the existing capped adversarial-review stage may call Groq.
+
+The search results are bounded relevance samples, not exhaustive retrieval. Semantic ranking and lexical Boolean matching can miss useful works or return irrelevant works. No-hit results do not establish that no suitable method exists.
+
 ## 2. Normalize and deduplicate
 
 Each record is normalized into a common structure containing, where available:
