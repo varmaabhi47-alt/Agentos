@@ -98,7 +98,7 @@ def abstract_problem(title, field, problem_sentence):
               "evidence_level":"explicit","candidate_method_families":families})
     # Do not infer high dimensionality from sequence data or small sample size.
     domain_terms=sorted({m.group(0).casefold() for p in _DOMAIN_PATTERNS
-      for m in re.finditer(p,sentence,re.I)})
+      for m in re.finditer(p,title+" "+sentence,re.I)})
     if not structural:
         return {"is_abstractable":False,"reject_reason":"no_supported_structural_bottleneck",
           "stripped_domain_terms":domain_terms,"abstraction_version":ABSTRACTOR_VERSION}
