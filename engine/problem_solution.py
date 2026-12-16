@@ -8,6 +8,7 @@ from engine.free_ai import analyse
 from engine.opportunity import rank_candidates, _task_terms
 from engine.citation_graph import build_citation_graph
 from engine.sources import fetch_openalex_prior_art
+from engine.structural_abstractor import abstract_problem
 
 PROBLEM_CUES=("remain challenging","remains challenging","remain difficult","remains difficult","remain difficult to overcome",
  "limitation","limitations","research gap","knowledge gap","lack of","cannot","unable to",
@@ -155,7 +156,7 @@ def find_problem_solution_candidates(papers,limit=30):
                     bridge=sorted({x["problem_concept"]+" → "+x["method_concept"] for x in bridges})
                     output.append({"problem_paper":pa.get("title","Untitled"),"problem_url":pa.get("url",""),
                       "problem_field":fa,"problem_date":pa.get("date",""),"problem_source":pa.get("source","Unknown"),
-                      "problem_statement":problem,"method_paper":pb.get("title","Untitled"),
+                      "problem_statement":problem,"structural_abstraction":abstract_problem(pa.get("title",""),fa,problem),"method_paper":pb.get("title","Untitled"),
                       "method_url":pb.get("url",""),"method_field":fb,"method_date":pb.get("date",""),
                       "method_source":pb.get("source","Unknown"),
                       "method_citation_parents":pb.get("citation_parent_papers",[]),
