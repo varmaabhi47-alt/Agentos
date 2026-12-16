@@ -3,7 +3,7 @@ from pathlib import Path
 from engine.problem_solution import build_problem_solution_report, find_problem_solution_candidates
 from engine.opportunity import rank_candidates, select_full_text_papers, opportunity_stats
 from engine.sources import fetch_all, fetch_openalex_method_backfill, fetch_open_access_full_text
-from engine.method_index import load_method_index, refresh_method_index, write_method_index
+from engine.method_index import load_method_index, refresh_method_index, write_method_index, load_method_index_state, write_method_index_state
 from engine.problem_solution import extract_statements
 
 def main():
@@ -13,11 +13,15 @@ def main():
     papers,errors=fetch_all(days=days,limit=limit)
     root=Path(__file__).parent
     index_path=root/"data"/"method_index.jsonl"
+    state_path=root/"data"/"method_index_state.json"
     indexed=load_method_index(index_path)
+    index_state=load_method_index_state(state_path)
     try:
-        historical=fetch_openalex_method_backfill(limit=100,min_age_days=180,max_age_days=1095)
+        historical=fetch_openalex_method_backfill(limit=100,min_age_days=180,max_age_days=1095,page=index_state["page"])
         indexed,index_stats=refresh_method_index(indexed,historical,extract_statements)
         write_method_index(index_path,indexed)
+        index_state["page"]=1 if not historical else (index_state["page"]%100)+1
+        write_method_index_state(state_path,index_state)
     except Exception as exc:
         index_stats={"indexed_method_papers":len(indexed),"added":0,"updated":0,
           "error":f"{type(exc).__name__}: {str(exc)[:300]}"}
