@@ -343,18 +343,19 @@ def fetch_all(days=7,limit=100):
 
 def _target_pdf_sections(text):
     """Extract and prioritize Methods, Limitations and Discussion sections from PDF text."""
-    headings={"methods":("methods","materials and methods","methodology","experimental methods"),
-      "limitations":("limitations","study limitations","limitations and future work"),
-      "discussion":("discussion","results and discussion")}
+    headings={"methods":("methods","materials and methods","methods and materials","methodology","experimental methods"),
+      "limitations":("limitations","study limitations","limitations and future work","limitations and future research"),
+      "discussion":("discussion","results and discussion","discussion and conclusion","discussion and conclusions")}
     lines=(text or "").splitlines()
     found={key:[] for key in headings}
     current=None
     for line in lines:
         value=" ".join(line.strip().split()).strip(" .:-")
         low=value.casefold()
+        normalized=re.sub(r"^\\d+(?:\\.\\d+)*\\s+","",low).strip(" .:-")
         matched=None
         for section,names in headings.items():
-            if low in names or any(low.startswith(name+" ") for name in names):
+            if normalized in names or any(normalized.startswith(name+" ") for name in names):
                 matched=section; break
         if matched:
             current=matched
@@ -388,9 +389,10 @@ def fetch_open_access_full_text(papers,max_documents=5):
             sections=_target_pdf_sections(extracted)
             paper["full_text_sections"]=sections
             targeted="\n\n".join("## "+k.title()+"\n"+v for k,v in sections.items())
-            paper["full_text"]=targeted[:30000] if targeted else extracted[:8000]
-            paper["full_text_status"]="extracted"
-            paper["full_text_extraction_mode"]="targeted_sections" if targeted else "bounded_fallback"
+            paper["full_text"]=targeted[:30000] if targeted else ""
+            paper["full_text_status"]="extracted" if targeted else "extracted_no_target_sections"
+            paper["full_text_extraction_mode"]="targeted_sections" if targeted else "abstract_only_fallback_no_target_headings"
+            paper["full_text_raw_excerpt"]=extracted[:1500] if not targeted else ""
         except Exception as exc:
             paper["full_text_status"]="failed"
             errors.append({"source":"full_text","paper":paper.get("title",""),"error":f"{type(exc).__name__}: {exc}"[:350]})
