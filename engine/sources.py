@@ -579,7 +579,7 @@ def fetch_openalex_underlying_methods(survey_paper, max_methods=5, per_method=4)
             for part in re.split(r",|;|\\band\\b|\\bor\\b", match.group(1), flags=re.I):
                 phrase = re.sub(r"\([^)]*\)", "", part).strip(" .()")
                 phrase = re.sub(r"^(?:the|a|an)\s+", "", phrase, flags=re.I)
-                if 5 <= len(phrase.split()) <= 9 and len(phrase) <= 90:
+                if 2 <= len(phrase.split()) <= 8 and len(phrase) <= 90:
                     if phrase.casefold() not in {x.casefold() for x in phrases}:
                         phrases.append(phrase)
     output, errors, seen = [], [], set()
