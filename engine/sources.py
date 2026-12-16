@@ -332,11 +332,14 @@ def fetch_all(days=7,limit=100):
         for cited in fetch_openalex_references(base,max_references=20):
             key=cited.get("doi") or cited.get("id") or cited.get("url")
             if key and key not in unique and cited.get("title"):
-                unique[key]=cited
+                secondary=title_author_key(cited)
+                if secondary is None or secondary not in merged:
+                    unique[key]=cited
+                    merged[secondary or key]=cited
     except Exception as exc:
         errors.append({"source":"OpenAlex citation expansion",
           "error":f"{type(exc).__name__}: {exc}"[:350]})
-    return list(unique.values()),errors
+    return list(merged.values()),errors
 
 def _target_pdf_sections(text):
     """Extract and prioritize Methods, Limitations and Discussion sections from PDF text."""
