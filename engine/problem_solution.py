@@ -11,7 +11,7 @@ from engine.sources import fetch_openalex_prior_art
 from engine.structural_abstractor import abstract_problem
 
 PROBLEM_CUES=("remain challenging","remains challenging","remain difficult","remains difficult","remain difficult to overcome",
- "limitation","limitations","research gap","knowledge gap","lack of","cannot","unable to",
+ "limitation","limitations","limited by","is limited","are limited","restricts","restricted by","constrained by","research gap","knowledge gap","lack of","cannot","unable to",
  "poor performance","still difficult","future work","future research","open problem","unsolved",
  "bottleneck","not yet","has not been","have not been","underexplored","under-explored",
  "insufficient","inadequate","fails to","failure to","challenge remains","major challenge",
