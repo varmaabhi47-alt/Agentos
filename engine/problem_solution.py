@@ -59,7 +59,7 @@ def _readable_english_evidence(text):
         return False
     letters = [ch for ch in value if ch.isalpha()]
     words = re.findall(r"[A-Za-z]+", value)
-    if len(letters) < 12 or len(words) < 8:
+    if len(letters) < 12 or len(words) < 6:
         return False
     # PDF extraction can leave sentence fragments such as "vidual ... for E."
     last_token = value.strip().split()[-1] if value.strip().split() else ""
