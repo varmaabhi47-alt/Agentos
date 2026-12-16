@@ -12,11 +12,11 @@ from datetime import date, datetime, timezone
 from pathlib import Path
 from urllib.parse import urlencode
 
-from engine.sources import OPENALEX, USER_AGENT, _abstract, _topic_record, _get
+from engine.sources import OPENALEX, _abstract, _topic_record, _get
 from engine.problem_solution import extract_statements
 from engine.structural_abstractor import abstract_problem
 
-MAX_LIBRARY_RECORDS = 5000
+MAX_LIBRARY_RECORDS = 500
 MIN_PROBLEM_EVIDENCE_SCORE = 3
 SEARCH_TERMS = ("limitations", '"future work"')
 
@@ -152,7 +152,9 @@ def refresh_problem_library(existing: list[dict], candidates: list[dict],
             continue
         key = curated["problem_library_key"]
         previous = store.get(key)
-        if previous == curated:
+        if previous and (previous.get("abstract") == curated.get("abstract")
+                         and previous.get("problem_library_score") == curated.get("problem_library_score")
+                         and previous.get("curated_problem_statements") == curated.get("curated_problem_statements")):
             continue
         if previous:
             updated += 1
@@ -170,6 +172,8 @@ def refresh_problem_library(existing: list[dict], candidates: list[dict],
 
 def next_historical_slice(state: dict) -> tuple[int, int, str, dict]:
     """Walk backwards in ten-year slices; alternate limitation/future-work queries."""
+    if state.get("exhausted"):
+        return 1600, 1600, "", dict(state)
     start = state["next_start_year"]
     end = state["next_end_year"]
     term = SEARCH_TERMS[state["search_slot"]]
@@ -178,6 +182,9 @@ def next_historical_slice(state: dict) -> tuple[int, int, str, dict]:
         next_state["search_slot"] += 1
     else:
         next_state["search_slot"] = 0
-        next_state["next_end_year"] = start - 1
-        next_state["next_start_year"] = max(1600, start - 10)
+        if start <= 1600:
+            next_state["exhausted"] = True
+        else:
+            next_state["next_end_year"] = start - 1
+            next_state["next_start_year"] = max(1600, start - 10)
     return start, end, term, next_state
