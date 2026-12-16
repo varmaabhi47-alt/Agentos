@@ -159,9 +159,29 @@ def _is_genuine_problem_sentence(sentence, source_kind=None):
     return any(cue in value for cue in PROBLEM_CUES) and not re.match(
       r"^(?:in this paper|this paper|this study) (?:we )?(?:propose|present|introduce|develop)",value)
 
+def _problem_evidence_score(sentence, source_kind=None):
+    """Rank evidence by specificity and provenance; not a probability."""
+    value=(sentence or "").casefold()
+    score={"limitations":7,"limitations_and_future":7,"future_work":6,"discussion":4,"conclusion":3}.get(source_kind,1)
+    if re.search(r"\\b(?:cannot|unable to|fails? to|lack(?:s|ing)?|insufficient|inadequate|limited by|constrain(?:ed|s|ing)?|restrict(?:ed|s|ing)?|bias|not validated|not tested)\\b",value): score+=3
+    if re.search(r"\\b(?:because|due to|owing to|as a result of|which limits|thereby|leading to)\\b",value): score+=2
+    if re.search(r"\\b(?:single[- ]site|single[- ]center|single[- ]centre|small sample|short follow[- ]up|low signal|missing data|sparse|noisy|unbalanced|rare events|external validation|generalizability|generalisability)\\b",value): score+=2
+    if 15<=len(value.split())<=55: score+=1
+    if re.search(r"\\b(?:this study has several limitations|there are some limitations|more research is needed)\\b",value) and len(value.split())<16: score-=3
+    return max(0,score)
+
+def _method_evidence_score(sentence, source_kind=None):
+    """Prioritize concrete, implemented or evaluated methods over vague mentions."""
+    value=(sentence or "").casefold()
+    score=5 if source_kind=="methods" else 1
+    if re.search(r"\\b(?:we propose|we introduce|we develop|we implement|we apply|we employ|we use|we evaluate|we validate|we compare)\\b",value): score+=3
+    if re.search(r"\\b(?:algorithm|architecture|estimator|solver|optimizer|optimiser|filter|controller|protocol|pipeline|framework|model)\\b",value): score+=1
+    if re.search(r"\\b(?:outperform|improv(?:e|ed|es)|reduce[sd]?|increase[sd]?|validated|benchmark|ablation|compared with|baseline)\\b",value): score+=1
+    if len(value.split())>=12: score+=1
+    return score
+
 def extract_statements(paper):
-    abstract=paper.get("abstract") or ""; full=paper.get("full_text") or ""
-    used_full_text=bool(full and len(full)>=100)
+    abstract=paper.get("abstract") or ""; full=paper.get("full_text") or ""    used_full_text=bool(full and len(full)>=100)
     text=full if used_full_text else abstract
     if used_full_text:
         lines=text.splitlines()
@@ -170,14 +190,14 @@ def extract_statements(paper):
                 text="\n".join(lines[:index])
                 break
     named_sections=extract_named_research_sections(full) if full else {}
-    problem_candidates=[]; problem_sources={}
+    problem_candidates=[]; problem_sources={}; problem_scores={}
     for kind in ("limitations","future_work","discussion","conclusion"):
         for sentence in _sentences(named_sections.get(kind,"")):
-            if not _readable_english_evidence(sentence) or not _is_genuine_problem_sentence(sentence,kind):
-                continue
+            if not _readable_english_evidence(sentence) or not _is_genuine_problem_sentence(sentence,kind): continue
             if sentence.casefold() not in {x.casefold() for x in problem_candidates}:
                 problem_candidates.append(sentence); problem_sources[sentence]="dedicated_"+kind
-    # Fallback is deliberately lower priority than explicit research sections.
+                problem_scores[sentence]=_problem_evidence_score(sentence,kind)
+    # Abstract/full-text fallback catches limitations not placed under a formal heading.
     all_sentences=[s for s in _sentences(text) if _readable_english_evidence(s)]
     for sentence in all_sentences:
         if not _is_genuine_problem_sentence(sentence,None): continue
@@ -185,21 +205,39 @@ def extract_statements(paper):
             problem_candidates.append(sentence)
             section_source=next((kind for kind in ("limitations","future_work","discussion","conclusion")
               if sentence.casefold() in {x.casefold() for x in _sentences(named_sections.get(kind,""))}),None)
-            problem_sources[sentence]="dedicated_"+section_source if section_source else "full_text_or_abstract_cue"
+            source="dedicated_"+section_source if section_source else "full_text_or_abstract_cue"
+            problem_sources[sentence]=source
+            problem_scores[sentence]=_problem_evidence_score(sentence,section_source)
+    # Explicit Methods sections expand coverage beyond abstract-only method cues.
+    method_candidates=[]; method_sources={}; method_scores={}
+    for sentence in _sentences(named_sections.get("methods","")):
+        if _readable_english_evidence(sentence) and (set(concepts(sentence)) & METHOD_CONCEPTS):
+            if sentence.casefold() not in {x.casefold() for x in method_candidates}:
+                method_candidates.append(sentence); method_sources[sentence]="dedicated_methods"
+                method_scores[sentence]=_method_evidence_score(sentence,"methods")
     method_cue_candidates=[s for s in all_sentences if any(c in s.casefold() for c in METHOD_CUES)]
-    methods=[s for s in method_cue_candidates if (set(concepts(s)) & METHOD_CONCEPTS)]
+    for sentence in method_cue_candidates:
+        if not (set(concepts(sentence)) & METHOD_CONCEPTS): continue
+        if sentence.casefold() not in {x.casefold() for x in method_candidates}:
+            method_candidates.append(sentence); method_sources[sentence]="method_cue"
+            method_scores[sentence]=_method_evidence_score(sentence)
     rejected_methods=[s for s in method_cue_candidates if not (set(concepts(s)) & METHOD_CONCEPTS)]
-    return {"problems":problem_candidates[:8],"methods":methods[:6],
-      "problem_evidence_sources":{k:problem_sources[k] for k in problem_candidates[:8]},
+    problem_candidates=sorted(problem_candidates,key=lambda x:(-problem_scores.get(x,0),-len(x),x.casefold()))[:8]
+    method_candidates=sorted(method_candidates,key=lambda x:(-method_scores.get(x,0),-len(x),x.casefold()))[:8]
+    return {"problems":problem_candidates,"methods":method_candidates,
+      "problem_evidence_sources":{k:problem_sources[k] for k in problem_candidates},
+      "problem_evidence_scores":{k:problem_scores.get(k,0) for k in problem_candidates},
+      "method_evidence_sources":{k:method_sources[k] for k in method_candidates},
+      "method_evidence_scores":{k:method_scores.get(k,0) for k in method_candidates},
       "dedicated_limitations_sections_found":bool(named_sections.get("limitations")),
       "dedicated_future_work_sections_found":bool(named_sections.get("future_work")),
+      "dedicated_methods_section_found":bool(named_sections.get("methods")),
       "named_research_sections_found":sorted(named_sections),
       "method_cue_sentences_seen":len(method_cue_candidates),
       "method_cues_rejected_without_method_family":len(rejected_methods),
       "method_cue_examples_rejected":rejected_methods[:3],
       "abstract":abstract,"context_text":text,"named_research_sections":named_sections,
       "evidence_scope":"open_access_full_text" if used_full_text else "abstract"}
-
 def _similarity(a,b):
     """Measure sentence overlap after removing generic ML/research vocabulary."""
     x,y=_task_terms(a),_task_terms(b); shared=sorted(x&y)
