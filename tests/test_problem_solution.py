@@ -164,6 +164,42 @@ class ProblemSolutionTests(unittest.TestCase):
         self.assertEqual(extract_statements(p)["evidence_scope"],"open_access_full_text")
 
     @patch("engine.problem_solution.analyse")
+    def test_structured_abstract_limitations_keep_provenance_and_strong_score(self):
+        paper={"field":"Business",
+          "abstract":"Research limitations/implications Limitations include reliance on self-reported measures and a single-source design, which may introduce common method bias."}
+        got=extract_statements(paper)
+        statement=got["problems"][0]
+        self.assertEqual(got["problem_evidence_sources"][statement],"structured_abstract_limitations")
+        self.assertGreaterEqual(got["problem_evidence_scores"][statement],7)
+
+    def test_structural_bridge_alone_cannot_spend_ai_review_budget(self):
+        from engine.opportunity import score_candidate
+        candidate={"problem_url":"p","method_url":"m","problem_paper":"Cross-sectional survey",
+          "method_paper":"Climate causal inference methods","problem_statement":"The study is limited by its cross-sectional design and self-reported measures.",
+          "candidate_method_statement":"Causal inference methods may help analyze climate time series.",
+          "problem_evidence_score":3,"method_evidence_score":3,
+          "problem_evidence_source":"full_text_or_abstract_cue","method_evidence_source":"method_cue",
+          "mapped_bridges":["cross_sectional_design_constraint → causal inference"],
+          "transfer_paths":[{"problem_concept":"cross_sectional_design_constraint",
+            "method_concept":"causal inference","bridge_type":"curated_method_transfer"}]}
+        got=score_candidate(candidate,{"p":{"title":"Cross-sectional survey"},"m":{"title":"Climate causal inference methods"}})
+        self.assertFalse(got["ai_review_eligible"])
+        self.assertFalse(got["ai_review_gate_checks"]["evidence_gate_passed"])
+
+    def test_review_or_survey_method_paper_is_not_ai_review_eligible(self):
+        from engine.opportunity import score_candidate
+        candidate={"problem_url":"p","method_url":"m","problem_paper":"Remote sensing limitation",
+          "method_paper":"A Survey on Feature Selection","problem_statement":"Remote sensing classification is limited by missing observations in cloudy scenes.",
+          "candidate_method_statement":"We propose a feature selection algorithm for high-dimensional data.",
+          "problem_evidence_score":7,"method_evidence_score":7,
+          "problem_evidence_source":"dedicated_limitations","method_evidence_source":"method_cue",
+          "mapped_bridges":["missing_or_incomplete_observations → machine learning"],
+          "transfer_paths":[{"problem_concept":"missing_or_incomplete_observations",
+            "method_concept":"machine learning","bridge_type":"curated_method_transfer"}]}
+        got=score_candidate(candidate,{"p":{"title":"Remote sensing limitation"},"m":{"title":"A Survey on Feature Selection"}})
+        self.assertFalse(got["ai_review_eligible"])
+        self.assertTrue(got["ai_review_gate_checks"]["method_paper_is_review_or_survey"])
+
     def test_report_does_not_apply_a_two_pair_total_ai_review_cap(self, mocked_analyse):
         mocked_analyse.return_value=([],{"enabled":False,"status":"not_configured"})
         build_problem_solution_report([],[],7)
