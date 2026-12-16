@@ -40,6 +40,12 @@ BENCHMARK = [
         {"title":"Questionnaire evaluation method","url":"https://benchmark.invalid/questionnaire-method-2","field":"Education",
          "abstract":"We used a structured questionnaire to measure knowledge before and after an educational intervention."},
     ]),
+    ("null_statistical_result_is_not_problem", False, [
+        {"title":"Null correlation result","url":"https://benchmark.invalid/null-result","field":"Medicine",
+         "abstract":"The lack of significant correlation between baseline and final scores remains a reported result."},
+        {"title":"Unrelated statistics method","url":"https://benchmark.invalid/null-method","field":"Business",
+         "abstract":"We used structural equation modeling to examine employee engagement and organizational performance."},
+    ]),
     ("generic_gap_unrelated_topic", False, [
         {"title":"Generic knowledge gap","url":"https://benchmark.invalid/generic-gap","field":"Health",
          "abstract":"This study discusses remote sensing classification. However, the knowledge gap remains difficult to address."},
@@ -84,7 +90,7 @@ class CandidateSelectionBenchmarkTests(unittest.TestCase):
                 tn += 1
         precision = tp / (tp + fp) if tp + fp else 0.0
         recall = tp / (tp + fn) if tp + fn else 0.0
-        self.assertEqual((tp, fp, fn, tn), (4, 0, 0, 5))
+        self.assertEqual((tp, fp, fn, tn), (4, 0, 0, 6))
         self.assertEqual(precision, 1.0)
         self.assertEqual(recall, 1.0)
 
