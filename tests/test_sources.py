@@ -205,5 +205,27 @@ class SourceRetryTests(unittest.TestCase):
         query=urllib.parse.parse_qs(urllib.parse.urlparse(get.call_args.args[0]).query)
         self.assertIn("to_publication_date",query["filter"][0])
 
+
+    def test_limitations_first_pdf_selection_prioritizes_explicit_cues(self):
+        from engine.sources import select_limitations_full_text_papers
+        papers=[
+          {"title":"Generic paper","abstract":"A general study of modelling.","full_text_pdf_url":"https://x/generic.pdf","open_access":True,"date":"2026-12-16"},
+          {"title":"Study with limitations","abstract":"The study is limited by cross-sectional design and self-reported measures.","full_text_pdf_url":"https://x/limited.pdf","open_access":True,"date":"2026-12-15"},
+          {"title":"No PDF","abstract":"Several limitations remain.","full_text_pdf_url":"","open_access":True}]
+        selected=select_limitations_full_text_papers(papers,max_documents=2)
+        self.assertEqual(selected[0]["title"],"Study with limitations")
+        self.assertEqual(len(selected),2)
+
+    def test_pdf_section_extractor_recognizes_journal_heading_variants(self):
+        text=("Introduction\\nBackground.\\nResearch limitations/implications\\n"
+          "The cross-sectional design limits causal inference.\\nFuture directions\\n"
+          "A larger multi-site study is needed.\\nConcluding remarks\\n"
+          "The method is useful.\\nReferences\\nA citation.")
+        sections=sources._target_pdf_sections(text)
+        self.assertIn("causal inference",sections["limitations"])
+        self.assertIn("multi-site",sections["future_work"])
+        self.assertIn("useful",sections["conclusion"])
+        self.assertNotIn("citation",str(sections))
+
 if __name__ == "__main__":
     unittest.main()
