@@ -78,6 +78,23 @@ _PATTERNS = [
         r"single[- ]site", r"single[- ]center", r"single[- ]centre",
         r"unrepresentative sample", r"narrow sample",
     ], ["transportability analysis", "domain adaptation", "external validation"]),
+    ("causal_identification_confounding", [
+        r"unmeasured confounding", r"residual confounding", r"endogeneity",
+        r"reverse causality", r"causal identification", r"confounding bias",
+    ], ["causal inference", "instrumental variable analysis", "natural experiments"]),
+    ("class_imbalance_rare_events", [
+        r"class imbalance", r"highly imbalanced", r"rare event prediction",
+        r"rare events", r"long[- ]tail distribution", r"minority class",
+    ], ["cost-sensitive learning", "resampling methods", "anomaly detection"]),
+    ("uncertainty_calibration", [
+        r"poorly calibrated", r"miscalibrated", r"overconfident predictions",
+        r"uncertainty is not quantified", r"lack of uncertainty quantification",
+        r"unreliable confidence estimates",
+    ], ["Bayesian inference", "conformal prediction", "ensemble uncertainty estimation"]),
+    ("computational_scalability_constraint", [
+        r"does not scale", r"poor scalability", r"computationally expensive",
+        r"prohibitive computational cost", r"memory constraints", r"high computational burden",
+    ], ["distributed computing", "approximate optimization", "model compression"]),
 ]
 
 _DOMAIN_PATTERNS = [
@@ -101,6 +118,10 @@ _SEMANTIC_DESCRIPTORS = {
  "cross_sectional_design_constraint":"cross-sectional study designs and limited temporal identification",
  "self_report_measurement_bias":"self-reported measurements and measurement bias",
  "limited_external_validity":"limited external validity and poor transportability across populations",
+ "causal_identification_confounding":"causal identification under unmeasured confounding and endogeneity",
+ "class_imbalance_rare_events":"learning and inference under severe class imbalance and rare events",
+ "uncertainty_calibration":"reliable uncertainty quantification and calibrated predictive confidence",
+ "computational_scalability_constraint":"computational and memory scalability constraints",
 }
 _BOOLEAN_PHRASES = {
  "irregularly_sampled_time_series":["irregular sampling","state estimation"],
@@ -119,6 +140,10 @@ _BOOLEAN_PHRASES = {
  "cross_sectional_design_constraint":["cross-sectional design","longitudinal study design","panel data analysis"],
  "self_report_measurement_bias":["self-report bias","measurement invariance","measurement error"],
  "limited_external_validity":["limited external validity","transportability analysis","domain adaptation"],
+ "causal_identification_confounding":["unmeasured confounding","causal identification","instrumental variable analysis"],
+ "class_imbalance_rare_events":["class imbalance","cost-sensitive learning","rare event prediction"],
+ "uncertainty_calibration":["uncertainty quantification","conformal prediction","calibrated prediction"],
+ "computational_scalability_constraint":["computational cost","distributed computing","model compression"],
 }
 
 _GENERIC = {"the","and","for","with","from","into","among","using","study","analysis","effect",
