@@ -438,6 +438,14 @@ def build_problem_solution_report(papers,errors,days,opportunity=None,candidates
         if len(expanded)>len(papers):
             papers=expanded
             candidates=rank_candidates(find_problem_solution_candidates(papers),papers)
+        expanded_urls={paper.get("url") for paper in expanded[len(papers):] if paper.get("url")}
+        for candidate in candidates:
+            if candidate.get("method_url") in {paper.get("url") for paper in survey_candidates}:
+                candidate["survey_expansion_status"]="primary_methods_searched"
+                candidate["ai_review_eligible"]=False
+                candidate["ai_review_eligibility_reason"]=(
+                  "Survey/review retained as a lead; named underlying methods searched. "
+                  "Do not reject the survey-level connection without primary-method evidence.")
     prior_art_errors=[]
     # One bounded phrase-combination OpenAlex query per deterministic-gated pair;
     # cap at two per run to match the AI-review budget and bound source retries.
