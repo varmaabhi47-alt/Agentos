@@ -2,7 +2,7 @@ import argparse, json
 from pathlib import Path
 from engine.problem_solution import build_problem_solution_report, find_problem_solution_candidates
 from engine.opportunity import rank_candidates, select_full_text_papers, opportunity_stats
-from engine.sources import fetch_all, fetch_openalex_method_backfill, fetch_openalex_structural_methods, fetch_open_access_full_text
+from engine.sources import fetch_all, fetch_openalex_method_backfill, fetch_openalex_structural_methods, fetch_open_access_full_text, select_limitations_full_text_papers
 from engine.structural_abstractor import abstract_problem, select_diverse_structural_abstractions
 from engine.method_index import load_method_index, refresh_method_index, write_method_index, load_method_index_state, write_method_index_state
 from engine.problem_solution import extract_statements
@@ -91,17 +91,17 @@ def main():
     structural_stats["method_statement_records_accepted"]=len(accepted_structural)
     structural_stats["returned_records_rejected_without_method_statement"]=(
       structural_stats["records_returned"]-len(accepted_structural))
-    # Cheap abstract/metadata screen first: no PDF downloads and no model calls here.
-    abstract_candidates=rank_candidates(find_problem_solution_candidates(papers),papers)
-    selected=select_full_text_papers(abstract_candidates,papers,max_documents=5)
+    # Limitations-first: spend the bounded PDF budget before generic pair ranking.
+    selected=select_limitations_full_text_papers(papers,max_documents=5)
     if selected:
-        selected_ids={id(p) for p in selected}
         selected, pdf_errors=fetch_open_access_full_text(selected,max_documents=5)
         errors.extend(pdf_errors)
     else:
         pdf_errors=[]
-    # Merge extracted text back into the original records; all other papers stay abstract-only.
+    # Merge section evidence back into the original records.
     by_url={p.get("url"):p for p in selected}
+    # Only after full-text extraction do we construct problem/method pairs.
+    abstract_candidates=rank_candidates(find_problem_solution_candidates(papers),papers)
     for paper in papers:
         fetched=by_url.get(paper.get("url"))
         if fetched:
