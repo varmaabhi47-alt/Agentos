@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-16T06:02:56.576553+00:00",
-  "ontology_version": "3.1",
+  "generated_at": "2026-12-16T07:24:02.555232+00:00",
+  "ontology_version": "3.2",
   "sample_policy": "Deterministic capped audit sample; records are source-derived and not AI-reviewed unless stated.",
   "unresolved_problem_cues": [
     {
@@ -12,13 +12,13 @@
     {
       "paper": "Reconciling Importance of Equity: Evaluating and Modernising the Baseline Prescription Window in the Schedule of the Limitation Act, 1963",
       "field": "Social Sciences",
-      "statement": "In this Paper, the author attempts to conduct a critical analysis of the normative and pragmatic look of the standard three-year baseline prescription window that determines the contractual and money recovery suits under the Schedule to the Limitation Act, 1963.",
+      "statement": "In comparison with the two-year limitation period codified under Section 69 of the Consumer Protection Act, 2019, it is in this context that the author urges to scale down the common prescriptive baseline from three years to two years so as to triple the economic velocity.",
       "abstract_context": "In this Paper, the author attempts to conduct a critical analysis of the normative and pragmatic look of the standard three-year baseline prescription window that determines the contractual and money recovery suits under the Schedule to the Limitation Act, 1963. Having been enacted in a period where manual paper ledger management and postal transit norms reigned supreme, the three-year window has become increasingly anachronistic in the face of flash digital banking, electronic bill receipts and modern jurisprudential standards. In comparison with the two-year limitation period codified under Section 69 of the Consumer Protection Act, 2019, it is in this context that the author urges to scale down the common prescriptive baseline from three years to two years so as to triple the economic velocity. However, the author emphasizes on balancing this procedural acceleration with the fundament"
     },
     {
       "paper": "Reconciling Importance of Equity: Evaluating and Modernising the Baseline Prescription Window in the Schedule of the Limitation Act, 1963",
       "field": "Social Sciences",
-      "statement": "In comparison with the two-year limitation period codified under Section 69 of the Consumer Protection Act, 2019, it is in this context that the author urges to scale down the common prescriptive baseline from three years to two years so as to triple the economic velocity.",
+      "statement": "In this Paper, the author attempts to conduct a critical analysis of the normative and pragmatic look of the standard three-year baseline prescription window that determines the contractual and money recovery suits under the Schedule to the Limitation Act, 1963.",
       "abstract_context": "In this Paper, the author attempts to conduct a critical analysis of the normative and pragmatic look of the standard three-year baseline prescription window that determines the contractual and money recovery suits under the Schedule to the Limitation Act, 1963. Having been enacted in a period where manual paper ledger management and postal transit norms reigned supreme, the three-year window has become increasingly anachronistic in the face of flash digital banking, electronic bill receipts and modern jurisprudential standards. In comparison with the two-year limitation period codified under Section 69 of the Consumer Protection Act, 2019, it is in this context that the author urges to scale down the common prescriptive baseline from three years to two years so as to triple the economic velocity. However, the author emphasizes on balancing this procedural acceleration with the fundament"
     },
     {
@@ -132,13 +132,13 @@
     {
       "paper": "Pattern Storage and Retrieval in CA3-Inspired Spiking Neural Networks at Reduced Scales",
       "field": "cs.NE",
-      "statement": "Although full-scale CA3 models have demonstrated robust cell-assembly formation and retrieval, whether these functions persist in highly reduced networks with severe size and connectivity constraints remains unclear.",
+      "statement": "Even when only 30% of the assembly was cued, recall stayed accurate, failing only in cases of severe pattern degradation or insufficient training.",
       "abstract_context": "Understanding which features of biological neural circuits are needed for stable memory storage and pattern completion can guide the design of adaptive and energy-efficient artificial neural networks. The hippocampal CA3 region is believed to support associative memory through recurrent excitation, inhibitory regulation, and synaptic plasticity. Although full-scale CA3 models have demonstrated robust cell-assembly formation and retrieval, whether these functions persist in highly reduced networks with severe size and connectivity constraints remains unclear. We investigate associative memory and pattern completion in CA3-inspired spiking neural networks with three cell types, reduced by scale factors of 1:100, 1:1,000 and 1:10,000 and compare them with a full-scale model of 84,053 neurons. We propose a joint optimization of resting activity, firing rates and memory, and use it to tune th"
     },
     {
       "paper": "Pattern Storage and Retrieval in CA3-Inspired Spiking Neural Networks at Reduced Scales",
       "field": "cs.NE",
-      "statement": "Even when only 30% of the assembly was cued, recall stayed accurate, failing only in cases of severe pattern degradation or insufficient training.",
+      "statement": "Although full-scale CA3 models have demonstrated robust cell-assembly formation and retrieval, whether these functions persist in highly reduced networks with severe size and connectivity constraints remains unclear.",
       "abstract_context": "Understanding which features of biological neural circuits are needed for stable memory storage and pattern completion can guide the design of adaptive and energy-efficient artificial neural networks. The hippocampal CA3 region is believed to support associative memory through recurrent excitation, inhibitory regulation, and synaptic plasticity. Although full-scale CA3 models have demonstrated robust cell-assembly formation and retrieval, whether these functions persist in highly reduced networks with severe size and connectivity constraints remains unclear. We investigate associative memory and pattern completion in CA3-inspired spiking neural networks with three cell types, reduced by scale factors of 1:100, 1:1,000 and 1:10,000 and compare them with a full-scale model of 84,053 neurons. We propose a joint optimization of resting activity, firing rates and memory, and use it to tune th"
     },
     {
@@ -168,13 +168,13 @@
     {
       "paper": "Optical Emission-Line Monitoring of the CGCG 077-102 Pair: Gas Dynamics and the AGN Spectral Imprint of NED02",
       "field": "astro-ph.GA",
-      "statement": "Broad H$α$/[O III] then scatters by 23% rms, matching narrow-line ratios that cannot vary (23-24%).",
+      "statement": "We detect no broad-line variability (95% upper limit of 32% on the intrinsic rms), and our sampling cannot measure the $\\approx$7 light-day lag predicted by the radius-luminosity relation.",
       "abstract_context": "CGCG 077-102 NED02 is a Seyfert 1.5 galaxy near the core of the Abell 2063 cluster, 10.5 kpc in projection from the passive galaxy NED01 and offset by 650 km s$^{-1}$ in line-of-sight velocity. We analyze an archival DESI spectrum of NED02 alongside 13 nights of MISTRAL spectroscopy from the Observatoire de Haute-Provence spanning 147 days in 2024. In the DESI spectrum, each narrow line has a core blueshifted by 35 km s$^{-1}$ relative to the stars and a second component blueshifted by 220 km s$^{-1}$. Relative to the stars, [O III] $λ$5007 has a median velocity of $-$115 km s$^{-1}$ and a width $W_{80}\\approx$ 470-490 km s$^{-1}$. Both components fall in the Seyfert region of all three BPT diagrams. Compared to the core, the blueshifted gas is more reddened ($E(B-V)=0.55\\pm0.16$ vs. $0.18\\pm0.06$), more highly ionized ($\\log U\\approx-2.7$ vs. $-3.3$) and less dense ($n_e\\approx100$ vs. "
     },
     {
       "paper": "Optical Emission-Line Monitoring of the CGCG 077-102 Pair: Gas Dynamics and the AGN Spectral Imprint of NED02",
       "field": "astro-ph.GA",
-      "statement": "We detect no broad-line variability (95% upper limit of 32% on the intrinsic rms), and our sampling cannot measure the $\\approx$7 light-day lag predicted by the radius-luminosity relation.",
+      "statement": "Broad H$α$/[O III] then scatters by 23% rms, matching narrow-line ratios that cannot vary (23-24%).",
       "abstract_context": "CGCG 077-102 NED02 is a Seyfert 1.5 galaxy near the core of the Abell 2063 cluster, 10.5 kpc in projection from the passive galaxy NED01 and offset by 650 km s$^{-1}$ in line-of-sight velocity. We analyze an archival DESI spectrum of NED02 alongside 13 nights of MISTRAL spectroscopy from the Observatoire de Haute-Provence spanning 147 days in 2024. In the DESI spectrum, each narrow line has a core blueshifted by 35 km s$^{-1}$ relative to the stars and a second component blueshifted by 220 km s$^{-1}$. Relative to the stars, [O III] $λ$5007 has a median velocity of $-$115 km s$^{-1}$ and a width $W_{80}\\approx$ 470-490 km s$^{-1}$. Both components fall in the Seyfert region of all three BPT diagrams. Compared to the core, the blueshifted gas is more reddened ($E(B-V)=0.55\\pm0.16$ vs. $0.18\\pm0.06$), more highly ionized ($\\log U\\approx-2.7$ vs. $-3.3$) and less dense ($n_e\\approx100$ vs. "
     },
     {
@@ -288,20 +288,20 @@
     {
       "paper": "The Impact of a Theraplay&lt;sup&gt;®&lt;/sup&gt; and Alert&lt;sup&gt;®&lt;/sup&gt; Informed Therapeutic Package on Trauma and Attachment Difficulties in Children with Prenatal Alcohol Exposure vs. a Non-Exposed Control Group: a Retrospective Analysis of Routinely Collected Data.",
       "field": "Life Sciences",
-      "statement": "At this stage, it cannot be determined whether improvements observed were due to the combination of all three intervention components (attachment intervention, sensory intervention, and parent intervention), or whether one or two of these components were more effective than others.",
-      "abstract_context": "## Limitations\nThis study represents a real-life, service-based response to a looked after population with PAE who have experienced complex trauma and attachment disruption. The service has a history of working therapeutically with children facing various forms of trauma but has become increasingly aware of the specific needs of children with PAE. The therapeutic approach is thus a dynamic and flexible intervention that is adapted based on the unique and varying needs of the child in the therapy room. While this flexibility allowed the service to tailor interventions more effectively, it also introduced complexities, including challenges in determining the specific impact/effectiveness of each component. At this stage, it cannot be determined whether improvements observed were due to the combination of all three intervention components (attachment intervention, sensory intervention, and "
-    },
-    {
-      "paper": "The Impact of a Theraplay&lt;sup&gt;®&lt;/sup&gt; and Alert&lt;sup&gt;®&lt;/sup&gt; Informed Therapeutic Package on Trauma and Attachment Difficulties in Children with Prenatal Alcohol Exposure vs. a Non-Exposed Control Group: a Retrospective Analysis of Routinely Collected Data.",
-      "field": "Life Sciences",
-      "statement": "A further limitation is the constellation of assessment measures which were all based on caregiver report of the child’s presentations and experiences.",
-      "abstract_context": "## Limitations\nThis study represents a real-life, service-based response to a looked after population with PAE who have experienced complex trauma and attachment disruption. The service has a history of working therapeutically with children facing various forms of trauma but has become increasingly aware of the specific needs of children with PAE. The therapeutic approach is thus a dynamic and flexible intervention that is adapted based on the unique and varying needs of the child in the therapy room. While this flexibility allowed the service to tailor interventions more effectively, it also introduced complexities, including challenges in determining the specific impact/effectiveness of each component. At this stage, it cannot be determined whether improvements observed were due to the combination of all three intervention components (attachment intervention, sensory intervention, and "
+      "statement": "The impact, experiences of, and best therapeutic support systems for PPNA remain poorly understood, particularly for the co-occurrence of PAE, developmental trauma, and attachment disruption.",
+      "abstract_context": "Prenatal alcohol exposure (PAE) can result in cognitive, behavioural, and neurobiological difficulties. Post-natal developmental trauma can also result in cognitive, behavioural, and neurobiological difficulties. There is therefore a high risk of diagnostic overshadowing and intervention uncertainty for therapy seeking families with children who have experienced these specific pre and post-natal adversities (PPNA). The impact, experiences of, and best therapeutic support systems for PPNA remain poorly understood, particularly for the co-occurrence of PAE, developmental trauma, and attachment disruption. This retrospective analysis of routinely collected data evaluated the impact of a 30-hour neurocollaborative Theraplay ® -informed, Alert Program ® -informed, and carer support intervention on the presentations of developmental trauma and attachment difficulties in prenatally alcohol expo"
     },
     {
       "paper": "Associations Among Trauma Symptoms, Neighborhood Socioeconomic Disadvantage, and Suicidal Ideation and Behavior in Youth Receiving Trauma-Focused Cognitive Behavioral Therapy (TF-CBT).",
       "field": "Life Sciences",
       "statement": "Future research using larger, longitudinal samples is needed to further clarify these associations and inform multilevel intervention strategies.",
       "abstract_context": "Suicide is a leading cause of death among youth in the United States, and racially and ethnically minoritized youth experience disproportionate risk. Trauma exposure and neighborhood socioeconomic disadvantage have each been associated with suicidal ideation and behavior; however, their interactive effects in treatment-seeking youth remain understudied. This study examined associations between trauma symptom severity, neighborhood socioeconomic disadvantage, and suicide outcomes among a sample of predominantly racially and ethnically minoritized youth ( N = 85, ages 4-21) receiving trauma-focused cognitive behavioral therapy (TF-CBT) in Philadelphia. Using baseline evaluation data, trauma symptoms were assessed using validated age-appropriate measures, neighborhood socioeconomic disadvantage was operationalized using the Area Deprivation Index (ADI), and suicidal ideation and behavior we"
+    },
+    {
+      "paper": "Resilience Under War Stress: The Role of Maternal and Infant Biobehavioral Regulation.",
+      "field": "Life Sciences",
+      "statement": "Specifically, it remains unclear how children's and caregivers' regulatory capacities jointly contribute to resilience following exposure to war.",
+      "abstract_context": "Exposure to war and armed conflict constitutes a significant adverse context with profound implications for children's emerging self-regulation abilities. Although prior research links war exposure to regulatory difficulties among children, less is understood about the mechanisms that can support adaptive functioning under such conditions. Specifically, it remains unclear how children's and caregivers' regulatory capacities jointly contribute to resilience following exposure to war. In the current longitudinal study, we examined the associations between exposure to war-related stressors and their perceived impact (hereafter referred to as \"war-related stress\"), and children's self-regulation when children were 5 years old, while testing whether indicators of children's and mothers' earlier bio-behavioral regulation moderated these associations. Participants were 120 Israeli mother-child "
     }
   ],
   "rejected_method_cue_sentences": [
@@ -558,14 +558,14 @@
   ],
   "gated_out_pairs": [
     {
-      "problem_paper": "Model-Agnostic Interpretability of Machine Learning",
-      "method_paper": "Interpretable and Explainable Machine Learning for Materials Science and Chemistry",
-      "problem_field": "Computer Science",
-      "method_field": "Materials Science",
-      "evidence_tier": "direct_shared_concept_only",
+      "problem_paper": "CanadaFireSat: Towards high-resolution wildfire forecasting with multiple modalities",
+      "method_paper": "Training for Track & Field: A Benchmark of Machine-Learning-Based Track Finders in High-Luminosity LHC Conditions",
+      "problem_field": "Environmental Science",
+      "method_field": "hep-ex",
+      "evidence_tier": "curated_bridge_only",
       "reason": "bridge exists, but insufficient task-specific overlap; retain as a lead without spending an AI call",
-      "problem_statement": "However, restricting machine learning to interpretable models is often a severe limitation.",
-      "method_statement": "We present numerous examples of the application of interpretable machine learning in a variety of experimental and simulation studies, encompassing first-principles calculations, physicochemical characterization, materials development, and integration into complex systems."
+      "problem_statement": "Fire forecasting tools based on Earth observation data exist, but they are limited both by the lack of label information and by their reliance on coarse-resolution environmental drivers and satellite products, which leads to wildfire occurrence prediction of reduced resolution, typically around ∼ 0 .",
+      "method_statement": "We compare graph neural network (GNN) and transformer track-finders with the combinatorial Kalman filter (CKF) tracks of the open ColliderML dataset, on simulated top-quark pair events at a pileup of 200, with one common evaluation."
     },
     {
       "problem_paper": "Data-driven Safety-critical Control under Additive Disturbances: Safety, Feasibility, and Stability",
@@ -578,16 +578,6 @@
       "method_statement": "The proposed distributed control system synthesizes effective control policies directly from closed-loop experience without requiring explicit interagent communication or prior knowledge of target dynamics."
     },
     {
-      "problem_paper": "CanadaFireSat: Towards high-resolution wildfire forecasting with multiple modalities",
-      "method_paper": "Training for Track & Field: A Benchmark of Machine-Learning-Based Track Finders in High-Luminosity LHC Conditions",
-      "problem_field": "Environmental Science",
-      "method_field": "hep-ex",
-      "evidence_tier": "curated_bridge_only",
-      "reason": "bridge exists, but insufficient task-specific overlap; retain as a lead without spending an AI call",
-      "problem_statement": "Fire forecasting tools based on Earth observation data exist, but they are limited both by the lack of label information and by their reliance on coarse-resolution environmental drivers and satellite products, which leads to wildfire occurrence prediction of reduced resolution, typically around ∼ 0 .",
-      "method_statement": "We compare graph neural network (GNN) and transformer track-finders with the combinatorial Kalman filter (CKF) tracks of the open ColliderML dataset, on simulated top-quark pair events at a pileup of 200, with one common evaluation."
-    },
-    {
       "problem_paper": "Effect of a Brief Educational Intervention on Hemovigilance Knowledge among Nursing and Allied Health Students in India: A Quasi Experimental Study",
       "method_paper": "Rigorous Modeling and Industrial-Scalable Optimization of Hydroquinone–Catechol Vacuum Distillation: Aspen Plus-RSM Integration for Thermally Labile Systems",
       "problem_field": "Medicine",
@@ -598,14 +588,44 @@
       "method_statement": "Integrating sensitivity analysis, response surface methodology (RSM), and multiobjective optimization, a predictive model identifies optimal operating conditions: 10 kPa operating pressure, 16 theoretical plates, 11th-tray feed position, 3.143 mass reflux ratio, and an optimized distillate-to-feed (D/F) ratio of 0.092 (reduced from the industrial baseline D/F ratio of 0.121)."
     },
     {
-      "problem_paper": "Knowledge graphs as tools for explainable machine learning: A survey",
-      "method_paper": "Unsupervised and supervised approaches for breast cancer subtype classification: hierarchical clustering and machine learning with hyperparameter optimization",
-      "problem_field": "Computer Science",
-      "method_field": "Biochemistry, Genetics and Molecular Biology",
+      "problem_paper": "De-paradox Tree: Breaking Down Simpson’s Paradox via A Kernel-based Partition Algorithm",
+      "method_paper": "On quantum perceptron learning via quantum search",
+      "problem_field": "Mathematics",
+      "method_field": "Physics and Astronomy",
       "evidence_tier": "direct_shared_concept_only",
       "reason": "bridge exists, but insufficient task-specific overlap; retain as a lead without spending an AI call",
-      "problem_statement": "As of late, explainable AI has become a very active field of research by addressing the limitations of the latest machine learning solutions that often provide highly accurate, but hardly scrutable and interpretable decisions.",
-      "method_statement": "Conclusion The results highlight the effectiveness of applying clustering methods and machine learning to improve classification accuracy and interpretability, contributing to the development of more accurate diagnostic tools and to personalize treatment strategies in breast cancer."
+      "problem_statement": "Our approach addresses the limitations of traditional causal inference and machine learning methods by introducing an interpretable framework that supports non-expert practitioners while explicitly acknowledging causal assumptions and scope limitations, enabling more reliable and informed decision-making in complex observational data environments.",
+      "method_statement": "With the growing interest in quantum machine learning, the perceptron, a fundamental building block in traditional machine learning, has emerged as a valuable model for exploring the potential of quantum algorithms."
+    },
+    {
+      "problem_paper": "Toward an Integrated Digital-Age Framework for Forensic Accounting and Fraud Detection: Bridging Theory, Technology, and Practice",
+      "method_paper": "Health-related quality of life and demographic profiling of patients with selected noncommunicable diseases",
+      "problem_field": "Business, Management and Accounting",
+      "method_field": "Economics, Econometrics and Finance",
+      "evidence_tier": "direct_shared_concept_only",
+      "reason": "bridge exists, but insufficient task-specific overlap; retain as a lead without spending an AI call",
+      "problem_statement": "Critically, the study identifies a pronounced digital competency gap as the primary barrier to technology adoption, with 76.2% of survey respondents reporting insufficient training in AI-driven forensic tools.",
+      "method_statement": "Methods: A quantitative cross-sectional survey was conducted."
+    },
+    {
+      "problem_paper": "Model-Agnostic Interpretability of Machine Learning",
+      "method_paper": "Interlayer-aware postoperative facial appearance prediction in orthognathic surgery with bio-geometric guidance",
+      "problem_field": "Computer Science",
+      "method_field": "Dentistry",
+      "evidence_tier": "direct_shared_concept_only",
+      "reason": "bridge exists, but insufficient task-specific overlap; retain as a lead without spending an AI call",
+      "problem_statement": "However, restricting machine learning to interpretable models is often a severe limitation.",
+      "method_statement": "By incorporating bio-geometric priors into a deep learning framework, our approach enables a more physically grounded and interpretable prediction paradigm, supporting efficient and clinically reliable surgical planning."
+    },
+    {
+      "problem_paper": "Decoding monoclonal antibody viscosities via chemical interaction fingerprints.",
+      "method_paper": "Machine Learning Methods for Predicting Student Academic Performance Using Behavioral Data",
+      "problem_field": "Life Sciences",
+      "method_field": "Computer Science",
+      "evidence_tier": "direct_shared_concept_only",
+      "reason": "bridge exists, but insufficient task-specific overlap; retain as a lead without spending an AI call",
+      "problem_statement": "Existing computational screening methods struggle to alleviate this bottleneck, restricted by an unviable trade-off between the prohibitive computational cost of molecular dynamics, the limited accuracy of property-based heuristics, and the black-box nature of deep learning models trained on scarce experimental data.",
+      "method_statement": "The experimental results showed that ensemble learning algorithms outperform the traditional classification."
     },
     {
       "problem_paper": "On quantitative aspects of model interpretability",
@@ -628,24 +648,24 @@
       "method_statement": "The data were analysed using manual content analysis."
     },
     {
-      "problem_paper": "Quantitative comparison of causal inference methods for climate tipping points",
-      "method_paper": "Multidata Causal Discovery for Statistical Hurricane Intensity Forecasting",
-      "problem_field": "Environmental Science",
-      "method_field": "Earth and Planetary Sciences",
+      "problem_paper": "Continuous-variable quantum teleportation based on microring resonator entanglement",
+      "method_paper": "Modeling the Complex Dynamics of Dual Addiction: A Co-Dynamical and Optimal Control Perspective Under Behavioral Uncertainty",
+      "problem_field": "Physics and Astronomy",
+      "method_field": "Mathematics",
       "evidence_tier": "direct_shared_concept_only",
       "reason": "bridge exists, but insufficient task-specific overlap; retain as a lead without spending an AI call",
-      "problem_statement": "Causal inference methods may provide a promising way to study the interactions of climate tipping elements, which are currently highly uncertain due to limitations in model-based approaches.",
-      "method_statement": "To address this, we leverage a multidata causal discovery framework with a replicated dataset based on the Statistical Hurricane Intensity Prediction Scheme (SHIPS) using the fifth generation ECMWF atmospheric reanalysis (ERA5) dataset."
+      "problem_statement": "This not only achieves miniaturization and integration of the entanglement source but also significantly improves entanglement generation efficiency through optimized microcavity design, providing a practical solution to overcome the numerical bottlenecks currently faced in quantum teleportation.",
+      "method_statement": "MATLAB is used for numerical simulation and visualization of graphs."
     },
     {
       "problem_paper": "Engineering herbicide tolerance through genome editing: molecular mechanisms, technological generations, and prospects for canola improvement.",
-      "method_paper": "Purification-Aware Entanglement Distribution in Multi-Connected Wireless Quantum Networks",
+      "method_paper": "Training for Track & Field: A Benchmark of Machine-Learning-Based Track Finders in High-Luminosity LHC Conditions",
       "problem_field": "Life Sciences",
-      "method_field": "cs.NI",
+      "method_field": "hep-ex",
       "evidence_tier": "curated_bridge_only",
       "reason": "bridge exists, but insufficient task-specific overlap; retain as a lead without spending an AI call",
       "problem_statement": "However, canola's allotetraploid genome (A and C sub-genomes) necessitates simultaneous editing of multiple homoeologous gene copies, posing significant challenges.",
-      "method_statement": "We then develop an alternating optimization (AO) framework that combines linear programming for rate allocation with a quadratic unconstrained binary optimization (QUBO)-based association step solved using quantum-inspired discrete simulated bifurcation (dSB)."
+      "method_statement": "We compare graph neural network (GNN) and transformer track-finders with the combinatorial Kalman filter (CKF) tracks of the open ColliderML dataset, on simulated top-quark pair events at a pileup of 200, with one common evaluation."
     }
   ]
 }
