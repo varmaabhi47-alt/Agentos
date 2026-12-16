@@ -82,59 +82,113 @@ def _is_result_only_problem(sentence):
     return any(re.search(pattern,value) for pattern in patterns)
 
 def extract_named_research_sections(full_text):
-    """Extract explicitly headed Limitations/Future Work/Discussion/Conclusion sections."""
+    """Extract explicit limitations/future-work sections without swallowing references."""
     lines=(full_text or "").splitlines()
-    heading=re.compile(r"^\s{0,3}(?:#{1,6}\s*)?(?:(?:\d+(?:\.\d+)*|[A-Z])\s*[.)]\s*)?(research limitations(?:/implications)?|study limitations(?: and implications)?|strengths and limitations|limitations?(?: and future (?:work|research|directions))?|future (?:work|research|directions)|directions for future research|discussion|concluding remarks|conclusions?|references|acknowledgements?|appendix)\s*[:.]?\s*$",re.I)
-    boundaries=[]
+    heading=re.compile(
+      r"^\s{0,3}(?:#{1,6}\s*)?(?:(?:\d+(?:\.\d+)*[.)]?|[A-Z][.)])\s*)?"
+      r"(?P<title>(?:(?:research|study|methodological|practical)\s+)?"
+      r"(?:limitations?(?:\s+(?:and|&)\s+(?:implications|future\s+(?:work|research|directions)|recommendations))?"
+      r"|future\s+(?:work|research|directions)(?:\s+(?:and|for)\s+research)?"
+      r"|directions\s+for\s+future\s+research|discussion|conclusions?|concluding\s+remarks"
+      r"|references|bibliography|acknowledgements?|acknowledgments?|appendix(?:es)?)"
+      r")\s*(?::|[-–—])?\s*(?P<inline>.*)$",re.I)
+    boundaries=[]; inline_sections={}
     for i,line in enumerate(lines):
         match=heading.match(line.strip())
-        if match:
-            name=match.group(1).casefold()
-            kind="stop" if name in ("references","acknowledgements","acknowledgment","appendix") else ("limitations" if "limitation" in name else ("future_work" if name.startswith("future") or name.startswith("directions for future") else ("conclusion" if name in ("conclusions","concluding remarks") else name)))
-            boundaries.append((i,kind))
+        if not match: continue
+        name=re.sub(r"\s+"," ",match.group("title").casefold()).strip()
+        if name.startswith(("references","bibliography","acknowledgement","acknowledgment","appendix")):
+            kind="stop"
+        elif "limitation" in name and "future" in name:
+            kind="limitations_and_future"
+        elif "limitation" in name:
+            kind="limitations"
+        elif "future" in name or name.startswith("directions for future"):
+            kind="future_work"
+        elif name.startswith("discussion"):
+            kind="discussion"
+        else:
+            kind="conclusion"
+        boundaries.append((i,kind))
+        if match.group("inline").strip() and kind!="stop":
+            inline_sections.setdefault(kind,[]).append(match.group("inline").strip())
     sections={}
     for pos,(line_start,kind) in enumerate(boundaries):
         line_end=boundaries[pos+1][0] if pos+1<len(boundaries) else len(lines)
         body="\n".join(lines[line_start+1:line_end]).strip()
-        if body and kind != "stop":
-            sections.setdefault(kind,[]).append(body)
-    return {kind:"\n".join(parts) for kind,parts in sections.items()}
+        if body and kind!="stop":
+            if kind=="limitations_and_future":
+                sections.setdefault("limitations",[]).append(body)
+                sections.setdefault("future_work",[]).append(body)
+            else: sections.setdefault(kind,[]).append(body)
+    result={kind:"\n".join(parts) for kind,parts in sections.items()}
+    for kind,parts in inline_sections.items():
+        inline="\n".join(parts)
+        if kind=="limitations_and_future":
+            result["limitations"]="\n".join([inline,result.get("limitations","")]).strip()
+            result["future_work"]="\n".join([inline,result.get("future_work","")]).strip()
+        else:
+            result[kind]="\n".join([inline,result.get(kind,"")]).strip()
+    return result
+
+def _is_genuine_problem_sentence(sentence, source_kind=None):
+    """Require an actual limitation, unresolved gap, or actionable future-work claim."""
+    value=(sentence or "").casefold()
+    if len(value)<35 or _is_result_only_problem(value): return False
+    if source_kind=="limitations":
+        return bool(re.search(
+          r"\b(?:limitation|limited by|constrain(?:ed|s|ing)?|restrict(?:ed|s|ing)?|"
+          r"cannot|unable to|lack(?:s|ing)?|insufficient|inadequate|bias|remain(?:s)? challenging|remain(?:s)? difficult|not well understood|"
+          r"not (?:been )?(?:validated|tested|examined|measured|addressed|captured)|"
+          r"single[- ](?:site|center|centre|region)|small sample|short follow[- ]up)\b",value))
+    if source_kind=="future_work":
+        return bool(re.search(
+          r"\b(?:future (?:work|research|stud(?:y|ies)|investigation)|"
+          r"further (?:research|work|investigation|validation|study)|"
+          r"should (?:be )?(?:investigated|examined|tested|validated|explored|evaluated)|"
+          r"need(?:s)? to (?:be )?(?:investigated|examined|tested|validated|explored|evaluated)|"
+          r"remain(?:s)? (?:unclear|unknown|unresolved|underexplored)|"
+          r"warrant(?:s)? further|await(?:s)? further|additional (?:studies|research|validation))\b",value))
+    return any(cue in value for cue in PROBLEM_CUES) and not re.match(
+      r"^(?:in this paper|this paper|this study) (?:we )?(?:propose|present|introduce|develop)",value)
 
 def extract_statements(paper):
     abstract=paper.get("abstract") or ""; full=paper.get("full_text") or ""
-    text=full if len(full)>=100 else abstract
+    used_full_text=bool(full and len(full)>=100)
+    text=full if used_full_text else abstract
+    if used_full_text:
+        lines=text.splitlines()
+        for index,line in enumerate(lines):
+            if re.match(r"^\s*(?:#{1,6}\s*)?(?:\d+(?:\.\d+)*[.)]?\s*)?(?:references|bibliography|works cited|literature cited)\s*$",line.strip(),re.I):
+                text="\n".join(lines[:index])
+                break
     named_sections=extract_named_research_sections(full) if full else {}
-    # Dedicated limitations/future-work sections are first-class evidence.
-    # Discussion/conclusion sections are secondary; the whole text/abstract
-    # remains a fallback so papers without explicit headings are still usable.
-    priority_text="\n".join(named_sections.get(k,"") for k in
-      ("limitations","future_work","discussion","conclusion"))
-    priority_sentences=[s for s in _sentences(priority_text) if _readable_english_evidence(s)]
-    all_sentences=[s for s in _sentences(text) if _readable_english_evidence(s)]
-    problem_pool=priority_sentences+all_sentences
-    problem_candidates=[]
-    for sentence in problem_pool:
-        if any(c in sentence.casefold() for c in PROBLEM_CUES) and not _is_result_only_problem(sentence):
+    problem_candidates=[]; problem_sources={}
+    for kind in ("limitations","future_work","discussion","conclusion"):
+        for sentence in _sentences(named_sections.get(kind,"")):
+            if not _readable_english_evidence(sentence) or not _is_genuine_problem_sentence(sentence,kind):
+                continue
             if sentence.casefold() not in {x.casefold() for x in problem_candidates}:
-                problem_candidates.append(sentence)
+                problem_candidates.append(sentence); problem_sources[sentence]="dedicated_"+kind
+    # Fallback is deliberately lower priority than explicit research sections.
+    all_sentences=[s for s in _sentences(text) if _readable_english_evidence(s)]
+    for sentence in all_sentences:
+        if not _is_genuine_problem_sentence(sentence,None): continue
+        if sentence.casefold() not in {x.casefold() for x in problem_candidates}:
+            problem_candidates.append(sentence); problem_sources[sentence]="full_text_or_abstract_cue"
     method_cue_candidates=[s for s in all_sentences if any(c in s.casefold() for c in METHOD_CUES)]
     methods=[s for s in method_cue_candidates if (set(concepts(s)) & METHOD_CONCEPTS)]
     rejected_methods=[s for s in method_cue_candidates if not (set(concepts(s)) & METHOD_CONCEPTS)]
-    problem_sources={}
-    for sentence in problem_candidates[:6]:
-        section_source=next((k for k in ("limitations","future_work","discussion","conclusion")
-          if sentence.casefold() in {x.casefold() for x in _sentences(named_sections.get(k,""))}),None)
-        problem_sources[sentence]="dedicated_"+section_source if section_source else ("full_text_or_abstract_cue")
-    return {"problems":problem_candidates[:6],"methods":methods[:6],
-      "problem_evidence_sources":problem_sources,
-      "dedicated_limitations_sections_found":len(named_sections.get("limitations",""))>0,
+    return {"problems":problem_candidates[:8],"methods":methods[:6],
+      "problem_evidence_sources":{k:problem_sources[k] for k in problem_candidates[:8]},
+      "dedicated_limitations_sections_found":bool(named_sections.get("limitations")),
+      "dedicated_future_work_sections_found":bool(named_sections.get("future_work")),
       "named_research_sections_found":sorted(named_sections),
       "method_cue_sentences_seen":len(method_cue_candidates),
       "method_cues_rejected_without_method_family":len(rejected_methods),
       "method_cue_examples_rejected":rejected_methods[:3],
-      "abstract":abstract,"context_text":text,
-      "named_research_sections":named_sections,
-      "evidence_scope":"open_access_full_text" if full and text is full else "abstract"}
+      "abstract":abstract,"context_text":text,"named_research_sections":named_sections,
+      "evidence_scope":"open_access_full_text" if used_full_text else "abstract"}
 
 def _similarity(a,b):
     """Measure sentence overlap after removing generic ML/research vocabulary."""
@@ -234,7 +288,22 @@ def find_problem_solution_candidates(papers,limit=30):
             continue
         seen_pairs.add(key)
         unique.append(item)
-    return unique[:max(1,limit)]
+    # Balance candidate coverage across distinct problem papers. One source
+    # paper may contribute no more than two method leads to a single scan.
+    buckets={}; order=[]
+    for item in unique:
+        key=item["problem_url"] or item["problem_paper"]
+        if key not in buckets: buckets[key]=[]; order.append(key)
+        if len(buckets[key])<2: buckets[key].append(item)
+    balanced=[]
+    while len(balanced)<max(1,limit):
+        added=False
+        for key in order:
+            if buckets[key]:
+                balanced.append(buckets[key].pop(0)); added=True
+                if len(balanced)>=max(1,limit): break
+        if not added: break
+    return balanced
 
 def candidate_generation_diagnostics(papers):
     """Expose where the deterministic retrieval funnel gains or loses candidates."""
@@ -370,6 +439,8 @@ def build_problem_solution_report(papers,errors,days,opportunity=None,candidates
       "papers_with_unresolved_problem_cues":problem_papers,
       "papers_with_dedicated_limitations_sections":sum(bool(x.get("dedicated_limitations_sections_found")) for x in extracted),
       "problem_statements_from_dedicated_limitations_or_future_work":sum(1 for x in extracted for source in x.get("problem_evidence_sources",{}).values() if source in ("dedicated_limitations","dedicated_future_work")),
+      "papers_with_dedicated_future_work_sections":sum(bool(x.get("dedicated_future_work_sections_found")) for x in extracted),
+      "problem_statements_from_dedicated_discussion_or_conclusion":sum(1 for x in extracted for source in x.get("problem_evidence_sources",{}).values() if source in ("dedicated_discussion","dedicated_conclusion")),
       "papers_with_eligible_method_statements":method_papers,
       "method_index_papers":(opportunity or {}).get("persistent_method_index",{}).get("indexed_method_papers",0),
       "structural_queries_attempted":(opportunity or {}).get("structural_query_retrieval",{}).get("queries_attempted",0),

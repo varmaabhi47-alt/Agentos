@@ -39,7 +39,12 @@ def _task_terms(text):
       "framework","approach","approaches","modeling","modelling","prediction","predictive",
       "classification","feature","features","methodology","system","systems","based",
       "application","applications","performance","effective","novel","proposed",
-      "between","across","within","mechanism","mechanisms","driver","drivers","capability","capabilities"}
+      "between","across","within","mechanism","mechanisms","driver","drivers","capability","capabilities",
+      # Limitation/design vocabulary is not task-specific compatibility evidence.
+      "causal","inference","limitation","limitations","limited","restrict","restricted","restriction",
+      "design","cross-sectional","self-reported","measure","measures","measurement","context",
+      "regional","single","sample","samples","reliance","focus","generalizability","generalisability",
+      "validity","statistical","modelling","modeling","analysis","regression","correlation"}
     return {w for w in __import__("re").findall(r"[a-z][a-z0-9-]{3,}",(text or "").casefold()) if w not in ignored}
 
 def score_candidate(candidate, papers_by_url):

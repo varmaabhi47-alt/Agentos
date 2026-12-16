@@ -176,6 +176,37 @@ class ProblemSolutionTests(unittest.TestCase):
         self.assertIn("severe haze",got["problems"][0])
         self.assertEqual(got["problem_evidence_sources"][got["problems"][0]],"dedicated_limitations")
 
+    def test_future_work_heading_variants_and_inline_heading_are_extracted(self):
+        from engine.problem_solution import extract_named_research_sections
+        sections=extract_named_research_sections(
+          "5.1 Limitations and Future Research: Further validation is needed across independent populations.\n"
+          "Discussion\nThe results are promising.\nReferences\nA limitation of this reference list is its length.")
+        self.assertIn("Further validation",sections["limitations"])
+        self.assertIn("Further validation",sections["future_work"])
+        self.assertNotIn("reference list",sections.get("future_work",""))
+
+    def test_future_work_section_extracts_actionable_gap_not_generic_mentions(self):
+        paper={"field":"Biology","abstract":"Background on cellular processes and current methods.",
+          "full_text":"Future Research\nFuture research should test whether the proposed mechanism generalizes across independent populations.\n"
+          "The study used a standard protocol for sample preparation.\nReferences\nFuture research is cited in this bibliography."}
+        got=extract_statements(paper)
+        self.assertTrue(any("generalizes across independent populations" in x for x in got["problems"]))
+        self.assertTrue(all("bibliography" not in x for x in got["problems"]))
+        self.assertTrue(got["dedicated_future_work_sections_found"])
+        self.assertEqual(got["problem_evidence_sources"][got["problems"][0]],"dedicated_future_work")
+
+    def test_candidate_set_caps_repeated_problem_paper(self):
+        papers=[{"title":"One problem source","url":"p","field":"Biology",
+          "abstract":"However, missing observations in cellular imaging remain challenging for reliable detection."}]
+        for i,field in enumerate(("Physics","Chemistry","Computer Science","Engineering")):
+            papers.append({"title":"Method "+str(i),"url":"m"+str(i),"field":field,
+              "abstract":"We propose a graph neural network for spatial feature learning and classification."})
+        papers[0]["abstract"]="However, accurate remote sensing classification remains challenging in cloudy regions."
+        papers[0]["title"]="Remote sensing classification limitation"
+        got=find_problem_solution_candidates(papers,limit=30)
+        self.assertTrue(got)
+        self.assertLessEqual(sum(x["problem_url"]=="p" for x in got),2)
+
     def test_named_section_parser_stops_at_next_heading(self):
         from engine.problem_solution import extract_named_research_sections
         sections=extract_named_research_sections(
