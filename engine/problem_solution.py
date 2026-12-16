@@ -15,6 +15,7 @@ PROBLEM_CUES=("remain challenging","remains challenging","remain difficult","rem
  "poor performance","still difficult","future work","future research","open problem","unsolved",
  "bottleneck","not yet","has not been","have not been","underexplored","under-explored",
  "insufficient","inadequate","fails to","failure to","challenge remains","major challenge",
+ "did not evaluate","not evaluated","not assessed","not captured","fails to capture","cannot capture","cannot distinguish","not robust","does not generalize","does not generalise",
  "key challenge","significant challenge","face challenges","faces challenges",
  "face a challenge","faces a challenge","facing challenges","remains unclear","remain unclear",
  "not well understood","poorly understood","limited understanding","not sufficient",
@@ -23,6 +24,7 @@ PROBLEM_CUES=("remain challenging","remains challenging","remain difficult","rem
 METHOD_CUES=("we propose","we present","we introduce","we develop","we demonstrate","we apply",
  "our method","our approach","our framework","our model","the proposed","a novel","algorithm","framework","approach","method",
  "we used","we employ","we employed","we conducted","we performed","we implemented",
+ "we estimate","we fit","we trained","we benchmark","we compare","we validate","we tested",
  "was used","were used","was applied","were applied","was conducted","were conducted",
  "was performed","were performed","was implemented","were implemented","using",
  "utilizing","utilising","employed","implemented","evaluated","tested","estimated",
@@ -144,14 +146,14 @@ def _is_genuine_problem_sentence(sentence, source_kind=None):
     if len(value)<35 or _is_result_only_problem(value): return False
     if source_kind=="limitations":
         return bool(re.search(
-          r"\\b(?:limitation|limited by|constrain(?:ed|s|ing)?|restrict(?:ed|s|ing)?|"
+          r"\b(?:limitation|limited by|constrain(?:ed|s|ing)?|restrict(?:ed|s|ing)?|"
           r"cannot|unable to|lack(?:s|ing)?|insufficient|inadequate|bias|remain(?:s)? challenging|remain(?:s)? difficult|not well understood|"
           r"not (?:been )?(?:validated|tested|examined|measured|addressed|captured)|"
           r"did not (?:evaluate|assess|measure|test|validate|capture)|fails? to capture|cannot capture|cannot distinguish|not robust|does not generalize|does not generalise|"
-          r"single[- ](?:site|center|centre|region)|small sample|short follow[- ]up|unrepresentative sample)\\b",value))
+          r"single[- ](?:site|center|centre|region)|small sample|short follow[- ]up|unrepresentative sample)\b",value))
     if source_kind=="future_work":
         return bool(re.search(
-          r"\\b(?:future (?:work|research|stud(?:y|ies)|investigation)|"
+          r"\b(?:future (?:work|research|stud(?:y|ies)|investigation)|"
           r"further (?:research|work|investigation|validation|study)|"
           r"should (?:be )?(?:investigated|examined|tested|validated|explored|evaluated|extended|replicated|compared)|"
           r"(?:future studies|future work|further research) (?:could|should|may|might)|"
@@ -160,7 +162,7 @@ def _is_genuine_problem_sentence(sentence, source_kind=None):
           r"remain(?:s)? (?:unclear|unknown|unresolved|underexplored)|"
           r"remain(?:s)? to be (?:determined|established|tested|validated)|"
           r"has yet to be (?:tested|validated|established)|"
-          r"warrant(?:s)? further|await(?:s)? further|additional (?:studies|research|validation))\\b",value))
+          r"warrant(?:s)? further|await(?:s)? further|additional (?:studies|research|validation))\b",value))
     return any(cue in value for cue in PROBLEM_CUES) and not re.match(
       r"^(?:in this paper|this paper|this study) (?:we )?(?:propose|present|introduce|develop)",value)
 def _problem_evidence_score(sentence, source_kind=None):
@@ -316,11 +318,15 @@ def find_problem_solution_candidates(papers,limit=30):
                     bridge=sorted({x["problem_concept"]+" → "+x["method_concept"] for x in bridges})
                     output.append({"problem_paper":pa.get("title","Untitled"),"problem_url":pa.get("url",""),
                       "problem_field":fa,"problem_date":pa.get("date",""),"problem_source":pa.get("source","Unknown"),
-                      "problem_statement":problem,"structural_abstraction":structural,"method_paper":pb.get("title","Untitled"),
+                      "problem_statement":problem,"problem_evidence_source":da.get("problem_evidence_sources",{}).get(problem,"unknown"),
+                      "problem_evidence_score":da.get("problem_evidence_scores",{}).get(problem,0),
+                      "structural_abstraction":structural,"method_paper":pb.get("title","Untitled"),
                       "method_url":pb.get("url",""),"method_field":fb,"method_date":pb.get("date",""),
                       "method_source":pb.get("source","Unknown"),
                       "method_citation_parents":pb.get("citation_parent_papers",[]),
                       "candidate_method_statement":method,
+                      "method_evidence_source":db.get("method_evidence_sources",{}).get(method,"unknown"),
+                      "method_evidence_score":db.get("method_evidence_scores",{}).get(method,0),
                       "shared_terms":shared,"mapped_bridges":bridge,"transfer_paths":bridges,
                       "problem_concepts":sorted(pconcepts),"method_concepts":sorted(mconcepts),
                       "problem_concept_evidence":{k:v for k,v in pconcepts.items()},
