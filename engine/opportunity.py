@@ -174,8 +174,9 @@ def opportunity_stats(papers,candidates,selected,source_limit=100):
     cap=max(1,min(int(source_limit),100))
     return {"metadata_screened_papers":len(papers),"candidate_pairs_before_full_text":len(candidates),
       "full_text_papers_selected":len(selected),"full_text_document_budget":5,
-      "retrieval_scope":{"publication_window_days":"configured per run (default 7)",
-        "per_source_result_cap":cap,"sources":["OpenAlex","arXiv","Europe PMC"],
+      "retrieval_scope":{"problem_paper_window_days":"configured per run (default 7, maximum 30)",
+        "per_source_result_cap":cap,"problem_sources":["OpenAlex","arXiv","Europe PMC"],
+        "historical_method_index":{"age_range_days":[180,1095],"per_run_backfill_cap":100,"persistent_jsonl":True},
         "citation_expansion_cap":20,"is_exhaustive_global_corpus":False,
         "coverage_note":"This is a bounded recent-literature sample, not a crawl or search of hundreds of thousands of papers."},
       "ranking_method":"Two axes: transfer_plausibility_score measures phrase-grounded transfer fit; cross_field_distance_score is a novelty/distance proxy reduced by citations, shared references/topics and prior-art hits. Open PDF availability is operational metadata only.",
