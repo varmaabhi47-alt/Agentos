@@ -48,6 +48,23 @@ _PATTERNS = [
     ], ["multiscale modelling", "hierarchical modelling"]),
 ]
 
+    ("missing_or_weak_labels", [
+        r"missing labels?", r"lack of labels?", r"limited labeled data", r"scarce labeled data",
+        r"label scarcity", r"insufficient annotations?", r"annotation bottleneck",
+        r"few labeled (?:examples|samples|observations)",
+    ], ["semi-supervised learning", "weak supervision", "active learning"]),
+    ("coarse_or_limited_resolution", [
+        r"coarse[- ]resolution", r"low[- ]resolution", r"insufficient spatial resolution",
+        r"limited temporal resolution", r"resolution is too coarse", r"coarse spatial scale",
+    ], ["super-resolution", "multiscale modelling", "spatiotemporal modelling"]),
+    ("single_modality_information", [
+        r"single[- ]modality", r"unimodal", r"single[- ]sensor", r"single modality",
+        r"limited to one modality",
+    ], ["multimodal fusion", "sensor fusion", "representation learning"]),
+    ("model_opacity_interpretability", [
+        r"black[- ]box", r"opaque model", r"lack of interpretability",
+        r"poor interpretability", r"uninterpretable model", r"difficult to interpret",
+    ], ["interpretable modelling", "explainable machine learning", "model transparency"]),
 _DOMAIN_PATTERNS = [
     r"\b(?:wearable|ecg|electrocardiogra\w*|arrhythmia|antibody|protein|sequence variant|"
     r"viscosity|patient|clinical|crop|satellite|aircraft|vessel|tumou?r|bluetooth|variants?)\b"
@@ -62,6 +79,10 @@ _SEMANTIC_DESCRIPTORS = {
  "partial_observability_latent_state":"partially observed latent states",
  "combinatorial_constraint_satisfaction":"combinatorial constraints",
  "multi_scale_coupling":"coupled multi-scale systems",
+ "missing_or_weak_labels":"missing or weak labels and limited annotations",
+ "coarse_or_limited_resolution":"coarse or limited spatial and temporal resolution",
+ "single_modality_information":"single-modality observations and limited information sources",
+ "model_opacity_interpretability":"opaque models and limited interpretability",
 }
 _BOOLEAN_PHRASES = {
  "irregularly_sampled_time_series":["irregular sampling","state estimation"],
@@ -73,6 +94,10 @@ _BOOLEAN_PHRASES = {
  "partial_observability_latent_state":["partial observability","latent state","Bayesian filtering"],
  "combinatorial_constraint_satisfaction":["constraint satisfaction","integer optimization"],
  "multi_scale_coupling":["multiscale modelling","hierarchical modelling"],
+ "missing_or_weak_labels":["missing labels","weak supervision","active learning"],
+ "coarse_or_limited_resolution":["coarse resolution","super resolution","multiscale modelling"],
+ "single_modality_information":["single modality","multimodal fusion","sensor fusion"],
+ "model_opacity_interpretability":["black box","model interpretability","explainable machine learning"],
 }
 
 _GENERIC = {"the","and","for","with","from","into","among","using","study","analysis","effect",
@@ -106,6 +131,36 @@ def _boolean_query(terms):
     phrases=[" ".join(terms[i:i+2]) for i in range(0,min(len(terms),6),2)]
     phrases=[p for p in phrases if len(p.split())==2]
     return " OR ".join('"'+p+'"' for p in phrases[:3])
+
+
+def select_diverse_structural_abstractions(candidates, max_items=3):
+    """Choose a small, deterministic, bottleneck-diverse sample for retrieval."""
+    valid=[x for x in candidates if isinstance(x,dict) and x.get("is_abstractable")]
+    def key(item):
+        types=tuple(sorted({x.get("bottleneck","") for x in item.get("structural_bottlenecks",[])}))
+        evidence=item.get("source_evidence") or {}
+        return (-len(types), -len(item.get("source_evidence",{}).get("evidence_spans",[])),
+          types, str(evidence.get("title","")).casefold(),
+          str(evidence.get("problem_sentence","")).casefold())
+    ordered=sorted(valid,key=key)
+    selected=[]; covered=set(); seen=set()
+    for item in ordered:
+        evidence=item.get("source_evidence") or {}
+        identity=(str(evidence.get("title","")).casefold(),
+          str(evidence.get("problem_sentence","")).casefold())
+        if identity in seen: continue
+        types={x.get("bottleneck") for x in item.get("structural_bottlenecks",[]) if x.get("bottleneck")}
+        if not types or not (types-covered): continue
+        selected.append(item); seen.add(identity); covered.update(types)
+        if len(selected)>=max(1,int(max_items)): return selected
+    for item in ordered:
+        evidence=item.get("source_evidence") or {}
+        identity=(str(evidence.get("title","")).casefold(),
+          str(evidence.get("problem_sentence","")).casefold())
+        if identity in seen: continue
+        selected.append(item); seen.add(identity)
+        if len(selected)>=max(1,int(max_items)): break
+    return selected
 
 def abstract_problem(title, field, problem_sentence):
     """Return a deterministic abstraction with source evidence and conservative gates."""
