@@ -4,21 +4,35 @@ Gemini receives the strongest eligible pair; Groq receives remaining pairs. Only
 candidates marked AI-review-eligible by deterministic screening are sent to a model.
 No paid model IDs, paid fallbacks, or billing activation are used.
 """
-import json,os,urllib.request,urllib.error
+import json,os,time,urllib.request,urllib.error
 
 
-def _post_json(req, timeout=65):
-    """POST JSON and preserve a short, secret-safe provider error message."""
-    try:
-        with urllib.request.urlopen(req,timeout=timeout) as response:
-            raw=response.read()
-    except urllib.error.HTTPError as exc:
-        body=exc.read(2000).decode("utf-8",errors="replace")
+RETRYABLE_HTTP_STATUS = {408, 429, 500, 502, 503, 504}
+
+def _post_json(req, timeout=65, max_attempts=3):
+    """POST JSON with bounded retries for transient failures; never retry access denials."""
+    for attempt in range(max(1, max_attempts)):
         try:
-            detail=json.loads(body).get("error",{}).get("message") or body
-        except Exception:
-            detail=body
-        raise RuntimeError(f"HTTP {exc.code}: {str(detail)[:240]}") from None
+            with urllib.request.urlopen(req,timeout=timeout) as response:
+                raw=response.read()
+            break
+        except urllib.error.HTTPError as exc:
+            body=exc.read(2000).decode("utf-8",errors="replace")
+            try:
+                detail=json.loads(body).get("error",{}).get("message") or body
+            except Exception:
+                detail=body
+            if exc.code in RETRYABLE_HTTP_STATUS and attempt + 1 < max_attempts:
+                time.sleep(2 ** attempt)
+                continue
+            if exc.code == 403 and "1010" in body:
+                detail="Cloudflare error 1010 (request blocked by provider edge security); retrying will not resolve this denial"
+            raise RuntimeError(f"HTTP {exc.code}: {str(detail)[:240]}") from None
+        except (urllib.error.URLError, TimeoutError) as exc:
+            if attempt + 1 < max_attempts:
+                time.sleep(2 ** attempt)
+                continue
+            raise RuntimeError(f"Network failure after {max_attempts} attempts: {type(exc).__name__}") from None
     try:
         return json.loads(raw.decode("utf-8"))
     except (UnicodeDecodeError,json.JSONDecodeError) as exc:
@@ -32,7 +46,7 @@ def _gemini(prompt,key):
     payload={"systemInstruction":{"parts":[{"text":"You are a skeptical scientific analyst. Return valid JSON only. All conclusions are hypotheses; never invent findings."}]},
       "contents":[{"role":"user","parts":[{"text":prompt}]}],
       "generationConfig":{"temperature":0.1,"maxOutputTokens":1800,"responseMimeType":"application/json"}}
-    req=urllib.request.Request(url,data=json.dumps(payload).encode(),method="POST",headers={"Content-Type":"application/json"})
+    req=urllib.request.Request(url,data=json.dumps(payload).encode(),method="POST",headers={"Content-Type":"application/json","Accept":"application/json","User-Agent":"AgentOS/1.0 (+https://github.com/varmaabhi47-alt/Agentos)"})
     result=_post_json(req)
     return "".join(p.get("text","") for p in result["candidates"][0]["content"]["parts"])
 
@@ -43,7 +57,7 @@ def _groq(prompt,key):
       {"role":"system","content":"You are a skeptical scientific analyst. Return valid JSON only. All conclusions are hypotheses; never invent findings."},
       {"role":"user","content":prompt}],"temperature":0.1,"max_completion_tokens":1800}
     req=urllib.request.Request(GROQ_URL,data=json.dumps(payload).encode(),method="POST",
-      headers={"Authorization":"Bearer "+key,"Content-Type":"application/json"})
+      headers={"Authorization":"Bearer "+key,"Content-Type":"application/json","Accept":"application/json","User-Agent":"AgentOS/1.0 (+https://github.com/varmaabhi47-alt/Agentos)"})
     result=_post_json(req)
     content=result.get("choices",[{}])[0].get("message",{}).get("content")
     if not isinstance(content,str) or not content.strip(): raise ValueError("Groq returned no text content")
