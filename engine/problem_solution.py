@@ -282,10 +282,10 @@ def build_problem_solution_report(papers,errors,days,opportunity=None):
     candidates=rank_candidates(find_problem_solution_candidates(papers),papers)
     prior_art_errors=[]
     # One bounded phrase-combination OpenAlex query per deterministic-gated pair;
-    # cap at five per run to protect source budgets and preserve retry handling.
+    # cap at two per run to match the AI-review budget and bound source retries.
     checked=0
     for candidate in candidates:
-        if not candidate.get("ai_review_eligible") or checked>=5: continue
+        if not candidate.get("ai_review_eligible") or checked>=2: continue
         checked+=1
         try:
             prior=fetch_openalex_prior_art(candidate.get("problem_statement","")[:180],
@@ -329,6 +329,7 @@ def build_problem_solution_report(papers,errors,days,opportunity=None):
       "actually_ai_reviewed":len(reviewed),
       "prior_art_queries_completed":sum(c.get("prior_art_query_status")=="completed" for c in candidates),
       "prior_art_queries_failed":sum(c.get("prior_art_query_status")=="error" for c in candidates),
+      "prior_art_query_budget":2,
       "gated_out_pairs":sum(not c.get("ai_review_eligible") for c in candidates),
       "open_access_full_text_selected":(opportunity or {}).get("full_text_papers_selected",0),
       "full_text_verdict_flips":sum(bool(c.get("ai_analysis",{}).get("verdict_flipped_by_full_text")) for c in reviewed),
