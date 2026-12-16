@@ -16,7 +16,39 @@ class SourceRetryTests(unittest.TestCase):
              mock.patch("engine.sources.time.sleep") as sleep:
             self.assertEqual(_get("https://example.org/data"), b"ok")
         self.assertEqual(opened.call_count, 2)
-        sleep.assert_called_once_with(1)
+        sleep.assert_called_once_with(3)
+
+    def test_retries_arxiv_http_500_with_patient_backoff(self):
+        failed = urllib.error.HTTPError(
+            "https://export.arxiv.org/api/query", 500, "Internal Server Error", {}, None
+        )
+        with mock.patch("urllib.request.urlopen", side_effect=[failed, io.BytesIO(b"ok")]) as opened, \\
+             mock.patch("engine.sources.time.sleep") as sleep:
+            self.assertEqual(_get("https://export.arxiv.org/api/query"), b"ok")
+        self.assertEqual(opened.call_count, 2)
+        sleep.assert_called_once_with(3)
+
+    def test_arxiv_query_is_limited_to_requested_submission_window(self):
+        atom = b'''<?xml version="1.0" encoding="UTF-8"?>
+        <feed xmlns="http://www.w3.org/2005/Atom">
+          <entry>
+            <id>https://arxiv.org/abs/2601.01234v1</id>
+            <published>2026-01-01T00:00:00Z</published>
+            <title>Test paper</title><summary>Test abstract</summary>
+            <author><name>Example Author</name></author>
+            <category term="cs.AI"/>
+          </entry>
+        </feed>'''
+        with mock.patch("engine.sources._get", return_value=atom) as get, \\
+             mock.patch("engine.sources.date") as fake_date:
+            fake_date.today.return_value=__import__("datetime").date(2026,1,3)
+            fake_date.side_effect=lambda *args, **kwargs: __import__("datetime").date(*args, **kwargs)
+            from engine.sources import fetch_arxiv
+            papers=fetch_arxiv(days=2,limit=100)
+        self.assertEqual(len(papers),1)
+        query=urllib.parse.parse_qs(urllib.parse.urlparse(get.call_args.args[0]).query)
+        self.assertIn("submittedDate:[202601010000 TO 202601032359]",query["search_query"])
+        self.assertEqual(query["max_results"],["100"])
 
     def test_does_not_retry_non_transient_http_error(self):
         denied = urllib.error.HTTPError(
