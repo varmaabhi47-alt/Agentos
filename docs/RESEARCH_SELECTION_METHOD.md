@@ -88,7 +88,7 @@ Broad subjects or materials are not accepted as methods just because a sentence 
 
 ## 6. Map exact phrases to the versioned ontology
 
-The ontology is currently version 2.6 and contains 52 named concepts. Each concept has a curated set of exact phrases and variants. Examples include:
+The ontology is currently version 2.7 and contains 52 named concepts. Each concept has a curated set of exact phrases and variants. Examples include:
 
 - “deep learning” and “transfer learning” → machine learning;
 - “graph neural network” and “message passing neural network” → graph learning;
@@ -96,7 +96,7 @@ The ontology is currently version 2.6 and contains 52 named concepts. Each conce
 - “transfusion reaction reporting” and “transfusion safety” → hemovigilance;
 - “finite element method” → finite element analysis.
 
-Phrase matching uses word boundaries. Isolated generic words are intentionally avoided. The ontology is not an embedding model and does not infer arbitrary semantic similarity. It is inspectable and can miss synonyms or newly emerging techniques.
+Phrase matching uses word boundaries. Isolated generic words are intentionally avoided. Version 2.7 removes “systematic review” and randomized controlled trial from the statistical-modelling concept: a review type or trial design is not, by itself, a statistical modelling technique. Version 2.7 also tightens AI eligibility so a single generic title word such as “mechanisms” cannot qualify a pair; title-based alignment now requires at least two shared title terms. The ontology is not an embedding model and does not infer arbitrary semantic similarity. It is inspectable and can miss synonyms or newly emerging techniques.
 
 ## 7. Form cross-field problem-to-method pairs
 
