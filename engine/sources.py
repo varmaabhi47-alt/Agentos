@@ -356,11 +356,11 @@ def _target_pdf_sections(text):
         if matched:
             current=matched
             continue
-        if re.match(r"^(references|bibliography|acknowledg(e)?ments|appendix)\\b",low):
+        if re.match(r"^(references|bibliography|acknowledg(e)?ments|appendix)\b",low):
             current=None
         if current and value:
             found[current].append(value)
-    return {k:"\\n".join(v)[:12000] for k,v in found.items() if v}
+    return {k:"\n".join(v)[:12000] for k,v in found.items() if v}
 
 def fetch_open_access_full_text(papers,max_documents=5):
     """Read only openly linked PDFs and retain targeted scientific sections."""
@@ -380,11 +380,11 @@ def fetch_open_access_full_text(papers,max_documents=5):
             for page in doc:
                 chunks.append(page.get_text("text"))
                 if sum(map(len,chunks))>80000: break
-            doc.close(); extracted="\\n".join(chunks)
+            doc.close(); extracted="\n".join(chunks)
             if len(extracted.strip())<500: raise ValueError("No usable embedded text; likely scanned PDF")
             sections=_target_pdf_sections(extracted)
             paper["full_text_sections"]=sections
-            targeted="\\n\\n".join("## "+k.title()+"\\n"+v for k,v in sections.items())
+            targeted="\n\n".join("## "+k.title()+"\n"+v for k,v in sections.items())
             paper["full_text"]=targeted[:30000] if targeted else extracted[:8000]
             paper["full_text_status"]="extracted"
             paper["full_text_extraction_mode"]="targeted_sections" if targeted else "bounded_fallback"
