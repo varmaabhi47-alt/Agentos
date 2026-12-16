@@ -5,7 +5,7 @@ from unittest import mock
 
 from engine.opportunity import rank_candidates
 from engine import sources
-from engine.method_index import refresh_method_index, load_method_index, write_method_index
+from engine.method_index import refresh_method_index, load_method_index, write_method_index, load_method_index_state, write_method_index_state
 
 class V3PipelineTests(unittest.TestCase):
     def test_structural_problem_bridge_unlocks_ai_gate_without_shared_task_terms(self):
@@ -72,6 +72,13 @@ class V3PipelineTests(unittest.TestCase):
         self.assertIn("sample is small",sections["limitations"])
         self.assertIn("not generalize",sections["discussion"])
         self.assertNotIn("references",sections)
+
+    def test_method_index_page_cursor_persists_and_wraps(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path=Path(tmp)/"state.json"
+            self.assertEqual(load_method_index_state(path),{"page":1})
+            write_method_index_state(path,{"page":7})
+            self.assertEqual(load_method_index_state(path),{"page":7})
 
     def test_method_index_upserts_only_validated_historical_method_records(self):
         from datetime import date, timedelta
