@@ -137,6 +137,12 @@ class SourceRetryTests(unittest.TestCase):
         self.assertEqual(got[0]["full_text_pdf_url"],"")
         self.assertFalse(got[0]["open_access"])
 
+    def test_openalex_pdf_url_requires_explicit_open_access(self):
+        self.assertEqual(sources._pdf_url({"open_access":{"is_oa":False},
+          "locations":[{"is_oa":False,"pdf_url":"https://example.org/paywall.pdf"}]}),"")
+        self.assertEqual(sources._pdf_url({"open_access":{"is_oa":True},
+          "best_oa_location":{"pdf_url":"https://example.org/open.pdf"}}),"https://example.org/open.pdf")
+
     def test_openalex_excludes_future_dated_records(self):
         def item(ident,title,published):
             return {"id":"https://openalex.org/"+ident,"doi":"","title":title,
