@@ -4,6 +4,8 @@ import argparse
 import json
 from collections import defaultdict
 from pathlib import Path
+import sys
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 from engine.problem_solution import find_problem_solution_candidates
 from engine.opportunity import rank_candidates
 
@@ -13,6 +15,8 @@ def evaluate_records(records):
     """Evaluate gated pass-through against labels; return overall and stratified metrics."""
     rows=[]
     for record in records:
+        if record.get("label") not in ("true_transfer","false_positive","hard_negative"):
+            raise ValueError("Unsupported benchmark label: "+str(record.get("label")))
         papers=record.get("papers") or []
         candidates=rank_candidates(find_problem_solution_candidates(papers),papers)
         accepted=[c for c in candidates if c.get("ai_review_eligible")]
