@@ -317,7 +317,12 @@ def fetch_all(days=7,limit=100):
         title=re.sub(r"[^a-z0-9]+"," ",(paper.get("title") or "").casefold()).strip()
         authors=paper.get("authors") or []
         first=(authors[0] if authors else "").strip().casefold()
-        surname=re.sub(r"[^a-z0-9]+","",first.split()[-1]) if first else ""
+        if "," in first:
+            surname_text=first.split(",",1)[0]
+        else:
+            tokens=first.split()
+            surname_text=tokens[0] if len(tokens)>=2 and len(tokens[-1])==1 else (tokens[-1] if tokens else "")
+        surname=re.sub(r"[^a-z0-9]+","",surname_text)
         return (title,surname) if title and surname else None
     merged={}
     for paper in unique.values():
