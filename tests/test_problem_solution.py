@@ -150,9 +150,7 @@ class ProblemSolutionTests(unittest.TestCase):
         self.assertEqual(r["ontology_version"],ONTOLOGY_VERSION)
         self.assertEqual(r["concept_count"],len(CONCEPTS))
 
-if __name__=="__main__": unittest.main()
-
-    def test_dedicated_limitations_section_is_prioritized_over_abstract(self):
+def test_dedicated_limitations_section_is_prioritized_over_abstract(self):
         paper={"abstract":"The study examines aircraft monitoring. However, image classification remains challenging in haze.",
           "full_text":"Introduction\\nThis paper studies aircraft image classification.\\n\\nLimitations\\nAccurate aircraft image classification remains challenging under severe haze because observations are degraded.\\n\\nReferences\\nA limitation of this citation format is its length.",
           "field":"Aerospace"}
@@ -169,3 +167,5 @@ if __name__=="__main__": unittest.main()
         self.assertIn("Missing observations",sections["limitations"])
         self.assertIn("additional datasets",sections["future_work"])
         self.assertNotIn("bibliography",sections["future_work"])
+
+if __name__=="__main__": unittest.main()
