@@ -2,7 +2,8 @@ import argparse, json
 from pathlib import Path
 from engine.problem_solution import build_problem_solution_report, find_problem_solution_candidates
 from engine.opportunity import rank_candidates, select_full_text_papers, opportunity_stats
-from engine.sources import fetch_all, fetch_openalex_method_backfill, fetch_open_access_full_text
+from engine.sources import fetch_all, fetch_openalex_method_backfill, fetch_openalex_structural_methods, fetch_open_access_full_text
+from engine.structural_abstractor import abstract_problem
 from engine.method_index import load_method_index, refresh_method_index, write_method_index, load_method_index_state, write_method_index_state
 from engine.problem_solution import extract_statements
 
@@ -36,6 +37,39 @@ def main():
             recent_keys.add(key)
     # Recent problem retrieval remains 7 days by default; established methods
     # are supplied by the separately persisted 6-36 month method index.
+    # Structural retrieval runs only for explicitly abstractable problem cues.
+    # Semantic and Boolean queries are separate OpenAlex requests, capped at
+    # three problem sentences (six requests maximum) and eight records/request.
+    structural_abstractions=[]
+    for paper in papers:
+        extracted=extract_statements(paper)
+        for statement in extracted.get("problems",[]):
+            abstraction=abstract_problem(paper.get("title",""),paper.get("field",""),statement)
+            if abstraction.get("is_abstractable"):
+                structural_abstractions.append(abstraction)
+            if len(structural_abstractions)>=3:
+                break
+        if len(structural_abstractions)>=3:
+            break
+    structural_records,structural_stats=fetch_openalex_structural_methods(
+        structural_abstractions,per_query=8,max_problem_queries=3)
+    existing_keys={(p.get("doi") or p.get("id") or p.get("url")) for p in papers}
+    accepted_structural=[]
+    for record in structural_records:
+        key=record.get("doi") or record.get("id") or record.get("url")
+        if key in existing_keys:
+            continue
+        # Search hits enter the method pool only if the existing deterministic
+        # extractor finds a method statement in the returned title/abstract.
+        if not extract_statements(record).get("methods"):
+            continue
+        record["retrieval_role"]="structural_method_candidate"
+        papers.append(record)
+        accepted_structural.append(record)
+        existing_keys.add(key)
+    structural_stats["method_statement_records_accepted"]=len(accepted_structural)
+    structural_stats["returned_records_rejected_without_method_statement"]=(
+      structural_stats["records_returned"]-len(accepted_structural))
     # Cheap abstract/metadata screen first: no PDF downloads and no model calls here.
     abstract_candidates=rank_candidates(find_problem_solution_candidates(papers),papers)
     selected=select_full_text_papers(abstract_candidates,papers,max_documents=5)
@@ -55,7 +89,8 @@ def main():
     final_candidates=rank_candidates(find_problem_solution_candidates(papers),papers)
     screening=opportunity_stats(papers,abstract_candidates,selected,source_limit=limit)
     screening["persistent_method_index"]=index_stats
-    screening["recent_problem_source_records"]=max(0,len(papers)-len(indexed))
+    screening["structural_query_retrieval"]=structural_stats
+    screening["recent_problem_source_records"]=max(0,len(papers)-len(indexed)-len(accepted_structural))
     report=build_problem_solution_report(papers,errors,days,screening)
     out=root/"data"/"latest.json"; out.parent.mkdir(parents=True,exist_ok=True)
     out.write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding="utf-8")
