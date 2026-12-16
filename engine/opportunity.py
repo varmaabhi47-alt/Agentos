@@ -111,7 +111,7 @@ def score_candidate(candidate, papers_by_url):
         else "no_direct_link_detected_in_bounded_graph",
       "problem_paper_cites_method_paper":prior_art_link,"citation_expansion_parent_match":parent_link,
       "related_work_link":direct_related,
-      "caveat":"This bounded citation and phrase search is not proof of novelty or absence of prior art."}
+      "caveat":"No detected link does not establish novelty; this bounded citation and phrase search is not proof of absence of prior art."}
     candidate["shared_title_task_terms"]=shared_title_terms
     candidate["shared_problem_method_task_terms"]=shared_task_terms
     candidate["structural_problem_abstractions"]=sorted({x.get("problem_concept") for x in structural_paths})
@@ -127,7 +127,7 @@ def score_candidate(candidate, papers_by_url):
       if structural_ok else
       "phrase-grounded bridge plus concrete task overlap or strong title-task alignment"
       if ai_review_eligible else
-      "bridge exists, but task-specific overlap is insufficient; retain as a lead without spending an AI call")
+      "bridge exists, but insufficient task-specific overlap; retain as a lead without spending an AI call")
     candidate["transfer_plausibility_score"]=transfer_score
     candidate["cross_field_distance_score"]=distance_score
     candidate["opportunity_score"]=transfer_score
