@@ -283,9 +283,33 @@ def build_problem_solution_report(papers,errors,days,opportunity=None):
     rejected=sum(1 for c in reviewed if c.get("ai_analysis",{}).get("verdict")=="reject")
     investigate=sum(1 for c in reviewed if c.get("ai_analysis",{}).get("verdict")=="investigate")
     extracted=[extract_statements(p) for p in papers]
+    diagnostics=candidate_generation_diagnostics(papers)
+    eligible_ai=sum(1 for c in candidates if c.get("ai_review_eligible"))
+    problem_papers=sum(1 for item in extracted if item["problems"])
+    method_papers=sum(1 for item in extracted if item["methods"])
+    abstract_papers=sum(1 for p in papers if (p.get("abstract") or "").strip())
+    mapped_papers=sum(bool(concepts(p.get("abstract") or "")) for p in papers)
+    selection_funnel={
+      "retrieved_records":len(papers),
+      "records_with_abstract":abstract_papers,
+      "records_with_ontology_phrases":mapped_papers,
+      "papers_with_unresolved_problem_cues":problem_papers,
+      "papers_with_eligible_method_statements":method_papers,
+      "problem_statements_checked":diagnostics["problem_statements_checked"],
+      "problem_statements_grounded_to_concepts":diagnostics["problem_statements_with_grounded_concept"],
+      "cross_field_paper_pairs_considered":diagnostics["cross_field_paper_pairs_considered"],
+      "pairs_without_grounded_problem_concept":diagnostics["pairs_rejected_without_grounded_problem_concept"],
+      "pairs_without_compatible_bridge":diagnostics["pairs_rejected_without_compatible_transfer_bridge"],
+      "pairs_with_phrase_grounded_bridge":diagnostics["pairs_with_compatible_transfer_bridge"],
+      "unique_candidate_pairs":len(candidates),
+      "eligible_for_ai_review":eligible_ai,
+      "actually_ai_reviewed":len(reviewed),
+      "open_access_full_text_selected":(opportunity or {}).get("full_text_papers_selected",0),
+      "interpretation":"Stage counts are retrieval funnel diagnostics, not scientific quality or discovery rates."
+    }
     return {"generated_at":datetime.now(timezone.utc).isoformat(),"window_days":days,"paper_count":len(papers),
       "ontology_version":ONTOLOGY_VERSION,"concept_count":len(CONCEPTS),
-      "mapped_paper_count":sum(bool(concepts(p.get("abstract") or "")) for p in papers),
+      "mapped_paper_count":mapped_papers,
       "full_text_paper_count":sum(p.get("full_text_status")=="extracted" for p in papers),
       "papers_with_problem_statements":sum(bool(x["problems"]) for x in extracted),
       "papers_with_method_statements":sum(bool(x["methods"]) for x in extracted),
@@ -295,15 +319,20 @@ def build_problem_solution_report(papers,errors,days,opportunity=None):
         "investigate_candidates":investigate,"unreviewed_candidates":len(candidates)-len(reviewed)},
       "problem_solution_candidates":candidates,"ai_reasoning":ai_status,
       "opportunity_screening":opportunity or {},
-      "candidate_generation_diagnostics":candidate_generation_diagnostics(papers),
+      "selection_funnel":selection_funnel,
+      "candidate_generation_diagnostics":diagnostics,
       "citation_graph":build_citation_graph(papers),
       "source_counts":dict(Counter(p.get("source","Unknown") for p in papers)),
       "source_errors":errors,"status":"complete" if papers and not errors else ("partial" if papers else "no_data"),
-      "method":"Metadata-first opportunity triage, explicit cross-field problem-to-method evidence, then a bounded open-access PDF stage and optional free-model reasoning.",
+      "method":"Bounded recent-paper retrieval, metadata/abstract normalization and deduplication, phrase-grounded problem/method extraction, cross-field ontology bridge screening, task-specific ranking, a capped open-access full-text stage, then optional free-model adversarial review.",
+      "selection_scope":{"is_exhaustive_global_search":False,
+        "description":"The current workflow queries bounded recent windows from three public APIs. It does not crawl or search hundreds of thousands of records per run.",
+        "scale_path":"To cover hundreds of thousands of papers, add paginated historical ingestion, persistent metadata indexing, incremental updates and inverted-index candidate retrieval before increasing AI review."},
       "evidence_policy":"Paper snippets are source text; heuristic scores rank retrieval opportunities only; AI analysis is separately labeled as a hypothesis.",
       "limitations":["Scores are deterministic retrieval heuristics, not calibrated probabilities or scientific quality estimates.",
        "Only openly linked PDFs are retrieved; paywalled papers are not bypassed.",
        "PDF extraction can fail for scanned or malformed documents; abstracts remain fallback.",
-       "AI reasoning uses a maximum of two top-ranked pairs per run and only configured free providers.",
+       "AI reasoning uses a maximum of two eligible pairs per run and only configured free providers; eligible means a bridge plus concrete task alignment.",
+        "The current scan is a bounded sample (up to the configured per-source cap), not a comprehensive search of the global literature.",
        "Phrase-cue extraction can miss implicit problems or methods; citation and topic metadata are supporting context, not proof.",
        "No candidate is a validated discovery until independently checked and experimentally tested."]}
