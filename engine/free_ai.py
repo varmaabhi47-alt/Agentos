@@ -108,7 +108,10 @@ def analyse(candidates,papers,max_pairs=2):
       pairs.append({"id":i,"problem_paper":c.get("problem_paper"),"problem_field":c.get("problem_field"),
         "problem_sentence":c.get("problem_statement"),"problem_text":(a.get("full_text") or a.get("abstract") or "")[:2500],
         "method_paper":c.get("method_paper"),"method_field":c.get("method_field"),
-        "method_sentence":c.get("candidate_method_statement"),"method_text":(b.get("full_text") or b.get("abstract") or "")[:2500]})
+        "method_sentence":c.get("candidate_method_statement"),"method_text":(b.get("full_text") or b.get("abstract") or "")[:2500],
+        "mapped_bridges":c.get("transfer_paths",[]),"shared_task_terms":c.get("shared_problem_method_task_terms",[]),
+        "title_task_terms":c.get("shared_title_task_terms",[]),"retrieval_score":c.get("opportunity_score"),
+        "evidence_tier":c.get("transfer_evidence_tier")})
     prompt=("Act as an adversarial scientific reviewer. Assess whether each method could plausibly address "
       "the other paper's problem, and actively look for reasons the transfer may fail. Return concise JSON only: "
       "{\"analyses\":[{\"id\":0,\"verdict\":\"reject|investigate\",\"verdict_reason\":\"...\","
@@ -116,11 +119,14 @@ def analyse(candidates,papers,max_pairs=2):
       "\"strongest_counterargument\":\"...\",\"hidden_assumptions\":[\"...\"],"
       "\"risks\":[\"...\"],\"experiment\":\"...\",\"kill_condition\":\"...\","
       "\"confidence\":\"low|medium\"}]}. "
-      "Reject when the method does not target the actual mechanism, outcome, scale, or bottleneck in the problem paper, "
-      "or when the match rests only on broad domain overlap. Investigate only when the supplied evidence supports a "
-      "specific plausible transfer and a discriminating experiment. Keep each text field to 1-2 sentences, list fields "
-      "to at most 3 items, and the whole response concise. Do not claim novelty. Do not invent citations, results, "
-      "datasets, or facts. If the supplied papers do not establish a point, label it unknown.\n"
+      "Treat the supplied bridge labels and heuristic score as retrieval clues, not proof. Check whether the method's "
+      "actual inputs, outputs, assumptions, mechanism, scale, and target outcome fit the stated problem. "
+      "Reject generic matches based on broad terms such as machine learning, deep learning, neural networks, or analysis "
+      "unless a specific task/mechanism transfer is supported by the paper text. Reject when the method does not target "
+      "the actual bottleneck. Investigate only when evidence supports a specific plausible transfer and a discriminating "
+      "experiment. Keep each text field to 1-2 sentences, list fields to at most 3 items, and the whole response concise. "
+      "Do not claim novelty. Do not invent citations, results, datasets, or facts. If the supplied papers do not establish "
+      "a point, label it unknown.\n"
       +json.dumps(pairs,ensure_ascii=False))
     failures=[]
     for provider,key in available:
