@@ -158,8 +158,8 @@ def extract_statements(paper):
     if full and text is full:
         lines=text.splitlines()
         for index,line in enumerate(lines):
-            if re.match(r"^\\s*(?:#{1,6}\\s*)?(?:\\d+(?:\\.\\d+)*[.)]?\\s*)?(?:references|bibliography|works cited|literature cited)\\s*$",line.strip(),re.I):
-                text="\\n".join(lines[:index])
+            if re.match(r"^\s*(?:#{1,6}\s*)?(?:\d+(?:\.\d+)*[.)]?\s*)?(?:references|bibliography|works cited|literature cited)\s*$",line.strip(),re.I):
+                text="\n".join(lines[:index])
                 break
     named_sections=extract_named_research_sections(full) if full else {}
     problem_candidates=[]; problem_sources={}
