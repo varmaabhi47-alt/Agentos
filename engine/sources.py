@@ -352,7 +352,7 @@ def _target_pdf_sections(text):
     for line in lines:
         value=" ".join(line.strip().split()).strip(" .:-")
         low=value.casefold()
-        normalized=re.sub(r"^\\d+(?:\\.\\d+)*\\s+","",low).strip(" .:-")
+        normalized=re.sub(r"^\d+(?:\.\d+)*\s+","",low).strip(" .:-")
         matched=None
         for section,names in headings.items():
             if normalized in names or any(normalized.startswith(name+" ") for name in names):
