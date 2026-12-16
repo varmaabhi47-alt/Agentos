@@ -29,6 +29,7 @@ CONCEPTS = {
         "machine learning", "deep learning", "neural network",
         "representation learning", "self-supervised learning",
         "transfer learning", "few-shot learning", "domain adaptation", "domain generalization", "domain generalisation",
+        "cost-sensitive learning", "resampling methods", "anomaly detection", "ensemble learning", "model compression",
     ),
     "computer vision": (
         "computer vision", "visual perception", "image segmentation",
@@ -48,7 +49,7 @@ CONCEPTS = {
     "causal inference": (
         "causal inference", "causal discovery", "causal effect estimation",
         "structural causal model", "potential outcomes framework",
-        "difference-in-differences", "transportability analysis", "transportability estimation", "generalizability analysis", "generalisability analysis",
+        "difference-in-differences", "causal identification", "instrumental variable analysis", "natural experiment", "natural experiments", "unmeasured confounding", "transportability analysis", "transportability estimation", "generalizability analysis", "generalisability analysis",
     ),
     "optimal control": (
         "optimal control", "model predictive control", "linear quadratic regulator",
@@ -69,7 +70,7 @@ CONCEPTS = {
         "information bottleneck", "entropy coding", "channel capacity",
     ),
     "optimization": (
-        "convex optimization", "convex optimisation", "combinatorial optimization",
+        "convex optimization", "convex optimisation", "approximate optimization", "approximate optimisation", "combinatorial optimization",
         "combinatorial optimisation", "stochastic optimization",
         "stochastic optimisation", "mixed-integer programming",
         "linear programming", "integer programming",
@@ -235,7 +236,7 @@ CONCEPTS = {
         "logistic regression", "mixed-effects model", "mixed effects model",
         "analysis of variance", "anova", "survival analysis",
         "time-series analysis", "time series analysis", "sensitivity analysis",
-        "uncertainty quantification", "measurement error modelling", "measurement error modeling", "latent variable modelling", "latent variable modeling", "longitudinal data analysis", "panel data analysis", "multilevel modelling", "multilevel modeling", "external validation", "mann-whitney u test", "mann whitney u test",
+        "uncertainty quantification", "conformal prediction", "calibrated prediction", "ensemble uncertainty estimation", "measurement error modelling", "measurement error modeling", "latent variable modelling", "latent variable modeling", "longitudinal data analysis", "panel data analysis", "multilevel modelling", "multilevel modeling", "external validation", "mann-whitney u test", "mann whitney u test",
         "mann-whitney u tests", "mann whitney u tests",
         "wilcoxon signed-rank test", "wilcoxon signed rank test",
         "wilcoxon signed-rank tests", "wilcoxon signed rank tests",
