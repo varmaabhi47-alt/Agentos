@@ -164,7 +164,7 @@ def score_candidate(candidate, papers_by_url):
       if structural_ok else
       "evidence-backed bridge plus concrete task overlap"
       if ai_review_eligible else
-      "retained as a retrieval lead; evidence strength, primary-method status or task alignment did not pass the AI-review gate")
+      "retained as a retrieval lead; insufficient task-specific overlap or evidence/primary-method requirements for AI review")
     candidate["transfer_plausibility_score"]=transfer_score
     candidate["cross_field_distance_score"]=distance_score
     candidate["opportunity_score"]=transfer_score
