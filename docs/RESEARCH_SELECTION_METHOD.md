@@ -1,6 +1,6 @@
 # How the Scientific Research Selection Pipeline Works
 
-Last updated: 2026-12-16
+Last updated: 2026-12-16 (ontology v3.0 pipeline upgrade)
 
 ## Executive summary
 
@@ -20,7 +20,7 @@ Three sources are queried independently:
 | arXiv API | Recent preprints, abstracts, categories, authors and PDF links | Submitted-date window; newest first; maximum 100 |
 | Europe PMC REST API | Biomedical and life-science records, abstracts, DOI/PMID/PMCID, cited-by count and explicitly open-access PDF links | First publication date window; maximum 100 |
 
-The default lookback is seven days. A manual run can change the window up to the code's configured maximum of 30 days and can change the per-source cap up to 100. These are API retrieval limits, not estimates of how many papers exist in those disciplines.
+The default problem-paper lookback is seven days, configurable up to 30 days. Method retrieval is decoupled: a bounded OpenAlex historical query covers roughly 6–36 month-old records, and only papers with extracted method statements are upserted into data/method_index.jsonl with stable source-payload hashes. The workflow commits this persistent JSONL index and pairs it against new problem papers. It is bounded, not a complete historical corpus.
 
 ### Citation expansion
 
@@ -88,7 +88,7 @@ Broad subjects or materials are not accepted as methods just because a sentence 
 
 ## 6. Map exact phrases to the versioned ontology
 
-The ontology is currently version 2.7 and contains 52 named concepts. Each concept has a curated set of exact phrases and variants. Examples include:
+The ontology is now version 3.0. It retains domain and method concepts and adds seven structural, domain-agnostic problem abstractions: Each concept has a curated set of exact phrases and variants. Examples include:
 
 - “deep learning” and “transfer learning” → machine learning;
 - “graph neural network” and “message passing neural network” → graph learning;
@@ -96,7 +96,7 @@ The ontology is currently version 2.7 and contains 52 named concepts. Each conce
 - “transfusion reaction reporting” and “transfusion safety” → hemovigilance;
 - “finite element method” → finite element analysis.
 
-Phrase matching uses word boundaries. Isolated generic words are intentionally avoided. Version 2.7 removes “systematic review” and randomized controlled trial from the statistical-modelling concept: a review type or trial design is not, by itself, a statistical modelling technique. Version 2.7 also tightens AI eligibility so a single generic title word such as “mechanisms” cannot qualify a pair; title-based alignment now requires at least two shared title terms. The ontology is not an embedding model and does not infer arbitrary semantic similarity. It is inspectable and can miss synonyms or newly emerging techniques.
+Phrase matching uses word boundaries. Isolated generic words are intentionally avoided. Version 2.7 removed “systematic review” and randomized controlled trial from statistical modelling. Version 3.0 adds irregularly_sampled_time_series, small_sample_high_dimensional, non_stationary_distribution_shift, sparse_noisy_observations, combinatorial_constraint_satisfaction, multi_scale_coupling, and partial_observability_latent_state. Each has curated directional links to compatible method families. Structural phrases must be grounded in the problem statement; this is an alternate deterministic AI-gate path, not an inferred semantic match. The ontology is not an embedding model and does not infer arbitrary semantic similarity. It is inspectable and can miss synonyms or newly emerging techniques.
 
 ## 7. Form cross-field problem-to-method pairs
 
@@ -120,21 +120,12 @@ Only one candidate is retained per distinct problem-paper/method-paper pair, eve
 
 ## 8. Rank candidates and decide whether AI review is justified
 
-The ranking score is a transparent heuristic, not a probability. Its components include:
+Ranking is now split into two inspectable 0–100 axes:
 
-| Component | Maximum contribution |
-|---|---:|
-| Specific title/task alignment | 20 |
-| Shared concrete task terms | 15 |
-| Phrase-grounded ontology bridge | 35 |
-| Problem/method sentence lexical alignment | 15 |
-| Different research fields | 15 |
-| Explicit problem and method cues | 10 |
-| Both papers have an open PDF link | 5 |
-| Citation-neighbour context | 12 |
-| Shared OpenAlex topic context | 8 |
+- **transfer_plausibility_score:** phrase-grounded domain/structural bridge strength, concrete mechanism overlap, specific title-task alignment and problem/method sentence lexical alignment.
+- **cross_field_distance_score:** a novelty/distance proxy. Direct citations, related-work links, shared references, shared OpenAlex topics and bounded prior-art hits reduce this score because they suggest the pair may already be connected or known.
 
-The total is capped at 100. Some components can overlap, so the score is a ranking aid, not a calibrated quality estimate. Citation links and shared references are context only; they are not proof of validity or novelty.
+These are heuristics, not probabilities. Cross-field status and explicit cue presence are enforced during pair generation, so they are not added as mandatory score bonuses. Open-PDF availability is exposed as open_access_full_text_available and both_papers_open_access_pdf; it is operational metadata for full-text selection, not scientific quality.
 
 ### New stricter AI-review gate
 
@@ -151,7 +142,7 @@ This is designed to stop cases such as a molecular-viscosity problem being paire
 
 After the initial abstract ranking, the pipeline selects distinct papers participating in the highest-ranked pairs, subject to a hard cap of five documents per run. It downloads only PDFs explicitly linked as open access by the source or arXiv. It does not bypass paywalls.
 
-PDF handling has size and extraction limits. Scanned or malformed files can fail; when that happens, the abstract remains the evidence fallback and the failure is recorded. The system does not treat a failed PDF download as a negative scientific result.
+PDF handling has size and extraction limits. The parser prioritizes Methods, Limitations and Discussion sections, retains them separately, and sends those targeted sections to the adversarial reviewer. Scanned or malformed files can fail; when that happens, the abstract remains the evidence fallback and the failure is recorded. The reviewer logs abstract_only_verdict and, where sections exist, full_text_verdict; full-text flips are counted in diagnostics. The system does not treat a failed PDF download as a negative scientific result.
 
 ## 10. Optional free-tier adversarial AI review
 
@@ -170,7 +161,7 @@ The allowed outcomes are “reject” or “investigate.” “Investigate” me
 
 ## 11. Citation context and novelty warnings
 
-OpenAlex reference lists, related works, direct citation links, shared references and bounded citation-parent links are attached when available. A detected direct relationship can warn that a connection may already be known.
+For up to five deterministic-gated candidates per run, the engine issues one bounded OpenAlex query combining the exact problem and method cue phrases. Matching work count and top work IDs are attached as a likely_known_transfer warning. OpenAlex reference lists, related works, direct citation links, shared references and bounded citation-parent links are also attached when available. A detected direct relationship can warn that a connection may already be known.
 
 The absence of a link in this limited graph does **not** establish novelty. Citation metadata is incomplete, cross-source coverage is uneven, and the graph is intentionally bounded.
 
@@ -223,3 +214,21 @@ It identified 65 papers with problem statements, 24 with method statements and 2
 ## Scientific integrity rule
 
 A candidate is a question to investigate. It becomes a scientific finding only after the original papers are checked, assumptions and baselines are understood, an experiment is run, and the result survives independent scrutiny—including negative results.
+
+## 14. Evaluation benchmark and live audit
+
+eval/benchmark_pairs.jsonl is the versioned benchmark input and eval/runner.py computes precision, recall and pass-through rates overall, by evidence tier and by field pair. Labels are true_transfer, false_positive and hard_negative. The checked-in seed records are explicitly marked provisional regression fixtures; they are **not** a 50–100-pair human-labelled gold set and must not be presented as validated benchmark performance. The harness accepts additional human-labelled records in the same JSONL schema. Run it with:
+
+```bash
+python eval/runner.py
+```
+
+Every live run writes data/audit/latest.json with bounded samples of unresolved problem cues, rejected method cue sentences and pairs gated out of AI review. This makes false negatives and deterministic gate exclusions inspectable without sending them to an LLM.
+
+## 15. Integrity and operational limits
+
+The historical method index and recent problem window are separate. The method backfill is capped at 100 OpenAlex results per run and stores only records with an explicit extracted method statement and a publication date between approximately six and 36 months old. This is not a complete backfill and may still starve uncommon method families. The index is repository-persisted JSONL, not a distributed database.
+
+The prior-art query is a bounded phrase search, not a systematic novelty review. A positive hit is a warning; zero hits do not establish novelty. Title-plus-first-author fallback deduplication helps merge arXiv/journal versions when primary identifiers are absent or differ, but title/author collisions remain possible.
+
+The evaluation harness must be expanded to at least 50–100 independently human-labelled pairs before aggregate metrics are treated as meaningful estimates of real-world precision or recall. Synthetic fixtures test code paths only.
