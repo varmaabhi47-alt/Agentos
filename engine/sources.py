@@ -105,14 +105,14 @@ def fetch_openalex(days=7,limit=100):
           "cited_by_count":item.get("cited_by_count",0)})
     return output
 
-def fetch_openalex_method_backfill(limit=100,min_age_days=180,max_age_days=1095):
+def fetch_openalex_method_backfill(limit=100,min_age_days=180,max_age_days=1095,page=1):
     """Fetch a bounded historical method-paper pool, separate from the recent problem window."""
     today=date.today()
     newer=(today-timedelta(days=max(1,min_age_days))).isoformat()
     older=(today-timedelta(days=max(min_age_days+1,max_age_days))).isoformat()
     params={"filter":f"from_publication_date:{older},to_publication_date:{newer},type:article|preprint",
       "search":"method OR framework OR algorithm OR estimation OR optimization",
-      "sort":"cited_by_count:desc","per-page":str(min(max(int(limit),1),100)),
+      "sort":"publication_date:desc","per-page":str(min(max(int(limit),1),100)),\n      "page":str(min(max(int(page),1),100)),
       "select":"id,doi,title,publication_date,authorships,primary_topic,topics,abstract_inverted_index,ids,open_access,best_oa_location,primary_location,locations,referenced_works,related_works,cited_by_count"}
     payload=json.loads(_get(OPENALEX+"?"+urllib.parse.urlencode(params)).decode())
     output=[]
