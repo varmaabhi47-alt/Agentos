@@ -9,6 +9,44 @@ from engine import sources
 from engine.sources import _get, fetch_openalex_references, fetch_openalex, fetch_europe_pmc
 
 class SourceRetryTests(unittest.TestCase):
+    def test_structural_retrieval_uses_separate_semantic_and_boolean_requests(self):
+        payload={"results":[{
+          "id":"https://openalex.org/W900","doi":"https://doi.org/10.9999/structural",
+          "title":"Robust state estimation under incomplete observations",
+          "publication_date":"2024-01-01","authorships":[],
+          "primary_topic":{"field":{"display_name":"Mathematics"}},
+          "topics":[],"abstract_inverted_index":{"State":[0],"estimation":[1],
+          "methods":[2],"handle":[3],"missing":[4],"observations":[5]},
+          "ids":{},"open_access":{"is_oa":False},"best_oa_location":{},
+          "cited_by_count":3}]}
+        abstraction={"is_abstractable":True,
+          "semantic_query":"robust inference incomplete temporal observations",
+          "boolean_query":'"incomplete temporal" OR "robust inference"'}
+        with mock.patch("engine.sources._get",return_value=json.dumps(payload).encode()) as get:
+            from engine.sources import fetch_openalex_structural_methods
+            records,stats=fetch_openalex_structural_methods([abstraction],per_query=8,max_problem_queries=3)
+        self.assertEqual(get.call_count,2)
+        urls=[call.args[0] for call in get.call_args_list]
+        parsed=[urllib.parse.parse_qs(urllib.parse.urlparse(url).query) for url in urls]
+        self.assertTrue(any("search.semantic" in item for item in parsed))
+        self.assertTrue(any("search" in item and "search.semantic" not in item for item in parsed))
+        self.assertEqual(len(records),1)
+        self.assertEqual(stats["queries_attempted"],2)
+        self.assertEqual(records[0]["source"],"OpenAlex structural semantic retrieval")
+
+    def test_structural_retrieval_caps_queries_and_records(self):
+        abstractions=[{"is_abstractable":True,"semantic_query":f"query words {i}",
+          "boolean_query":f'"query words" OR "test phrase {i}"'} for i in range(5)]
+        with mock.patch("engine.sources._get",return_value=json.dumps({"results":[]}).encode()) as get:
+            from engine.sources import fetch_openalex_structural_methods
+            records,stats=fetch_openalex_structural_methods(abstractions,per_query=100,max_problem_queries=2)
+        self.assertEqual(get.call_count,4)
+        self.assertEqual(stats["queries_attempted"],4)
+        for call in get.call_args_list:
+            params=urllib.parse.parse_qs(urllib.parse.urlparse(call.args[0]).query)
+            self.assertEqual(params["per-page"],["10"])
+
+
     def test_retries_http_429_with_bounded_backoff(self):
         throttled = urllib.error.HTTPError(
             "https://example.org/data", 429, "Too Many Requests", {}, None
