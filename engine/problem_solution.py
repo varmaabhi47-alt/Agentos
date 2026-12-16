@@ -8,7 +8,7 @@ from engine.free_ai import analyse
 from engine.opportunity import rank_candidates
 from engine.citation_graph import build_citation_graph
 
-PROBLEM_CUES=("remain challenging","remains challenging","remain difficult","remains difficult",
+PROBLEM_CUES=("remain challenging","remains challenging","remain difficult","remains difficult","remain difficult to overcome",
  "limitation","limitations","research gap","knowledge gap","lack of","cannot","unable to",
  "poor performance","still difficult","future work","future research","open problem","unsolved",
  "bottleneck","not yet","has not been","have not been","underexplored","under-explored",
