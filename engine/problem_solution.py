@@ -32,7 +32,7 @@ METHOD_CUES=("we propose","we present","we introduce","we develop","we demonstra
 # Only technique/method families qualify as transferable methods.
 # Broad subject or material categories are intentionally excluded.
 METHOD_CONCEPTS = frozenset({
-    "reinforcement learning", "machine learning", "computer vision", "graph learning",
+    "reinforcement learning", "machine learning", "computer vision", "graph learning", "robotics", "multi-agent systems", "distributed computing",
     "bayesian inference", "causal inference", "optimal control", "control theory",
     "signal processing", "information theory", "optimization", "operations research",
     "network science", "topological data analysis", "federated learning",
