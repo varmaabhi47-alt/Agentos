@@ -37,12 +37,12 @@ The GitHub connection can push code but does not have permission to create the P
 The `.github/workflows/research.yml` workflow runs on relevant code changes, daily at 02:17 UTC, and manually. It commits `data/latest.json` only when the snapshot changes.
 
 ### Optional zero-cost AI providers
-Add any available keys under repository **Settings → Secrets and variables → Actions → New repository secret**:
-- `GEMINI_API_KEY` — tried first (Gemini free tier).
-- `GROQ_API_KEY` — tried second (Groq free plan). The default model is `openai/gpt-oss-120b`; the code allowlists only `openai/gpt-oss-120b`, `openai/gpt-oss-20b`, and `qwen/qwen3.8-27b`.
-- `OPENROUTER_API_KEY` — tried third, using `openrouter/free`.
 
-Providers are attempted in that order. If one fails or reaches its quota, the next configured free provider is tried. No paid model IDs, paid fallback, automatic billing, or plan upgrades are used. Provider free-tier availability and quotas can change; confirm the account remains on its free plan. AI output is always labelled as a hypothesis, never as a verified scientific result.
+Add either or both keys under repository **Settings → Secrets and variables → Actions → New repository secret**:
+- `GEMINI_API_KEY` — receives the single strongest eligible cross-paper connection in each scan.
+- `GROQ_API_KEY` — reviews the remaining eligible connections. If Gemini is not configured or its request fails, Groq may review that strongest pair instead.
+
+The review budget remains capped at two distinct method papers per scan. Candidate ranking is deterministic and evidence-gated before provider routing. Only free-tier Gemini and Groq endpoints/models are used; there is no OpenRouter, paid model, paid fallback, automatic billing, or plan upgrade. Provider free-tier availability and quotas can change. AI output is always labelled as a hypothesis, never as a verified scientific result.
 
 ## How paper selection works
 
