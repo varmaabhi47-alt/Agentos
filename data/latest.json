@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-16T02:23:57.747388+00:00",
+  "generated_at": "2026-12-16T02:27:13.316875+00:00",
   "window_days": 7,
   "paper_count": 215,
   "ontology_version": "2.6",
@@ -9,11 +9,11 @@
   "papers_with_problem_statements": 33,
   "papers_with_method_statements": 16,
   "candidate_count": 7,
-  "candidate_count_after_adversarial_review": 7,
+  "candidate_count_after_adversarial_review": 6,
   "adversarial_review": {
     "reviewed_candidates": 1,
-    "rejected_candidates": 0,
-    "investigate_candidates": 1,
+    "rejected_candidates": 1,
+    "investigate_candidates": 0,
     "unreviewed_candidates": 6
   },
   "problem_solution_candidates": [
@@ -23,52 +23,50 @@
       "problem_field": "Medicine",
       "problem_date": "2026-12-16",
       "problem_source": "OpenAlex",
-      "problem_statement": "While senior students exhibited higher baseline and final scores (Spearman rho = 0.26), the lack of significant correlation",
+      "problem_statement": "reporting of ATRs remains a major hurdle, often attributed to a lack of formal training, ignorance of reporting channels,",
       "method_paper": "Impact of an Ayushvigilance Training Module on Knowledge of Nursing and Allied Health Students in India: A Pre-Post Intervention Study",
       "method_url": "https://doi.org/10.5281/zenodo.24359845",
       "method_field": "Pharmacology, Toxicology and Pharmaceutics",
       "method_date": "2026-12-16",
       "method_source": "OpenAlex",
       "method_citation_parents": [],
-      "candidate_method_statement": "Wilcoxon Signed-Rank Test was used to compare pre- and post-intervention scores.",
-      "shared_terms": [
-        "scores"
-      ],
+      "candidate_method_statement": "assessed using a validated structured questionnaire administered via Google",
+      "shared_terms": [],
       "mapped_bridges": [
-        "statistical modelling → statistical modelling"
+        "hemovigilance → survey methods"
       ],
       "transfer_paths": [
         {
-          "problem_concept": "statistical modelling",
-          "method_concept": "statistical modelling",
-          "bridge_type": "shared_concept",
+          "problem_concept": "hemovigilance",
+          "method_concept": "survey methods",
+          "bridge_type": "curated_method_transfer",
           "problem_phrases": [
-            "spearman correlation"
+            "transfusion reaction reporting"
           ],
           "method_phrases": [
-            "wilcoxon signed-rank test"
+            "structured questionnaire"
           ],
-          "rationale": "Both statements explicitly mention the same mapped technical concept."
+          "rationale": "survey methods is a curated candidate method family for problems involving hemovigilance; applicability requires scientific review."
         }
       ],
       "problem_concepts": [
-        "statistical modelling"
+        "hemovigilance"
       ],
       "method_concepts": [
-        "statistical modelling"
+        "survey methods"
       ],
       "problem_concept_evidence": {
-        "statistical modelling": [
-          "spearman correlation"
+        "hemovigilance": [
+          "transfusion reaction reporting"
         ]
       },
       "method_concept_evidence": {
-        "statistical modelling": [
-          "wilcoxon signed-rank test"
+        "survey methods": [
+          "structured questionnaire"
         ]
       },
       "concept_evidence_scope": "same_paper_abstract_or_extracted_full_text",
-      "lexical_overlap": 0.0556,
+      "lexical_overlap": 0.0,
       "evidence_scope": "open_access_full_text",
       "interpretation": "Unverified cross-field hypothesis. This method has not been shown to solve the target problem.",
       "validation_needed": [
@@ -91,10 +89,10 @@
         "related_work_link": false,
         "caveat": "This is a citation-screening warning only. No direct link does not establish novelty; the search is incomplete."
       },
-      "opportunity_score": 54,
+      "opportunity_score": 50,
       "score_components": {
         "explicit_phrase_grounded_transfer_bridge": 20,
-        "problem_method_text_alignment": 4,
+        "problem_method_text_alignment": 0,
         "cross_field_transfer": 15,
         "problem_and_method_cues": 10,
         "open_access_full_text_potential": 5,
@@ -103,28 +101,27 @@
       },
       "score_reasons": [
         "1 phrase-grounded concept/transfer bridge(s)",
+        "1 curated directional method-transfer path(s); expert validation required",
         "both papers expose an open PDF link"
       ],
       "score_type": "heuristic_retrieval_score_not_probability",
       "ai_analysis": {
-        "verdict": "investigate",
-        "verdict_reason": "Both papers evaluate a brief 45-minute structured educational intervention using pre-post quasi-experimental designs on similar student populations in India, targeting analogous safety surveillance training domains.",
-        "mechanism": "Deploying a targeted 45-minute PowerPoint educational module to improve questionnaire-assessed safety monitoring knowledge among nursing and allied health students.",
+        "verdict": "reject",
+        "verdict_reason": "The method addresses Ayushvigilance (safety monitoring for Ayurveda, Yoga, Unani, Siddha, and Homoeopathy drugs), whereas the problem paper targets hemovigilance (blood transfusion adverse reaction reporting).",
+        "mechanism": "Educational intervention targeting adverse drug reaction reporting versus blood transfusion reaction reporting.",
         "compatibility_checks": [
-          "Both studies target nursing and allied health students in India.",
-          "Both use a pre-test/post-test quasi-experimental design with structured questionnaires."
+          "Target domains differ between herbal/traditional medicine safety and blood transfusion safety."
         ],
-        "strongest_counterargument": "Ayushvigilance and hemovigilance involve different reporting channels, terminologies, and clinical workflows, meaning the specific cognitive impact may not directly transfer.",
+        "strongest_counterargument": "Both interventions use a 45-minute structured educational module administered to nursing and allied health students.",
         "hidden_assumptions": [
-          "Assumes that knowledge retention and educational responsiveness are uniform across different pharmacovigilance domains like ASU & H drugs and blood transfusion safety."
+          "Knowledge gaps and reporting behaviors regarding traditional medicine safety map directly onto blood transfusion procedures."
         ],
         "risks": [
-          "Domain-specific misconceptions in hemovigilance may require different pedagogical adjustments compared to natural product safety.",
-          "Cross-contamination if participants overlap between the two closely timed studies."
+          "Applying a module focused on natural product safety misconceptions fails to address specific hemovigilance hurdles like transfusion reaction forms and nodal agencies."
         ],
-        "experiment": "Apply the Ayushvigilance training module structure and non-parametric statistical evaluation (Wilcoxon Signed-Rank Test) to a hemovigilance cohort to compare score gain distributions against parametric paired t-tests.",
-        "kill_condition": "If the domain-specific questionnaire items show zero score improvement or negative correlation due to confusion between adverse drug reactions and transfusion reactions.",
-        "confidence": "medium",
+        "experiment": "Deploy the Ayushvigilance module to measure hemovigilance knowledge scores and actual transfusion reaction reporting rates.",
+        "kill_condition": "Failure to improve institutional rates of transfusion reaction form submissions due to irrelevant content domain.",
+        "confidence": "low",
         "label": "AI-generated hypothesis and adversarial review; independently verify against both papers."
       }
     },
@@ -312,7 +309,7 @@
       "problem_field": "Medicine",
       "problem_date": "2026-12-16",
       "problem_source": "OpenAlex",
-      "problem_statement": "While senior students exhibited higher baseline and final scores (Spearman rho = 0.26), the lack of significant correlation",
+      "problem_statement": "reporting of ATRs remains a major hurdle, often attributed to a lack of formal training, ignorance of reporting channels,",
       "method_paper": "A hierarchical cluster analysis of state-trait anxiety, mindfulness and self-efficacy: profiling foreign language classroom anxiety among secondary school students in Selangor, Malaysia",
       "method_url": "https://doi.org/10.1108/aeds-08-2025-0422",
       "method_field": "Arts and Humanities",
@@ -320,37 +317,35 @@
       "method_source": "OpenAlex",
       "method_citation_parents": [],
       "candidate_method_statement": "Pearson correlation analysis was used to explore relationships between variables within each cluster and one way analysis of variance (ANOVA) was used to explore differences between clusters.",
-      "shared_terms": [
-        "correlation"
-      ],
+      "shared_terms": [],
       "mapped_bridges": [
-        "statistical modelling → statistical modelling"
+        "hemovigilance → statistical modelling"
       ],
       "transfer_paths": [
         {
-          "problem_concept": "statistical modelling",
+          "problem_concept": "hemovigilance",
           "method_concept": "statistical modelling",
-          "bridge_type": "shared_concept",
+          "bridge_type": "curated_method_transfer",
           "problem_phrases": [
-            "spearman correlation"
+            "transfusion reaction reporting"
           ],
           "method_phrases": [
             "analysis of variance",
             "anova",
             "pearson correlation"
           ],
-          "rationale": "Both statements explicitly mention the same mapped technical concept."
+          "rationale": "statistical modelling is a curated candidate method family for problems involving hemovigilance; applicability requires scientific review."
         }
       ],
       "problem_concepts": [
-        "statistical modelling"
+        "hemovigilance"
       ],
       "method_concepts": [
         "statistical modelling"
       ],
       "problem_concept_evidence": {
-        "statistical modelling": [
-          "spearman correlation"
+        "hemovigilance": [
+          "transfusion reaction reporting"
         ]
       },
       "method_concept_evidence": {
@@ -361,7 +356,7 @@
         ]
       },
       "concept_evidence_scope": "same_paper_abstract_or_extracted_full_text",
-      "lexical_overlap": 0.037,
+      "lexical_overlap": 0.0,
       "evidence_scope": "mixed_full_text_and_abstract",
       "interpretation": "Unverified cross-field hypothesis. This method has not been shown to solve the target problem.",
       "validation_needed": [
@@ -384,10 +379,10 @@
         "related_work_link": false,
         "caveat": "This is a citation-screening warning only. No direct link does not establish novelty; the search is incomplete."
       },
-      "opportunity_score": 48,
+      "opportunity_score": 45,
       "score_components": {
         "explicit_phrase_grounded_transfer_bridge": 20,
-        "problem_method_text_alignment": 3,
+        "problem_method_text_alignment": 0,
         "cross_field_transfer": 15,
         "problem_and_method_cues": 10,
         "open_access_full_text_potential": 0,
@@ -395,7 +390,8 @@
         "topic_context": 0
       },
       "score_reasons": [
-        "1 phrase-grounded concept/transfer bridge(s)"
+        "1 phrase-grounded concept/transfer bridge(s)",
+        "1 curated directional method-transfer path(s); expert validation required"
       ],
       "score_type": "heuristic_retrieval_score_not_probability"
     },
@@ -690,8 +686,8 @@
     "scores_are_probabilities": false
   },
   "candidate_generation_diagnostics": {
-    "problem_statements_checked": 57,
-    "problem_statements_with_grounded_concept": 4,
+    "problem_statements_checked": 56,
+    "problem_statements_with_grounded_concept": 3,
     "problem_statements_without_grounded_concept": 53,
     "method_statements_checked": 32,
     "method_statements_without_method_family": 0,
@@ -704,7 +700,6 @@
     "cross_field_pairs_with_phrase_grounded_bridge": 7,
     "problem_concept_frequency": {
       "hemovigilance": 1,
-      "statistical modelling": 1,
       "causal inference": 1,
       "privacy-preserving computation": 1
     },
@@ -2341,11 +2336,6 @@
     "edges": [
       {
         "source": "https://openalex.org/W7220892613",
-        "target": "https://openalex.org/W7220959516",
-        "relation": "related_work"
-      },
-      {
-        "source": "https://openalex.org/W7220892613",
         "target": "https://openalex.org/W7220951317",
         "relation": "related_work"
       },
@@ -2355,18 +2345,8 @@
         "relation": "related_work"
       },
       {
-        "source": "https://openalex.org/W7220933817",
+        "source": "https://openalex.org/W7220892613",
         "target": "https://openalex.org/W7220959516",
-        "relation": "related_work"
-      },
-      {
-        "source": "https://openalex.org/W7220933817",
-        "target": "https://openalex.org/W7220951317",
-        "relation": "related_work"
-      },
-      {
-        "source": "https://openalex.org/W7220933817",
-        "target": "https://openalex.org/W7220892613",
         "relation": "related_work"
       },
       {
@@ -2375,7 +2355,17 @@
         "relation": "related_work"
       },
       {
-        "source": "https://openalex.org/W7220946253",
+        "source": "https://openalex.org/W7220933817",
+        "target": "https://openalex.org/W7220951317",
+        "relation": "related_work"
+      },
+      {
+        "source": "https://openalex.org/W7220933817",
+        "target": "https://openalex.org/W7220892613",
+        "relation": "related_work"
+      },
+      {
+        "source": "https://openalex.org/W7220933817",
         "target": "https://openalex.org/W7220959516",
         "relation": "related_work"
       },
@@ -2396,7 +2386,7 @@
       },
       {
         "source": "https://openalex.org/W7220946253",
-        "target": "https://openalex.org/W7220948830",
+        "target": "https://openalex.org/W7220959516",
         "relation": "related_work"
       },
       {
@@ -2405,13 +2395,28 @@
         "relation": "related_work"
       },
       {
-        "source": "https://openalex.org/W7220948830",
-        "target": "https://openalex.org/W7220951317",
+        "source": "https://openalex.org/W7220946253",
+        "target": "https://openalex.org/W7220948830",
         "relation": "related_work"
       },
       {
         "source": "https://openalex.org/W7220948830",
         "target": "https://openalex.org/W7220946253",
+        "relation": "related_work"
+      },
+      {
+        "source": "https://openalex.org/W7220948830",
+        "target": "https://openalex.org/W7220951317",
+        "relation": "related_work"
+      },
+      {
+        "source": "https://openalex.org/W7220951317",
+        "target": "https://openalex.org/W7220946253",
+        "relation": "related_work"
+      },
+      {
+        "source": "https://openalex.org/W7220951317",
+        "target": "https://openalex.org/W7220933817",
         "relation": "related_work"
       },
       {
@@ -2421,16 +2426,11 @@
       },
       {
         "source": "https://openalex.org/W7220951317",
-        "target": "https://openalex.org/W7220933817",
-        "relation": "related_work"
-      },
-      {
-        "source": "https://openalex.org/W7220951317",
         "target": "https://openalex.org/W7220892613",
         "relation": "related_work"
       },
       {
-        "source": "https://openalex.org/W7220951317",
+        "source": "https://openalex.org/W7220959516",
         "target": "https://openalex.org/W7220946253",
         "relation": "related_work"
       },
@@ -2447,11 +2447,6 @@
       {
         "source": "https://openalex.org/W7220959516",
         "target": "https://openalex.org/W7220892613",
-        "relation": "related_work"
-      },
-      {
-        "source": "https://openalex.org/W7220959516",
-        "target": "https://openalex.org/W7220946253",
         "relation": "related_work"
       },
       {
@@ -2461,17 +2456,17 @@
       },
       {
         "source": "https://openalex.org/W7221029331",
+        "target": "https://openalex.org/W7220946253",
+        "relation": "related_work"
+      },
+      {
+        "source": "https://openalex.org/W7221029331",
         "target": "https://openalex.org/W7220951317",
         "relation": "related_work"
       },
       {
         "source": "https://openalex.org/W7221029331",
         "target": "https://openalex.org/W7220948830",
-        "relation": "related_work"
-      },
-      {
-        "source": "https://openalex.org/W7221029331",
-        "target": "https://openalex.org/W7220946253",
         "relation": "related_work"
       },
       {
@@ -2486,12 +2481,12 @@
       },
       {
         "source": "https://openalex.org/W7250241878",
-        "target": "https://openalex.org/W1984844785",
+        "target": "https://openalex.org/W1480663984",
         "relation": "cites"
       },
       {
         "source": "https://openalex.org/W7250241878",
-        "target": "https://openalex.org/W1480663984",
+        "target": "https://openalex.org/W1984844785",
         "relation": "cites"
       },
       {
@@ -2511,17 +2506,12 @@
       },
       {
         "source": "https://openalex.org/W7250342356",
-        "target": "https://openalex.org/W2478965046",
-        "relation": "cites"
-      },
-      {
-        "source": "https://openalex.org/W7250342356",
         "target": "https://openalex.org/W2044851203",
         "relation": "cites"
       },
       {
-        "source": "https://openalex.org/W7250400693",
-        "target": "https://openalex.org/W1963394997",
+        "source": "https://openalex.org/W7250342356",
+        "target": "https://openalex.org/W2478965046",
         "relation": "cites"
       },
       {
@@ -2531,7 +2521,17 @@
       },
       {
         "source": "https://openalex.org/W7250400693",
+        "target": "https://openalex.org/W1963394997",
+        "relation": "cites"
+      },
+      {
+        "source": "https://openalex.org/W7250400693",
         "target": "https://openalex.org/W4285020871",
+        "relation": "cites"
+      },
+      {
+        "source": "https://openalex.org/W7251601395",
+        "target": "https://openalex.org/W2580068344",
         "relation": "cites"
       },
       {
@@ -2545,23 +2545,18 @@
         "relation": "cites"
       },
       {
-        "source": "https://openalex.org/W7251601395",
-        "target": "https://openalex.org/W2580068344",
-        "relation": "cites"
-      },
-      {
         "source": "https://openalex.org/W7251843349",
         "target": "https://openalex.org/W1641003075",
         "relation": "cites"
       },
       {
         "source": "https://openalex.org/W7251843349",
-        "target": "https://openalex.org/W1205215586",
+        "target": "https://openalex.org/W239833042",
         "relation": "cites"
       },
       {
         "source": "https://openalex.org/W7251843349",
-        "target": "https://openalex.org/W239833042",
+        "target": "https://openalex.org/W1205215586",
         "relation": "cites"
       },
       {
