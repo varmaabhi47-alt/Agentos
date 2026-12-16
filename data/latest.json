@@ -1,22 +1,645 @@
 {
-  "generated_at": "2026-12-16T03:32:16.964457+00:00",
+  "generated_at": "2026-12-16T03:49:19.285624+00:00",
   "window_days": 7,
-  "paper_count": 322,
+  "paper_count": 337,
   "ontology_version": "3.0",
   "concept_count": 59,
-  "mapped_paper_count": 63,
+  "mapped_paper_count": 78,
   "full_text_paper_count": 4,
-  "papers_with_problem_statements": 65,
-  "papers_with_method_statements": 33,
-  "candidate_count": 7,
-  "candidate_count_after_adversarial_review": 7,
+  "papers_with_problem_statements": 72,
+  "papers_with_method_statements": 48,
+  "candidate_count": 30,
+  "candidate_count_after_adversarial_review": 30,
   "adversarial_review": {
     "reviewed_candidates": 0,
     "rejected_candidates": 0,
     "investigate_candidates": 0,
-    "unreviewed_candidates": 7
+    "unreviewed_candidates": 30
   },
   "problem_solution_candidates": [
+    {
+      "problem_paper": "A perspective on the role of multi-criteria decision-making in assessing the sustainability of alternative shipping fuels",
+      "problem_url": "https://doi.org/10.1016/j.jclepro.2026.148658",
+      "problem_field": "Environmental Science",
+      "problem_date": "2026-06-19",
+      "problem_source": "OpenAlex method backfill",
+      "problem_statement": "The work indicates that: 1) future research should use Life Cycle Assessment for a more holistic approach to assessing the environmental impact of each fuel; 2) process simulation software can be used to develop the data required for comparing different fuel production pathways; 3) objective weighting methods can be used more in future research; 4) input from port stakeholders should be considered in future research; and 5) to generate a robust comparison, infrastructural requirements should be considered.",
+      "structural_abstraction": {
+        "is_abstractable": false,
+        "reject_reason": "no_supported_structural_bottleneck",
+        "stripped_domain_terms": [],
+        "abstraction_version": "1.0"
+      },
+      "method_paper": "Effect of a Brief Educational Intervention on Hemovigilance Knowledge among Nursing and Allied Health Students in India: A Quasi Experimental Study",
+      "method_url": "https://doi.org/10.5281/zenodo.24359910",
+      "method_field": "Medicine",
+      "method_date": "2026-12-16",
+      "method_source": "OpenAlex",
+      "method_citation_parents": [],
+      "candidate_method_statement": "was evaluated using the Paired t-test, while the Welch t-test was employed for comparing gains between different",
+      "shared_terms": [
+        "comparing",
+        "different"
+      ],
+      "mapped_bridges": [
+        "sustainability assessment → statistical modelling"
+      ],
+      "transfer_paths": [
+        {
+          "problem_concept": "sustainability assessment",
+          "method_concept": "statistical modelling",
+          "bridge_type": "curated_method_transfer",
+          "problem_phrases": [
+            "life cycle assessment"
+          ],
+          "method_phrases": [
+            "t-test"
+          ],
+          "rationale": "statistical modelling is a curated candidate method family for problems involving sustainability assessment; applicability requires scientific review."
+        }
+      ],
+      "problem_concepts": [
+        "sustainability assessment"
+      ],
+      "method_concepts": [
+        "statistical modelling"
+      ],
+      "problem_concept_evidence": {
+        "sustainability assessment": [
+          "life cycle assessment"
+        ]
+      },
+      "method_concept_evidence": {
+        "statistical modelling": [
+          "t-test"
+        ]
+      },
+      "concept_evidence_scope": "same_paper_abstract_or_extracted_full_text",
+      "lexical_overlap": 0.0526,
+      "evidence_scope": "mixed_full_text_and_abstract",
+      "interpretation": "Unverified cross-field hypothesis. This method has not been shown to solve the target problem.",
+      "validation_needed": [
+        "Verify claims and assumptions in both papers.",
+        "Compare against the target paper's baseline.",
+        "Run a controlled experiment and report negative results too."
+      ],
+      "citation_context": {
+        "direct_citation_link": false,
+        "problem_paper_cites_method_paper": false,
+        "direct_related_work_link": false,
+        "shared_reference_count": 0,
+        "shared_related_work_count": 0,
+        "shared_openalex_topics": false,
+        "support_is_context_not_proof": true
+      },
+      "prior_art_warning": {
+        "status": "likely_known_transfer",
+        "prior_art_hit_count": 181,
+        "top_matching_work_ids": [
+          "https://openalex.org/W90826118",
+          "https://openalex.org/W4410935190",
+          "https://openalex.org/W7222926664",
+          "https://openalex.org/W4408927237",
+          "https://openalex.org/W105270835"
+        ],
+        "caveat": "A hit is a warning for manual inspection; no hits do not establish novelty."
+      },
+      "novelty_audit": {
+        "status": "possible_prior_art_or_known_connection",
+        "problem_paper_cites_method_paper": false,
+        "citation_expansion_parent_match": false,
+        "related_work_link": false,
+        "caveat": "No detected link does not establish novelty; this bounded citation and phrase search is not proof of absence of prior art."
+      },
+      "shared_title_task_terms": [],
+      "shared_problem_method_task_terms": [
+        "comparing",
+        "different"
+      ],
+      "structural_problem_abstractions": [],
+      "transfer_evidence_tier": "curated_bridge_with_task_alignment",
+      "ai_review_eligible": true,
+      "ai_review_eligibility_reason": "phrase-grounded bridge plus concrete task overlap or strong title-task alignment",
+      "transfer_plausibility_score": 26,
+      "cross_field_distance_score": 70,
+      "opportunity_score": 26,
+      "score_components": {
+        "phrase_grounded_bridge_strength": 12,
+        "concrete_mechanism_overlap": 10,
+        "specific_problem_method_title_alignment": 0,
+        "specific_title_task_alignment": 0,
+        "problem_method_sentence_alignment": 4,
+        "structural_abstraction_bridge": 0,
+        "distance_penalty_direct_citation": 0,
+        "distance_penalty_related_work": 0,
+        "distance_penalty_shared_references": 0,
+        "distance_penalty_shared_topics": 0,
+        "distance_penalty_prior_art_hits": 30
+      },
+      "open_access_full_text_available": true,
+      "both_papers_open_access_pdf": true,
+      "score_reasons": [
+        "1 phrase-grounded bridge(s)",
+        "task-specific alignment evaluated",
+        "prior-art/citation proximity lowers distance, not transfer plausibility"
+      ],
+      "score_type": "two_axis_heuristic_not_probability",
+      "prior_art_hit_count": 181,
+      "prior_art_work_ids": [
+        "https://openalex.org/W90826118",
+        "https://openalex.org/W4410935190",
+        "https://openalex.org/W7222926664",
+        "https://openalex.org/W4408927237",
+        "https://openalex.org/W105270835"
+      ],
+      "prior_art_query_status": "completed"
+    },
+    {
+      "problem_paper": "A hierarchical cluster analysis of state-trait anxiety, mindfulness and self-efficacy: profiling foreign language classroom anxiety among secondary school students in Selangor, Malaysia",
+      "problem_url": "https://doi.org/10.1108/aeds-08-2025-0422",
+      "problem_field": "Arts and Humanities",
+      "problem_date": "2026-12-16",
+      "problem_source": "OpenAlex",
+      "problem_statement": "Research limitations/implications The study is limited by its cross-sectional design, reliance on self-reported measures and focus on a single regional context, which may restrict causal inference and generalizability.",
+      "structural_abstraction": {
+        "is_abstractable": false,
+        "reject_reason": "no_supported_structural_bottleneck",
+        "stripped_domain_terms": [],
+        "abstraction_version": "1.0"
+      },
+      "method_paper": "Multidata Causal Discovery for Statistical Hurricane Intensity Forecasting",
+      "method_url": "https://doi.org/10.1175/waf-d-25-0208.1",
+      "method_field": "Earth and Planetary Sciences",
+      "method_date": "2026-06-19",
+      "method_source": "OpenAlex method backfill",
+      "method_citation_parents": [],
+      "candidate_method_statement": "To address this, we leverage a multidata causal discovery framework with a replicated dataset based on the Statistical Hurricane Intensity Prediction Scheme (SHIPS) using the fifth generation ECMWF atmospheric reanalysis (ERA5) dataset.",
+      "shared_terms": [
+        "causal"
+      ],
+      "mapped_bridges": [
+        "causal inference → causal inference"
+      ],
+      "transfer_paths": [
+        {
+          "problem_concept": "causal inference",
+          "method_concept": "causal inference",
+          "bridge_type": "shared_concept",
+          "problem_phrases": [
+            "causal inference"
+          ],
+          "method_phrases": [
+            "causal discovery"
+          ],
+          "rationale": "Both statements explicitly mention the same mapped technical concept."
+        }
+      ],
+      "problem_concepts": [
+        "causal inference"
+      ],
+      "method_concepts": [
+        "causal inference"
+      ],
+      "problem_concept_evidence": {
+        "causal inference": [
+          "causal inference"
+        ]
+      },
+      "method_concept_evidence": {
+        "causal inference": [
+          "causal discovery"
+        ]
+      },
+      "concept_evidence_scope": "same_paper_abstract_or_extracted_full_text",
+      "lexical_overlap": 0.0303,
+      "evidence_scope": "abstract",
+      "interpretation": "Unverified cross-field hypothesis. This method has not been shown to solve the target problem.",
+      "validation_needed": [
+        "Verify claims and assumptions in both papers.",
+        "Compare against the target paper's baseline.",
+        "Run a controlled experiment and report negative results too."
+      ],
+      "citation_context": {
+        "direct_citation_link": false,
+        "problem_paper_cites_method_paper": false,
+        "direct_related_work_link": false,
+        "shared_reference_count": 0,
+        "shared_related_work_count": 0,
+        "shared_openalex_topics": false,
+        "support_is_context_not_proof": true
+      },
+      "prior_art_warning": {
+        "status": "no_match_detected_in_bounded_query",
+        "prior_art_hit_count": 0,
+        "top_matching_work_ids": [],
+        "caveat": "A hit is a warning for manual inspection; no hits do not establish novelty."
+      },
+      "novelty_audit": {
+        "status": "no_direct_link_detected_in_bounded_graph",
+        "problem_paper_cites_method_paper": false,
+        "citation_expansion_parent_match": false,
+        "related_work_link": false,
+        "caveat": "No detected link does not establish novelty; this bounded citation and phrase search is not proof of absence of prior art."
+      },
+      "shared_title_task_terms": [],
+      "shared_problem_method_task_terms": [
+        "causal"
+      ],
+      "structural_problem_abstractions": [],
+      "transfer_evidence_tier": "direct_shared_concept_only",
+      "ai_review_eligible": false,
+      "ai_review_eligibility_reason": "bridge exists, but insufficient task-specific overlap; retain as a lead without spending an AI call",
+      "transfer_plausibility_score": 19,
+      "cross_field_distance_score": 100,
+      "opportunity_score": 19,
+      "score_components": {
+        "phrase_grounded_bridge_strength": 12,
+        "concrete_mechanism_overlap": 5,
+        "specific_problem_method_title_alignment": 0,
+        "specific_title_task_alignment": 0,
+        "problem_method_sentence_alignment": 2,
+        "structural_abstraction_bridge": 0,
+        "distance_penalty_direct_citation": 0,
+        "distance_penalty_related_work": 0,
+        "distance_penalty_shared_references": 0,
+        "distance_penalty_shared_topics": 0,
+        "distance_penalty_prior_art_hits": 0
+      },
+      "open_access_full_text_available": true,
+      "both_papers_open_access_pdf": false,
+      "score_reasons": [
+        "1 phrase-grounded bridge(s)",
+        "task-specific alignment evaluated",
+        "prior-art/citation proximity lowers distance, not transfer plausibility"
+      ],
+      "score_type": "two_axis_heuristic_not_probability"
+    },
+    {
+      "problem_paper": "A perspective on the role of multi-criteria decision-making in assessing the sustainability of alternative shipping fuels",
+      "problem_url": "https://doi.org/10.1016/j.jclepro.2026.148658",
+      "problem_field": "Environmental Science",
+      "problem_date": "2026-06-19",
+      "problem_source": "OpenAlex method backfill",
+      "problem_statement": "The work indicates that: 1) future research should use Life Cycle Assessment for a more holistic approach to assessing the environmental impact of each fuel; 2) process simulation software can be used to develop the data required for comparing different fuel production pathways; 3) objective weighting methods can be used more in future research; 4) input from port stakeholders should be considered in future research; and 5) to generate a robust comparison, infrastructural requirements should be considered.",
+      "structural_abstraction": {
+        "is_abstractable": false,
+        "reject_reason": "no_supported_structural_bottleneck",
+        "stripped_domain_terms": [],
+        "abstraction_version": "1.0"
+      },
+      "method_paper": "A hierarchical cluster analysis of state-trait anxiety, mindfulness and self-efficacy: profiling foreign language classroom anxiety among secondary school students in Selangor, Malaysia",
+      "method_url": "https://doi.org/10.1108/aeds-08-2025-0422",
+      "method_field": "Arts and Humanities",
+      "method_date": "2026-12-16",
+      "method_source": "OpenAlex",
+      "method_citation_parents": [],
+      "candidate_method_statement": "Pearson correlation analysis was used to explore relationships between variables within each cluster and one way analysis of variance (ANOVA) was used to explore differences between clusters.",
+      "shared_terms": [
+        "each"
+      ],
+      "mapped_bridges": [
+        "sustainability assessment → statistical modelling"
+      ],
+      "transfer_paths": [
+        {
+          "problem_concept": "sustainability assessment",
+          "method_concept": "statistical modelling",
+          "bridge_type": "curated_method_transfer",
+          "problem_phrases": [
+            "life cycle assessment"
+          ],
+          "method_phrases": [
+            "analysis of variance",
+            "anova",
+            "pearson correlation"
+          ],
+          "rationale": "statistical modelling is a curated candidate method family for problems involving sustainability assessment; applicability requires scientific review."
+        }
+      ],
+      "problem_concepts": [
+        "sustainability assessment"
+      ],
+      "method_concepts": [
+        "statistical modelling"
+      ],
+      "problem_concept_evidence": {
+        "sustainability assessment": [
+          "life cycle assessment"
+        ]
+      },
+      "method_concept_evidence": {
+        "statistical modelling": [
+          "analysis of variance",
+          "anova",
+          "pearson correlation"
+        ]
+      },
+      "concept_evidence_scope": "same_paper_abstract_or_extracted_full_text",
+      "lexical_overlap": 0.0244,
+      "evidence_scope": "abstract",
+      "interpretation": "Unverified cross-field hypothesis. This method has not been shown to solve the target problem.",
+      "validation_needed": [
+        "Verify claims and assumptions in both papers.",
+        "Compare against the target paper's baseline.",
+        "Run a controlled experiment and report negative results too."
+      ],
+      "citation_context": {
+        "direct_citation_link": false,
+        "problem_paper_cites_method_paper": false,
+        "direct_related_work_link": false,
+        "shared_reference_count": 0,
+        "shared_related_work_count": 0,
+        "shared_openalex_topics": false,
+        "support_is_context_not_proof": true
+      },
+      "prior_art_warning": {
+        "status": "no_match_detected_in_bounded_query",
+        "prior_art_hit_count": 0,
+        "top_matching_work_ids": [],
+        "caveat": "A hit is a warning for manual inspection; no hits do not establish novelty."
+      },
+      "novelty_audit": {
+        "status": "no_direct_link_detected_in_bounded_graph",
+        "problem_paper_cites_method_paper": false,
+        "citation_expansion_parent_match": false,
+        "related_work_link": false,
+        "caveat": "No detected link does not establish novelty; this bounded citation and phrase search is not proof of absence of prior art."
+      },
+      "shared_title_task_terms": [],
+      "shared_problem_method_task_terms": [
+        "each"
+      ],
+      "structural_problem_abstractions": [],
+      "transfer_evidence_tier": "curated_bridge_only",
+      "ai_review_eligible": false,
+      "ai_review_eligibility_reason": "bridge exists, but insufficient task-specific overlap; retain as a lead without spending an AI call",
+      "transfer_plausibility_score": 19,
+      "cross_field_distance_score": 100,
+      "opportunity_score": 19,
+      "score_components": {
+        "phrase_grounded_bridge_strength": 12,
+        "concrete_mechanism_overlap": 5,
+        "specific_problem_method_title_alignment": 0,
+        "specific_title_task_alignment": 0,
+        "problem_method_sentence_alignment": 2,
+        "structural_abstraction_bridge": 0,
+        "distance_penalty_direct_citation": 0,
+        "distance_penalty_related_work": 0,
+        "distance_penalty_shared_references": 0,
+        "distance_penalty_shared_topics": 0,
+        "distance_penalty_prior_art_hits": 0
+      },
+      "open_access_full_text_available": true,
+      "both_papers_open_access_pdf": false,
+      "score_reasons": [
+        "1 phrase-grounded bridge(s)",
+        "task-specific alignment evaluated",
+        "prior-art/citation proximity lowers distance, not transfer plausibility"
+      ],
+      "score_type": "two_axis_heuristic_not_probability"
+    },
+    {
+      "problem_paper": "Decoding monoclonal antibody viscosities via chemical interaction fingerprints.",
+      "problem_url": "https://doi.org/10.1080/19420862.2026.2773817",
+      "problem_field": "Life Sciences",
+      "problem_date": "2026-12-12",
+      "problem_source": "Europe PMC",
+      "problem_statement": "Existing computational screening methods struggle to alleviate this bottleneck, restricted by an unviable trade-off between the prohibitive computational cost of molecular dynamics, the limited accuracy of property-based heuristics, and the black-box nature of deep learning models trained on scarce experimental data.",
+      "structural_abstraction": {
+        "is_abstractable": false,
+        "reject_reason": "no_supported_structural_bottleneck",
+        "stripped_domain_terms": [
+          "antibody"
+        ],
+        "abstraction_version": "1.0"
+      },
+      "method_paper": "A Survey of 3D Reconstruction with Event Cameras",
+      "method_url": "https://doi.org/10.26599/cvm.2025.9450526",
+      "method_field": "Computer Science",
+      "method_date": "2026-06-19",
+      "method_source": "OpenAlex method backfill",
+      "method_citation_parents": [],
+      "candidate_method_statement": "Existing approaches are systematically categorized based on input modality as stereo, monocular, or multimodal systems, and further classified according to reconstruction methodologies, including geometry-based techniques, deep learning approaches, and neural rendering techniques such as neural radiance fields (NeRFs) and 3D Gaussian splatting (3DGS).",
+      "shared_terms": [
+        "existing"
+      ],
+      "mapped_bridges": [
+        "machine learning → machine learning"
+      ],
+      "transfer_paths": [
+        {
+          "problem_concept": "machine learning",
+          "method_concept": "machine learning",
+          "bridge_type": "shared_concept",
+          "problem_phrases": [
+            "deep learning"
+          ],
+          "method_phrases": [
+            "deep learning"
+          ],
+          "rationale": "Both statements explicitly mention the same mapped technical concept."
+        }
+      ],
+      "problem_concepts": [
+        "machine learning"
+      ],
+      "method_concepts": [
+        "machine learning"
+      ],
+      "problem_concept_evidence": {
+        "machine learning": [
+          "deep learning"
+        ]
+      },
+      "method_concept_evidence": {
+        "machine learning": [
+          "deep learning"
+        ]
+      },
+      "concept_evidence_scope": "same_paper_abstract_or_extracted_full_text",
+      "lexical_overlap": 0.0233,
+      "evidence_scope": "abstract",
+      "interpretation": "Unverified cross-field hypothesis. This method has not been shown to solve the target problem.",
+      "validation_needed": [
+        "Verify claims and assumptions in both papers.",
+        "Compare against the target paper's baseline.",
+        "Run a controlled experiment and report negative results too."
+      ],
+      "citation_context": {
+        "direct_citation_link": false,
+        "problem_paper_cites_method_paper": false,
+        "direct_related_work_link": false,
+        "shared_reference_count": 0,
+        "shared_related_work_count": 0,
+        "shared_openalex_topics": false,
+        "support_is_context_not_proof": true
+      },
+      "prior_art_warning": {
+        "status": "no_match_detected_in_bounded_query",
+        "prior_art_hit_count": 0,
+        "top_matching_work_ids": [],
+        "caveat": "A hit is a warning for manual inspection; no hits do not establish novelty."
+      },
+      "novelty_audit": {
+        "status": "no_direct_link_detected_in_bounded_graph",
+        "problem_paper_cites_method_paper": false,
+        "citation_expansion_parent_match": false,
+        "related_work_link": false,
+        "caveat": "No detected link does not establish novelty; this bounded citation and phrase search is not proof of absence of prior art."
+      },
+      "shared_title_task_terms": [],
+      "shared_problem_method_task_terms": [
+        "existing"
+      ],
+      "structural_problem_abstractions": [],
+      "transfer_evidence_tier": "direct_shared_concept_only",
+      "ai_review_eligible": false,
+      "ai_review_eligibility_reason": "bridge exists, but insufficient task-specific overlap; retain as a lead without spending an AI call",
+      "transfer_plausibility_score": 19,
+      "cross_field_distance_score": 100,
+      "opportunity_score": 19,
+      "score_components": {
+        "phrase_grounded_bridge_strength": 12,
+        "concrete_mechanism_overlap": 5,
+        "specific_problem_method_title_alignment": 0,
+        "specific_title_task_alignment": 0,
+        "problem_method_sentence_alignment": 2,
+        "structural_abstraction_bridge": 0,
+        "distance_penalty_direct_citation": 0,
+        "distance_penalty_related_work": 0,
+        "distance_penalty_shared_references": 0,
+        "distance_penalty_shared_topics": 0,
+        "distance_penalty_prior_art_hits": 0
+      },
+      "open_access_full_text_available": true,
+      "both_papers_open_access_pdf": false,
+      "score_reasons": [
+        "1 phrase-grounded bridge(s)",
+        "task-specific alignment evaluated",
+        "prior-art/citation proximity lowers distance, not transfer plausibility"
+      ],
+      "score_type": "two_axis_heuristic_not_probability"
+    },
+    {
+      "problem_paper": "A perspective on the role of multi-criteria decision-making in assessing the sustainability of alternative shipping fuels",
+      "problem_url": "https://doi.org/10.1016/j.jclepro.2026.148658",
+      "problem_field": "Environmental Science",
+      "problem_date": "2026-06-19",
+      "problem_source": "OpenAlex method backfill",
+      "problem_statement": "The work indicates that: 1) future research should use Life Cycle Assessment for a more holistic approach to assessing the environmental impact of each fuel; 2) process simulation software can be used to develop the data required for comparing different fuel production pathways; 3) objective weighting methods can be used more in future research; 4) input from port stakeholders should be considered in future research; and 5) to generate a robust comparison, infrastructural requirements should be considered.",
+      "structural_abstraction": {
+        "is_abstractable": false,
+        "reject_reason": "no_supported_structural_bottleneck",
+        "stripped_domain_terms": [],
+        "abstraction_version": "1.0"
+      },
+      "method_paper": "Scalable, fast and accurate differential gene expression testing from millions of cells of multiple patients",
+      "method_url": "https://doi.org/10.1038/s41467-026-74451-9",
+      "method_field": "Biochemistry, Genetics and Molecular Biology",
+      "method_date": "2026-06-19",
+      "method_source": "OpenAlex method backfill",
+      "method_citation_parents": [],
+      "candidate_method_statement": "Leveraging multi-GPU and variational inference, our approach excels across different experimental designs and scales to analyse over 10 million cells.",
+      "shared_terms": [
+        "different"
+      ],
+      "mapped_bridges": [
+        "sustainability assessment → bayesian inference"
+      ],
+      "transfer_paths": [
+        {
+          "problem_concept": "sustainability assessment",
+          "method_concept": "bayesian inference",
+          "bridge_type": "curated_method_transfer",
+          "problem_phrases": [
+            "life cycle assessment"
+          ],
+          "method_phrases": [
+            "variational inference"
+          ],
+          "rationale": "bayesian inference is a curated candidate method family for problems involving sustainability assessment; applicability requires scientific review."
+        }
+      ],
+      "problem_concepts": [
+        "sustainability assessment"
+      ],
+      "method_concepts": [
+        "bayesian inference"
+      ],
+      "problem_concept_evidence": {
+        "sustainability assessment": [
+          "life cycle assessment"
+        ]
+      },
+      "method_concept_evidence": {
+        "bayesian inference": [
+          "variational inference"
+        ]
+      },
+      "concept_evidence_scope": "same_paper_abstract_or_extracted_full_text",
+      "lexical_overlap": 0.0233,
+      "evidence_scope": "abstract",
+      "interpretation": "Unverified cross-field hypothesis. This method has not been shown to solve the target problem.",
+      "validation_needed": [
+        "Verify claims and assumptions in both papers.",
+        "Compare against the target paper's baseline.",
+        "Run a controlled experiment and report negative results too."
+      ],
+      "citation_context": {
+        "direct_citation_link": false,
+        "problem_paper_cites_method_paper": false,
+        "direct_related_work_link": false,
+        "shared_reference_count": 0,
+        "shared_related_work_count": 0,
+        "shared_openalex_topics": false,
+        "support_is_context_not_proof": true
+      },
+      "prior_art_warning": {
+        "status": "no_match_detected_in_bounded_query",
+        "prior_art_hit_count": 0,
+        "top_matching_work_ids": [],
+        "caveat": "A hit is a warning for manual inspection; no hits do not establish novelty."
+      },
+      "novelty_audit": {
+        "status": "no_direct_link_detected_in_bounded_graph",
+        "problem_paper_cites_method_paper": false,
+        "citation_expansion_parent_match": false,
+        "related_work_link": false,
+        "caveat": "No detected link does not establish novelty; this bounded citation and phrase search is not proof of absence of prior art."
+      },
+      "shared_title_task_terms": [],
+      "shared_problem_method_task_terms": [
+        "different"
+      ],
+      "structural_problem_abstractions": [],
+      "transfer_evidence_tier": "curated_bridge_only",
+      "ai_review_eligible": false,
+      "ai_review_eligibility_reason": "bridge exists, but insufficient task-specific overlap; retain as a lead without spending an AI call",
+      "transfer_plausibility_score": 19,
+      "cross_field_distance_score": 100,
+      "opportunity_score": 19,
+      "score_components": {
+        "phrase_grounded_bridge_strength": 12,
+        "concrete_mechanism_overlap": 5,
+        "specific_problem_method_title_alignment": 0,
+        "specific_title_task_alignment": 0,
+        "problem_method_sentence_alignment": 2,
+        "structural_abstraction_bridge": 0,
+        "distance_penalty_direct_citation": 0,
+        "distance_penalty_related_work": 0,
+        "distance_penalty_shared_references": 0,
+        "distance_penalty_shared_topics": 0,
+        "distance_penalty_prior_art_hits": 0
+      },
+      "open_access_full_text_available": true,
+      "both_papers_open_access_pdf": true,
+      "score_reasons": [
+        "1 phrase-grounded bridge(s)",
+        "task-specific alignment evaluated",
+        "prior-art/citation proximity lowers distance, not transfer plausibility"
+      ],
+      "score_type": "two_axis_heuristic_not_probability"
+    },
     {
       "problem_paper": "Parental prenatal attachment and termination decisions after a fetal anomaly diagnosis.",
       "problem_url": "https://doi.org/10.1080/14767058.2026.2772684",
@@ -24,6 +647,12 @@
       "problem_date": "2026-12-09",
       "problem_source": "Europe PMC",
       "problem_statement": "In content analysis, all couples choosing termination cited anomaly severity-specifically avoidance of child suffering (58%) and parental coping limitations (42%)-whereas those continuing reported religious conviction (77%), the fetus's right to life (15%), and family/social pressure (8%).",
+      "structural_abstraction": {
+        "is_abstractable": false,
+        "reject_reason": "no_supported_structural_bottleneck",
+        "stripped_domain_terms": [],
+        "abstraction_version": "1.0"
+      },
       "method_paper": "External Contestations of Europe: Russia and Turkey as Normative Challengers?*",
       "method_url": "https://doi.org/10.1111/jcms.13380",
       "method_field": "Social Sciences",
@@ -139,12 +768,498 @@
       "score_type": "two_axis_heuristic_not_probability"
     },
     {
+      "problem_paper": "A perspective on the role of multi-criteria decision-making in assessing the sustainability of alternative shipping fuels",
+      "problem_url": "https://doi.org/10.1016/j.jclepro.2026.148658",
+      "problem_field": "Environmental Science",
+      "problem_date": "2026-06-19",
+      "problem_source": "OpenAlex method backfill",
+      "problem_statement": "The work indicates that: 1) future research should use Life Cycle Assessment for a more holistic approach to assessing the environmental impact of each fuel; 2) process simulation software can be used to develop the data required for comparing different fuel production pathways; 3) objective weighting methods can be used more in future research; 4) input from port stakeholders should be considered in future research; and 5) to generate a robust comparison, infrastructural requirements should be considered.",
+      "structural_abstraction": {
+        "is_abstractable": false,
+        "reject_reason": "no_supported_structural_bottleneck",
+        "stripped_domain_terms": [],
+        "abstraction_version": "1.0"
+      },
+      "method_paper": "Intellectual capital as a driver of new product performance: examining entrepreneurial, learning and competitive mechanisms",
+      "method_url": "https://doi.org/10.1108/vjikms-11-2024-0393",
+      "method_field": "Business, Management and Accounting",
+      "method_date": "2026-12-16",
+      "method_source": "OpenAlex",
+      "method_citation_parents": [],
+      "candidate_method_statement": "Partial least squares structural equation modeling (PLS-SEM) is used to examine the direct and indirect relationships among intellectual capital, entrepreneurial orientation, organizational learning capability, new product competitive advantage and new product performance, enabling a rigorous assessment of the proposed capability-based value-creation mechanisms.",
+      "shared_terms": [
+        "assessment"
+      ],
+      "mapped_bridges": [
+        "sustainability assessment → statistical modelling"
+      ],
+      "transfer_paths": [
+        {
+          "problem_concept": "sustainability assessment",
+          "method_concept": "statistical modelling",
+          "bridge_type": "curated_method_transfer",
+          "problem_phrases": [
+            "life cycle assessment"
+          ],
+          "method_phrases": [
+            "structural equation modeling"
+          ],
+          "rationale": "statistical modelling is a curated candidate method family for problems involving sustainability assessment; applicability requires scientific review."
+        }
+      ],
+      "problem_concepts": [
+        "sustainability assessment"
+      ],
+      "method_concepts": [
+        "statistical modelling"
+      ],
+      "problem_concept_evidence": {
+        "sustainability assessment": [
+          "life cycle assessment"
+        ]
+      },
+      "method_concept_evidence": {
+        "statistical modelling": [
+          "structural equation modeling"
+        ]
+      },
+      "concept_evidence_scope": "same_paper_abstract_or_extracted_full_text",
+      "lexical_overlap": 0.0189,
+      "evidence_scope": "abstract",
+      "interpretation": "Unverified cross-field hypothesis. This method has not been shown to solve the target problem.",
+      "validation_needed": [
+        "Verify claims and assumptions in both papers.",
+        "Compare against the target paper's baseline.",
+        "Run a controlled experiment and report negative results too."
+      ],
+      "citation_context": {
+        "direct_citation_link": false,
+        "problem_paper_cites_method_paper": false,
+        "direct_related_work_link": false,
+        "shared_reference_count": 0,
+        "shared_related_work_count": 0,
+        "shared_openalex_topics": false,
+        "support_is_context_not_proof": true
+      },
+      "prior_art_warning": {
+        "status": "no_match_detected_in_bounded_query",
+        "prior_art_hit_count": 0,
+        "top_matching_work_ids": [],
+        "caveat": "A hit is a warning for manual inspection; no hits do not establish novelty."
+      },
+      "novelty_audit": {
+        "status": "no_direct_link_detected_in_bounded_graph",
+        "problem_paper_cites_method_paper": false,
+        "citation_expansion_parent_match": false,
+        "related_work_link": false,
+        "caveat": "No detected link does not establish novelty; this bounded citation and phrase search is not proof of absence of prior art."
+      },
+      "shared_title_task_terms": [],
+      "shared_problem_method_task_terms": [
+        "assessment"
+      ],
+      "structural_problem_abstractions": [],
+      "transfer_evidence_tier": "curated_bridge_only",
+      "ai_review_eligible": false,
+      "ai_review_eligibility_reason": "bridge exists, but insufficient task-specific overlap; retain as a lead without spending an AI call",
+      "transfer_plausibility_score": 18,
+      "cross_field_distance_score": 100,
+      "opportunity_score": 18,
+      "score_components": {
+        "phrase_grounded_bridge_strength": 12,
+        "concrete_mechanism_overlap": 5,
+        "specific_problem_method_title_alignment": 0,
+        "specific_title_task_alignment": 0,
+        "problem_method_sentence_alignment": 1,
+        "structural_abstraction_bridge": 0,
+        "distance_penalty_direct_citation": 0,
+        "distance_penalty_related_work": 0,
+        "distance_penalty_shared_references": 0,
+        "distance_penalty_shared_topics": 0,
+        "distance_penalty_prior_art_hits": 0
+      },
+      "open_access_full_text_available": true,
+      "both_papers_open_access_pdf": false,
+      "score_reasons": [
+        "1 phrase-grounded bridge(s)",
+        "task-specific alignment evaluated",
+        "prior-art/citation proximity lowers distance, not transfer plausibility"
+      ],
+      "score_type": "two_axis_heuristic_not_probability"
+    },
+    {
       "problem_paper": "Decoding monoclonal antibody viscosities via chemical interaction fingerprints.",
       "problem_url": "https://doi.org/10.1080/19420862.2026.2773817",
       "problem_field": "Life Sciences",
       "problem_date": "2026-12-12",
       "problem_source": "Europe PMC",
       "problem_statement": "Existing computational screening methods struggle to alleviate this bottleneck, restricted by an unviable trade-off between the prohibitive computational cost of molecular dynamics, the limited accuracy of property-based heuristics, and the black-box nature of deep learning models trained on scarce experimental data.",
+      "structural_abstraction": {
+        "is_abstractable": false,
+        "reject_reason": "no_supported_structural_bottleneck",
+        "stripped_domain_terms": [
+          "antibody"
+        ],
+        "abstraction_version": "1.0"
+      },
+      "method_paper": "Detecting entanglement in high-spin quantum systems via a stacking ensemble of machine learning models",
+      "method_url": "https://doi.org/10.1038/s41598-026-53789-6",
+      "method_field": "Physics and Astronomy",
+      "method_date": "2026-06-19",
+      "method_source": "OpenAlex method backfill",
+      "method_citation_parents": [],
+      "candidate_method_statement": "In this study, we investigate ensemble machine learning as a scalable framework for estimating entanglement, quantified by the negativity, in high-spin quantum systems.",
+      "shared_terms": [],
+      "mapped_bridges": [
+        "machine learning → machine learning"
+      ],
+      "transfer_paths": [
+        {
+          "problem_concept": "machine learning",
+          "method_concept": "machine learning",
+          "bridge_type": "shared_concept",
+          "problem_phrases": [
+            "deep learning"
+          ],
+          "method_phrases": [
+            "machine learning"
+          ],
+          "rationale": "Both statements explicitly mention the same mapped technical concept."
+        }
+      ],
+      "problem_concepts": [
+        "machine learning"
+      ],
+      "method_concepts": [
+        "machine learning"
+      ],
+      "problem_concept_evidence": {
+        "machine learning": [
+          "deep learning"
+        ]
+      },
+      "method_concept_evidence": {
+        "machine learning": [
+          "machine learning"
+        ]
+      },
+      "concept_evidence_scope": "same_paper_abstract_or_extracted_full_text",
+      "lexical_overlap": 0.0,
+      "evidence_scope": "abstract",
+      "interpretation": "Unverified cross-field hypothesis. This method has not been shown to solve the target problem.",
+      "validation_needed": [
+        "Verify claims and assumptions in both papers.",
+        "Compare against the target paper's baseline.",
+        "Run a controlled experiment and report negative results too."
+      ],
+      "citation_context": {
+        "direct_citation_link": false,
+        "problem_paper_cites_method_paper": false,
+        "direct_related_work_link": false,
+        "shared_reference_count": 0,
+        "shared_related_work_count": 0,
+        "shared_openalex_topics": false,
+        "support_is_context_not_proof": true
+      },
+      "prior_art_warning": {
+        "status": "no_match_detected_in_bounded_query",
+        "prior_art_hit_count": 0,
+        "top_matching_work_ids": [],
+        "caveat": "A hit is a warning for manual inspection; no hits do not establish novelty."
+      },
+      "novelty_audit": {
+        "status": "no_direct_link_detected_in_bounded_graph",
+        "problem_paper_cites_method_paper": false,
+        "citation_expansion_parent_match": false,
+        "related_work_link": false,
+        "caveat": "No detected link does not establish novelty; this bounded citation and phrase search is not proof of absence of prior art."
+      },
+      "shared_title_task_terms": [
+        "via"
+      ],
+      "shared_problem_method_task_terms": [],
+      "structural_problem_abstractions": [],
+      "transfer_evidence_tier": "direct_shared_concept_only",
+      "ai_review_eligible": false,
+      "ai_review_eligibility_reason": "bridge exists, but insufficient task-specific overlap; retain as a lead without spending an AI call",
+      "transfer_plausibility_score": 16,
+      "cross_field_distance_score": 100,
+      "opportunity_score": 16,
+      "score_components": {
+        "phrase_grounded_bridge_strength": 12,
+        "concrete_mechanism_overlap": 0,
+        "specific_problem_method_title_alignment": 4,
+        "specific_title_task_alignment": 4,
+        "problem_method_sentence_alignment": 0,
+        "structural_abstraction_bridge": 0,
+        "distance_penalty_direct_citation": 0,
+        "distance_penalty_related_work": 0,
+        "distance_penalty_shared_references": 0,
+        "distance_penalty_shared_topics": 0,
+        "distance_penalty_prior_art_hits": 0
+      },
+      "open_access_full_text_available": true,
+      "both_papers_open_access_pdf": false,
+      "score_reasons": [
+        "1 phrase-grounded bridge(s)",
+        "task-specific alignment evaluated",
+        "prior-art/citation proximity lowers distance, not transfer plausibility"
+      ],
+      "score_type": "two_axis_heuristic_not_probability"
+    },
+    {
+      "problem_paper": "Decoding monoclonal antibody viscosities via chemical interaction fingerprints.",
+      "problem_url": "https://doi.org/10.1080/19420862.2026.2773817",
+      "problem_field": "Life Sciences",
+      "problem_date": "2026-12-12",
+      "problem_source": "Europe PMC",
+      "problem_statement": "Existing computational screening methods struggle to alleviate this bottleneck, restricted by an unviable trade-off between the prohibitive computational cost of molecular dynamics, the limited accuracy of property-based heuristics, and the black-box nature of deep learning models trained on scarce experimental data.",
+      "structural_abstraction": {
+        "is_abstractable": false,
+        "reject_reason": "no_supported_structural_bottleneck",
+        "stripped_domain_terms": [
+          "antibody"
+        ],
+        "abstraction_version": "1.0"
+      },
+      "method_paper": "On quantum perceptron learning via quantum search",
+      "method_url": "https://doi.org/10.1007/s42484-026-00406-4",
+      "method_field": "Physics and Astronomy",
+      "method_date": "2026-06-19",
+      "method_source": "OpenAlex method backfill",
+      "method_citation_parents": [],
+      "candidate_method_statement": "With the growing interest in quantum machine learning, the perceptron, a fundamental building block in traditional machine learning, has emerged as a valuable model for exploring the potential of quantum algorithms.",
+      "shared_terms": [],
+      "mapped_bridges": [
+        "machine learning → machine learning"
+      ],
+      "transfer_paths": [
+        {
+          "problem_concept": "machine learning",
+          "method_concept": "machine learning",
+          "bridge_type": "shared_concept",
+          "problem_phrases": [
+            "deep learning"
+          ],
+          "method_phrases": [
+            "machine learning"
+          ],
+          "rationale": "Both statements explicitly mention the same mapped technical concept."
+        }
+      ],
+      "problem_concepts": [
+        "machine learning"
+      ],
+      "method_concepts": [
+        "machine learning"
+      ],
+      "problem_concept_evidence": {
+        "machine learning": [
+          "deep learning"
+        ]
+      },
+      "method_concept_evidence": {
+        "machine learning": [
+          "machine learning"
+        ]
+      },
+      "concept_evidence_scope": "same_paper_abstract_or_extracted_full_text",
+      "lexical_overlap": 0.0,
+      "evidence_scope": "abstract",
+      "interpretation": "Unverified cross-field hypothesis. This method has not been shown to solve the target problem.",
+      "validation_needed": [
+        "Verify claims and assumptions in both papers.",
+        "Compare against the target paper's baseline.",
+        "Run a controlled experiment and report negative results too."
+      ],
+      "citation_context": {
+        "direct_citation_link": false,
+        "problem_paper_cites_method_paper": false,
+        "direct_related_work_link": false,
+        "shared_reference_count": 0,
+        "shared_related_work_count": 0,
+        "shared_openalex_topics": false,
+        "support_is_context_not_proof": true
+      },
+      "prior_art_warning": {
+        "status": "no_match_detected_in_bounded_query",
+        "prior_art_hit_count": 0,
+        "top_matching_work_ids": [],
+        "caveat": "A hit is a warning for manual inspection; no hits do not establish novelty."
+      },
+      "novelty_audit": {
+        "status": "no_direct_link_detected_in_bounded_graph",
+        "problem_paper_cites_method_paper": false,
+        "citation_expansion_parent_match": false,
+        "related_work_link": false,
+        "caveat": "No detected link does not establish novelty; this bounded citation and phrase search is not proof of absence of prior art."
+      },
+      "shared_title_task_terms": [
+        "via"
+      ],
+      "shared_problem_method_task_terms": [],
+      "structural_problem_abstractions": [],
+      "transfer_evidence_tier": "direct_shared_concept_only",
+      "ai_review_eligible": false,
+      "ai_review_eligibility_reason": "bridge exists, but insufficient task-specific overlap; retain as a lead without spending an AI call",
+      "transfer_plausibility_score": 16,
+      "cross_field_distance_score": 100,
+      "opportunity_score": 16,
+      "score_components": {
+        "phrase_grounded_bridge_strength": 12,
+        "concrete_mechanism_overlap": 0,
+        "specific_problem_method_title_alignment": 4,
+        "specific_title_task_alignment": 4,
+        "problem_method_sentence_alignment": 0,
+        "structural_abstraction_bridge": 0,
+        "distance_penalty_direct_citation": 0,
+        "distance_penalty_related_work": 0,
+        "distance_penalty_shared_references": 0,
+        "distance_penalty_shared_topics": 0,
+        "distance_penalty_prior_art_hits": 0
+      },
+      "open_access_full_text_available": true,
+      "both_papers_open_access_pdf": false,
+      "score_reasons": [
+        "1 phrase-grounded bridge(s)",
+        "task-specific alignment evaluated",
+        "prior-art/citation proximity lowers distance, not transfer plausibility"
+      ],
+      "score_type": "two_axis_heuristic_not_probability"
+    },
+    {
+      "problem_paper": "A perspective on the role of multi-criteria decision-making in assessing the sustainability of alternative shipping fuels",
+      "problem_url": "https://doi.org/10.1016/j.jclepro.2026.148658",
+      "problem_field": "Environmental Science",
+      "problem_date": "2026-06-19",
+      "problem_source": "OpenAlex method backfill",
+      "problem_statement": "The work indicates that: 1) future research should use Life Cycle Assessment for a more holistic approach to assessing the environmental impact of each fuel; 2) process simulation software can be used to develop the data required for comparing different fuel production pathways; 3) objective weighting methods can be used more in future research; 4) input from port stakeholders should be considered in future research; and 5) to generate a robust comparison, infrastructural requirements should be considered.",
+      "structural_abstraction": {
+        "is_abstractable": false,
+        "reject_reason": "no_supported_structural_bottleneck",
+        "stripped_domain_terms": [],
+        "abstraction_version": "1.0"
+      },
+      "method_paper": "The impact of career planning and self-concept on employability among university students: exploring the mediating role of learning attitudes",
+      "method_url": "https://doi.org/10.3389/fpsyg.2026.1818002",
+      "method_field": "Social Sciences",
+      "method_date": "2026-06-19",
+      "method_source": "OpenAlex method backfill",
+      "method_citation_parents": [],
+      "candidate_method_statement": "Structural equation modeling (SEM) was applied to test the effects of career planning, self-concept, and learning attitude on employability, and to verify the mediating role of learning attitude.",
+      "shared_terms": [],
+      "mapped_bridges": [
+        "sustainability assessment → statistical modelling"
+      ],
+      "transfer_paths": [
+        {
+          "problem_concept": "sustainability assessment",
+          "method_concept": "statistical modelling",
+          "bridge_type": "curated_method_transfer",
+          "problem_phrases": [
+            "life cycle assessment"
+          ],
+          "method_phrases": [
+            "structural equation modeling"
+          ],
+          "rationale": "statistical modelling is a curated candidate method family for problems involving sustainability assessment; applicability requires scientific review."
+        }
+      ],
+      "problem_concepts": [
+        "sustainability assessment"
+      ],
+      "method_concepts": [
+        "statistical modelling"
+      ],
+      "problem_concept_evidence": {
+        "sustainability assessment": [
+          "life cycle assessment"
+        ]
+      },
+      "method_concept_evidence": {
+        "statistical modelling": [
+          "structural equation modeling"
+        ]
+      },
+      "concept_evidence_scope": "same_paper_abstract_or_extracted_full_text",
+      "lexical_overlap": 0.0,
+      "evidence_scope": "abstract",
+      "interpretation": "Unverified cross-field hypothesis. This method has not been shown to solve the target problem.",
+      "validation_needed": [
+        "Verify claims and assumptions in both papers.",
+        "Compare against the target paper's baseline.",
+        "Run a controlled experiment and report negative results too."
+      ],
+      "citation_context": {
+        "direct_citation_link": false,
+        "problem_paper_cites_method_paper": false,
+        "direct_related_work_link": false,
+        "shared_reference_count": 0,
+        "shared_related_work_count": 0,
+        "shared_openalex_topics": false,
+        "support_is_context_not_proof": true
+      },
+      "prior_art_warning": {
+        "status": "no_match_detected_in_bounded_query",
+        "prior_art_hit_count": 0,
+        "top_matching_work_ids": [],
+        "caveat": "A hit is a warning for manual inspection; no hits do not establish novelty."
+      },
+      "novelty_audit": {
+        "status": "no_direct_link_detected_in_bounded_graph",
+        "problem_paper_cites_method_paper": false,
+        "citation_expansion_parent_match": false,
+        "related_work_link": false,
+        "caveat": "No detected link does not establish novelty; this bounded citation and phrase search is not proof of absence of prior art."
+      },
+      "shared_title_task_terms": [
+        "role"
+      ],
+      "shared_problem_method_task_terms": [],
+      "structural_problem_abstractions": [],
+      "transfer_evidence_tier": "curated_bridge_only",
+      "ai_review_eligible": false,
+      "ai_review_eligibility_reason": "bridge exists, but insufficient task-specific overlap; retain as a lead without spending an AI call",
+      "transfer_plausibility_score": 16,
+      "cross_field_distance_score": 100,
+      "opportunity_score": 16,
+      "score_components": {
+        "phrase_grounded_bridge_strength": 12,
+        "concrete_mechanism_overlap": 0,
+        "specific_problem_method_title_alignment": 4,
+        "specific_title_task_alignment": 4,
+        "problem_method_sentence_alignment": 0,
+        "structural_abstraction_bridge": 0,
+        "distance_penalty_direct_citation": 0,
+        "distance_penalty_related_work": 0,
+        "distance_penalty_shared_references": 0,
+        "distance_penalty_shared_topics": 0,
+        "distance_penalty_prior_art_hits": 0
+      },
+      "open_access_full_text_available": true,
+      "both_papers_open_access_pdf": true,
+      "score_reasons": [
+        "1 phrase-grounded bridge(s)",
+        "task-specific alignment evaluated",
+        "prior-art/citation proximity lowers distance, not transfer plausibility"
+      ],
+      "score_type": "two_axis_heuristic_not_probability"
+    },
+    {
+      "problem_paper": "Decoding monoclonal antibody viscosities via chemical interaction fingerprints.",
+      "problem_url": "https://doi.org/10.1080/19420862.2026.2773817",
+      "problem_field": "Life Sciences",
+      "problem_date": "2026-12-12",
+      "problem_source": "Europe PMC",
+      "problem_statement": "Existing computational screening methods struggle to alleviate this bottleneck, restricted by an unviable trade-off between the prohibitive computational cost of molecular dynamics, the limited accuracy of property-based heuristics, and the black-box nature of deep learning models trained on scarce experimental data.",
+      "structural_abstraction": {
+        "is_abstractable": false,
+        "reject_reason": "no_supported_structural_bottleneck",
+        "stripped_domain_terms": [
+          "antibody"
+        ],
+        "abstraction_version": "1.0"
+      },
       "method_paper": "De-noising and Signal Separation in GRACE-type Temporal Gravity Data Using Deep Learning",
       "method_url": "http://arxiv.org/abs/2612.24248v1",
       "method_field": "physics.geo-ph",
@@ -255,6 +1370,14 @@
       "problem_date": "2026-12-12",
       "problem_source": "Europe PMC",
       "problem_statement": "Existing computational screening methods struggle to alleviate this bottleneck, restricted by an unviable trade-off between the prohibitive computational cost of molecular dynamics, the limited accuracy of property-based heuristics, and the black-box nature of deep learning models trained on scarce experimental data.",
+      "structural_abstraction": {
+        "is_abstractable": false,
+        "reject_reason": "no_supported_structural_bottleneck",
+        "stripped_domain_terms": [
+          "antibody"
+        ],
+        "abstraction_version": "1.0"
+      },
       "method_paper": "SPOT: Spotting Product incOnsistencies Through Multimodal Representation Learning",
       "method_url": "http://arxiv.org/abs/2612.24215v1",
       "method_field": "cs.AI",
@@ -365,6 +1488,132 @@
       "problem_date": "2026-12-12",
       "problem_source": "Europe PMC",
       "problem_statement": "Existing computational screening methods struggle to alleviate this bottleneck, restricted by an unviable trade-off between the prohibitive computational cost of molecular dynamics, the limited accuracy of property-based heuristics, and the black-box nature of deep learning models trained on scarce experimental data.",
+      "structural_abstraction": {
+        "is_abstractable": false,
+        "reject_reason": "no_supported_structural_bottleneck",
+        "stripped_domain_terms": [
+          "antibody"
+        ],
+        "abstraction_version": "1.0"
+      },
+      "method_paper": "Understanding LLM-Centric Challenges for Deep Learning Frameworks: An Empirical Analysis",
+      "method_url": "https://doi.org/10.1145/3821532",
+      "method_field": "Computer Science",
+      "method_date": "2026-06-19",
+      "method_source": "OpenAlex method backfill",
+      "method_citation_parents": [],
+      "candidate_method_statement": "Large language models (LLMs) have achieved remarkable success across diverse applications, but their development and deployment depend heavily on deep learning (DL) frameworks.",
+      "shared_terms": [],
+      "mapped_bridges": [
+        "machine learning → machine learning"
+      ],
+      "transfer_paths": [
+        {
+          "problem_concept": "machine learning",
+          "method_concept": "machine learning",
+          "bridge_type": "shared_concept",
+          "problem_phrases": [
+            "deep learning"
+          ],
+          "method_phrases": [
+            "deep learning"
+          ],
+          "rationale": "Both statements explicitly mention the same mapped technical concept."
+        }
+      ],
+      "problem_concepts": [
+        "machine learning"
+      ],
+      "method_concepts": [
+        "machine learning"
+      ],
+      "problem_concept_evidence": {
+        "machine learning": [
+          "deep learning"
+        ]
+      },
+      "method_concept_evidence": {
+        "machine learning": [
+          "deep learning"
+        ]
+      },
+      "concept_evidence_scope": "same_paper_abstract_or_extracted_full_text",
+      "lexical_overlap": 0.0,
+      "evidence_scope": "abstract",
+      "interpretation": "Unverified cross-field hypothesis. This method has not been shown to solve the target problem.",
+      "validation_needed": [
+        "Verify claims and assumptions in both papers.",
+        "Compare against the target paper's baseline.",
+        "Run a controlled experiment and report negative results too."
+      ],
+      "citation_context": {
+        "direct_citation_link": false,
+        "problem_paper_cites_method_paper": false,
+        "direct_related_work_link": false,
+        "shared_reference_count": 0,
+        "shared_related_work_count": 0,
+        "shared_openalex_topics": false,
+        "support_is_context_not_proof": true
+      },
+      "prior_art_warning": {
+        "status": "no_match_detected_in_bounded_query",
+        "prior_art_hit_count": 0,
+        "top_matching_work_ids": [],
+        "caveat": "A hit is a warning for manual inspection; no hits do not establish novelty."
+      },
+      "novelty_audit": {
+        "status": "no_direct_link_detected_in_bounded_graph",
+        "problem_paper_cites_method_paper": false,
+        "citation_expansion_parent_match": false,
+        "related_work_link": false,
+        "caveat": "No detected link does not establish novelty; this bounded citation and phrase search is not proof of absence of prior art."
+      },
+      "shared_title_task_terms": [],
+      "shared_problem_method_task_terms": [],
+      "structural_problem_abstractions": [],
+      "transfer_evidence_tier": "direct_shared_concept_only",
+      "ai_review_eligible": false,
+      "ai_review_eligibility_reason": "bridge exists, but insufficient task-specific overlap; retain as a lead without spending an AI call",
+      "transfer_plausibility_score": 12,
+      "cross_field_distance_score": 100,
+      "opportunity_score": 12,
+      "score_components": {
+        "phrase_grounded_bridge_strength": 12,
+        "concrete_mechanism_overlap": 0,
+        "specific_problem_method_title_alignment": 0,
+        "specific_title_task_alignment": 0,
+        "problem_method_sentence_alignment": 0,
+        "structural_abstraction_bridge": 0,
+        "distance_penalty_direct_citation": 0,
+        "distance_penalty_related_work": 0,
+        "distance_penalty_shared_references": 0,
+        "distance_penalty_shared_topics": 0,
+        "distance_penalty_prior_art_hits": 0
+      },
+      "open_access_full_text_available": true,
+      "both_papers_open_access_pdf": false,
+      "score_reasons": [
+        "1 phrase-grounded bridge(s)",
+        "task-specific alignment evaluated",
+        "prior-art/citation proximity lowers distance, not transfer plausibility"
+      ],
+      "score_type": "two_axis_heuristic_not_probability"
+    },
+    {
+      "problem_paper": "Decoding monoclonal antibody viscosities via chemical interaction fingerprints.",
+      "problem_url": "https://doi.org/10.1080/19420862.2026.2773817",
+      "problem_field": "Life Sciences",
+      "problem_date": "2026-12-12",
+      "problem_source": "Europe PMC",
+      "problem_statement": "Existing computational screening methods struggle to alleviate this bottleneck, restricted by an unviable trade-off between the prohibitive computational cost of molecular dynamics, the limited accuracy of property-based heuristics, and the black-box nature of deep learning models trained on scarce experimental data.",
+      "structural_abstraction": {
+        "is_abstractable": false,
+        "reject_reason": "no_supported_structural_bottleneck",
+        "stripped_domain_terms": [
+          "antibody"
+        ],
+        "abstraction_version": "1.0"
+      },
       "method_paper": "EnsembleIV: Creating Instrumental Variables from Ensemble Learners for Robust Statistical Inference with ML- Generated Variables",
       "method_url": "https://doi.org/10.1287/mnsc.2024.08999",
       "method_field": "Mathematics",
@@ -469,12 +1718,728 @@
       "score_type": "two_axis_heuristic_not_probability"
     },
     {
+      "problem_paper": "Decoding monoclonal antibody viscosities via chemical interaction fingerprints.",
+      "problem_url": "https://doi.org/10.1080/19420862.2026.2773817",
+      "problem_field": "Life Sciences",
+      "problem_date": "2026-12-12",
+      "problem_source": "Europe PMC",
+      "problem_statement": "Existing computational screening methods struggle to alleviate this bottleneck, restricted by an unviable trade-off between the prohibitive computational cost of molecular dynamics, the limited accuracy of property-based heuristics, and the black-box nature of deep learning models trained on scarce experimental data.",
+      "structural_abstraction": {
+        "is_abstractable": false,
+        "reject_reason": "no_supported_structural_bottleneck",
+        "stripped_domain_terms": [
+          "antibody"
+        ],
+        "abstraction_version": "1.0"
+      },
+      "method_paper": "PseudoBridge: Pseudo Code as the Bridge for Better Semantic and Logic Alignment in Code Retrieval",
+      "method_url": "https://doi.org/10.1145/3821535",
+      "method_field": "Computer Science",
+      "method_date": "2026-06-19",
+      "method_source": "OpenAlex method backfill",
+      "method_citation_parents": [],
+      "candidate_method_statement": "Recent advances leverage pre-trained language models (PLMs) to bridge the semantic gap between unstructured natural language (NL) and structured programming languages (PL), yielding significant improvements over traditional information retrieval and early deep learning approaches.",
+      "shared_terms": [],
+      "mapped_bridges": [
+        "machine learning → machine learning"
+      ],
+      "transfer_paths": [
+        {
+          "problem_concept": "machine learning",
+          "method_concept": "machine learning",
+          "bridge_type": "shared_concept",
+          "problem_phrases": [
+            "deep learning"
+          ],
+          "method_phrases": [
+            "deep learning"
+          ],
+          "rationale": "Both statements explicitly mention the same mapped technical concept."
+        }
+      ],
+      "problem_concepts": [
+        "machine learning"
+      ],
+      "method_concepts": [
+        "machine learning"
+      ],
+      "problem_concept_evidence": {
+        "machine learning": [
+          "deep learning"
+        ]
+      },
+      "method_concept_evidence": {
+        "machine learning": [
+          "deep learning"
+        ]
+      },
+      "concept_evidence_scope": "same_paper_abstract_or_extracted_full_text",
+      "lexical_overlap": 0.0,
+      "evidence_scope": "abstract",
+      "interpretation": "Unverified cross-field hypothesis. This method has not been shown to solve the target problem.",
+      "validation_needed": [
+        "Verify claims and assumptions in both papers.",
+        "Compare against the target paper's baseline.",
+        "Run a controlled experiment and report negative results too."
+      ],
+      "citation_context": {
+        "direct_citation_link": false,
+        "problem_paper_cites_method_paper": false,
+        "direct_related_work_link": false,
+        "shared_reference_count": 0,
+        "shared_related_work_count": 0,
+        "shared_openalex_topics": false,
+        "support_is_context_not_proof": true
+      },
+      "prior_art_warning": {
+        "status": "no_match_detected_in_bounded_query",
+        "prior_art_hit_count": 0,
+        "top_matching_work_ids": [],
+        "caveat": "A hit is a warning for manual inspection; no hits do not establish novelty."
+      },
+      "novelty_audit": {
+        "status": "no_direct_link_detected_in_bounded_graph",
+        "problem_paper_cites_method_paper": false,
+        "citation_expansion_parent_match": false,
+        "related_work_link": false,
+        "caveat": "No detected link does not establish novelty; this bounded citation and phrase search is not proof of absence of prior art."
+      },
+      "shared_title_task_terms": [],
+      "shared_problem_method_task_terms": [],
+      "structural_problem_abstractions": [],
+      "transfer_evidence_tier": "direct_shared_concept_only",
+      "ai_review_eligible": false,
+      "ai_review_eligibility_reason": "bridge exists, but insufficient task-specific overlap; retain as a lead without spending an AI call",
+      "transfer_plausibility_score": 12,
+      "cross_field_distance_score": 100,
+      "opportunity_score": 12,
+      "score_components": {
+        "phrase_grounded_bridge_strength": 12,
+        "concrete_mechanism_overlap": 0,
+        "specific_problem_method_title_alignment": 0,
+        "specific_title_task_alignment": 0,
+        "problem_method_sentence_alignment": 0,
+        "structural_abstraction_bridge": 0,
+        "distance_penalty_direct_citation": 0,
+        "distance_penalty_related_work": 0,
+        "distance_penalty_shared_references": 0,
+        "distance_penalty_shared_topics": 0,
+        "distance_penalty_prior_art_hits": 0
+      },
+      "open_access_full_text_available": true,
+      "both_papers_open_access_pdf": false,
+      "score_reasons": [
+        "1 phrase-grounded bridge(s)",
+        "task-specific alignment evaluated",
+        "prior-art/citation proximity lowers distance, not transfer plausibility"
+      ],
+      "score_type": "two_axis_heuristic_not_probability"
+    },
+    {
+      "problem_paper": "Decoding monoclonal antibody viscosities via chemical interaction fingerprints.",
+      "problem_url": "https://doi.org/10.1080/19420862.2026.2773817",
+      "problem_field": "Life Sciences",
+      "problem_date": "2026-12-12",
+      "problem_source": "Europe PMC",
+      "problem_statement": "Existing computational screening methods struggle to alleviate this bottleneck, restricted by an unviable trade-off between the prohibitive computational cost of molecular dynamics, the limited accuracy of property-based heuristics, and the black-box nature of deep learning models trained on scarce experimental data.",
+      "structural_abstraction": {
+        "is_abstractable": false,
+        "reject_reason": "no_supported_structural_bottleneck",
+        "stripped_domain_terms": [
+          "antibody"
+        ],
+        "abstraction_version": "1.0"
+      },
+      "method_paper": "Harnessing generative artificial intelligence for periodontitis prediction: a machine learning approach integrating systemic health indicators for precision oral health in resource-limited settings",
+      "method_url": "https://doi.org/10.3389/fdmed.2026.1778372",
+      "method_field": "Dentistry",
+      "method_date": "2026-06-19",
+      "method_source": "OpenAlex method backfill",
+      "method_citation_parents": [],
+      "candidate_method_statement": "Using systematic prompt engineering, GenAIwas employed to automate data preprocessing, correlation analysis, and development of six machine learning models (namely, Logistic Regression, Decision Tree, Random Forest, Gradient Boosting, Support Vector Machine, and K-Nearest Neighbors) to predict periodontitis severity.",
+      "shared_terms": [],
+      "mapped_bridges": [
+        "machine learning → machine learning"
+      ],
+      "transfer_paths": [
+        {
+          "problem_concept": "machine learning",
+          "method_concept": "machine learning",
+          "bridge_type": "shared_concept",
+          "problem_phrases": [
+            "deep learning"
+          ],
+          "method_phrases": [
+            "machine learning"
+          ],
+          "rationale": "Both statements explicitly mention the same mapped technical concept."
+        }
+      ],
+      "problem_concepts": [
+        "machine learning"
+      ],
+      "method_concepts": [
+        "machine learning",
+        "statistical modelling"
+      ],
+      "problem_concept_evidence": {
+        "machine learning": [
+          "deep learning"
+        ]
+      },
+      "method_concept_evidence": {
+        "machine learning": [
+          "machine learning"
+        ],
+        "statistical modelling": [
+          "logistic regression"
+        ]
+      },
+      "concept_evidence_scope": "same_paper_abstract_or_extracted_full_text",
+      "lexical_overlap": 0.0,
+      "evidence_scope": "abstract",
+      "interpretation": "Unverified cross-field hypothesis. This method has not been shown to solve the target problem.",
+      "validation_needed": [
+        "Verify claims and assumptions in both papers.",
+        "Compare against the target paper's baseline.",
+        "Run a controlled experiment and report negative results too."
+      ],
+      "citation_context": {
+        "direct_citation_link": false,
+        "problem_paper_cites_method_paper": false,
+        "direct_related_work_link": false,
+        "shared_reference_count": 0,
+        "shared_related_work_count": 0,
+        "shared_openalex_topics": false,
+        "support_is_context_not_proof": true
+      },
+      "prior_art_warning": {
+        "status": "no_match_detected_in_bounded_query",
+        "prior_art_hit_count": 0,
+        "top_matching_work_ids": [],
+        "caveat": "A hit is a warning for manual inspection; no hits do not establish novelty."
+      },
+      "novelty_audit": {
+        "status": "no_direct_link_detected_in_bounded_graph",
+        "problem_paper_cites_method_paper": false,
+        "citation_expansion_parent_match": false,
+        "related_work_link": false,
+        "caveat": "No detected link does not establish novelty; this bounded citation and phrase search is not proof of absence of prior art."
+      },
+      "shared_title_task_terms": [],
+      "shared_problem_method_task_terms": [],
+      "structural_problem_abstractions": [],
+      "transfer_evidence_tier": "direct_shared_concept_only",
+      "ai_review_eligible": false,
+      "ai_review_eligibility_reason": "bridge exists, but insufficient task-specific overlap; retain as a lead without spending an AI call",
+      "transfer_plausibility_score": 12,
+      "cross_field_distance_score": 100,
+      "opportunity_score": 12,
+      "score_components": {
+        "phrase_grounded_bridge_strength": 12,
+        "concrete_mechanism_overlap": 0,
+        "specific_problem_method_title_alignment": 0,
+        "specific_title_task_alignment": 0,
+        "problem_method_sentence_alignment": 0,
+        "structural_abstraction_bridge": 0,
+        "distance_penalty_direct_citation": 0,
+        "distance_penalty_related_work": 0,
+        "distance_penalty_shared_references": 0,
+        "distance_penalty_shared_topics": 0,
+        "distance_penalty_prior_art_hits": 0
+      },
+      "open_access_full_text_available": true,
+      "both_papers_open_access_pdf": false,
+      "score_reasons": [
+        "1 phrase-grounded bridge(s)",
+        "task-specific alignment evaluated",
+        "prior-art/citation proximity lowers distance, not transfer plausibility"
+      ],
+      "score_type": "two_axis_heuristic_not_probability"
+    },
+    {
+      "problem_paper": "Decoding monoclonal antibody viscosities via chemical interaction fingerprints.",
+      "problem_url": "https://doi.org/10.1080/19420862.2026.2773817",
+      "problem_field": "Life Sciences",
+      "problem_date": "2026-12-12",
+      "problem_source": "Europe PMC",
+      "problem_statement": "Existing computational screening methods struggle to alleviate this bottleneck, restricted by an unviable trade-off between the prohibitive computational cost of molecular dynamics, the limited accuracy of property-based heuristics, and the black-box nature of deep learning models trained on scarce experimental data.",
+      "structural_abstraction": {
+        "is_abstractable": false,
+        "reject_reason": "no_supported_structural_bottleneck",
+        "stripped_domain_terms": [
+          "antibody"
+        ],
+        "abstraction_version": "1.0"
+      },
+      "method_paper": "Synthesized annotation guidelines are knowledge-lite boosters for clinical information extraction",
+      "method_url": "https://doi.org/10.1093/jamia/ocag084",
+      "method_field": "Medicine",
+      "method_date": "2026-06-19",
+      "method_source": "OpenAlex method backfill",
+      "method_citation_parents": [],
+      "candidate_method_statement": "OBJECTIVE: Generative information extraction using large language models (LLMs), particularly through prompting combined with few-shot learning, has become a popular method.",
+      "shared_terms": [],
+      "mapped_bridges": [
+        "machine learning → machine learning"
+      ],
+      "transfer_paths": [
+        {
+          "problem_concept": "machine learning",
+          "method_concept": "machine learning",
+          "bridge_type": "shared_concept",
+          "problem_phrases": [
+            "deep learning"
+          ],
+          "method_phrases": [
+            "few-shot learning"
+          ],
+          "rationale": "Both statements explicitly mention the same mapped technical concept."
+        }
+      ],
+      "problem_concepts": [
+        "machine learning"
+      ],
+      "method_concepts": [
+        "machine learning"
+      ],
+      "problem_concept_evidence": {
+        "machine learning": [
+          "deep learning"
+        ]
+      },
+      "method_concept_evidence": {
+        "machine learning": [
+          "few-shot learning"
+        ]
+      },
+      "concept_evidence_scope": "same_paper_abstract_or_extracted_full_text",
+      "lexical_overlap": 0.0,
+      "evidence_scope": "abstract",
+      "interpretation": "Unverified cross-field hypothesis. This method has not been shown to solve the target problem.",
+      "validation_needed": [
+        "Verify claims and assumptions in both papers.",
+        "Compare against the target paper's baseline.",
+        "Run a controlled experiment and report negative results too."
+      ],
+      "citation_context": {
+        "direct_citation_link": false,
+        "problem_paper_cites_method_paper": false,
+        "direct_related_work_link": false,
+        "shared_reference_count": 0,
+        "shared_related_work_count": 0,
+        "shared_openalex_topics": false,
+        "support_is_context_not_proof": true
+      },
+      "prior_art_warning": {
+        "status": "no_match_detected_in_bounded_query",
+        "prior_art_hit_count": 0,
+        "top_matching_work_ids": [],
+        "caveat": "A hit is a warning for manual inspection; no hits do not establish novelty."
+      },
+      "novelty_audit": {
+        "status": "no_direct_link_detected_in_bounded_graph",
+        "problem_paper_cites_method_paper": false,
+        "citation_expansion_parent_match": false,
+        "related_work_link": false,
+        "caveat": "No detected link does not establish novelty; this bounded citation and phrase search is not proof of absence of prior art."
+      },
+      "shared_title_task_terms": [],
+      "shared_problem_method_task_terms": [],
+      "structural_problem_abstractions": [],
+      "transfer_evidence_tier": "direct_shared_concept_only",
+      "ai_review_eligible": false,
+      "ai_review_eligibility_reason": "bridge exists, but insufficient task-specific overlap; retain as a lead without spending an AI call",
+      "transfer_plausibility_score": 12,
+      "cross_field_distance_score": 100,
+      "opportunity_score": 12,
+      "score_components": {
+        "phrase_grounded_bridge_strength": 12,
+        "concrete_mechanism_overlap": 0,
+        "specific_problem_method_title_alignment": 0,
+        "specific_title_task_alignment": 0,
+        "problem_method_sentence_alignment": 0,
+        "structural_abstraction_bridge": 0,
+        "distance_penalty_direct_citation": 0,
+        "distance_penalty_related_work": 0,
+        "distance_penalty_shared_references": 0,
+        "distance_penalty_shared_topics": 0,
+        "distance_penalty_prior_art_hits": 0
+      },
+      "open_access_full_text_available": true,
+      "both_papers_open_access_pdf": false,
+      "score_reasons": [
+        "1 phrase-grounded bridge(s)",
+        "task-specific alignment evaluated",
+        "prior-art/citation proximity lowers distance, not transfer plausibility"
+      ],
+      "score_type": "two_axis_heuristic_not_probability"
+    },
+    {
+      "problem_paper": "Decoding monoclonal antibody viscosities via chemical interaction fingerprints.",
+      "problem_url": "https://doi.org/10.1080/19420862.2026.2773817",
+      "problem_field": "Life Sciences",
+      "problem_date": "2026-12-12",
+      "problem_source": "Europe PMC",
+      "problem_statement": "Existing computational screening methods struggle to alleviate this bottleneck, restricted by an unviable trade-off between the prohibitive computational cost of molecular dynamics, the limited accuracy of property-based heuristics, and the black-box nature of deep learning models trained on scarce experimental data.",
+      "structural_abstraction": {
+        "is_abstractable": false,
+        "reject_reason": "no_supported_structural_bottleneck",
+        "stripped_domain_terms": [
+          "antibody"
+        ],
+        "abstraction_version": "1.0"
+      },
+      "method_paper": "Hepatic Steatosis Severity Prediction in Nonobese Individuals: Machine Learning Model Development and Validation",
+      "method_url": "https://doi.org/10.2196/82529",
+      "method_field": "Medicine",
+      "method_date": "2026-06-19",
+      "method_source": "OpenAlex method backfill",
+      "method_citation_parents": [],
+      "candidate_method_statement": "Six machine learning algorithms-k-nearest neighbors, naive Bayes, multilayer perceptron, random forest, support vector machine, and Extreme Gradient Boosting (XGBoost)-were developed using 10-fold cross-validation, with hyperparameters optimized for maximal area under the receiver operating characteristic curve (ROC-AUC).",
+      "shared_terms": [],
+      "mapped_bridges": [
+        "machine learning → machine learning"
+      ],
+      "transfer_paths": [
+        {
+          "problem_concept": "machine learning",
+          "method_concept": "machine learning",
+          "bridge_type": "shared_concept",
+          "problem_phrases": [
+            "deep learning"
+          ],
+          "method_phrases": [
+            "machine learning"
+          ],
+          "rationale": "Both statements explicitly mention the same mapped technical concept."
+        }
+      ],
+      "problem_concepts": [
+        "machine learning"
+      ],
+      "method_concepts": [
+        "machine learning"
+      ],
+      "problem_concept_evidence": {
+        "machine learning": [
+          "deep learning"
+        ]
+      },
+      "method_concept_evidence": {
+        "machine learning": [
+          "machine learning"
+        ]
+      },
+      "concept_evidence_scope": "same_paper_abstract_or_extracted_full_text",
+      "lexical_overlap": 0.0,
+      "evidence_scope": "abstract",
+      "interpretation": "Unverified cross-field hypothesis. This method has not been shown to solve the target problem.",
+      "validation_needed": [
+        "Verify claims and assumptions in both papers.",
+        "Compare against the target paper's baseline.",
+        "Run a controlled experiment and report negative results too."
+      ],
+      "citation_context": {
+        "direct_citation_link": false,
+        "problem_paper_cites_method_paper": false,
+        "direct_related_work_link": false,
+        "shared_reference_count": 0,
+        "shared_related_work_count": 0,
+        "shared_openalex_topics": false,
+        "support_is_context_not_proof": true
+      },
+      "prior_art_warning": {
+        "status": "no_match_detected_in_bounded_query",
+        "prior_art_hit_count": 0,
+        "top_matching_work_ids": [],
+        "caveat": "A hit is a warning for manual inspection; no hits do not establish novelty."
+      },
+      "novelty_audit": {
+        "status": "no_direct_link_detected_in_bounded_graph",
+        "problem_paper_cites_method_paper": false,
+        "citation_expansion_parent_match": false,
+        "related_work_link": false,
+        "caveat": "No detected link does not establish novelty; this bounded citation and phrase search is not proof of absence of prior art."
+      },
+      "shared_title_task_terms": [],
+      "shared_problem_method_task_terms": [],
+      "structural_problem_abstractions": [],
+      "transfer_evidence_tier": "direct_shared_concept_only",
+      "ai_review_eligible": false,
+      "ai_review_eligibility_reason": "bridge exists, but insufficient task-specific overlap; retain as a lead without spending an AI call",
+      "transfer_plausibility_score": 12,
+      "cross_field_distance_score": 100,
+      "opportunity_score": 12,
+      "score_components": {
+        "phrase_grounded_bridge_strength": 12,
+        "concrete_mechanism_overlap": 0,
+        "specific_problem_method_title_alignment": 0,
+        "specific_title_task_alignment": 0,
+        "problem_method_sentence_alignment": 0,
+        "structural_abstraction_bridge": 0,
+        "distance_penalty_direct_citation": 0,
+        "distance_penalty_related_work": 0,
+        "distance_penalty_shared_references": 0,
+        "distance_penalty_shared_topics": 0,
+        "distance_penalty_prior_art_hits": 0
+      },
+      "open_access_full_text_available": true,
+      "both_papers_open_access_pdf": false,
+      "score_reasons": [
+        "1 phrase-grounded bridge(s)",
+        "task-specific alignment evaluated",
+        "prior-art/citation proximity lowers distance, not transfer plausibility"
+      ],
+      "score_type": "two_axis_heuristic_not_probability"
+    },
+    {
+      "problem_paper": "Decoding monoclonal antibody viscosities via chemical interaction fingerprints.",
+      "problem_url": "https://doi.org/10.1080/19420862.2026.2773817",
+      "problem_field": "Life Sciences",
+      "problem_date": "2026-12-12",
+      "problem_source": "Europe PMC",
+      "problem_statement": "Existing computational screening methods struggle to alleviate this bottleneck, restricted by an unviable trade-off between the prohibitive computational cost of molecular dynamics, the limited accuracy of property-based heuristics, and the black-box nature of deep learning models trained on scarce experimental data.",
+      "structural_abstraction": {
+        "is_abstractable": false,
+        "reject_reason": "no_supported_structural_bottleneck",
+        "stripped_domain_terms": [
+          "antibody"
+        ],
+        "abstraction_version": "1.0"
+      },
+      "method_paper": "Knowledge-Guided Machine Learning: Illustrating the Use of Explainable Boosting Machines to Identify Overshooting Tops in Satellite Imagery",
+      "method_url": "https://doi.org/10.1175/aies-d-25-0059.1",
+      "method_field": "Computer Science",
+      "method_date": "2026-06-19",
+      "method_source": "OpenAlex method backfill",
+      "method_citation_parents": [],
+      "candidate_method_statement": "Machine learning (ML) algorithms have emerged in many meteorological applications.",
+      "shared_terms": [],
+      "mapped_bridges": [
+        "machine learning → machine learning"
+      ],
+      "transfer_paths": [
+        {
+          "problem_concept": "machine learning",
+          "method_concept": "machine learning",
+          "bridge_type": "shared_concept",
+          "problem_phrases": [
+            "deep learning"
+          ],
+          "method_phrases": [
+            "machine learning"
+          ],
+          "rationale": "Both statements explicitly mention the same mapped technical concept."
+        }
+      ],
+      "problem_concepts": [
+        "machine learning"
+      ],
+      "method_concepts": [
+        "machine learning"
+      ],
+      "problem_concept_evidence": {
+        "machine learning": [
+          "deep learning"
+        ]
+      },
+      "method_concept_evidence": {
+        "machine learning": [
+          "machine learning"
+        ]
+      },
+      "concept_evidence_scope": "same_paper_abstract_or_extracted_full_text",
+      "lexical_overlap": 0.0,
+      "evidence_scope": "abstract",
+      "interpretation": "Unverified cross-field hypothesis. This method has not been shown to solve the target problem.",
+      "validation_needed": [
+        "Verify claims and assumptions in both papers.",
+        "Compare against the target paper's baseline.",
+        "Run a controlled experiment and report negative results too."
+      ],
+      "citation_context": {
+        "direct_citation_link": false,
+        "problem_paper_cites_method_paper": false,
+        "direct_related_work_link": false,
+        "shared_reference_count": 0,
+        "shared_related_work_count": 0,
+        "shared_openalex_topics": false,
+        "support_is_context_not_proof": true
+      },
+      "prior_art_warning": {
+        "status": "no_match_detected_in_bounded_query",
+        "prior_art_hit_count": 0,
+        "top_matching_work_ids": [],
+        "caveat": "A hit is a warning for manual inspection; no hits do not establish novelty."
+      },
+      "novelty_audit": {
+        "status": "no_direct_link_detected_in_bounded_graph",
+        "problem_paper_cites_method_paper": false,
+        "citation_expansion_parent_match": false,
+        "related_work_link": false,
+        "caveat": "No detected link does not establish novelty; this bounded citation and phrase search is not proof of absence of prior art."
+      },
+      "shared_title_task_terms": [],
+      "shared_problem_method_task_terms": [],
+      "structural_problem_abstractions": [],
+      "transfer_evidence_tier": "direct_shared_concept_only",
+      "ai_review_eligible": false,
+      "ai_review_eligibility_reason": "bridge exists, but insufficient task-specific overlap; retain as a lead without spending an AI call",
+      "transfer_plausibility_score": 12,
+      "cross_field_distance_score": 100,
+      "opportunity_score": 12,
+      "score_components": {
+        "phrase_grounded_bridge_strength": 12,
+        "concrete_mechanism_overlap": 0,
+        "specific_problem_method_title_alignment": 0,
+        "specific_title_task_alignment": 0,
+        "problem_method_sentence_alignment": 0,
+        "structural_abstraction_bridge": 0,
+        "distance_penalty_direct_citation": 0,
+        "distance_penalty_related_work": 0,
+        "distance_penalty_shared_references": 0,
+        "distance_penalty_shared_topics": 0,
+        "distance_penalty_prior_art_hits": 0
+      },
+      "open_access_full_text_available": true,
+      "both_papers_open_access_pdf": false,
+      "score_reasons": [
+        "1 phrase-grounded bridge(s)",
+        "task-specific alignment evaluated",
+        "prior-art/citation proximity lowers distance, not transfer plausibility"
+      ],
+      "score_type": "two_axis_heuristic_not_probability"
+    },
+    {
       "problem_paper": "Engineering herbicide tolerance through genome editing: molecular mechanisms, technological generations, and prospects for canola improvement.",
       "problem_url": "https://doi.org/10.1080/21645698.2026.2773187",
       "problem_field": "Life Sciences",
       "problem_date": "2026-12-10",
       "problem_source": "Europe PMC",
       "problem_statement": "However, canola's allotetraploid genome (A and C sub-genomes) necessitates simultaneous editing of multiple homoeologous gene copies, posing significant challenges.",
+      "structural_abstraction": {
+        "is_abstractable": false,
+        "reject_reason": "no_supported_structural_bottleneck",
+        "stripped_domain_terms": [],
+        "abstraction_version": "1.0"
+      },
+      "method_paper": "Multidata Causal Discovery for Statistical Hurricane Intensity Forecasting",
+      "method_url": "https://doi.org/10.1175/waf-d-25-0208.1",
+      "method_field": "Earth and Planetary Sciences",
+      "method_date": "2026-06-19",
+      "method_source": "OpenAlex method backfill",
+      "method_citation_parents": [],
+      "candidate_method_statement": "To address this, we leverage a multidata causal discovery framework with a replicated dataset based on the Statistical Hurricane Intensity Prediction Scheme (SHIPS) using the fifth generation ECMWF atmospheric reanalysis (ERA5) dataset.",
+      "shared_terms": [],
+      "mapped_bridges": [
+        "molecular biology → causal inference"
+      ],
+      "transfer_paths": [
+        {
+          "problem_concept": "molecular biology",
+          "method_concept": "causal inference",
+          "bridge_type": "curated_method_transfer",
+          "problem_phrases": [
+            "genome editing"
+          ],
+          "method_phrases": [
+            "causal discovery"
+          ],
+          "rationale": "causal inference is a curated candidate method family for problems involving molecular biology; applicability requires scientific review."
+        }
+      ],
+      "problem_concepts": [
+        "molecular biology"
+      ],
+      "method_concepts": [
+        "causal inference"
+      ],
+      "problem_concept_evidence": {
+        "molecular biology": [
+          "genome editing"
+        ]
+      },
+      "method_concept_evidence": {
+        "causal inference": [
+          "causal discovery"
+        ]
+      },
+      "concept_evidence_scope": "same_paper_abstract_or_extracted_full_text",
+      "lexical_overlap": 0.0,
+      "evidence_scope": "abstract",
+      "interpretation": "Unverified cross-field hypothesis. This method has not been shown to solve the target problem.",
+      "validation_needed": [
+        "Verify claims and assumptions in both papers.",
+        "Compare against the target paper's baseline.",
+        "Run a controlled experiment and report negative results too."
+      ],
+      "citation_context": {
+        "direct_citation_link": false,
+        "problem_paper_cites_method_paper": false,
+        "direct_related_work_link": false,
+        "shared_reference_count": 0,
+        "shared_related_work_count": 0,
+        "shared_openalex_topics": false,
+        "support_is_context_not_proof": true
+      },
+      "prior_art_warning": {
+        "status": "no_match_detected_in_bounded_query",
+        "prior_art_hit_count": 0,
+        "top_matching_work_ids": [],
+        "caveat": "A hit is a warning for manual inspection; no hits do not establish novelty."
+      },
+      "novelty_audit": {
+        "status": "no_direct_link_detected_in_bounded_graph",
+        "problem_paper_cites_method_paper": false,
+        "citation_expansion_parent_match": false,
+        "related_work_link": false,
+        "caveat": "No detected link does not establish novelty; this bounded citation and phrase search is not proof of absence of prior art."
+      },
+      "shared_title_task_terms": [],
+      "shared_problem_method_task_terms": [],
+      "structural_problem_abstractions": [],
+      "transfer_evidence_tier": "curated_bridge_only",
+      "ai_review_eligible": false,
+      "ai_review_eligibility_reason": "bridge exists, but insufficient task-specific overlap; retain as a lead without spending an AI call",
+      "transfer_plausibility_score": 12,
+      "cross_field_distance_score": 100,
+      "opportunity_score": 12,
+      "score_components": {
+        "phrase_grounded_bridge_strength": 12,
+        "concrete_mechanism_overlap": 0,
+        "specific_problem_method_title_alignment": 0,
+        "specific_title_task_alignment": 0,
+        "problem_method_sentence_alignment": 0,
+        "structural_abstraction_bridge": 0,
+        "distance_penalty_direct_citation": 0,
+        "distance_penalty_related_work": 0,
+        "distance_penalty_shared_references": 0,
+        "distance_penalty_shared_topics": 0,
+        "distance_penalty_prior_art_hits": 0
+      },
+      "open_access_full_text_available": true,
+      "both_papers_open_access_pdf": false,
+      "score_reasons": [
+        "1 phrase-grounded bridge(s)",
+        "task-specific alignment evaluated",
+        "prior-art/citation proximity lowers distance, not transfer plausibility"
+      ],
+      "score_type": "two_axis_heuristic_not_probability"
+    },
+    {
+      "problem_paper": "Engineering herbicide tolerance through genome editing: molecular mechanisms, technological generations, and prospects for canola improvement.",
+      "problem_url": "https://doi.org/10.1080/21645698.2026.2773187",
+      "problem_field": "Life Sciences",
+      "problem_date": "2026-12-10",
+      "problem_source": "Europe PMC",
+      "problem_statement": "However, canola's allotetraploid genome (A and C sub-genomes) necessitates simultaneous editing of multiple homoeologous gene copies, posing significant challenges.",
+      "structural_abstraction": {
+        "is_abstractable": false,
+        "reject_reason": "no_supported_structural_bottleneck",
+        "stripped_domain_terms": [],
+        "abstraction_version": "1.0"
+      },
       "method_paper": "Optimal Management of Renewable Energy Certificates: A Reinforcement Learning Approach",
       "method_url": "https://doi.org/10.1287/msom.2023.0477",
       "method_field": "Engineering",
@@ -584,12 +2549,134 @@
       "score_type": "two_axis_heuristic_not_probability"
     },
     {
+      "problem_paper": "Engineering herbicide tolerance through genome editing: molecular mechanisms, technological generations, and prospects for canola improvement.",
+      "problem_url": "https://doi.org/10.1080/21645698.2026.2773187",
+      "problem_field": "Life Sciences",
+      "problem_date": "2026-12-10",
+      "problem_source": "Europe PMC",
+      "problem_statement": "However, canola's allotetraploid genome (A and C sub-genomes) necessitates simultaneous editing of multiple homoeologous gene copies, posing significant challenges.",
+      "structural_abstraction": {
+        "is_abstractable": false,
+        "reject_reason": "no_supported_structural_bottleneck",
+        "stripped_domain_terms": [],
+        "abstraction_version": "1.0"
+      },
+      "method_paper": "Scalable, fast and accurate differential gene expression testing from millions of cells of multiple patients",
+      "method_url": "https://doi.org/10.1038/s41467-026-74451-9",
+      "method_field": "Biochemistry, Genetics and Molecular Biology",
+      "method_date": "2026-06-19",
+      "method_source": "OpenAlex method backfill",
+      "method_citation_parents": [],
+      "candidate_method_statement": "Leveraging multi-GPU and variational inference, our approach excels across different experimental designs and scales to analyse over 10 million cells.",
+      "shared_terms": [],
+      "mapped_bridges": [
+        "molecular biology → bayesian inference"
+      ],
+      "transfer_paths": [
+        {
+          "problem_concept": "molecular biology",
+          "method_concept": "bayesian inference",
+          "bridge_type": "curated_method_transfer",
+          "problem_phrases": [
+            "genome editing"
+          ],
+          "method_phrases": [
+            "variational inference"
+          ],
+          "rationale": "bayesian inference is a curated candidate method family for problems involving molecular biology; applicability requires scientific review."
+        }
+      ],
+      "problem_concepts": [
+        "molecular biology"
+      ],
+      "method_concepts": [
+        "bayesian inference"
+      ],
+      "problem_concept_evidence": {
+        "molecular biology": [
+          "genome editing"
+        ]
+      },
+      "method_concept_evidence": {
+        "bayesian inference": [
+          "variational inference"
+        ]
+      },
+      "concept_evidence_scope": "same_paper_abstract_or_extracted_full_text",
+      "lexical_overlap": 0.0,
+      "evidence_scope": "abstract",
+      "interpretation": "Unverified cross-field hypothesis. This method has not been shown to solve the target problem.",
+      "validation_needed": [
+        "Verify claims and assumptions in both papers.",
+        "Compare against the target paper's baseline.",
+        "Run a controlled experiment and report negative results too."
+      ],
+      "citation_context": {
+        "direct_citation_link": false,
+        "problem_paper_cites_method_paper": false,
+        "direct_related_work_link": false,
+        "shared_reference_count": 0,
+        "shared_related_work_count": 0,
+        "shared_openalex_topics": false,
+        "support_is_context_not_proof": true
+      },
+      "prior_art_warning": {
+        "status": "no_match_detected_in_bounded_query",
+        "prior_art_hit_count": 0,
+        "top_matching_work_ids": [],
+        "caveat": "A hit is a warning for manual inspection; no hits do not establish novelty."
+      },
+      "novelty_audit": {
+        "status": "no_direct_link_detected_in_bounded_graph",
+        "problem_paper_cites_method_paper": false,
+        "citation_expansion_parent_match": false,
+        "related_work_link": false,
+        "caveat": "No detected link does not establish novelty; this bounded citation and phrase search is not proof of absence of prior art."
+      },
+      "shared_title_task_terms": [],
+      "shared_problem_method_task_terms": [],
+      "structural_problem_abstractions": [],
+      "transfer_evidence_tier": "curated_bridge_only",
+      "ai_review_eligible": false,
+      "ai_review_eligibility_reason": "bridge exists, but insufficient task-specific overlap; retain as a lead without spending an AI call",
+      "transfer_plausibility_score": 12,
+      "cross_field_distance_score": 100,
+      "opportunity_score": 12,
+      "score_components": {
+        "phrase_grounded_bridge_strength": 12,
+        "concrete_mechanism_overlap": 0,
+        "specific_problem_method_title_alignment": 0,
+        "specific_title_task_alignment": 0,
+        "problem_method_sentence_alignment": 0,
+        "structural_abstraction_bridge": 0,
+        "distance_penalty_direct_citation": 0,
+        "distance_penalty_related_work": 0,
+        "distance_penalty_shared_references": 0,
+        "distance_penalty_shared_topics": 0,
+        "distance_penalty_prior_art_hits": 0
+      },
+      "open_access_full_text_available": true,
+      "both_papers_open_access_pdf": false,
+      "score_reasons": [
+        "1 phrase-grounded bridge(s)",
+        "task-specific alignment evaluated",
+        "prior-art/citation proximity lowers distance, not transfer plausibility"
+      ],
+      "score_type": "two_axis_heuristic_not_probability"
+    },
+    {
       "problem_paper": "Parental prenatal attachment and termination decisions after a fetal anomaly diagnosis.",
       "problem_url": "https://doi.org/10.1080/14767058.2026.2772684",
       "problem_field": "Life Sciences",
       "problem_date": "2026-12-09",
       "problem_source": "Europe PMC",
       "problem_statement": "In content analysis, all couples choosing termination cited anomaly severity-specifically avoidance of child suffering (58%) and parental coping limitations (42%)-whereas those continuing reported religious conviction (77%), the fetus's right to life (15%), and family/social pressure (8%).",
+      "structural_abstraction": {
+        "is_abstractable": false,
+        "reject_reason": "no_supported_structural_bottleneck",
+        "stripped_domain_terms": [],
+        "abstraction_version": "1.0"
+      },
       "method_paper": "Professionals’ perspectives on trusted persons in French nursing homes",
       "method_url": "https://doi.org/10.1186/s12913-026-14978-1",
       "method_field": "Medicine",
@@ -700,6 +2787,12 @@
       "problem_date": "2026-12-09",
       "problem_source": "Europe PMC",
       "problem_statement": "In content analysis, all couples choosing termination cited anomaly severity-specifically avoidance of child suffering (58%) and parental coping limitations (42%)-whereas those continuing reported religious conviction (77%), the fetus's right to life (15%), and family/social pressure (8%).",
+      "structural_abstraction": {
+        "is_abstractable": false,
+        "reject_reason": "no_supported_structural_bottleneck",
+        "stripped_domain_terms": [],
+        "abstraction_version": "1.0"
+      },
       "method_paper": "An Examination of the Physical Proximity of Learning in Shaping Students’ Mastery of Technology-Enhanced Mathematics and Science Concepts",
       "method_url": "https://doi.org/10.67192/ijedt.6.1.2026.53-64",
       "method_field": "Social Sciences",
@@ -802,30 +2895,733 @@
         "prior-art/citation proximity lowers distance, not transfer plausibility"
       ],
       "score_type": "two_axis_heuristic_not_probability"
+    },
+    {
+      "problem_paper": "A perspective on the role of multi-criteria decision-making in assessing the sustainability of alternative shipping fuels",
+      "problem_url": "https://doi.org/10.1016/j.jclepro.2026.148658",
+      "problem_field": "Environmental Science",
+      "problem_date": "2026-06-19",
+      "problem_source": "OpenAlex method backfill",
+      "problem_statement": "The work indicates that: 1) future research should use Life Cycle Assessment for a more holistic approach to assessing the environmental impact of each fuel; 2) process simulation software can be used to develop the data required for comparing different fuel production pathways; 3) objective weighting methods can be used more in future research; 4) input from port stakeholders should be considered in future research; and 5) to generate a robust comparison, infrastructural requirements should be considered.",
+      "structural_abstraction": {
+        "is_abstractable": false,
+        "reject_reason": "no_supported_structural_bottleneck",
+        "stripped_domain_terms": [],
+        "abstraction_version": "1.0"
+      },
+      "method_paper": "Impact of an Ayushvigilance Training Module on Knowledge of Nursing and Allied Health Students in India: A Pre-Post Intervention Study",
+      "method_url": "https://doi.org/10.5281/zenodo.24359845",
+      "method_field": "Pharmacology, Toxicology and Pharmaceutics",
+      "method_date": "2026-12-16",
+      "method_source": "OpenAlex",
+      "method_citation_parents": [],
+      "candidate_method_statement": "Wilcoxon Signed-Rank Test was used to compare pre- and post-intervention scores.",
+      "shared_terms": [],
+      "mapped_bridges": [
+        "sustainability assessment → statistical modelling"
+      ],
+      "transfer_paths": [
+        {
+          "problem_concept": "sustainability assessment",
+          "method_concept": "statistical modelling",
+          "bridge_type": "curated_method_transfer",
+          "problem_phrases": [
+            "life cycle assessment"
+          ],
+          "method_phrases": [
+            "wilcoxon signed-rank test"
+          ],
+          "rationale": "statistical modelling is a curated candidate method family for problems involving sustainability assessment; applicability requires scientific review."
+        }
+      ],
+      "problem_concepts": [
+        "sustainability assessment"
+      ],
+      "method_concepts": [
+        "statistical modelling"
+      ],
+      "problem_concept_evidence": {
+        "sustainability assessment": [
+          "life cycle assessment"
+        ]
+      },
+      "method_concept_evidence": {
+        "statistical modelling": [
+          "wilcoxon signed-rank test"
+        ]
+      },
+      "concept_evidence_scope": "same_paper_abstract_or_extracted_full_text",
+      "lexical_overlap": 0.0,
+      "evidence_scope": "mixed_full_text_and_abstract",
+      "interpretation": "Unverified cross-field hypothesis. This method has not been shown to solve the target problem.",
+      "validation_needed": [
+        "Verify claims and assumptions in both papers.",
+        "Compare against the target paper's baseline.",
+        "Run a controlled experiment and report negative results too."
+      ],
+      "citation_context": {
+        "direct_citation_link": false,
+        "problem_paper_cites_method_paper": false,
+        "direct_related_work_link": false,
+        "shared_reference_count": 0,
+        "shared_related_work_count": 0,
+        "shared_openalex_topics": false,
+        "support_is_context_not_proof": true
+      },
+      "prior_art_warning": {
+        "status": "no_match_detected_in_bounded_query",
+        "prior_art_hit_count": 0,
+        "top_matching_work_ids": [],
+        "caveat": "A hit is a warning for manual inspection; no hits do not establish novelty."
+      },
+      "novelty_audit": {
+        "status": "no_direct_link_detected_in_bounded_graph",
+        "problem_paper_cites_method_paper": false,
+        "citation_expansion_parent_match": false,
+        "related_work_link": false,
+        "caveat": "No detected link does not establish novelty; this bounded citation and phrase search is not proof of absence of prior art."
+      },
+      "shared_title_task_terms": [],
+      "shared_problem_method_task_terms": [],
+      "structural_problem_abstractions": [],
+      "transfer_evidence_tier": "curated_bridge_only",
+      "ai_review_eligible": false,
+      "ai_review_eligibility_reason": "bridge exists, but insufficient task-specific overlap; retain as a lead without spending an AI call",
+      "transfer_plausibility_score": 12,
+      "cross_field_distance_score": 100,
+      "opportunity_score": 12,
+      "score_components": {
+        "phrase_grounded_bridge_strength": 12,
+        "concrete_mechanism_overlap": 0,
+        "specific_problem_method_title_alignment": 0,
+        "specific_title_task_alignment": 0,
+        "problem_method_sentence_alignment": 0,
+        "structural_abstraction_bridge": 0,
+        "distance_penalty_direct_citation": 0,
+        "distance_penalty_related_work": 0,
+        "distance_penalty_shared_references": 0,
+        "distance_penalty_shared_topics": 0,
+        "distance_penalty_prior_art_hits": 0
+      },
+      "open_access_full_text_available": true,
+      "both_papers_open_access_pdf": true,
+      "score_reasons": [
+        "1 phrase-grounded bridge(s)",
+        "task-specific alignment evaluated",
+        "prior-art/citation proximity lowers distance, not transfer plausibility"
+      ],
+      "score_type": "two_axis_heuristic_not_probability"
+    },
+    {
+      "problem_paper": "A perspective on the role of multi-criteria decision-making in assessing the sustainability of alternative shipping fuels",
+      "problem_url": "https://doi.org/10.1016/j.jclepro.2026.148658",
+      "problem_field": "Environmental Science",
+      "problem_date": "2026-06-19",
+      "problem_source": "OpenAlex method backfill",
+      "problem_statement": "The work indicates that: 1) future research should use Life Cycle Assessment for a more holistic approach to assessing the environmental impact of each fuel; 2) process simulation software can be used to develop the data required for comparing different fuel production pathways; 3) objective weighting methods can be used more in future research; 4) input from port stakeholders should be considered in future research; and 5) to generate a robust comparison, infrastructural requirements should be considered.",
+      "structural_abstraction": {
+        "is_abstractable": false,
+        "reject_reason": "no_supported_structural_bottleneck",
+        "stripped_domain_terms": [],
+        "abstraction_version": "1.0"
+      },
+      "method_paper": "Forging a new path: path–goal leader behaviors, satisfaction, employee engagement and change confidence in law enforcement",
+      "method_url": "https://doi.org/10.1108/pijpsm-07-2026-0219",
+      "method_field": "Business, Management and Accounting",
+      "method_date": "2026-12-16",
+      "method_source": "OpenAlex",
+      "method_citation_parents": [],
+      "candidate_method_statement": "Design/methodology/approach Structural equation modeling (SEM) was used to examine the relationships among path–goal leadership behaviors (directive, supportive, participative, achievement-oriented), satisfaction with leadership, employee engagement and change confidence with data collected from 522 employees representing 31 law enforcement agencies in the United States.",
+      "shared_terms": [],
+      "mapped_bridges": [
+        "sustainability assessment → statistical modelling"
+      ],
+      "transfer_paths": [
+        {
+          "problem_concept": "sustainability assessment",
+          "method_concept": "statistical modelling",
+          "bridge_type": "curated_method_transfer",
+          "problem_phrases": [
+            "life cycle assessment"
+          ],
+          "method_phrases": [
+            "structural equation modeling"
+          ],
+          "rationale": "statistical modelling is a curated candidate method family for problems involving sustainability assessment; applicability requires scientific review."
+        }
+      ],
+      "problem_concepts": [
+        "sustainability assessment"
+      ],
+      "method_concepts": [
+        "statistical modelling"
+      ],
+      "problem_concept_evidence": {
+        "sustainability assessment": [
+          "life cycle assessment"
+        ]
+      },
+      "method_concept_evidence": {
+        "statistical modelling": [
+          "structural equation modeling"
+        ]
+      },
+      "concept_evidence_scope": "same_paper_abstract_or_extracted_full_text",
+      "lexical_overlap": 0.0,
+      "evidence_scope": "abstract",
+      "interpretation": "Unverified cross-field hypothesis. This method has not been shown to solve the target problem.",
+      "validation_needed": [
+        "Verify claims and assumptions in both papers.",
+        "Compare against the target paper's baseline.",
+        "Run a controlled experiment and report negative results too."
+      ],
+      "citation_context": {
+        "direct_citation_link": false,
+        "problem_paper_cites_method_paper": false,
+        "direct_related_work_link": false,
+        "shared_reference_count": 0,
+        "shared_related_work_count": 0,
+        "shared_openalex_topics": false,
+        "support_is_context_not_proof": true
+      },
+      "prior_art_warning": {
+        "status": "no_match_detected_in_bounded_query",
+        "prior_art_hit_count": 0,
+        "top_matching_work_ids": [],
+        "caveat": "A hit is a warning for manual inspection; no hits do not establish novelty."
+      },
+      "novelty_audit": {
+        "status": "no_direct_link_detected_in_bounded_graph",
+        "problem_paper_cites_method_paper": false,
+        "citation_expansion_parent_match": false,
+        "related_work_link": false,
+        "caveat": "No detected link does not establish novelty; this bounded citation and phrase search is not proof of absence of prior art."
+      },
+      "shared_title_task_terms": [],
+      "shared_problem_method_task_terms": [],
+      "structural_problem_abstractions": [],
+      "transfer_evidence_tier": "curated_bridge_only",
+      "ai_review_eligible": false,
+      "ai_review_eligibility_reason": "bridge exists, but insufficient task-specific overlap; retain as a lead without spending an AI call",
+      "transfer_plausibility_score": 12,
+      "cross_field_distance_score": 100,
+      "opportunity_score": 12,
+      "score_components": {
+        "phrase_grounded_bridge_strength": 12,
+        "concrete_mechanism_overlap": 0,
+        "specific_problem_method_title_alignment": 0,
+        "specific_title_task_alignment": 0,
+        "problem_method_sentence_alignment": 0,
+        "structural_abstraction_bridge": 0,
+        "distance_penalty_direct_citation": 0,
+        "distance_penalty_related_work": 0,
+        "distance_penalty_shared_references": 0,
+        "distance_penalty_shared_topics": 0,
+        "distance_penalty_prior_art_hits": 0
+      },
+      "open_access_full_text_available": true,
+      "both_papers_open_access_pdf": false,
+      "score_reasons": [
+        "1 phrase-grounded bridge(s)",
+        "task-specific alignment evaluated",
+        "prior-art/citation proximity lowers distance, not transfer plausibility"
+      ],
+      "score_type": "two_axis_heuristic_not_probability"
+    },
+    {
+      "problem_paper": "A perspective on the role of multi-criteria decision-making in assessing the sustainability of alternative shipping fuels",
+      "problem_url": "https://doi.org/10.1016/j.jclepro.2026.148658",
+      "problem_field": "Environmental Science",
+      "problem_date": "2026-06-19",
+      "problem_source": "OpenAlex method backfill",
+      "problem_statement": "The work indicates that: 1) future research should use Life Cycle Assessment for a more holistic approach to assessing the environmental impact of each fuel; 2) process simulation software can be used to develop the data required for comparing different fuel production pathways; 3) objective weighting methods can be used more in future research; 4) input from port stakeholders should be considered in future research; and 5) to generate a robust comparison, infrastructural requirements should be considered.",
+      "structural_abstraction": {
+        "is_abstractable": false,
+        "reject_reason": "no_supported_structural_bottleneck",
+        "stripped_domain_terms": [],
+        "abstraction_version": "1.0"
+      },
+      "method_paper": "Leveraging AI capability into sustainable performance: integrating circular economy and organizational green culture in firm-level hospitality",
+      "method_url": "https://doi.org/10.1108/jhti-04-2026-0555",
+      "method_field": "Business, Management and Accounting",
+      "method_date": "2026-12-16",
+      "method_source": "OpenAlex",
+      "method_citation_parents": [],
+      "candidate_method_statement": "Partial least squares structural equation modeling (PLS-SEM) was employed to test the hypothesized relationships, including mediation and moderation effects.",
+      "shared_terms": [],
+      "mapped_bridges": [
+        "sustainability assessment → statistical modelling"
+      ],
+      "transfer_paths": [
+        {
+          "problem_concept": "sustainability assessment",
+          "method_concept": "statistical modelling",
+          "bridge_type": "curated_method_transfer",
+          "problem_phrases": [
+            "life cycle assessment"
+          ],
+          "method_phrases": [
+            "structural equation modeling"
+          ],
+          "rationale": "statistical modelling is a curated candidate method family for problems involving sustainability assessment; applicability requires scientific review."
+        }
+      ],
+      "problem_concepts": [
+        "sustainability assessment"
+      ],
+      "method_concepts": [
+        "statistical modelling"
+      ],
+      "problem_concept_evidence": {
+        "sustainability assessment": [
+          "life cycle assessment"
+        ]
+      },
+      "method_concept_evidence": {
+        "statistical modelling": [
+          "structural equation modeling"
+        ]
+      },
+      "concept_evidence_scope": "same_paper_abstract_or_extracted_full_text",
+      "lexical_overlap": 0.0,
+      "evidence_scope": "abstract",
+      "interpretation": "Unverified cross-field hypothesis. This method has not been shown to solve the target problem.",
+      "validation_needed": [
+        "Verify claims and assumptions in both papers.",
+        "Compare against the target paper's baseline.",
+        "Run a controlled experiment and report negative results too."
+      ],
+      "citation_context": {
+        "direct_citation_link": false,
+        "problem_paper_cites_method_paper": false,
+        "direct_related_work_link": false,
+        "shared_reference_count": 0,
+        "shared_related_work_count": 0,
+        "shared_openalex_topics": false,
+        "support_is_context_not_proof": true
+      },
+      "prior_art_warning": {
+        "status": "no_match_detected_in_bounded_query",
+        "prior_art_hit_count": 0,
+        "top_matching_work_ids": [],
+        "caveat": "A hit is a warning for manual inspection; no hits do not establish novelty."
+      },
+      "novelty_audit": {
+        "status": "no_direct_link_detected_in_bounded_graph",
+        "problem_paper_cites_method_paper": false,
+        "citation_expansion_parent_match": false,
+        "related_work_link": false,
+        "caveat": "No detected link does not establish novelty; this bounded citation and phrase search is not proof of absence of prior art."
+      },
+      "shared_title_task_terms": [],
+      "shared_problem_method_task_terms": [],
+      "structural_problem_abstractions": [],
+      "transfer_evidence_tier": "curated_bridge_only",
+      "ai_review_eligible": false,
+      "ai_review_eligibility_reason": "bridge exists, but insufficient task-specific overlap; retain as a lead without spending an AI call",
+      "transfer_plausibility_score": 12,
+      "cross_field_distance_score": 100,
+      "opportunity_score": 12,
+      "score_components": {
+        "phrase_grounded_bridge_strength": 12,
+        "concrete_mechanism_overlap": 0,
+        "specific_problem_method_title_alignment": 0,
+        "specific_title_task_alignment": 0,
+        "problem_method_sentence_alignment": 0,
+        "structural_abstraction_bridge": 0,
+        "distance_penalty_direct_citation": 0,
+        "distance_penalty_related_work": 0,
+        "distance_penalty_shared_references": 0,
+        "distance_penalty_shared_topics": 0,
+        "distance_penalty_prior_art_hits": 0
+      },
+      "open_access_full_text_available": true,
+      "both_papers_open_access_pdf": false,
+      "score_reasons": [
+        "1 phrase-grounded bridge(s)",
+        "task-specific alignment evaluated",
+        "prior-art/citation proximity lowers distance, not transfer plausibility"
+      ],
+      "score_type": "two_axis_heuristic_not_probability"
+    },
+    {
+      "problem_paper": "A perspective on the role of multi-criteria decision-making in assessing the sustainability of alternative shipping fuels",
+      "problem_url": "https://doi.org/10.1016/j.jclepro.2026.148658",
+      "problem_field": "Environmental Science",
+      "problem_date": "2026-06-19",
+      "problem_source": "OpenAlex method backfill",
+      "problem_statement": "The work indicates that: 1) future research should use Life Cycle Assessment for a more holistic approach to assessing the environmental impact of each fuel; 2) process simulation software can be used to develop the data required for comparing different fuel production pathways; 3) objective weighting methods can be used more in future research; 4) input from port stakeholders should be considered in future research; and 5) to generate a robust comparison, infrastructural requirements should be considered.",
+      "structural_abstraction": {
+        "is_abstractable": false,
+        "reject_reason": "no_supported_structural_bottleneck",
+        "stripped_domain_terms": [],
+        "abstraction_version": "1.0"
+      },
+      "method_paper": "AUB-Wiki: Benchmarking Uncertainty Decomposition in Language Models under Controlled Ambiguity",
+      "method_url": "http://arxiv.org/abs/2612.24203v1",
+      "method_field": "cs.LG",
+      "method_date": "2026-12-15",
+      "method_source": "arXiv",
+      "method_citation_parents": [],
+      "candidate_method_statement": "We next evaluate (i) how uncertainty quantification methods identify ambiguity when controlling for",
+      "shared_terms": [],
+      "mapped_bridges": [
+        "sustainability assessment → statistical modelling"
+      ],
+      "transfer_paths": [
+        {
+          "problem_concept": "sustainability assessment",
+          "method_concept": "statistical modelling",
+          "bridge_type": "curated_method_transfer",
+          "problem_phrases": [
+            "life cycle assessment"
+          ],
+          "method_phrases": [
+            "uncertainty quantification"
+          ],
+          "rationale": "statistical modelling is a curated candidate method family for problems involving sustainability assessment; applicability requires scientific review."
+        }
+      ],
+      "problem_concepts": [
+        "sustainability assessment"
+      ],
+      "method_concepts": [
+        "statistical modelling"
+      ],
+      "problem_concept_evidence": {
+        "sustainability assessment": [
+          "life cycle assessment"
+        ]
+      },
+      "method_concept_evidence": {
+        "statistical modelling": [
+          "uncertainty quantification"
+        ]
+      },
+      "concept_evidence_scope": "same_paper_abstract_or_extracted_full_text",
+      "lexical_overlap": 0.0,
+      "evidence_scope": "mixed_full_text_and_abstract",
+      "interpretation": "Unverified cross-field hypothesis. This method has not been shown to solve the target problem.",
+      "validation_needed": [
+        "Verify claims and assumptions in both papers.",
+        "Compare against the target paper's baseline.",
+        "Run a controlled experiment and report negative results too."
+      ],
+      "citation_context": {
+        "direct_citation_link": false,
+        "problem_paper_cites_method_paper": false,
+        "direct_related_work_link": false,
+        "shared_reference_count": 0,
+        "shared_related_work_count": 0,
+        "shared_openalex_topics": false,
+        "support_is_context_not_proof": true
+      },
+      "prior_art_warning": {
+        "status": "no_match_detected_in_bounded_query",
+        "prior_art_hit_count": 0,
+        "top_matching_work_ids": [],
+        "caveat": "A hit is a warning for manual inspection; no hits do not establish novelty."
+      },
+      "novelty_audit": {
+        "status": "no_direct_link_detected_in_bounded_graph",
+        "problem_paper_cites_method_paper": false,
+        "citation_expansion_parent_match": false,
+        "related_work_link": false,
+        "caveat": "No detected link does not establish novelty; this bounded citation and phrase search is not proof of absence of prior art."
+      },
+      "shared_title_task_terms": [],
+      "shared_problem_method_task_terms": [],
+      "structural_problem_abstractions": [],
+      "transfer_evidence_tier": "curated_bridge_only",
+      "ai_review_eligible": false,
+      "ai_review_eligibility_reason": "bridge exists, but insufficient task-specific overlap; retain as a lead without spending an AI call",
+      "transfer_plausibility_score": 12,
+      "cross_field_distance_score": 100,
+      "opportunity_score": 12,
+      "score_components": {
+        "phrase_grounded_bridge_strength": 12,
+        "concrete_mechanism_overlap": 0,
+        "specific_problem_method_title_alignment": 0,
+        "specific_title_task_alignment": 0,
+        "problem_method_sentence_alignment": 0,
+        "structural_abstraction_bridge": 0,
+        "distance_penalty_direct_citation": 0,
+        "distance_penalty_related_work": 0,
+        "distance_penalty_shared_references": 0,
+        "distance_penalty_shared_topics": 0,
+        "distance_penalty_prior_art_hits": 0
+      },
+      "open_access_full_text_available": true,
+      "both_papers_open_access_pdf": true,
+      "score_reasons": [
+        "1 phrase-grounded bridge(s)",
+        "task-specific alignment evaluated",
+        "prior-art/citation proximity lowers distance, not transfer plausibility"
+      ],
+      "score_type": "two_axis_heuristic_not_probability"
+    },
+    {
+      "problem_paper": "A perspective on the role of multi-criteria decision-making in assessing the sustainability of alternative shipping fuels",
+      "problem_url": "https://doi.org/10.1016/j.jclepro.2026.148658",
+      "problem_field": "Environmental Science",
+      "problem_date": "2026-06-19",
+      "problem_source": "OpenAlex method backfill",
+      "problem_statement": "The work indicates that: 1) future research should use Life Cycle Assessment for a more holistic approach to assessing the environmental impact of each fuel; 2) process simulation software can be used to develop the data required for comparing different fuel production pathways; 3) objective weighting methods can be used more in future research; 4) input from port stakeholders should be considered in future research; and 5) to generate a robust comparison, infrastructural requirements should be considered.",
+      "structural_abstraction": {
+        "is_abstractable": false,
+        "reject_reason": "no_supported_structural_bottleneck",
+        "stripped_domain_terms": [],
+        "abstraction_version": "1.0"
+      },
+      "method_paper": "ReDAT: Reasoning-Enriched Description-Anchored Transfer for Open-Vocabulary Remote Sensing Scene Segmentation",
+      "method_url": "http://arxiv.org/abs/2612.24190v1",
+      "method_field": "cs.CV",
+      "method_date": "2026-12-15",
+      "method_source": "arXiv",
+      "method_citation_parents": [],
+      "candidate_method_statement": "However, existing methods typically rely on isolated class names or fixed textual prompts, which provide limited visual guidance for remote sensing categories that vary substantially across regions and are often distinguished by their morphology and surrounding context.",
+      "shared_terms": [],
+      "mapped_bridges": [
+        "sustainability assessment → remote sensing"
+      ],
+      "transfer_paths": [
+        {
+          "problem_concept": "sustainability assessment",
+          "method_concept": "remote sensing",
+          "bridge_type": "curated_method_transfer",
+          "problem_phrases": [
+            "life cycle assessment"
+          ],
+          "method_phrases": [
+            "remote sensing"
+          ],
+          "rationale": "remote sensing is a curated candidate method family for problems involving sustainability assessment; applicability requires scientific review."
+        }
+      ],
+      "problem_concepts": [
+        "sustainability assessment"
+      ],
+      "method_concepts": [
+        "remote sensing"
+      ],
+      "problem_concept_evidence": {
+        "sustainability assessment": [
+          "life cycle assessment"
+        ]
+      },
+      "method_concept_evidence": {
+        "remote sensing": [
+          "remote sensing"
+        ]
+      },
+      "concept_evidence_scope": "same_paper_abstract_or_extracted_full_text",
+      "lexical_overlap": 0.0,
+      "evidence_scope": "abstract",
+      "interpretation": "Unverified cross-field hypothesis. This method has not been shown to solve the target problem.",
+      "validation_needed": [
+        "Verify claims and assumptions in both papers.",
+        "Compare against the target paper's baseline.",
+        "Run a controlled experiment and report negative results too."
+      ],
+      "citation_context": {
+        "direct_citation_link": false,
+        "problem_paper_cites_method_paper": false,
+        "direct_related_work_link": false,
+        "shared_reference_count": 0,
+        "shared_related_work_count": 0,
+        "shared_openalex_topics": false,
+        "support_is_context_not_proof": true
+      },
+      "prior_art_warning": {
+        "status": "no_match_detected_in_bounded_query",
+        "prior_art_hit_count": 0,
+        "top_matching_work_ids": [],
+        "caveat": "A hit is a warning for manual inspection; no hits do not establish novelty."
+      },
+      "novelty_audit": {
+        "status": "no_direct_link_detected_in_bounded_graph",
+        "problem_paper_cites_method_paper": false,
+        "citation_expansion_parent_match": false,
+        "related_work_link": false,
+        "caveat": "No detected link does not establish novelty; this bounded citation and phrase search is not proof of absence of prior art."
+      },
+      "shared_title_task_terms": [],
+      "shared_problem_method_task_terms": [],
+      "structural_problem_abstractions": [],
+      "transfer_evidence_tier": "curated_bridge_only",
+      "ai_review_eligible": false,
+      "ai_review_eligibility_reason": "bridge exists, but insufficient task-specific overlap; retain as a lead without spending an AI call",
+      "transfer_plausibility_score": 12,
+      "cross_field_distance_score": 100,
+      "opportunity_score": 12,
+      "score_components": {
+        "phrase_grounded_bridge_strength": 12,
+        "concrete_mechanism_overlap": 0,
+        "specific_problem_method_title_alignment": 0,
+        "specific_title_task_alignment": 0,
+        "problem_method_sentence_alignment": 0,
+        "structural_abstraction_bridge": 0,
+        "distance_penalty_direct_citation": 0,
+        "distance_penalty_related_work": 0,
+        "distance_penalty_shared_references": 0,
+        "distance_penalty_shared_topics": 0,
+        "distance_penalty_prior_art_hits": 0
+      },
+      "open_access_full_text_available": true,
+      "both_papers_open_access_pdf": true,
+      "score_reasons": [
+        "1 phrase-grounded bridge(s)",
+        "task-specific alignment evaluated",
+        "prior-art/citation proximity lowers distance, not transfer plausibility"
+      ],
+      "score_type": "two_axis_heuristic_not_probability"
+    },
+    {
+      "problem_paper": "A perspective on the role of multi-criteria decision-making in assessing the sustainability of alternative shipping fuels",
+      "problem_url": "https://doi.org/10.1016/j.jclepro.2026.148658",
+      "problem_field": "Environmental Science",
+      "problem_date": "2026-06-19",
+      "problem_source": "OpenAlex method backfill",
+      "problem_statement": "The work indicates that: 1) future research should use Life Cycle Assessment for a more holistic approach to assessing the environmental impact of each fuel; 2) process simulation software can be used to develop the data required for comparing different fuel production pathways; 3) objective weighting methods can be used more in future research; 4) input from port stakeholders should be considered in future research; and 5) to generate a robust comparison, infrastructural requirements should be considered.",
+      "structural_abstraction": {
+        "is_abstractable": false,
+        "reject_reason": "no_supported_structural_bottleneck",
+        "stripped_domain_terms": [],
+        "abstraction_version": "1.0"
+      },
+      "method_paper": "SBA panel for pre-echocardiographic screening of pulmonary hypertension in non-dialysis end-stage renal disease patients: a retrospective study.",
+      "method_url": "https://doi.org/10.1080/14017431.2026.2759377",
+      "method_field": "Life Sciences",
+      "method_date": "2026-12-14",
+      "method_source": "Europe PMC",
+      "method_citation_parents": [],
+      "candidate_method_statement": "Continuous variables were compared using independent t-tests or Mann-Whitney U tests, and categorical variables using chi-square or Fisher's exact tests.",
+      "shared_terms": [],
+      "mapped_bridges": [
+        "sustainability assessment → statistical modelling"
+      ],
+      "transfer_paths": [
+        {
+          "problem_concept": "sustainability assessment",
+          "method_concept": "statistical modelling",
+          "bridge_type": "curated_method_transfer",
+          "problem_phrases": [
+            "life cycle assessment"
+          ],
+          "method_phrases": [
+            "mann-whitney u tests",
+            "t-tests"
+          ],
+          "rationale": "statistical modelling is a curated candidate method family for problems involving sustainability assessment; applicability requires scientific review."
+        }
+      ],
+      "problem_concepts": [
+        "sustainability assessment"
+      ],
+      "method_concepts": [
+        "statistical modelling"
+      ],
+      "problem_concept_evidence": {
+        "sustainability assessment": [
+          "life cycle assessment"
+        ]
+      },
+      "method_concept_evidence": {
+        "statistical modelling": [
+          "mann-whitney u tests",
+          "t-tests"
+        ]
+      },
+      "concept_evidence_scope": "same_paper_abstract_or_extracted_full_text",
+      "lexical_overlap": 0.0,
+      "evidence_scope": "abstract",
+      "interpretation": "Unverified cross-field hypothesis. This method has not been shown to solve the target problem.",
+      "validation_needed": [
+        "Verify claims and assumptions in both papers.",
+        "Compare against the target paper's baseline.",
+        "Run a controlled experiment and report negative results too."
+      ],
+      "citation_context": {
+        "direct_citation_link": false,
+        "problem_paper_cites_method_paper": false,
+        "direct_related_work_link": false,
+        "shared_reference_count": 0,
+        "shared_related_work_count": 0,
+        "shared_openalex_topics": false,
+        "support_is_context_not_proof": true
+      },
+      "prior_art_warning": {
+        "status": "no_match_detected_in_bounded_query",
+        "prior_art_hit_count": 0,
+        "top_matching_work_ids": [],
+        "caveat": "A hit is a warning for manual inspection; no hits do not establish novelty."
+      },
+      "novelty_audit": {
+        "status": "no_direct_link_detected_in_bounded_graph",
+        "problem_paper_cites_method_paper": false,
+        "citation_expansion_parent_match": false,
+        "related_work_link": false,
+        "caveat": "No detected link does not establish novelty; this bounded citation and phrase search is not proof of absence of prior art."
+      },
+      "shared_title_task_terms": [],
+      "shared_problem_method_task_terms": [],
+      "structural_problem_abstractions": [],
+      "transfer_evidence_tier": "curated_bridge_only",
+      "ai_review_eligible": false,
+      "ai_review_eligibility_reason": "bridge exists, but insufficient task-specific overlap; retain as a lead without spending an AI call",
+      "transfer_plausibility_score": 12,
+      "cross_field_distance_score": 100,
+      "opportunity_score": 12,
+      "score_components": {
+        "phrase_grounded_bridge_strength": 12,
+        "concrete_mechanism_overlap": 0,
+        "specific_problem_method_title_alignment": 0,
+        "specific_title_task_alignment": 0,
+        "problem_method_sentence_alignment": 0,
+        "structural_abstraction_bridge": 0,
+        "distance_penalty_direct_citation": 0,
+        "distance_penalty_related_work": 0,
+        "distance_penalty_shared_references": 0,
+        "distance_penalty_shared_topics": 0,
+        "distance_penalty_prior_art_hits": 0
+      },
+      "open_access_full_text_available": true,
+      "both_papers_open_access_pdf": false,
+      "score_reasons": [
+        "1 phrase-grounded bridge(s)",
+        "task-specific alignment evaluated",
+        "prior-art/citation proximity lowers distance, not transfer plausibility"
+      ],
+      "score_type": "two_axis_heuristic_not_probability"
     }
   ],
   "ai_reasoning": {
     "enabled": true,
     "provider": "None",
     "model": "none",
-    "status": "no_candidates",
+    "status": "error",
     "fallback_order": [
-      "Gemini free tier",
-      "Groq free plan",
-      "OpenRouter free router"
+      "Groq free plan"
     ],
     "paid_fallback": false,
-    "candidate_pairs_available": 7,
-    "ai_review_eligible_pairs": 0,
-    "skipped_insufficient_task_specific_evidence": 7,
+    "candidate_pairs_available": 30,
+    "ai_review_eligible_pairs": 1,
+    "skipped_insufficient_task_specific_evidence": 29,
     "skipped_reused_method_paper_pairs": 0,
     "skipped_reused_problem_paper_pairs": 0,
-    "skipped_by_ai_budget": 0
+    "skipped_by_ai_budget": 0,
+    "reason": "All configured free providers failed; no paid fallback was attempted.",
+    "provider_errors": [
+      {
+        "provider": "Groq free plan",
+        "error": "RuntimeError: HTTP 403: error code: 1010\n"
+      }
+    ]
   },
   "prior_art_query_errors": [],
   "opportunity_screening": {
-    "metadata_screened_papers": 322,
-    "candidate_pairs_before_full_text": 18,
+    "metadata_screened_papers": 337,
+    "candidate_pairs_before_full_text": 30,
     "full_text_papers_selected": 5,
     "full_text_document_budget": 5,
     "retrieval_scope": {
@@ -852,65 +3648,78 @@
     "ai_review_gate": "Explicit bridge plus concrete task alignment, OR a phrase-grounded structural problem abstraction linked to a compatible method family; broad ML vocabulary alone is not eligible.",
     "scores_are_probabilities": false,
     "persistent_method_index": {
-      "indexed_method_papers": 8,
-      "added": 8,
+      "indexed_method_papers": 23,
+      "added": 15,
       "updated": 0
+    },
+    "structural_query_retrieval": {
+      "queries_attempted": 0,
+      "records_returned": 0,
+      "errors": [],
+      "strategy": "Separate OpenAlex search.semantic and search requests; deduplicated by OpenAlex work ID.",
+      "interpretation": "Search results are candidates, not confirmed method papers or evidence of transfer.",
+      "method_statement_records_accepted": 0,
+      "returned_records_rejected_without_method_statement": 0
     },
     "recent_problem_source_records": 314
   },
   "selection_funnel": {
-    "retrieved_records": 322,
-    "records_with_abstract": 295,
-    "records_with_ontology_phrases": 63,
-    "papers_with_unresolved_problem_cues": 65,
-    "papers_with_eligible_method_statements": 33,
-    "method_index_papers": 8,
-    "historical_method_index_added": 8,
-    "problem_statements_checked": 79,
-    "problem_statements_grounded_to_concepts": 4,
-    "rejected_method_cue_sentences": 512,
-    "cross_field_paper_pairs_considered": 1883,
-    "pairs_without_grounded_problem_concept": 1773,
-    "pairs_without_compatible_bridge": 103,
-    "pairs_with_phrase_grounded_bridge": 7,
-    "unique_candidate_pairs": 7,
-    "eligible_for_ai_review": 0,
+    "retrieved_records": 337,
+    "records_with_abstract": 310,
+    "records_with_ontology_phrases": 78,
+    "papers_with_unresolved_problem_cues": 72,
+    "papers_with_eligible_method_statements": 48,
+    "method_index_papers": 23,
+    "structural_queries_attempted": 0,
+    "structural_search_records_returned": 0,
+    "structural_method_records_accepted": 0,
+    "historical_method_index_added": 15,
+    "problem_statements_checked": 89,
+    "problem_statements_grounded_to_concepts": 5,
+    "rejected_method_cue_sentences": 570,
+    "cross_field_paper_pairs_considered": 3144,
+    "pairs_without_grounded_problem_concept": 2927,
+    "pairs_without_compatible_bridge": 182,
+    "pairs_with_phrase_grounded_bridge": 35,
+    "unique_candidate_pairs": 30,
+    "eligible_for_ai_review": 1,
     "actually_ai_reviewed": 0,
-    "prior_art_queries_completed": 0,
+    "prior_art_queries_completed": 1,
     "prior_art_queries_failed": 0,
     "prior_art_query_budget": 2,
-    "gated_out_pairs": 7,
+    "gated_out_pairs": 29,
     "open_access_full_text_selected": 5,
     "full_text_verdict_flips": 0,
     "abstract_only_investigate_full_text_reject": 0,
     "interpretation": "Stage counts are retrieval funnel diagnostics, not scientific quality or discovery rates."
   },
   "candidate_generation_diagnostics": {
-    "problem_statements_checked": 79,
-    "problem_statements_with_grounded_concept": 4,
-    "problem_statements_without_grounded_concept": 75,
-    "method_statements_checked": 50,
+    "problem_statements_checked": 89,
+    "problem_statements_with_grounded_concept": 5,
+    "problem_statements_without_grounded_concept": 84,
+    "method_statements_checked": 71,
     "method_statements_without_method_family": 0,
-    "method_cue_sentences_seen": 562,
-    "method_cues_rejected_without_mapped_method_family": 512,
-    "cross_field_paper_pairs_considered": 1883,
-    "pairs_rejected_without_grounded_problem_concept": 1773,
-    "pairs_rejected_without_compatible_transfer_bridge": 103,
-    "pairs_with_compatible_transfer_bridge": 7,
-    "cross_field_pairs_with_phrase_grounded_bridge": 7,
+    "method_cue_sentences_seen": 641,
+    "method_cues_rejected_without_mapped_method_family": 570,
+    "cross_field_paper_pairs_considered": 3144,
+    "pairs_rejected_without_grounded_problem_concept": 2927,
+    "pairs_rejected_without_compatible_transfer_bridge": 182,
+    "pairs_with_compatible_transfer_bridge": 35,
+    "cross_field_pairs_with_phrase_grounded_bridge": 35,
     "problem_concept_frequency": {
       "causal inference": 1,
       "machine learning": 1,
       "molecular biology": 1,
-      "qualitative analysis": 1
+      "qualitative analysis": 1,
+      "sustainability assessment": 1
     },
     "method_concept_frequency": {
-      "statistical modelling": 22,
-      "machine learning": 7,
+      "statistical modelling": 25,
+      "machine learning": 20,
+      "reinforcement learning": 6,
       "qualitative analysis": 4,
       "survey methods": 3,
       "finite element analysis": 3,
-      "reinforcement learning": 3,
       "federated learning": 2,
       "information theory": 1,
       "epidemiological modelling": 1,
@@ -3693,6 +6502,13 @@
         "source": "OpenAlex citation expansion"
       },
       {
+        "id": "https://openalex.org/W4414886924",
+        "title": "A Survey of 3D Reconstruction with Event Cameras",
+        "field": "Computer Science",
+        "date": "2026-06-19",
+        "source": "OpenAlex method backfill"
+      },
+      {
         "id": "https://openalex.org/W4401040346",
         "title": "Biom3d, a modular framework to host and develop 3D segmentation methods",
         "field": "Biochemistry, Genetics and Molecular Biology",
@@ -3707,6 +6523,20 @@
         "source": "OpenAlex method backfill"
       },
       {
+        "id": "https://openalex.org/W4414456928",
+        "title": "Understanding LLM-Centric Challenges for Deep Learning Frameworks: An Empirical Analysis",
+        "field": "Computer Science",
+        "date": "2026-06-19",
+        "source": "OpenAlex method backfill"
+      },
+      {
+        "id": "https://openalex.org/W4415309796",
+        "title": "Detecting entanglement in high-spin quantum systems via a stacking ensemble of machine learning models",
+        "field": "Physics and Astronomy",
+        "date": "2026-06-19",
+        "source": "OpenAlex method backfill"
+      },
+      {
         "id": "https://openalex.org/W4323568139",
         "title": "EnsembleIV: Creating Instrumental Variables from Ensemble Learners for Robust Statistical Inference with ML- Generated Variables",
         "field": "Mathematics",
@@ -3714,9 +6544,58 @@
         "source": "OpenAlex method backfill"
       },
       {
+        "id": "https://openalex.org/W4414487886",
+        "title": "The impact of career planning and self-concept on employability among university students: exploring the mediating role of learning attitudes",
+        "field": "Social Sciences",
+        "date": "2026-06-19",
+        "source": "OpenAlex method backfill"
+      },
+      {
+        "id": "https://openalex.org/W4412462183",
+        "title": "A perspective on the role of multi-criteria decision-making in assessing the sustainability of alternative shipping fuels",
+        "field": "Environmental Science",
+        "date": "2026-06-19",
+        "source": "OpenAlex method backfill"
+      },
+      {
+        "id": "https://openalex.org/W4414789461",
+        "title": "PseudoBridge: Pseudo Code as the Bridge for Better Semantic and Logic Alignment in Code Retrieval",
+        "field": "Computer Science",
+        "date": "2026-06-19",
+        "source": "OpenAlex method backfill"
+      },
+      {
         "id": "https://openalex.org/W4405621900",
         "title": "Query-Efficient Video Adversarial Attack With Stylized Logo on Service Computing",
         "field": "Computer Science",
+        "date": "2026-06-19",
+        "source": "OpenAlex method backfill"
+      },
+      {
+        "id": "https://openalex.org/W4411960033",
+        "title": "Harnessing generative artificial intelligence for periodontitis prediction: a machine learning approach integrating systemic health indicators for precision oral health in resource-limited settings",
+        "field": "Dentistry",
+        "date": "2026-06-19",
+        "source": "OpenAlex method backfill"
+      },
+      {
+        "id": "https://openalex.org/W4414820357",
+        "title": "Multidata Causal Discovery for Statistical Hurricane Intensity Forecasting",
+        "field": "Earth and Planetary Sciences",
+        "date": "2026-06-19",
+        "source": "OpenAlex method backfill"
+      },
+      {
+        "id": "https://openalex.org/W4415100768",
+        "title": "On quantum perceptron learning via quantum search",
+        "field": "Physics and Astronomy",
+        "date": "2026-06-19",
+        "source": "OpenAlex method backfill"
+      },
+      {
+        "id": "https://openalex.org/W4415975970",
+        "title": "Synthesized annotation guidelines are knowledge-lite boosters for clinical information extraction",
+        "field": "Medicine",
         "date": "2026-06-19",
         "source": "OpenAlex method backfill"
       },
@@ -3735,6 +6614,20 @@
         "source": "OpenAlex method backfill"
       },
       {
+        "id": "https://openalex.org/W4412752595",
+        "title": "Scalable, fast and accurate differential gene expression testing from millions of cells of multiple patients",
+        "field": "Biochemistry, Genetics and Molecular Biology",
+        "date": "2026-06-19",
+        "source": "OpenAlex method backfill"
+      },
+      {
+        "id": "https://openalex.org/W4416045138",
+        "title": "Recurrent Auto-Encoders for Enhanced Deep Reinforcement Learning in Wilderness Search and Rescue Planning",
+        "field": "Computer Science",
+        "date": "2026-06-19",
+        "source": "OpenAlex method backfill"
+      },
+      {
         "id": "https://openalex.org/W4399437863",
         "title": "Professionals’ perspectives on trusted persons in French nursing homes",
         "field": "Medicine",
@@ -3747,12 +6640,33 @@
         "field": "Social Sciences",
         "date": "2026-06-19",
         "source": "OpenAlex method backfill"
+      },
+      {
+        "id": "https://openalex.org/W4412552621",
+        "title": "Adverse childhood experiences among Kenyan adolescents: psychometric properties, prevalence rates and correlates",
+        "field": "Psychology",
+        "date": "2026-06-19",
+        "source": "OpenAlex method backfill"
+      },
+      {
+        "id": "https://openalex.org/W4413299287",
+        "title": "Hepatic Steatosis Severity Prediction in Nonobese Individuals: Machine Learning Model Development and Validation",
+        "field": "Medicine",
+        "date": "2026-06-19",
+        "source": "OpenAlex method backfill"
+      },
+      {
+        "id": "https://openalex.org/W4415343846",
+        "title": "Knowledge-Guided Machine Learning: Illustrating the Use of Explainable Boosting Machines to Identify Overshooting Tops in Satellite Imagery",
+        "field": "Computer Science",
+        "date": "2026-06-19",
+        "source": "OpenAlex method backfill"
       }
     ],
     "edges": [
       {
         "source": "https://openalex.org/W7220892613",
-        "target": "https://openalex.org/W7220959516",
+        "target": "https://openalex.org/W7220933817",
         "relation": "related_work"
       },
       {
@@ -3762,7 +6676,17 @@
       },
       {
         "source": "https://openalex.org/W7220892613",
-        "target": "https://openalex.org/W7220933817",
+        "target": "https://openalex.org/W7220959516",
+        "relation": "related_work"
+      },
+      {
+        "source": "https://openalex.org/W7220933817",
+        "target": "https://openalex.org/W7220951317",
+        "relation": "related_work"
+      },
+      {
+        "source": "https://openalex.org/W7220933817",
+        "target": "https://openalex.org/W7220959516",
         "relation": "related_work"
       },
       {
@@ -3772,17 +6696,17 @@
       },
       {
         "source": "https://openalex.org/W7220933817",
-        "target": "https://openalex.org/W7220959516",
-        "relation": "related_work"
-      },
-      {
-        "source": "https://openalex.org/W7220933817",
-        "target": "https://openalex.org/W7220951317",
-        "relation": "related_work"
-      },
-      {
-        "source": "https://openalex.org/W7220933817",
         "target": "https://openalex.org/W7220892613",
+        "relation": "related_work"
+      },
+      {
+        "source": "https://openalex.org/W7220946253",
+        "target": "https://openalex.org/W7220933817",
+        "relation": "related_work"
+      },
+      {
+        "source": "https://openalex.org/W7220946253",
+        "target": "https://openalex.org/W7220951317",
         "relation": "related_work"
       },
       {
@@ -3797,11 +6721,6 @@
       },
       {
         "source": "https://openalex.org/W7220946253",
-        "target": "https://openalex.org/W7220951317",
-        "relation": "related_work"
-      },
-      {
-        "source": "https://openalex.org/W7220946253",
         "target": "https://openalex.org/W7220892613",
         "relation": "related_work"
       },
@@ -3811,23 +6730,18 @@
         "relation": "related_work"
       },
       {
-        "source": "https://openalex.org/W7220946253",
-        "target": "https://openalex.org/W7220933817",
-        "relation": "related_work"
-      },
-      {
-        "source": "https://openalex.org/W7220948830",
-        "target": "https://openalex.org/W7220946253",
-        "relation": "related_work"
-      },
-      {
         "source": "https://openalex.org/W7220948830",
         "target": "https://openalex.org/W7220951317",
         "relation": "related_work"
       },
       {
-        "source": "https://openalex.org/W7220951317",
+        "source": "https://openalex.org/W7220948830",
         "target": "https://openalex.org/W7220946253",
+        "relation": "related_work"
+      },
+      {
+        "source": "https://openalex.org/W7220951317",
+        "target": "https://openalex.org/W7220933817",
         "relation": "related_work"
       },
       {
@@ -3837,17 +6751,17 @@
       },
       {
         "source": "https://openalex.org/W7220951317",
-        "target": "https://openalex.org/W7220892613",
+        "target": "https://openalex.org/W7220946253",
         "relation": "related_work"
       },
       {
         "source": "https://openalex.org/W7220951317",
-        "target": "https://openalex.org/W7220933817",
+        "target": "https://openalex.org/W7220892613",
         "relation": "related_work"
       },
       {
         "source": "https://openalex.org/W7220959516",
-        "target": "https://openalex.org/W7220946253",
+        "target": "https://openalex.org/W7220933817",
         "relation": "related_work"
       },
       {
@@ -3857,12 +6771,12 @@
       },
       {
         "source": "https://openalex.org/W7220959516",
-        "target": "https://openalex.org/W7220892613",
+        "target": "https://openalex.org/W7220946253",
         "relation": "related_work"
       },
       {
         "source": "https://openalex.org/W7220959516",
-        "target": "https://openalex.org/W7220933817",
+        "target": "https://openalex.org/W7220892613",
         "relation": "related_work"
       },
       {
@@ -3872,12 +6786,12 @@
       },
       {
         "source": "https://openalex.org/W7221029331",
-        "target": "https://openalex.org/W7220946253",
+        "target": "https://openalex.org/W7220951317",
         "relation": "related_work"
       },
       {
         "source": "https://openalex.org/W7221029331",
-        "target": "https://openalex.org/W7220951317",
+        "target": "https://openalex.org/W7220946253",
         "relation": "related_work"
       },
       {
@@ -3897,12 +6811,12 @@
       },
       {
         "source": "https://openalex.org/W7250241878",
-        "target": "https://openalex.org/W1984844785",
+        "target": "https://openalex.org/W2064793105",
         "relation": "cites"
       },
       {
         "source": "https://openalex.org/W7250241878",
-        "target": "https://openalex.org/W2064793105",
+        "target": "https://openalex.org/W1984844785",
         "relation": "cites"
       },
       {
@@ -3932,7 +6846,7 @@
       },
       {
         "source": "https://openalex.org/W7250400693",
-        "target": "https://openalex.org/W1963394997",
+        "target": "https://openalex.org/W4285020871",
         "relation": "cites"
       },
       {
@@ -3942,7 +6856,7 @@
       },
       {
         "source": "https://openalex.org/W7250400693",
-        "target": "https://openalex.org/W4285020871",
+        "target": "https://openalex.org/W1963394997",
         "relation": "cites"
       },
       {
@@ -3967,12 +6881,12 @@
       },
       {
         "source": "https://openalex.org/W7251843349",
-        "target": "https://openalex.org/W1641003075",
+        "target": "https://openalex.org/W239833042",
         "relation": "cites"
       },
       {
         "source": "https://openalex.org/W7251843349",
-        "target": "https://openalex.org/W239833042",
+        "target": "https://openalex.org/W1641003075",
         "relation": "cites"
       },
       {
@@ -4023,6 +6937,15 @@
         ]
       },
       {
+        "paper_a": "https://openalex.org/W7240544622",
+        "paper_b": "https://openalex.org/W4412552621",
+        "shared_reference_count": 2,
+        "shared_reference_ids": [
+          "https://openalex.org/W1913957972",
+          "https://openalex.org/W2071666535"
+        ]
+      },
+      {
         "paper_a": "https://openalex.org/W7250241878",
         "paper_b": "https://openalex.org/W1984844785",
         "shared_reference_count": 2,
@@ -4042,11 +6965,11 @@
       }
     ],
     "stats": {
-      "retrieved_paper_nodes": 322,
-      "papers_with_reference_lists": 67,
+      "retrieved_paper_nodes": 337,
+      "papers_with_reference_lists": 82,
       "internal_citation_edges": 16,
       "internal_related_work_edges": 32,
-      "shared_reference_pairs_with_at_least_two_ids": 5,
+      "shared_reference_pairs_with_at_least_two_ids": 6,
       "citation_expansion_papers": 15,
       "citation_parent_links": 15,
       "edge_limit": 400
@@ -4057,7 +6980,7 @@
     "arXiv": 100,
     "Europe PMC": 99,
     "OpenAlex citation expansion": 15,
-    "OpenAlex method backfill": 8
+    "OpenAlex method backfill": 23
   },
   "source_errors": [],
   "status": "complete",

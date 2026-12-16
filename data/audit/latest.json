@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-16T03:32:16.964457+00:00",
+  "generated_at": "2026-12-16T03:49:19.285624+00:00",
   "ontology_version": "3.0",
   "sample_policy": "Deterministic capped audit sample; records are source-derived and not AI-reviewed unless stated.",
   "unresolved_problem_cues": [
@@ -558,6 +558,46 @@
   ],
   "gated_out_pairs": [
     {
+      "problem_paper": "A hierarchical cluster analysis of state-trait anxiety, mindfulness and self-efficacy: profiling foreign language classroom anxiety among secondary school students in Selangor, Malaysia",
+      "method_paper": "Multidata Causal Discovery for Statistical Hurricane Intensity Forecasting",
+      "problem_field": "Arts and Humanities",
+      "method_field": "Earth and Planetary Sciences",
+      "evidence_tier": "direct_shared_concept_only",
+      "reason": "bridge exists, but insufficient task-specific overlap; retain as a lead without spending an AI call",
+      "problem_statement": "Research limitations/implications The study is limited by its cross-sectional design, reliance on self-reported measures and focus on a single regional context, which may restrict causal inference and generalizability.",
+      "method_statement": "To address this, we leverage a multidata causal discovery framework with a replicated dataset based on the Statistical Hurricane Intensity Prediction Scheme (SHIPS) using the fifth generation ECMWF atmospheric reanalysis (ERA5) dataset."
+    },
+    {
+      "problem_paper": "A perspective on the role of multi-criteria decision-making in assessing the sustainability of alternative shipping fuels",
+      "method_paper": "A hierarchical cluster analysis of state-trait anxiety, mindfulness and self-efficacy: profiling foreign language classroom anxiety among secondary school students in Selangor, Malaysia",
+      "problem_field": "Environmental Science",
+      "method_field": "Arts and Humanities",
+      "evidence_tier": "curated_bridge_only",
+      "reason": "bridge exists, but insufficient task-specific overlap; retain as a lead without spending an AI call",
+      "problem_statement": "The work indicates that: 1) future research should use Life Cycle Assessment for a more holistic approach to assessing the environmental impact of each fuel; 2) process simulation software can be used to develop the data required for comparing different fuel production pathways; 3) objective weighting methods can be used more in future research; 4) input from port stakeholders should be considered in future research; and 5) to generate a robust comparison, infrastructural requirements should be considered.",
+      "method_statement": "Pearson correlation analysis was used to explore relationships between variables within each cluster and one way analysis of variance (ANOVA) was used to explore differences between clusters."
+    },
+    {
+      "problem_paper": "Decoding monoclonal antibody viscosities via chemical interaction fingerprints.",
+      "method_paper": "A Survey of 3D Reconstruction with Event Cameras",
+      "problem_field": "Life Sciences",
+      "method_field": "Computer Science",
+      "evidence_tier": "direct_shared_concept_only",
+      "reason": "bridge exists, but insufficient task-specific overlap; retain as a lead without spending an AI call",
+      "problem_statement": "Existing computational screening methods struggle to alleviate this bottleneck, restricted by an unviable trade-off between the prohibitive computational cost of molecular dynamics, the limited accuracy of property-based heuristics, and the black-box nature of deep learning models trained on scarce experimental data.",
+      "method_statement": "Existing approaches are systematically categorized based on input modality as stereo, monocular, or multimodal systems, and further classified according to reconstruction methodologies, including geometry-based techniques, deep learning approaches, and neural rendering techniques such as neural radiance fields (NeRFs) and 3D Gaussian splatting (3DGS)."
+    },
+    {
+      "problem_paper": "A perspective on the role of multi-criteria decision-making in assessing the sustainability of alternative shipping fuels",
+      "method_paper": "Scalable, fast and accurate differential gene expression testing from millions of cells of multiple patients",
+      "problem_field": "Environmental Science",
+      "method_field": "Biochemistry, Genetics and Molecular Biology",
+      "evidence_tier": "curated_bridge_only",
+      "reason": "bridge exists, but insufficient task-specific overlap; retain as a lead without spending an AI call",
+      "problem_statement": "The work indicates that: 1) future research should use Life Cycle Assessment for a more holistic approach to assessing the environmental impact of each fuel; 2) process simulation software can be used to develop the data required for comparing different fuel production pathways; 3) objective weighting methods can be used more in future research; 4) input from port stakeholders should be considered in future research; and 5) to generate a robust comparison, infrastructural requirements should be considered.",
+      "method_statement": "Leveraging multi-GPU and variational inference, our approach excels across different experimental designs and scales to analyse over 10 million cells."
+    },
+    {
       "problem_paper": "Parental prenatal attachment and termination decisions after a fetal anomaly diagnosis.",
       "method_paper": "External Contestations of Europe: Russia and Turkey as Normative Challengers?*",
       "problem_field": "Life Sciences",
@@ -566,6 +606,46 @@
       "reason": "bridge exists, but insufficient task-specific overlap; retain as a lead without spending an AI call",
       "problem_statement": "In content analysis, all couples choosing termination cited anomaly severity-specifically avoidance of child suffering (58%) and parental coping limitations (42%)-whereas those continuing reported religious conviction (77%), the fetus's right to life (15%), and family/social pressure (8%).",
       "method_statement": "By adopting the theoretical lens that exerting actorness requires justification and by conceptualizing contestation as an inherently relational and discursive process, it utilizes qualitative content analysis to trace the discursive justifications that are employed by Russia and Turkey in delegitimizing the EU in their shared neighbourhoods and at global forums."
+    },
+    {
+      "problem_paper": "A perspective on the role of multi-criteria decision-making in assessing the sustainability of alternative shipping fuels",
+      "method_paper": "Intellectual capital as a driver of new product performance: examining entrepreneurial, learning and competitive mechanisms",
+      "problem_field": "Environmental Science",
+      "method_field": "Business, Management and Accounting",
+      "evidence_tier": "curated_bridge_only",
+      "reason": "bridge exists, but insufficient task-specific overlap; retain as a lead without spending an AI call",
+      "problem_statement": "The work indicates that: 1) future research should use Life Cycle Assessment for a more holistic approach to assessing the environmental impact of each fuel; 2) process simulation software can be used to develop the data required for comparing different fuel production pathways; 3) objective weighting methods can be used more in future research; 4) input from port stakeholders should be considered in future research; and 5) to generate a robust comparison, infrastructural requirements should be considered.",
+      "method_statement": "Partial least squares structural equation modeling (PLS-SEM) is used to examine the direct and indirect relationships among intellectual capital, entrepreneurial orientation, organizational learning capability, new product competitive advantage and new product performance, enabling a rigorous assessment of the proposed capability-based value-creation mechanisms."
+    },
+    {
+      "problem_paper": "Decoding monoclonal antibody viscosities via chemical interaction fingerprints.",
+      "method_paper": "Detecting entanglement in high-spin quantum systems via a stacking ensemble of machine learning models",
+      "problem_field": "Life Sciences",
+      "method_field": "Physics and Astronomy",
+      "evidence_tier": "direct_shared_concept_only",
+      "reason": "bridge exists, but insufficient task-specific overlap; retain as a lead without spending an AI call",
+      "problem_statement": "Existing computational screening methods struggle to alleviate this bottleneck, restricted by an unviable trade-off between the prohibitive computational cost of molecular dynamics, the limited accuracy of property-based heuristics, and the black-box nature of deep learning models trained on scarce experimental data.",
+      "method_statement": "In this study, we investigate ensemble machine learning as a scalable framework for estimating entanglement, quantified by the negativity, in high-spin quantum systems."
+    },
+    {
+      "problem_paper": "Decoding monoclonal antibody viscosities via chemical interaction fingerprints.",
+      "method_paper": "On quantum perceptron learning via quantum search",
+      "problem_field": "Life Sciences",
+      "method_field": "Physics and Astronomy",
+      "evidence_tier": "direct_shared_concept_only",
+      "reason": "bridge exists, but insufficient task-specific overlap; retain as a lead without spending an AI call",
+      "problem_statement": "Existing computational screening methods struggle to alleviate this bottleneck, restricted by an unviable trade-off between the prohibitive computational cost of molecular dynamics, the limited accuracy of property-based heuristics, and the black-box nature of deep learning models trained on scarce experimental data.",
+      "method_statement": "With the growing interest in quantum machine learning, the perceptron, a fundamental building block in traditional machine learning, has emerged as a valuable model for exploring the potential of quantum algorithms."
+    },
+    {
+      "problem_paper": "A perspective on the role of multi-criteria decision-making in assessing the sustainability of alternative shipping fuels",
+      "method_paper": "The impact of career planning and self-concept on employability among university students: exploring the mediating role of learning attitudes",
+      "problem_field": "Environmental Science",
+      "method_field": "Social Sciences",
+      "evidence_tier": "curated_bridge_only",
+      "reason": "bridge exists, but insufficient task-specific overlap; retain as a lead without spending an AI call",
+      "problem_statement": "The work indicates that: 1) future research should use Life Cycle Assessment for a more holistic approach to assessing the environmental impact of each fuel; 2) process simulation software can be used to develop the data required for comparing different fuel production pathways; 3) objective weighting methods can be used more in future research; 4) input from port stakeholders should be considered in future research; and 5) to generate a robust comparison, infrastructural requirements should be considered.",
+      "method_statement": "Structural equation modeling (SEM) was applied to test the effects of career planning, self-concept, and learning attitude on employability, and to verify the mediating role of learning attitude."
     },
     {
       "problem_paper": "Decoding monoclonal antibody viscosities via chemical interaction fingerprints.",
@@ -589,6 +669,16 @@
     },
     {
       "problem_paper": "Decoding monoclonal antibody viscosities via chemical interaction fingerprints.",
+      "method_paper": "Understanding LLM-Centric Challenges for Deep Learning Frameworks: An Empirical Analysis",
+      "problem_field": "Life Sciences",
+      "method_field": "Computer Science",
+      "evidence_tier": "direct_shared_concept_only",
+      "reason": "bridge exists, but insufficient task-specific overlap; retain as a lead without spending an AI call",
+      "problem_statement": "Existing computational screening methods struggle to alleviate this bottleneck, restricted by an unviable trade-off between the prohibitive computational cost of molecular dynamics, the limited accuracy of property-based heuristics, and the black-box nature of deep learning models trained on scarce experimental data.",
+      "method_statement": "Large language models (LLMs) have achieved remarkable success across diverse applications, but their development and deployment depend heavily on deep learning (DL) frameworks."
+    },
+    {
+      "problem_paper": "Decoding monoclonal antibody viscosities via chemical interaction fingerprints.",
       "method_paper": "EnsembleIV: Creating Instrumental Variables from Ensemble Learners for Robust Statistical Inference with ML- Generated Variables",
       "problem_field": "Life Sciences",
       "method_field": "Mathematics",
@@ -596,6 +686,66 @@
       "reason": "bridge exists, but insufficient task-specific overlap; retain as a lead without spending an AI call",
       "problem_statement": "Existing computational screening methods struggle to alleviate this bottleneck, restricted by an unviable trade-off between the prohibitive computational cost of molecular dynamics, the limited accuracy of property-based heuristics, and the black-box nature of deep learning models trained on scarce experimental data.",
       "method_statement": "We propose the use of ensemble machine learning techniques to generate the predictions and show that individual learners in the ensemble (after a proposed special-purpose data-driven transformation procedure) can serve as instrumental variables to correct for the measurement error and avoid estimation biases."
+    },
+    {
+      "problem_paper": "Decoding monoclonal antibody viscosities via chemical interaction fingerprints.",
+      "method_paper": "PseudoBridge: Pseudo Code as the Bridge for Better Semantic and Logic Alignment in Code Retrieval",
+      "problem_field": "Life Sciences",
+      "method_field": "Computer Science",
+      "evidence_tier": "direct_shared_concept_only",
+      "reason": "bridge exists, but insufficient task-specific overlap; retain as a lead without spending an AI call",
+      "problem_statement": "Existing computational screening methods struggle to alleviate this bottleneck, restricted by an unviable trade-off between the prohibitive computational cost of molecular dynamics, the limited accuracy of property-based heuristics, and the black-box nature of deep learning models trained on scarce experimental data.",
+      "method_statement": "Recent advances leverage pre-trained language models (PLMs) to bridge the semantic gap between unstructured natural language (NL) and structured programming languages (PL), yielding significant improvements over traditional information retrieval and early deep learning approaches."
+    },
+    {
+      "problem_paper": "Decoding monoclonal antibody viscosities via chemical interaction fingerprints.",
+      "method_paper": "Harnessing generative artificial intelligence for periodontitis prediction: a machine learning approach integrating systemic health indicators for precision oral health in resource-limited settings",
+      "problem_field": "Life Sciences",
+      "method_field": "Dentistry",
+      "evidence_tier": "direct_shared_concept_only",
+      "reason": "bridge exists, but insufficient task-specific overlap; retain as a lead without spending an AI call",
+      "problem_statement": "Existing computational screening methods struggle to alleviate this bottleneck, restricted by an unviable trade-off between the prohibitive computational cost of molecular dynamics, the limited accuracy of property-based heuristics, and the black-box nature of deep learning models trained on scarce experimental data.",
+      "method_statement": "Using systematic prompt engineering, GenAIwas employed to automate data preprocessing, correlation analysis, and development of six machine learning models (namely, Logistic Regression, Decision Tree, Random Forest, Gradient Boosting, Support Vector Machine, and K-Nearest Neighbors) to predict periodontitis severity."
+    },
+    {
+      "problem_paper": "Decoding monoclonal antibody viscosities via chemical interaction fingerprints.",
+      "method_paper": "Synthesized annotation guidelines are knowledge-lite boosters for clinical information extraction",
+      "problem_field": "Life Sciences",
+      "method_field": "Medicine",
+      "evidence_tier": "direct_shared_concept_only",
+      "reason": "bridge exists, but insufficient task-specific overlap; retain as a lead without spending an AI call",
+      "problem_statement": "Existing computational screening methods struggle to alleviate this bottleneck, restricted by an unviable trade-off between the prohibitive computational cost of molecular dynamics, the limited accuracy of property-based heuristics, and the black-box nature of deep learning models trained on scarce experimental data.",
+      "method_statement": "OBJECTIVE: Generative information extraction using large language models (LLMs), particularly through prompting combined with few-shot learning, has become a popular method."
+    },
+    {
+      "problem_paper": "Decoding monoclonal antibody viscosities via chemical interaction fingerprints.",
+      "method_paper": "Hepatic Steatosis Severity Prediction in Nonobese Individuals: Machine Learning Model Development and Validation",
+      "problem_field": "Life Sciences",
+      "method_field": "Medicine",
+      "evidence_tier": "direct_shared_concept_only",
+      "reason": "bridge exists, but insufficient task-specific overlap; retain as a lead without spending an AI call",
+      "problem_statement": "Existing computational screening methods struggle to alleviate this bottleneck, restricted by an unviable trade-off between the prohibitive computational cost of molecular dynamics, the limited accuracy of property-based heuristics, and the black-box nature of deep learning models trained on scarce experimental data.",
+      "method_statement": "Six machine learning algorithms-k-nearest neighbors, naive Bayes, multilayer perceptron, random forest, support vector machine, and Extreme Gradient Boosting (XGBoost)-were developed using 10-fold cross-validation, with hyperparameters optimized for maximal area under the receiver operating characteristic curve (ROC-AUC)."
+    },
+    {
+      "problem_paper": "Decoding monoclonal antibody viscosities via chemical interaction fingerprints.",
+      "method_paper": "Knowledge-Guided Machine Learning: Illustrating the Use of Explainable Boosting Machines to Identify Overshooting Tops in Satellite Imagery",
+      "problem_field": "Life Sciences",
+      "method_field": "Computer Science",
+      "evidence_tier": "direct_shared_concept_only",
+      "reason": "bridge exists, but insufficient task-specific overlap; retain as a lead without spending an AI call",
+      "problem_statement": "Existing computational screening methods struggle to alleviate this bottleneck, restricted by an unviable trade-off between the prohibitive computational cost of molecular dynamics, the limited accuracy of property-based heuristics, and the black-box nature of deep learning models trained on scarce experimental data.",
+      "method_statement": "Machine learning (ML) algorithms have emerged in many meteorological applications."
+    },
+    {
+      "problem_paper": "Engineering herbicide tolerance through genome editing: molecular mechanisms, technological generations, and prospects for canola improvement.",
+      "method_paper": "Multidata Causal Discovery for Statistical Hurricane Intensity Forecasting",
+      "problem_field": "Life Sciences",
+      "method_field": "Earth and Planetary Sciences",
+      "evidence_tier": "curated_bridge_only",
+      "reason": "bridge exists, but insufficient task-specific overlap; retain as a lead without spending an AI call",
+      "problem_statement": "However, canola's allotetraploid genome (A and C sub-genomes) necessitates simultaneous editing of multiple homoeologous gene copies, posing significant challenges.",
+      "method_statement": "To address this, we leverage a multidata causal discovery framework with a replicated dataset based on the Statistical Hurricane Intensity Prediction Scheme (SHIPS) using the fifth generation ECMWF atmospheric reanalysis (ERA5) dataset."
     },
     {
       "problem_paper": "Engineering herbicide tolerance through genome editing: molecular mechanisms, technological generations, and prospects for canola improvement.",
@@ -606,6 +756,16 @@
       "reason": "bridge exists, but insufficient task-specific overlap; retain as a lead without spending an AI call",
       "problem_statement": "However, canola's allotetraploid genome (A and C sub-genomes) necessitates simultaneous editing of multiple homoeologous gene copies, posing significant challenges.",
       "method_statement": "We develop a solution framework based on a deep reinforcement learning (DRL) algorithm that integrates state-of-the-art features, including dueling double deep Q-networks (DDDQNs) and graph neural networks (GNNs)."
+    },
+    {
+      "problem_paper": "Engineering herbicide tolerance through genome editing: molecular mechanisms, technological generations, and prospects for canola improvement.",
+      "method_paper": "Scalable, fast and accurate differential gene expression testing from millions of cells of multiple patients",
+      "problem_field": "Life Sciences",
+      "method_field": "Biochemistry, Genetics and Molecular Biology",
+      "evidence_tier": "curated_bridge_only",
+      "reason": "bridge exists, but insufficient task-specific overlap; retain as a lead without spending an AI call",
+      "problem_statement": "However, canola's allotetraploid genome (A and C sub-genomes) necessitates simultaneous editing of multiple homoeologous gene copies, posing significant challenges.",
+      "method_statement": "Leveraging multi-GPU and variational inference, our approach excels across different experimental designs and scales to analyse over 10 million cells."
     },
     {
       "problem_paper": "Parental prenatal attachment and termination decisions after a fetal anomaly diagnosis.",
@@ -626,6 +786,66 @@
       "reason": "bridge exists, but insufficient task-specific overlap; retain as a lead without spending an AI call",
       "problem_statement": "In content analysis, all couples choosing termination cited anomaly severity-specifically avoidance of child suffering (58%) and parental coping limitations (42%)-whereas those continuing reported religious conviction (77%), the fetus's right to life (15%), and family/social pressure (8%).",
       "method_statement": "Qualitative data was analyzed using thematic analysis while quantitative data was analyzed using R software."
+    },
+    {
+      "problem_paper": "A perspective on the role of multi-criteria decision-making in assessing the sustainability of alternative shipping fuels",
+      "method_paper": "Impact of an Ayushvigilance Training Module on Knowledge of Nursing and Allied Health Students in India: A Pre-Post Intervention Study",
+      "problem_field": "Environmental Science",
+      "method_field": "Pharmacology, Toxicology and Pharmaceutics",
+      "evidence_tier": "curated_bridge_only",
+      "reason": "bridge exists, but insufficient task-specific overlap; retain as a lead without spending an AI call",
+      "problem_statement": "The work indicates that: 1) future research should use Life Cycle Assessment for a more holistic approach to assessing the environmental impact of each fuel; 2) process simulation software can be used to develop the data required for comparing different fuel production pathways; 3) objective weighting methods can be used more in future research; 4) input from port stakeholders should be considered in future research; and 5) to generate a robust comparison, infrastructural requirements should be considered.",
+      "method_statement": "Wilcoxon Signed-Rank Test was used to compare pre- and post-intervention scores."
+    },
+    {
+      "problem_paper": "A perspective on the role of multi-criteria decision-making in assessing the sustainability of alternative shipping fuels",
+      "method_paper": "Forging a new path: path–goal leader behaviors, satisfaction, employee engagement and change confidence in law enforcement",
+      "problem_field": "Environmental Science",
+      "method_field": "Business, Management and Accounting",
+      "evidence_tier": "curated_bridge_only",
+      "reason": "bridge exists, but insufficient task-specific overlap; retain as a lead without spending an AI call",
+      "problem_statement": "The work indicates that: 1) future research should use Life Cycle Assessment for a more holistic approach to assessing the environmental impact of each fuel; 2) process simulation software can be used to develop the data required for comparing different fuel production pathways; 3) objective weighting methods can be used more in future research; 4) input from port stakeholders should be considered in future research; and 5) to generate a robust comparison, infrastructural requirements should be considered.",
+      "method_statement": "Design/methodology/approach Structural equation modeling (SEM) was used to examine the relationships among path–goal leadership behaviors (directive, supportive, participative, achievement-oriented), satisfaction with leadership, employee engagement and change confidence with data collected from 522 employees representing 31 law enforcement agencies in the United States."
+    },
+    {
+      "problem_paper": "A perspective on the role of multi-criteria decision-making in assessing the sustainability of alternative shipping fuels",
+      "method_paper": "Leveraging AI capability into sustainable performance: integrating circular economy and organizational green culture in firm-level hospitality",
+      "problem_field": "Environmental Science",
+      "method_field": "Business, Management and Accounting",
+      "evidence_tier": "curated_bridge_only",
+      "reason": "bridge exists, but insufficient task-specific overlap; retain as a lead without spending an AI call",
+      "problem_statement": "The work indicates that: 1) future research should use Life Cycle Assessment for a more holistic approach to assessing the environmental impact of each fuel; 2) process simulation software can be used to develop the data required for comparing different fuel production pathways; 3) objective weighting methods can be used more in future research; 4) input from port stakeholders should be considered in future research; and 5) to generate a robust comparison, infrastructural requirements should be considered.",
+      "method_statement": "Partial least squares structural equation modeling (PLS-SEM) was employed to test the hypothesized relationships, including mediation and moderation effects."
+    },
+    {
+      "problem_paper": "A perspective on the role of multi-criteria decision-making in assessing the sustainability of alternative shipping fuels",
+      "method_paper": "AUB-Wiki: Benchmarking Uncertainty Decomposition in Language Models under Controlled Ambiguity",
+      "problem_field": "Environmental Science",
+      "method_field": "cs.LG",
+      "evidence_tier": "curated_bridge_only",
+      "reason": "bridge exists, but insufficient task-specific overlap; retain as a lead without spending an AI call",
+      "problem_statement": "The work indicates that: 1) future research should use Life Cycle Assessment for a more holistic approach to assessing the environmental impact of each fuel; 2) process simulation software can be used to develop the data required for comparing different fuel production pathways; 3) objective weighting methods can be used more in future research; 4) input from port stakeholders should be considered in future research; and 5) to generate a robust comparison, infrastructural requirements should be considered.",
+      "method_statement": "We next evaluate (i) how uncertainty quantification methods identify ambiguity when controlling for"
+    },
+    {
+      "problem_paper": "A perspective on the role of multi-criteria decision-making in assessing the sustainability of alternative shipping fuels",
+      "method_paper": "ReDAT: Reasoning-Enriched Description-Anchored Transfer for Open-Vocabulary Remote Sensing Scene Segmentation",
+      "problem_field": "Environmental Science",
+      "method_field": "cs.CV",
+      "evidence_tier": "curated_bridge_only",
+      "reason": "bridge exists, but insufficient task-specific overlap; retain as a lead without spending an AI call",
+      "problem_statement": "The work indicates that: 1) future research should use Life Cycle Assessment for a more holistic approach to assessing the environmental impact of each fuel; 2) process simulation software can be used to develop the data required for comparing different fuel production pathways; 3) objective weighting methods can be used more in future research; 4) input from port stakeholders should be considered in future research; and 5) to generate a robust comparison, infrastructural requirements should be considered.",
+      "method_statement": "However, existing methods typically rely on isolated class names or fixed textual prompts, which provide limited visual guidance for remote sensing categories that vary substantially across regions and are often distinguished by their morphology and surrounding context."
+    },
+    {
+      "problem_paper": "A perspective on the role of multi-criteria decision-making in assessing the sustainability of alternative shipping fuels",
+      "method_paper": "SBA panel for pre-echocardiographic screening of pulmonary hypertension in non-dialysis end-stage renal disease patients: a retrospective study.",
+      "problem_field": "Environmental Science",
+      "method_field": "Life Sciences",
+      "evidence_tier": "curated_bridge_only",
+      "reason": "bridge exists, but insufficient task-specific overlap; retain as a lead without spending an AI call",
+      "problem_statement": "The work indicates that: 1) future research should use Life Cycle Assessment for a more holistic approach to assessing the environmental impact of each fuel; 2) process simulation software can be used to develop the data required for comparing different fuel production pathways; 3) objective weighting methods can be used more in future research; 4) input from port stakeholders should be considered in future research; and 5) to generate a robust comparison, infrastructural requirements should be considered.",
+      "method_statement": "Continuous variables were compared using independent t-tests or Mann-Whitney U tests, and categorical variables using chi-square or Fisher's exact tests."
     }
   ]
 }
