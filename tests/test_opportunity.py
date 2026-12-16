@@ -41,6 +41,21 @@ class OpportunityTests(unittest.TestCase):
         self.assertEqual(ranked[0]["citation_context"]["shared_reference_count"],2)
         self.assertEqual(ranked[0]["score_components"]["distance_penalty_shared_references"],10)
 
+    def test_generic_causal_limitation_words_do_not_count_as_task_alignment(self):
+        papers=[
+          {"url":"a","title":"Problem paper","referenced_works":[]},
+          {"url":"b","title":"Method paper","referenced_works":[]}]
+        candidate={"problem_url":"a","method_url":"b","problem_paper":"Problem paper",
+          "method_paper":"Method paper","problem_field":"Social Science","method_field":"Mathematics",
+          "problem_statement":"Causal inference limitations remain challenging in research design.",
+          "candidate_method_statement":"Causal inference is used to examine limitations in research design.",
+          "mapped_bridges":["causal inference -> causal inference"],
+          "transfer_paths":[{"problem_concept":"causal inference","method_concept":"causal inference",
+            "bridge_type":"shared_concept"}],"lexical_overlap":0.8}
+        ranked=rank_candidates([candidate],papers)
+        self.assertFalse(ranked[0]["ai_review_eligible"])
+        self.assertEqual(ranked[0]["shared_problem_method_task_terms"],[])
+
     def test_pdf_selection_is_bounded_and_deduplicated(self):
         papers=[{"url":x,"full_text_pdf_url":"https://x/"+x+".pdf"} for x in "abcdef"]
         candidates=[{"problem_url":"a","method_url":"b"},{"problem_url":"b","method_url":"c"},
