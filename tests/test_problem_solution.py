@@ -163,7 +163,6 @@ class ProblemSolutionTests(unittest.TestCase):
         p={"abstract":"Short abstract.","full_text":"The limitation of current methods remains challenging in difficult operating conditions. We propose a new framework to address this challenge."}
         self.assertEqual(extract_statements(p)["evidence_scope"],"open_access_full_text")
 
-    @patch("engine.problem_solution.analyse")
     def test_structured_abstract_limitations_keep_provenance_and_strong_score(self):
         paper={"field":"Business",
           "abstract":"Research limitations/implications Limitations include reliance on self-reported measures and a single-source design, which may introduce common method bias."}
@@ -200,6 +199,7 @@ class ProblemSolutionTests(unittest.TestCase):
         self.assertFalse(got["ai_review_eligible"])
         self.assertTrue(got["ai_review_gate_checks"]["method_paper_is_review_or_survey"])
 
+    @patch("engine.problem_solution.analyse")
     def test_report_does_not_apply_a_two_pair_total_ai_review_cap(self, mocked_analyse):
         mocked_analyse.return_value=([],{"enabled":False,"status":"not_configured"})
         build_problem_solution_report([],[],7)
