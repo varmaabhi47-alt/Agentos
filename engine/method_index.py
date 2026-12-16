@@ -55,4 +55,4 @@ def refresh_method_index(existing,candidates,validator,max_records=2000):
 def write_method_index(path,rows):
     """Write deterministic UTF-8 JSONL for persistence through repository commits."""
     target=Path(path); target.parent.mkdir(parents=True,exist_ok=True)
-    target.write_text("".join(json.dumps(x,ensure_ascii=False,sort_keys=True)+"\\n" for x in rows),encoding="utf-8")
+    target.write_text("".join(json.dumps(x,ensure_ascii=False,sort_keys=True)+"\n" for x in rows),encoding="utf-8")
