@@ -62,6 +62,17 @@ def score_candidate(candidate, papers_by_url):
     shared_task_terms=sorted(problem_terms & method_terms)
     direct_bridge=any(x.get("bridge_type")=="shared_concept" for x in paths)
     curated_bridge=any(x.get("bridge_type")=="curated_method_transfer" for x in paths)
+    problem_evidence_score=int(candidate.get("problem_evidence_score") or 0)
+    method_evidence_score=int(candidate.get("method_evidence_score") or 0)
+    method_title=(candidate.get("method_paper") or "").casefold()
+    review_title=bool(__import__("re").search(
+      r"\\b(?:systematic review|literature review|scoping review|meta-analysis|bibliometric|"
+      r"survey|overview|tutorial|perspective)\\b",method_title))
+    # A bridge is only a retrieval hint. AI review requires locally supported
+    # problem evidence and a concrete method statement from a primary-method paper.
+    evidence_gate=(problem_evidence_score>=4 and method_evidence_score>=4 and not review_title
+      and candidate.get("problem_evidence_source") not in (None,"unknown")
+      and candidate.get("method_evidence_source") in ("dedicated_methods","method_cue"))
     structural_names={"irregularly_sampled_time_series","small_sample_high_dimensional",
       "non_stationary_distribution_shift","sparse_noisy_observations",
       "combinatorial_constraint_satisfaction","multi_scale_coupling",
@@ -73,18 +84,17 @@ def score_candidate(candidate, papers_by_url):
       "computational_scalability_constraint"}
     structural_paths=[x for x in paths if x.get("problem_concept") in structural_names
       and x.get("bridge_type")=="curated_method_transfer"]
-    structural_ok=bool(structural_paths)
+    structural_bridge_present=bool(structural_paths)
+    structural_ok=bool(structural_bridge_present and evidence_gate)
     task_alignment_ok=(len(shared_task_terms)>=2 or
       (len(shared_title_terms)>=2 and title_alignment>=8))
-    explicit_ok=bool((direct_bridge or curated_bridge) and task_alignment_ok)
+    explicit_ok=bool((direct_bridge or curated_bridge) and task_alignment_ok and evidence_gate)
     ai_review_eligible=bool(explicit_ok or structural_ok)
     bridge_strength=min(40,bridge_count*12)
     task_strength=min(20,len(shared_task_terms)*5)
     title_strength=min(15,title_alignment)
     lexical_strength=min(15,round(lexical*75))
     structural_strength=20 if structural_ok else 0
-    problem_evidence_score=int(candidate.get("problem_evidence_score") or 0)
-    method_evidence_score=int(candidate.get("method_evidence_score") or 0)
     source_evidence_strength=min(10,round((problem_evidence_score+method_evidence_score)/4))
     transfer_score=max(0,min(100,bridge_strength+task_strength+title_strength+
       lexical_strength+structural_strength+source_evidence_strength))
@@ -142,12 +152,19 @@ def score_candidate(candidate, papers_by_url):
       "direct_shared_concept_only" if direct_bridge else
       "curated_bridge_only" if curated_bridge else "unclassified")
     candidate["ai_review_eligible"]=ai_review_eligible
+    candidate["ai_review_gate_checks"]={
+      "problem_evidence_score_minimum":4,"problem_evidence_score":problem_evidence_score,
+      "method_evidence_score_minimum":4,"method_evidence_score":method_evidence_score,
+      "method_paper_is_review_or_survey":review_title,
+      "evidence_gate_passed":evidence_gate,
+      "task_alignment_passed":task_alignment_ok,
+      "structural_bridge_present":structural_bridge_present}
     candidate["ai_review_eligibility_reason"]=(
-      "phrase-grounded structural problem abstraction linked to a compatible method family"
+      "evidence-backed structural bridge to a concrete primary-method paper"
       if structural_ok else
-      "phrase-grounded bridge plus concrete task overlap or strong title-task alignment"
+      "evidence-backed bridge plus concrete task overlap"
       if ai_review_eligible else
-      "bridge exists, but insufficient task-specific overlap; retain as a lead without spending an AI call")
+      "retained as a retrieval lead; evidence strength, primary-method status or task alignment did not pass the AI-review gate")
     candidate["transfer_plausibility_score"]=transfer_score
     candidate["cross_field_distance_score"]=distance_score
     candidate["opportunity_score"]=transfer_score
