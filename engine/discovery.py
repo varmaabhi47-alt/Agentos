@@ -13,7 +13,7 @@ from datetime import datetime, timezone
 # Versioned, phrase-based ontology. Keep entries specific enough to avoid
 # generic word collisions. Add synonyms only when they refer to the same
 # technical concept; do not infer concepts from isolated broad words.
-ONTOLOGY_VERSION = "3.1"
+ONTOLOGY_VERSION = "3.2"
 CONCEPTS = {
     "robotics": (
         "robotics", "robotic manipulation", "robot manipulation",
