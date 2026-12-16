@@ -227,5 +227,14 @@ class SourceRetryTests(unittest.TestCase):
         self.assertIn("useful",sections["conclusion"])
         self.assertNotIn("citation",str(sections))
 
+
+    def test_pdf_selection_excludes_historical_method_index_records(self):
+        from engine.sources import select_limitations_full_text_papers
+        papers=[
+          {"source":"OpenAlex method backfill","title":"Old limitations paper","abstract":"Limitations remain.","full_text_pdf_url":"https://x/old.pdf","open_access":True},
+          {"source":"OpenAlex","title":"Recent limitation paper","abstract":"The study has limitations.","full_text_pdf_url":"https://x/recent.pdf","open_access":True}]
+        selected=select_limitations_full_text_papers(papers,max_documents=5)
+        self.assertEqual([x["title"] for x in selected],["Recent limitation paper"])
+
 if __name__ == "__main__":
     unittest.main()
