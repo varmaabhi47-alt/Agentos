@@ -43,12 +43,35 @@ GROQ_FREE_MODELS = ("openai/gpt-oss-120b", "openai/gpt-oss-20b", "qwen/qwen3.8-2
 
 def _gemini(prompt,key):
     url="https://generativelanguage.googleapis.com/v1beta/models/"+GEMINI_MODEL+":generateContent?key="+key
-    payload={"systemInstruction":{"parts":[{"text":"You are a skeptical scientific analyst. Return valid JSON only. All conclusions are hypotheses; never invent findings."}]},
+    item={"type":"OBJECT","properties":{
+      "id":{"type":"INTEGER"},
+      "abstract_only_verdict":{"type":"STRING","enum":["reject","investigate"]},
+      "full_text_verdict":{"type":"STRING","enum":["reject","investigate","none"]},
+      "verdict_reason":{"type":"STRING"},"mechanism":{"type":"STRING"},
+      "compatibility_checks":{"type":"ARRAY","items":{"type":"STRING"}},
+      "strongest_counterargument":{"type":"STRING"},
+      "hidden_assumptions":{"type":"ARRAY","items":{"type":"STRING"}},
+      "risks":{"type":"ARRAY","items":{"type":"STRING"}},
+      "experiment":{"type":"STRING"},"kill_condition":{"type":"STRING"},
+      "confidence":{"type":"STRING","enum":["low","medium"]}},
+      "required":["id","abstract_only_verdict","full_text_verdict","verdict_reason","mechanism",
+        "compatibility_checks","strongest_counterargument","hidden_assumptions","risks",
+        "experiment","kill_condition","confidence"]}
+    payload={"systemInstruction":{"parts":[{"text":"You are a skeptical scientific analyst. Return exactly one JSON object matching the response schema. No markdown or commentary. Never invent findings."}]},
       "contents":[{"role":"user","parts":[{"text":prompt}]}],
-      "generationConfig":{"temperature":0.1,"maxOutputTokens":1800,"responseMimeType":"application/json"}}
+      "generationConfig":{"temperature":0.1,"maxOutputTokens":1800,"responseMimeType":"application/json",
+        "responseSchema":{"type":"OBJECT","properties":{"analyses":{"type":"ARRAY","items":item}},"required":["analyses"]}}}
     req=urllib.request.Request(url,data=json.dumps(payload).encode(),method="POST",headers={"Content-Type":"application/json","Accept":"application/json","User-Agent":"AgentOS/1.0 (+https://github.com/varmaabhi47-alt/Agentos)"})
     result=_post_json(req)
-    return "".join(p.get("text","") for p in result["candidates"][0]["content"]["parts"])
+    candidates=result.get("candidates") or []
+    if not candidates:
+        feedback=result.get("promptFeedback") or {}
+        raise ValueError("Gemini returned no candidate content: "+str(feedback.get("blockReason") or "empty response"))
+    parts=(candidates[0].get("content") or {}).get("parts") or []
+    content="".join(p.get("text","") for p in parts if isinstance(p,dict))
+    if not content.strip():
+        raise ValueError("Gemini returned no text content (finishReason="+str(candidates[0].get("finishReason","unknown"))+")")
+    return content
 
 def _groq(prompt,key):
     requested=os.environ.get("GROQ_MODEL",GROQ_FREE_MODELS[0]).strip()
@@ -64,11 +87,41 @@ def _groq(prompt,key):
     return content,model
 
 def _parse_review(raw):
-    """Parse the common JSON review contract returned by either provider."""
-    parsed=json.loads(raw.strip())
-    if not isinstance(parsed,dict) or not isinstance(parsed.get("analyses"),list):
-        raise ValueError("Provider response did not match the review JSON schema")
-    return {x.get("id"):x for x in parsed["analyses"] if isinstance(x,dict)}
+    """Parse provider JSON and normalize common schema variants."""
+    value=(raw or "").strip()
+    if value.startswith("```"):
+        value=value.split("\n",1)[-1]
+        if value.rstrip().endswith("```"):
+            value=value.rstrip()[:-3].strip()
+    try:
+        parsed=json.loads(value)
+    except json.JSONDecodeError:
+        decoder=json.JSONDecoder()
+        start=value.find("{")
+        if start<0: raise ValueError("Provider response contained no JSON object")
+        parsed,_=decoder.raw_decode(value[start:])
+    if isinstance(parsed,list):
+        analyses=parsed
+    elif isinstance(parsed,dict):
+        analyses=parsed.get("analyses") or parsed.get("reviews") or parsed.get("results")
+        if analyses is None and ("id" in parsed or "verdict" in parsed): analyses=[parsed]
+    else:
+        analyses=None
+    if not isinstance(analyses,list):
+        raise ValueError("Provider response did not match review schema: expected analyses array")
+    normalized={}
+    for item in analyses:
+        if not isinstance(item,dict) or not isinstance(item.get("id"),int): continue
+        review=dict(item)
+        if review.get("abstract_only_verdict") not in ("reject","investigate"):
+            review["abstract_only_verdict"]=review.get("verdict")
+        if not review.get("verdict_reason"): review["verdict_reason"]=review.get("reason","")
+        if review.get("full_text_verdict") in ("none","null",""): review["full_text_verdict"]=None
+        for field in ("compatibility_checks","hidden_assumptions","risks"):
+            if not isinstance(review.get(field),list): review[field]=[]
+        normalized[review["id"]]=review
+    if not normalized: raise ValueError("Provider returned no usable pair reviews with integer IDs")
+    return normalized
 
 def _review_prompt(pairs):
     return ("Act as an adversarial scientific reviewer. Assess whether each method could plausibly address "
@@ -127,28 +180,33 @@ def analyse(candidates,papers,max_pairs=2):
       "status":"pending" if (gemini_key or groq_key) else "not_configured",
       "routing_policy":"Gemini reviews the single strongest eligible pair; Groq reviews remaining eligible pairs. If Gemini is unavailable or fails, that pair may be retried with Groq. Free-tier keys only.",
       "providers_configured":[name for name,key in (("Gemini",gemini_key),("Groq",groq_key)) if key],
-      "providers_used":[],"provider_by_pair":{},"provider_errors":[],"paid_fallback":False}
+      "providers_used":[],"provider_by_pair":{},"provider_errors":[],"paid_fallback":False,
+      "gemini_attempted":False,"gemini_reviewed":False,"gemini_failed":False,"gemini_fallback_used":False}
     if not (gemini_key or groq_key):
       status["reason"]="Add GEMINI_API_KEY and/or GROQ_API_KEY as GitHub Actions secrets. Only these free-tier providers are used; no paid fallback."
       return candidates,status
 
     # Spend the small review budget on distinct, evidence-eligible method papers.
-    diversified=[]; seen_method_papers=set(); skipped_methods=0; skipped_low_evidence=0
+    diversified=[]; seen_method_papers=set(); seen_problem_papers=set(); skipped_methods=0; skipped_problems=0; skipped_low_evidence=0
     eligible=[c for c in candidates if c.get("ai_review_eligible",False)]
     eligible.sort(key=lambda c:(c.get("transfer_plausibility_score",c.get("opportunity_score",0)),
       c.get("cross_field_distance_score",0),len(c.get("shared_problem_method_task_terms",[]))),reverse=True)
     for candidate in eligible:
       method_key=candidate.get("method_url") or candidate.get("method_paper")
+      problem_key=candidate.get("problem_url") or candidate.get("problem_paper")
       if method_key in seen_method_papers:
         skipped_methods+=1
         continue
-      seen_method_papers.add(method_key)
+      if problem_key in seen_problem_papers:
+        skipped_problems+=1
+        continue
+      seen_method_papers.add(method_key); seen_problem_papers.add(problem_key)
       diversified.append(candidate)
     skipped_low_evidence=sum(not c.get("ai_review_eligible",False) for c in candidates)
     chosen=diversified[:max(0,max_pairs)]
     status.update(candidate_pairs_available=len(candidates),ai_review_eligible_pairs=len(diversified),
       skipped_insufficient_task_specific_evidence=skipped_low_evidence,
-      skipped_reused_method_paper_pairs=skipped_methods,skipped_reused_problem_paper_pairs=0,
+      skipped_reused_method_paper_pairs=skipped_methods,skipped_reused_problem_paper_pairs=skipped_problems,
       skipped_by_ai_budget=max(0,len(diversified)-len(chosen)),gemini_strongest_pair_budget=1)
     if not chosen:
       status["status"]="no_candidates"
@@ -176,6 +234,7 @@ def analyse(candidates,papers,max_pairs=2):
       subset=[dict(pairs[i],id=0) for i in indexes]
       try:
         if provider=="Gemini":
+          status["gemini_attempted"]=True
           raw=_gemini(_review_prompt(subset),gemini_key); model=GEMINI_MODEL
         else:
           raw,model=_groq(_review_prompt(subset),groq_key)
@@ -188,8 +247,10 @@ def analyse(candidates,papers,max_pairs=2):
           target["ai_analysis"]["model"]=model
           status["provider_by_pair"][str(indexes[0])]={"provider":provider,"model":model}
           reviewed+=1
+          if provider=="Gemini": status["gemini_reviewed"]=True
           if provider not in providers_used: providers_used.append(provider)
       except Exception as exc:
+        if provider=="Gemini": status["gemini_failed"]=True
         failures.append({"provider":provider,"pair_index":indexes[0],
           "error":f"{type(exc).__name__}: {str(exc)[:250]}"})
 
@@ -202,6 +263,7 @@ def analyse(candidates,papers,max_pairs=2):
       remaining=remaining[1:]
     if groq_key:
       groq_indexes=([0] if gemini_key and "0" not in status["provider_by_pair"] else [])+remaining
+      if gemini_key and 0 in groq_indexes: status["gemini_fallback_used"]=True
       for idx in groq_indexes:
         call_provider("Groq",[idx])
     status.update(status="success" if reviewed else ("error" if failures else "no_candidates"),
