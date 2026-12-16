@@ -1,5 +1,5 @@
 import unittest
-from engine.opportunity import rank_candidates, select_full_text_papers
+from engine.opportunity import rank_candidates, select_full_text_papers, opportunity_stats
 
 class OpportunityTests(unittest.TestCase):
     def test_citation_and_topic_metadata_reduce_distance_score(self):
@@ -55,6 +55,13 @@ class OpportunityTests(unittest.TestCase):
         ranked=rank_candidates([candidate],papers)
         self.assertFalse(ranked[0]["ai_review_eligible"])
         self.assertEqual(ranked[0]["shared_problem_method_task_terms"],[])
+
+    def test_reported_ai_gate_documents_evidence_and_primary_method_requirements(self):
+        report=opportunity_stats([],[],[])
+        gate=report["ai_review_gate"]
+        self.assertIn("problem evidence score >=4",gate)
+        self.assertIn("method evidence score >=4",gate)
+        self.assertIn("cannot bypass evidence checks",gate)
 
     def test_pdf_selection_is_bounded_and_deduplicated(self):
         papers=[{"url":x,"full_text_pdf_url":"https://x/"+x+".pdf"} for x in "abcdef"]
