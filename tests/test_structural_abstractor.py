@@ -81,7 +81,7 @@ class StructuralAbstractorTests(unittest.TestCase):
         self.assertIn("self_report_measurement_bias",names)
         self.assertIn("limited_external_validity",names)
         self.assertIn("transportability analysis",result["semantic_query"])
-        self.assertIn('"measurement invariance"',result["boolean_query"])
+        self.assertIn('"self-report bias"',result["boolean_query"])
 
     def test_short_sentence_rejected(self):
         self.assertEqual(abstract_problem("x","x","Too short")["reject_reason"],
