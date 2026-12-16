@@ -27,7 +27,8 @@ CONCEPTS = {
     ),
     "machine learning": (
         "machine learning", "deep learning", "neural network",
-        "representation learning", "self-supervised learning",
+        "representation learning", "self-supervised learning", "contrastive learning", "meta-learning", "active learning", "semi-supervised learning",
+        "transformer architecture", "vision transformer", "graph attention network", "diffusion model",
         "transfer learning", "few-shot learning", "domain adaptation", "domain generalization", "domain generalisation",
         "cost-sensitive learning", "resampling methods", "anomaly detection", "ensemble learning", "model compression",
     ),
@@ -72,7 +73,7 @@ CONCEPTS = {
     "optimization": (
         "convex optimization", "convex optimisation", "approximate optimization", "approximate optimisation", "combinatorial optimization",
         "combinatorial optimisation", "stochastic optimization",
-        "stochastic optimisation", "mixed-integer programming",
+        "stochastic optimisation", "genetic algorithm", "evolutionary algorithm", "particle swarm optimization", "particle swarm optimisation", "simulated annealing", "ant colony optimization", "differential evolution", "mixed-integer programming",
         "linear programming", "integer programming",
     ),
     "operations research": (
