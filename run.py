@@ -8,7 +8,8 @@ from engine.structural_abstractor import abstract_problem, select_diverse_struct
 from engine.method_index import load_method_index, refresh_method_index, write_method_index, load_method_index_state, write_method_index_state
 from engine.problem_solution import extract_statements
 from engine.historical_problem_library import (load_library, load_state, write_library, write_state,
-    next_historical_slice, fetch_historical_problem_slice, refresh_problem_library)
+    next_historical_slice, fetch_historical_problem_slice, refresh_problem_library,
+    select_problem_papers_for_matching)
 
 def write_checkpoint(root, stage, papers, errors, **extra):
     """Persist a small, source-grounded progress marker for interrupted scans."""
@@ -87,16 +88,20 @@ def main():
                        "error":problem_slice_stats["error"]})
         write_library(problem_library_path,problem_library)
         write_state(problem_state_path,problem_state)
-    # Only the best 500 evidence-gated historical problem papers enter matching.
+    # Keep the complete library on disk, but inject only a small diverse
+    # subset into this run's quadratic pair-generation pool.
+    matching_problem_papers=select_problem_papers_for_matching(problem_library,max_papers=30)
     existing_keys={(p.get("doi") or p.get("id") or p.get("url")) for p in papers}
     injected_problem_papers=0
-    for problem_paper in problem_library:
+    for problem_paper in matching_problem_papers:
         key=problem_paper.get("doi") or problem_paper.get("id") or problem_paper.get("url")
         if key and key not in existing_keys:
             papers.append(problem_paper)
             existing_keys.add(key)
             injected_problem_papers+=1
     problem_slice_stats["historical_problem_papers_added_to_matching_pool"]=injected_problem_papers
+    problem_slice_stats["historical_problem_papers_selected_for_matching"]=len(matching_problem_papers)
+    problem_slice_stats["matching_pool_cap"]=30
     problem_slice_stats["library_target"]=500
     problem_slice_stats["selection_policy"]="Historical year-slice retrieval; local limitation/future-work evidence extraction; structural bottleneck required; no AI review during library curation."
     # Recent problem retrieval remains 7 days by default; established methods

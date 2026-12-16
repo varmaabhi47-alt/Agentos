@@ -189,3 +189,44 @@ def next_historical_slice(state: dict) -> tuple[int, int, str, dict]:
             next_state["next_end_year"] = start - 1
             next_state["next_start_year"] = max(1600, start - 10)
     return start, end, term, next_state
+
+
+def select_problem_papers_for_matching(rows: list[dict], max_papers: int = 30) -> list[dict]:
+    """Choose a bounded, bottleneck-diverse subset for the expensive pair matcher.
+
+    The full library remains intact; only this small subset joins each run's
+    pair-generation pool. This prevents historical archive growth from causing
+    quadratic matching work on every daily scan.
+    """
+    ordered = sorted(
+        rows,
+        key=lambda row: (
+            -int(row.get("problem_library_score", 0)),
+            -int(row.get("cited_by_count", 0) or 0),
+            str(row.get("date", "")),
+            str(row.get("problem_library_key", "")),
+        ),
+    )
+    selected = []
+    covered = set()
+    deferred = []
+    for row in ordered:
+        bottlenecks = {
+            item.get("bottleneck")
+            for statement in row.get("curated_problem_statements", [])
+            for item in statement.get("structural_bottlenecks", [])
+            if item.get("bottleneck")
+        }
+        if not bottlenecks or bottlenecks - covered:
+            selected.append(row)
+            covered.update(bottlenecks)
+        else:
+            deferred.append(row)
+        if len(selected) >= max(1, int(max_papers)):
+            return selected
+    for row in deferred:
+        if row not in selected:
+            selected.append(row)
+        if len(selected) >= max(1, int(max_papers)):
+            break
+    return selected
