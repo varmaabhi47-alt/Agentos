@@ -52,6 +52,29 @@ _DOMAIN_PATTERNS = [
     r"\b(?:wearable|ecg|electrocardiogra\w*|arrhythmia|antibody|protein|sequence variant|"
     r"viscosity|patient|clinical|crop|satellite|aircraft|vessel|tumou?r|bluetooth|variants?)\b"
 ]
+_SEMANTIC_DESCRIPTORS = {
+ "irregularly_sampled_time_series":"irregularly sampled temporal observations",
+ "missing_or_incomplete_observations":"missing or incomplete observations",
+ "sparse_noisy_observations":"sparse or noisy measurements",
+ "small_sample_regime":"small-sample inference",
+ "high_dimensional_predictors":"high-dimensional predictor spaces",
+ "non_stationary_distribution_shift":"non-stationary data and distribution shift",
+ "partial_observability_latent_state":"partially observed latent states",
+ "combinatorial_constraint_satisfaction":"combinatorial constraints",
+ "multi_scale_coupling":"coupled multi-scale systems",
+}
+_BOOLEAN_PHRASES = {
+ "irregularly_sampled_time_series":["irregular sampling","state estimation"],
+ "missing_or_incomplete_observations":["missing observations","incomplete data"],
+ "sparse_noisy_observations":["measurement noise","robust estimation","sparse reconstruction"],
+ "small_sample_regime":["small sample","Bayesian inference","regularized estimation"],
+ "high_dimensional_predictors":["high dimensional","dimensionality reduction","regularization"],
+ "non_stationary_distribution_shift":["distribution shift","change point detection","domain adaptation"],
+ "partial_observability_latent_state":["partial observability","latent state","Bayesian filtering"],
+ "combinatorial_constraint_satisfaction":["constraint satisfaction","integer optimization"],
+ "multi_scale_coupling":["multiscale modelling","hierarchical modelling"],
+}
+
 _GENERIC = {"the","and","for","with","from","into","among","using","study","analysis","effect",
  "impact","research","paper","problem","problems","challenge","challenges","remain","remains",
  "difficult","challenging","limited","data","method","methods","model","models","approach",
@@ -104,16 +127,27 @@ def abstract_problem(title, field, problem_sentence):
           "stripped_domain_terms":domain_terms,"abstraction_version":ABSTRACTOR_VERSION}
     evidence=[x for item in structural for x in item["evidence"]]
     terms=_query_terms(sentence,evidence)
-    if len(terms)<2:
-        return {"is_abstractable":False,"reject_reason":"insufficient_domain_neutral_query_terms",
-          "structural_bottlenecks":structural,"stripped_domain_terms":domain_terms,
-          "abstraction_version":ABSTRACTOR_VERSION}
-    # The target variable is preserved separately and never fabricated.
-    target_markers=("predict","prediction","estimate","estimation","detect","detection",
-      "reconstruct","reconstruction","classify","classification","forecast","forecasting")
-    task=[x for x in target_markers if re.search(r"\b"+x+r"\w*\b",sentence,re.I)]
-    semantic=" ".join(terms[:35])[:300]
-    boolean=_boolean_query(terms)
+    # Task wording is retained only when explicit; otherwise use the neutral
+    # umbrella term "scientific inference". No target variable is invented.
+    task_map=(("prediction",r"predict"),("estimation",r"estim"),("detection",r"detect"),
+      ("reconstruction",r"reconstruct"),("classification",r"classif"),("forecasting",r"forecast"))
+    task=[label for label,pattern in task_map if re.search(r"\b"+pattern+r"\w*\b",sentence,re.I)]
+    task_label=", ".join(task[:2]) if task else "scientific inference"
+    descriptors=[_SEMANTIC_DESCRIPTORS[x["bottleneck"]] for x in structural[:2]]
+    families=list(dict.fromkeys(f for x in structural for f in x["candidate_method_families"]))[:3]
+    semantic=("Methods for "+ " and ".join(descriptors)+", including "+
+      ", ".join(families)+", to support "+task_label+
+      " when observations or available data are limited or imperfect.")
+    semantic=" ".join(semantic.split())
+    if len(semantic.split())<15:
+        semantic=" ".join((semantic+" across varied scientific measurement and modelling settings").split())
+    semantic=semantic[:300]
+    boolean_phrases=[]
+    for item in structural:
+        for phrase in _BOOLEAN_PHRASES[item["bottleneck"]]:
+            if phrase not in boolean_phrases:
+                boolean_phrases.append(phrase)
+    boolean=" OR ".join('"'+phrase+'"' for phrase in boolean_phrases[:3])
     return {"is_abstractable":True,"reject_reason":None,
       "stripped_domain_terms":domain_terms,
       "structural_bottlenecks":structural,
@@ -121,7 +155,7 @@ def abstract_problem(title, field, problem_sentence):
       "scientific_task_cues":task,
       "semantic_query":semantic,"boolean_query":boolean,
       "query_constraints":{"semantic_word_count":len(semantic.split()),
-        "semantic_max_chars":300,"boolean_max_quoted_phrases":3,
+        "semantic_min_words":15,"semantic_max_words":35,"semantic_max_chars":300,"boolean_max_quoted_phrases":3,
         "boolean_operator_count":max(0,len(re.findall(r"\b(?:AND|OR)\b",boolean)))},
       "source_evidence":{"title":title,"field":field,"problem_sentence":sentence,
         "evidence_spans":evidence},
