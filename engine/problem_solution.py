@@ -163,25 +163,26 @@ def _problem_evidence_score(sentence, source_kind=None):
     """Rank evidence by specificity and provenance; not a probability."""
     value=(sentence or "").casefold()
     score={"limitations":7,"limitations_and_future":7,"future_work":6,"discussion":4,"conclusion":3}.get(source_kind,1)
-    if re.search(r"\\b(?:cannot|unable to|fails? to|lack(?:s|ing)?|insufficient|inadequate|limited by|constrain(?:ed|s|ing)?|restrict(?:ed|s|ing)?|bias|not validated|not tested)\\b",value): score+=3
-    if re.search(r"\\b(?:because|due to|owing to|as a result of|which limits|thereby|leading to)\\b",value): score+=2
-    if re.search(r"\\b(?:single[- ]site|single[- ]center|single[- ]centre|small sample|short follow[- ]up|low signal|missing data|sparse|noisy|unbalanced|rare events|external validation|generalizability|generalisability)\\b",value): score+=2
+    if re.search(r"\b(?:cannot|unable to|fails? to|lack(?:s|ing)?|insufficient|inadequate|limited by|constrain(?:ed|s|ing)?|restrict(?:ed|s|ing)?|bias|not validated|not tested)\b",value): score+=3
+    if re.search(r"\b(?:because|due to|owing to|as a result of|which limits|thereby|leading to)\b",value): score+=2
+    if re.search(r"\b(?:single[- ]site|single[- ]center|single[- ]centre|small sample|short follow[- ]up|low signal|missing data|sparse|noisy|unbalanced|rare events|external validation|generalizability|generalisability)\b",value): score+=2
     if 15<=len(value.split())<=55: score+=1
-    if re.search(r"\\b(?:this study has several limitations|there are some limitations|more research is needed)\\b",value) and len(value.split())<16: score-=3
+    if re.search(r"\b(?:this study has several limitations|there are some limitations|more research is needed)\b",value) and len(value.split())<16: score-=3
     return max(0,score)
 
 def _method_evidence_score(sentence, source_kind=None):
     """Prioritize concrete, implemented or evaluated methods over vague mentions."""
     value=(sentence or "").casefold()
     score=5 if source_kind=="methods" else 1
-    if re.search(r"\\b(?:we propose|we introduce|we develop|we implement|we apply|we employ|we use|we evaluate|we validate|we compare)\\b",value): score+=3
-    if re.search(r"\\b(?:algorithm|architecture|estimator|solver|optimizer|optimiser|filter|controller|protocol|pipeline|framework|model)\\b",value): score+=1
-    if re.search(r"\\b(?:outperform|improv(?:e|ed|es)|reduce[sd]?|increase[sd]?|validated|benchmark|ablation|compared with|baseline)\\b",value): score+=1
+    if re.search(r"\b(?:we propose|we introduce|we develop|we implement|we apply|we employ|we use|we evaluate|we validate|we compare)\b",value): score+=3
+    if re.search(r"\b(?:algorithm|architecture|estimator|solver|optimizer|optimiser|filter|controller|protocol|pipeline|framework|model)\b",value): score+=1
+    if re.search(r"\b(?:outperform|improv(?:e|ed|es)|reduce[sd]?|increase[sd]?|validated|benchmark|ablation|compared with|baseline)\b",value): score+=1
     if len(value.split())>=12: score+=1
     return score
 
 def extract_statements(paper):
-    abstract=paper.get("abstract") or ""; full=paper.get("full_text") or ""    used_full_text=bool(full and len(full)>=100)
+    abstract=paper.get("abstract") or ""; full=paper.get("full_text") or ""
+    used_full_text=bool(full and len(full)>=100)
     text=full if used_full_text else abstract
     if used_full_text:
         lines=text.splitlines()
