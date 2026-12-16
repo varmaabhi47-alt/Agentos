@@ -27,6 +27,8 @@ class V3PipelineTests(unittest.TestCase):
         candidate={"problem_url":"p","method_url":"m","problem_field":"Earth Science",
           "method_field":"Computer Science","problem_statement":"Irregularly sampled time series remain difficult to estimate.",
           "candidate_method_statement":"We apply Kalman filtering to state estimation.",
+          "problem_evidence_score":6,"method_evidence_score":6,
+          "problem_evidence_source":"dedicated_limitations","method_evidence_source":"dedicated_methods",
           "mapped_bridges":["irregularly_sampled_time_series -> signal processing"],
           "transfer_paths":[{"problem_concept":"irregularly_sampled_time_series",
             "method_concept":"signal processing","bridge_type":"curated_method_transfer"}]}
