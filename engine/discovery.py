@@ -13,7 +13,7 @@ from datetime import datetime, timezone
 # Versioned, phrase-based ontology. Keep entries specific enough to avoid
 # generic word collisions. Add synonyms only when they refer to the same
 # technical concept; do not infer concepts from isolated broad words.
-ONTOLOGY_VERSION = "2.6"
+ONTOLOGY_VERSION = "2.7"
 CONCEPTS = {
     "robotics": (
         "robotics", "robotic manipulation", "robot manipulation",
@@ -231,8 +231,7 @@ CONCEPTS = {
     "statistical modelling": (
         "structural equation modeling", "structural equation modelling",
         "principal component analysis", "factor analysis", "meta-analysis",
-        "systematic review", "randomized controlled trial",
-        "randomised controlled trial", "regression analysis", "linear regression",
+        "regression analysis", "linear regression",
         "logistic regression", "mixed-effects model", "mixed effects model",
         "analysis of variance", "anova", "survival analysis",
         "time-series analysis", "time series analysis", "sensitivity analysis",
