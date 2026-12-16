@@ -557,3 +557,74 @@ def fetch_open_access_full_text(papers,max_documents=5):
               "error":f"{type(exc).__name__}: {exc}"[:350]})
         time.sleep(.25)
     return papers,errors
+
+def fetch_openalex_underlying_methods(survey_paper, max_methods=5, per_method=4):
+    """Find primary research papers for concrete methods named by a survey/review.
+
+    This is a bounded lead-generation stage: it never treats search results as
+    validated evidence. Review/survey records are excluded from returned primary
+    method candidates so the next screening stage can inspect original studies.
+    """
+    text_blob = " ".join((survey_paper.get("title") or "", survey_paper.get("abstract") or "",
+                          survey_paper.get("full_text") or ""))
+    # Capture technique names introduced by common survey phrasing. Keep the
+    # extracted phrases visible for audit; do not invent a method from a topic.
+    patterns = (
+        r"(?:such as|including|for example|e\.g\.)\s+([^.;:]{8,220})",
+        r"(?:methods?|algorithms?|approaches?|frameworks?)\s+(?:such as|including)\s+([^.;:]{8,220})",
+    )
+    phrases = []
+    for pattern in patterns:
+        for match in re.finditer(pattern, text_blob, re.I):
+            for part in re.split(r",|;|\band\b|\bor\b", match.group(1), flags=re.I):
+                phrase = re.sub(r"\([^)]*\)", "", part).strip(" .()")
+                phrase = re.sub(r"^(?:the|a|an)\s+", "", phrase, flags=re.I)
+                if 2 <= len(phrase.split()) <= 8 and len(phrase) <= 90:
+                    if phrase.casefold() not in {x.casefold() for x in phrases}:
+                        phrases.append(phrase)
+    output, errors, seen = [], [], set()
+    for phrase in phrases[:max(0, int(max_methods))]:
+        params = {"search": phrase, "per-page": str(min(max(int(per_method), 1), 5)),
+          "sort": "relevance_score:desc",
+          "select": "id,doi,title,publication_date,authorships,primary_topic,topics,abstract_inverted_index,ids,open_access,best_oa_location,primary_location,locations,cited_by_count"}
+        try:
+            payload = json.loads(_get(OPENALEX + "?" + urllib.parse.urlencode(params)).decode())
+            for item in payload.get("results", []):
+                ident = item.get("id", "")
+                title = (item.get("title") or "").strip()
+                abstract = _abstract(item.get("abstract_inverted_index"))
+                if not ident or ident in seen or not title or not abstract:
+                    continue
+                if re.search(r"\b(review|survey|systematic review|meta-analysis|bibliometric)\b", title, re.I):
+                    continue
+                # Require the queried technique to be evidenced in the primary
+                # record, not merely returned by a broad search ranking.
+                if phrase.casefold() not in (title + " " + abstract).casefold():
+                    continue
+                seen.add(ident)
+                authors = [(a.get("author") or {}).get("display_name") for a in item.get("authorships", [])]
+                topic = item.get("primary_topic") or {}
+                rows = [_topic_record(t) for t in (item.get("topics") or [])]
+                output.append({"id": ident, "source": "OpenAlex survey method expansion",
+                  "retrieval_mode": "named_method_primary_study", "retrieval_query": phrase,
+                  "survey_source_url": survey_paper.get("url", ""),
+                  "title": title, "date": item.get("publication_date") or "",
+                  "url": (item.get("ids") or {}).get("doi") or ident,
+                  "doi": item.get("doi") or "", "pmid": str((item.get("ids") or {}).get("pmid", "")).rstrip("/").rsplit("/", 1)[-1],
+                  "pmcid": str((item.get("ids") or {}).get("pmcid", "")).rstrip("/").rsplit("/", 1)[-1],
+                  "authors": [a for a in authors[:8] if a],
+                  "field": (topic.get("field") or {}).get("display_name", "Unclassified"),
+                  "primary_topic": _topic_record(topic), "topics": rows,
+                  "topic_names": [x["name"] for x in rows if x.get("name")],
+                  "abstract": abstract, "open_access": (item.get("open_access") or {}).get("is_oa"),
+                  "full_text_pdf_url": _pdf_url(item), "full_text": "",
+                  "full_text_status": "not_attempted", "referenced_works": [],
+                  "related_works": [], "cited_by_count": item.get("cited_by_count", 0)})
+        except Exception as exc:
+            errors.append({"method_phrase": phrase[:120],
+              "error": f"{type(exc).__name__}: {str(exc)[:200]}"})
+    return output, {"survey_paper": survey_paper.get("title", ""),
+      "survey_url": survey_paper.get("url", ""), "method_phrases_extracted": phrases[:max(0, int(max_methods))],
+      "primary_method_records_returned": len(output), "errors": errors,
+      "interpretation": "Bounded discovery leads only; primary-study status and method applicability require downstream evidence screening."}
+

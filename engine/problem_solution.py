@@ -15,6 +15,7 @@ PROBLEM_CUES=("remain challenging","remains challenging","remain difficult","rem
  "poor performance","still difficult","future work","future research","open problem","unsolved",
  "bottleneck","not yet","has not been","have not been","underexplored","under-explored",
  "insufficient","inadequate","fails to","failure to","challenge remains","major challenge",
+ "did not evaluate","not evaluated","not assessed","not captured","fails to capture","cannot capture","cannot distinguish","not robust","does not generalize","does not generalise",
  "key challenge","significant challenge","face challenges","faces challenges",
  "face a challenge","faces a challenge","facing challenges","remains unclear","remain unclear",
  "not well understood","poorly understood","limited understanding","not sufficient",
@@ -23,6 +24,7 @@ PROBLEM_CUES=("remain challenging","remains challenging","remain difficult","rem
 METHOD_CUES=("we propose","we present","we introduce","we develop","we demonstrate","we apply",
  "our method","our approach","our framework","our model","the proposed","a novel","algorithm","framework","approach","method",
  "we used","we employ","we employed","we conducted","we performed","we implemented",
+ "we estimate","we fit","we trained","we benchmark","we compare","we validate","we tested",
  "was used","were used","was applied","were applied","was conducted","were conducted",
  "was performed","were performed","was implemented","were implemented","using",
  "utilizing","utilising","employed","implemented","evaluated","tested","estimated",
@@ -30,7 +32,7 @@ METHOD_CUES=("we propose","we present","we introduce","we develop","we demonstra
 # Only technique/method families qualify as transferable methods.
 # Broad subject or material categories are intentionally excluded.
 METHOD_CONCEPTS = frozenset({
-    "reinforcement learning", "machine learning", "computer vision", "graph learning",
+    "reinforcement learning", "machine learning", "computer vision", "graph learning", "robotics", "multi-agent systems", "distributed computing",
     "bayesian inference", "causal inference", "optimal control", "control theory",
     "signal processing", "information theory", "optimization", "operations research",
     "network science", "topological data analysis", "federated learning",
@@ -103,7 +105,15 @@ def extract_named_research_sections(full_text):
             kind="discussion"
         elif name in ("conclusion","conclusions","concluding remarks"):
             kind="conclusion"
-        elif name in ("references","bibliography","works cited","literature cited","acknowledgements","acknowledgments","appendix","appendices"):
+        elif name in ("methods","materials and methods","materials methods","methodology",
+          "research methodology","proposed method","proposed approach","methodological approach","approach",
+          "methods and materials","materials & methods","method and materials","experimental methods",
+          "experimental setup","data and methods","model development","model architecture","algorithm design","implementation details"):
+            kind="methods"
+        elif name in ("introduction","background","literature review","related work","results",
+          "results and discussion","findings","experiments","evaluation","case study",
+          "references","bibliography","works cited","literature cited","acknowledgements",
+          "acknowledgments","appendix","appendices"):
             kind="stop"
         else:
             continue
@@ -132,7 +142,7 @@ def extract_named_research_sections(full_text):
     return result
 
 def _is_genuine_problem_sentence(sentence, source_kind=None):
-    """Require an actual limitation, unresolved gap, or actionable future-work claim."""
+    """Require an actual unresolved limitation or actionable future-work claim."""
     value=(sentence or "").casefold()
     if len(value)<35 or _is_result_only_problem(value): return False
     if source_kind=="limitations":
@@ -140,17 +150,42 @@ def _is_genuine_problem_sentence(sentence, source_kind=None):
           r"\b(?:limitation|limited by|constrain(?:ed|s|ing)?|restrict(?:ed|s|ing)?|"
           r"cannot|unable to|lack(?:s|ing)?|insufficient|inadequate|bias|remain(?:s)? challenging|remain(?:s)? difficult|not well understood|"
           r"not (?:been )?(?:validated|tested|examined|measured|addressed|captured)|"
-          r"single[- ](?:site|center|centre|region)|small sample|short follow[- ]up)\b",value))
+          r"did not (?:evaluate|assess|measure|test|validate|capture)|fails? to capture|cannot capture|cannot distinguish|not robust|does not generalize|does not generalise|"
+          r"single[- ](?:site|center|centre|region)|small sample|short follow[- ]up|unrepresentative sample)\b",value))
     if source_kind=="future_work":
         return bool(re.search(
           r"\b(?:future (?:work|research|stud(?:y|ies)|investigation)|"
           r"further (?:research|work|investigation|validation|study)|"
-          r"should (?:be )?(?:investigated|examined|tested|validated|explored|evaluated)|"
+          r"should (?:be )?(?:investigated|examined|tested|validated|explored|evaluated|extended|replicated|compared)|"
+          r"(?:future studies|future work|further research) (?:could|should|may|might)|"
+          r"we recommend (?:that )?(?:future|further)|"
           r"need(?:s)? to (?:be )?(?:investigated|examined|tested|validated|explored|evaluated)|"
           r"remain(?:s)? (?:unclear|unknown|unresolved|underexplored)|"
+          r"remain(?:s)? to be (?:determined|established|tested|validated)|"
+          r"has yet to be (?:tested|validated|established)|"
           r"warrant(?:s)? further|await(?:s)? further|additional (?:studies|research|validation))\b",value))
     return any(cue in value for cue in PROBLEM_CUES) and not re.match(
       r"^(?:in this paper|this paper|this study) (?:we )?(?:propose|present|introduce|develop)",value)
+def _problem_evidence_score(sentence, source_kind=None):
+    """Rank evidence by specificity and provenance; not a probability."""
+    value=(sentence or "").casefold()
+    score={"limitations":7,"limitations_and_future":7,"future_work":6,"discussion":4,"conclusion":3}.get(source_kind,1)
+    if re.search(r"\b(?:cannot|unable to|fails? to|lack(?:s|ing)?|insufficient|inadequate|limited by|constrain(?:ed|s|ing)?|restrict(?:ed|s|ing)?|bias|not validated|not tested)\b",value): score+=3
+    if re.search(r"\b(?:because|due to|owing to|as a result of|which limits|thereby|leading to)\b",value): score+=2
+    if re.search(r"\b(?:single[- ]site|single[- ]center|single[- ]centre|small sample|short follow[- ]up|low signal|missing data|sparse|noisy|unbalanced|rare events|external validation|generalizability|generalisability)\b",value): score+=2
+    if 15<=len(value.split())<=55: score+=1
+    if re.search(r"\b(?:this study has several limitations|there are some limitations|more research is needed)\b",value) and len(value.split())<16: score-=3
+    return max(0,score)
+
+def _method_evidence_score(sentence, source_kind=None):
+    """Prioritize concrete, implemented or evaluated methods over vague mentions."""
+    value=(sentence or "").casefold()
+    score=5 if source_kind=="methods" else 1
+    if re.search(r"\b(?:we propose|we introduce|we develop|we implement|we apply|we employ|we use|we train|we fit|we estimate|we evaluate|we validate|we compare)\b",value): score+=3
+    if re.search(r"\b(?:algorithm|architecture|estimator|solver|optimizer|optimiser|filter|controller|protocol|pipeline|framework|model)\b",value): score+=1
+    if re.search(r"\b(?:outperform|improv(?:e|ed|es)|reduce[sd]?|increase[sd]?|validated|benchmark|ablation|compared with|baseline)\b",value): score+=1
+    if len(value.split())>=12: score+=1
+    return score
 
 def extract_statements(paper):
     abstract=paper.get("abstract") or ""; full=paper.get("full_text") or ""
@@ -163,14 +198,14 @@ def extract_statements(paper):
                 text="\n".join(lines[:index])
                 break
     named_sections=extract_named_research_sections(full) if full else {}
-    problem_candidates=[]; problem_sources={}
+    problem_candidates=[]; problem_sources={}; problem_scores={}
     for kind in ("limitations","future_work","discussion","conclusion"):
         for sentence in _sentences(named_sections.get(kind,"")):
-            if not _readable_english_evidence(sentence) or not _is_genuine_problem_sentence(sentence,kind):
-                continue
+            if not _readable_english_evidence(sentence) or not _is_genuine_problem_sentence(sentence,kind): continue
             if sentence.casefold() not in {x.casefold() for x in problem_candidates}:
                 problem_candidates.append(sentence); problem_sources[sentence]="dedicated_"+kind
-    # Fallback is deliberately lower priority than explicit research sections.
+                problem_scores[sentence]=_problem_evidence_score(sentence,kind)
+    # Abstract/full-text fallback catches limitations not placed under a formal heading.
     all_sentences=[s for s in _sentences(text) if _readable_english_evidence(s)]
     for sentence in all_sentences:
         if not _is_genuine_problem_sentence(sentence,None): continue
@@ -178,21 +213,39 @@ def extract_statements(paper):
             problem_candidates.append(sentence)
             section_source=next((kind for kind in ("limitations","future_work","discussion","conclusion")
               if sentence.casefold() in {x.casefold() for x in _sentences(named_sections.get(kind,""))}),None)
-            problem_sources[sentence]="dedicated_"+section_source if section_source else "full_text_or_abstract_cue"
+            source="dedicated_"+section_source if section_source else "full_text_or_abstract_cue"
+            problem_sources[sentence]=source
+            problem_scores[sentence]=_problem_evidence_score(sentence,section_source)
+    # Explicit Methods sections expand coverage beyond abstract-only method cues.
+    method_candidates=[]; method_sources={}; method_scores={}
+    for sentence in _sentences(named_sections.get("methods","")):
+        if _readable_english_evidence(sentence) and (set(concepts(sentence)) & METHOD_CONCEPTS):
+            if sentence.casefold() not in {x.casefold() for x in method_candidates}:
+                method_candidates.append(sentence); method_sources[sentence]="dedicated_methods"
+                method_scores[sentence]=_method_evidence_score(sentence,"methods")
     method_cue_candidates=[s for s in all_sentences if any(c in s.casefold() for c in METHOD_CUES)]
-    methods=[s for s in method_cue_candidates if (set(concepts(s)) & METHOD_CONCEPTS)]
+    for sentence in method_cue_candidates:
+        if not (set(concepts(sentence)) & METHOD_CONCEPTS): continue
+        if sentence.casefold() not in {x.casefold() for x in method_candidates}:
+            method_candidates.append(sentence); method_sources[sentence]="method_cue"
+            method_scores[sentence]=_method_evidence_score(sentence)
     rejected_methods=[s for s in method_cue_candidates if not (set(concepts(s)) & METHOD_CONCEPTS)]
-    return {"problems":problem_candidates[:8],"methods":methods[:6],
-      "problem_evidence_sources":{k:problem_sources[k] for k in problem_candidates[:8]},
+    problem_candidates=sorted(problem_candidates,key=lambda x:(-problem_scores.get(x,0),-len(x),x.casefold()))[:8]
+    method_candidates=sorted(method_candidates,key=lambda x:(-method_scores.get(x,0),-len(x),x.casefold()))[:8]
+    return {"problems":problem_candidates,"methods":method_candidates,
+      "problem_evidence_sources":{k:problem_sources[k] for k in problem_candidates},
+      "problem_evidence_scores":{k:problem_scores.get(k,0) for k in problem_candidates},
+      "method_evidence_sources":{k:method_sources[k] for k in method_candidates},
+      "method_evidence_scores":{k:method_scores.get(k,0) for k in method_candidates},
       "dedicated_limitations_sections_found":bool(named_sections.get("limitations")),
       "dedicated_future_work_sections_found":bool(named_sections.get("future_work")),
+      "dedicated_methods_section_found":bool(named_sections.get("methods")),
       "named_research_sections_found":sorted(named_sections),
       "method_cue_sentences_seen":len(method_cue_candidates),
       "method_cues_rejected_without_method_family":len(rejected_methods),
       "method_cue_examples_rejected":rejected_methods[:3],
       "abstract":abstract,"context_text":text,"named_research_sections":named_sections,
       "evidence_scope":"open_access_full_text" if used_full_text else "abstract"}
-
 def _similarity(a,b):
     """Measure sentence overlap after removing generic ML/research vocabulary."""
     x,y=_task_terms(a),_task_terms(b); shared=sorted(x&y)
@@ -266,11 +319,15 @@ def find_problem_solution_candidates(papers,limit=30):
                     bridge=sorted({x["problem_concept"]+" → "+x["method_concept"] for x in bridges})
                     output.append({"problem_paper":pa.get("title","Untitled"),"problem_url":pa.get("url",""),
                       "problem_field":fa,"problem_date":pa.get("date",""),"problem_source":pa.get("source","Unknown"),
-                      "problem_statement":problem,"structural_abstraction":structural,"method_paper":pb.get("title","Untitled"),
+                      "problem_statement":problem,"problem_evidence_source":da.get("problem_evidence_sources",{}).get(problem,"unknown"),
+                      "problem_evidence_score":da.get("problem_evidence_scores",{}).get(problem,0),
+                      "structural_abstraction":structural,"method_paper":pb.get("title","Untitled"),
                       "method_url":pb.get("url",""),"method_field":fb,"method_date":pb.get("date",""),
                       "method_source":pb.get("source","Unknown"),
                       "method_citation_parents":pb.get("citation_parent_papers",[]),
                       "candidate_method_statement":method,
+                      "method_evidence_source":db.get("method_evidence_sources",{}).get(method,"unknown"),
+                      "method_evidence_score":db.get("method_evidence_scores",{}).get(method,0),
                       "shared_terms":shared,"mapped_bridges":bridge,"transfer_paths":bridges,
                       "problem_concepts":sorted(pconcepts),"method_concepts":sorted(mconcepts),
                       "problem_concept_evidence":{k:v for k,v in pconcepts.items()},
@@ -406,6 +463,53 @@ def candidate_generation_diagnostics(papers):
 
 def build_problem_solution_report(papers,errors,days,opportunity=None,candidates=None):
     candidates=rank_candidates(candidates if candidates is not None else find_problem_solution_candidates(papers),papers)
+    # Survey/review method papers are discovery hubs, not terminal candidates.
+    # Expand their named techniques into primary-study leads, then rerun the
+    # ordinary phrase-grounded candidate pipeline on the enlarged corpus.
+    from engine.sources import fetch_openalex_underlying_methods
+    survey_expansion={"surveys_detected":0,"primary_method_records_returned":0,"surveys":[],
+      "errors":[],"interpretation":"No survey expansion attempted."}
+    by_url={p.get("url"):p for p in papers if p.get("url")}
+    survey_candidates=[]
+    survey_leads=[]
+    for candidate in candidates:
+        method_paper=by_url.get(candidate.get("method_url"),{})
+        descriptor=" ".join((candidate.get("method_paper") or "",method_paper.get("title") or ""))
+        if re.search(r"\b(review|survey|systematic review|meta-analysis|bibliometric)\b",descriptor,re.I):
+            survey_candidates.append(method_paper)
+            survey_leads.append(dict(candidate))
+    if survey_candidates:
+        survey_expansion.update(surveys_detected=len(survey_candidates),interpretation=
+          "Survey papers triggered bounded named-method searches; retrieved records are leads, not validated methods.")
+        expanded=list(papers); seen_urls={p.get("url") for p in papers}
+        for survey in survey_candidates[:3]:
+            try:
+                primary,diag=fetch_openalex_underlying_methods(survey,max_methods=5,per_method=4)
+                survey_expansion["surveys"].append(diag)
+                for paper in primary:
+                    if paper.get("url") and paper["url"] not in seen_urls:
+                        expanded.append(paper); seen_urls.add(paper["url"])
+                survey_expansion["primary_method_records_returned"]+=len(primary)
+                survey_expansion["errors"].extend(diag.get("errors",[]))
+            except Exception as exc:
+                survey_expansion["errors"].append({"survey":survey.get("title",""),
+                  "error":f"{type(exc).__name__}: {str(exc)[:200]}"})
+        if len(expanded)>len(papers):
+            papers=expanded
+            regenerated=rank_candidates(find_problem_solution_candidates(papers),papers)
+            regenerated_keys={(x.get("problem_url"),x.get("method_url")) for x in regenerated}
+            for lead in survey_leads:
+                key=(lead.get("problem_url"),lead.get("method_url"))
+                if key not in regenerated_keys:
+                    regenerated.append(lead)
+            candidates=rank_candidates(regenerated,papers)
+        for candidate in candidates:
+            if candidate.get("method_url") in {paper.get("url") for paper in survey_candidates}:
+                candidate["survey_expansion_status"]="primary_methods_searched"
+                candidate["ai_review_eligible"]=False
+                candidate["ai_review_eligibility_reason"]=(
+                  "Survey/review retained as a lead; named underlying methods searched. "
+                  "Do not reject the survey-level connection without primary-method evidence.")
     prior_art_errors=[]
     # One bounded phrase-combination OpenAlex query per deterministic-gated pair;
     # cap at two per run to match the AI-review budget and bound source retries.
@@ -437,12 +541,17 @@ def build_problem_solution_report(papers,errors,days,opportunity=None,candidates
     mapped_papers=sum(bool(concepts(p.get("abstract") or "")) for p in papers)
     selection_funnel={
       "retrieved_records":len(papers),
+      "survey_method_expansion":survey_expansion,
       "records_with_abstract":abstract_papers,
       "records_with_ontology_phrases":mapped_papers,
       "papers_with_unresolved_problem_cues":problem_papers,
       "papers_with_dedicated_limitations_sections":sum(bool(x.get("dedicated_limitations_sections_found")) for x in extracted),
       "problem_statements_from_dedicated_limitations_or_future_work":sum(1 for x in extracted for source in x.get("problem_evidence_sources",{}).values() if source in ("dedicated_limitations","dedicated_future_work")),
       "papers_with_dedicated_future_work_sections":sum(bool(x.get("dedicated_future_work_sections_found")) for x in extracted),
+      "papers_with_dedicated_methods_sections":sum(bool(x.get("dedicated_methods_section_found")) for x in extracted),
+      "method_statements_from_dedicated_methods_sections":sum(1 for x in extracted for source in x.get("method_evidence_sources",{}).values() if source=="dedicated_methods"),
+      "high_specificity_problem_statements":sum(1 for x in extracted for score in x.get("problem_evidence_scores",{}).values() if score>=10),
+      "high_evidence_method_statements":sum(1 for x in extracted for score in x.get("method_evidence_scores",{}).values() if score>=8),
       "problem_statements_from_dedicated_discussion_or_conclusion":sum(1 for x in extracted for source in x.get("problem_evidence_sources",{}).values() if source in ("dedicated_discussion","dedicated_conclusion")),
       "papers_with_eligible_method_statements":method_papers,
       "method_index_papers":(opportunity or {}).get("persistent_method_index",{}).get("indexed_method_papers",0),

@@ -13,7 +13,7 @@ from datetime import datetime, timezone
 # Versioned, phrase-based ontology. Keep entries specific enough to avoid
 # generic word collisions. Add synonyms only when they refer to the same
 # technical concept; do not infer concepts from isolated broad words.
-ONTOLOGY_VERSION = "3.1"
+ONTOLOGY_VERSION = "3.2"
 CONCEPTS = {
     "robotics": (
         "robotics", "robotic manipulation", "robot manipulation",
@@ -27,8 +27,10 @@ CONCEPTS = {
     ),
     "machine learning": (
         "machine learning", "deep learning", "neural network",
-        "representation learning", "self-supervised learning",
+        "representation learning", "self-supervised learning", "contrastive learning", "meta-learning", "active learning", "semi-supervised learning",
+        "transformer architecture", "vision transformer", "graph attention network", "diffusion model",
         "transfer learning", "few-shot learning", "domain adaptation", "domain generalization", "domain generalisation",
+        "cost-sensitive learning", "resampling methods", "anomaly detection", "ensemble learning", "model compression",
     ),
     "computer vision": (
         "computer vision", "visual perception", "image segmentation",
@@ -48,7 +50,7 @@ CONCEPTS = {
     "causal inference": (
         "causal inference", "causal discovery", "causal effect estimation",
         "structural causal model", "potential outcomes framework",
-        "difference-in-differences", "transportability analysis", "transportability estimation", "generalizability analysis", "generalisability analysis",
+        "difference-in-differences", "causal identification", "instrumental variable analysis", "natural experiment", "natural experiments", "unmeasured confounding", "transportability analysis", "transportability estimation", "generalizability analysis", "generalisability analysis",
     ),
     "optimal control": (
         "optimal control", "model predictive control", "linear quadratic regulator",
@@ -69,9 +71,9 @@ CONCEPTS = {
         "information bottleneck", "entropy coding", "channel capacity",
     ),
     "optimization": (
-        "convex optimization", "convex optimisation", "combinatorial optimization",
+        "convex optimization", "convex optimisation", "approximate optimization", "approximate optimisation", "combinatorial optimization",
         "combinatorial optimisation", "stochastic optimization",
-        "stochastic optimisation", "mixed-integer programming",
+        "stochastic optimisation", "genetic algorithm", "evolutionary algorithm", "particle swarm optimization", "particle swarm optimisation", "simulated annealing", "ant colony optimization", "differential evolution", "mixed-integer programming",
         "linear programming", "integer programming",
     ),
     "operations research": (
@@ -79,6 +81,7 @@ CONCEPTS = {
         "queueing theory", "queuing theory", "facility location",
         "supply chain optimization", "supply chain optimisation",
     ),
+    "distributed computing": ("distributed computing", "parallel computing", "distributed optimization", "distributed optimisation", "edge computing"),
     "network science": (
         "network science", "complex network", "complex networks",
         "network topology", "community detection", "network centrality",
@@ -235,7 +238,7 @@ CONCEPTS = {
         "logistic regression", "mixed-effects model", "mixed effects model",
         "analysis of variance", "anova", "survival analysis",
         "time-series analysis", "time series analysis", "sensitivity analysis",
-        "uncertainty quantification", "measurement error modelling", "measurement error modeling", "latent variable modelling", "latent variable modeling", "longitudinal data analysis", "panel data analysis", "multilevel modelling", "multilevel modeling", "external validation", "mann-whitney u test", "mann whitney u test",
+        "uncertainty quantification", "conformal prediction", "calibrated prediction", "ensemble uncertainty estimation", "measurement error modelling", "measurement error modeling", "latent variable modelling", "latent variable modeling", "longitudinal data analysis", "panel data analysis", "multilevel modelling", "multilevel modeling", "external validation", "mann-whitney u test", "mann whitney u test",
         "mann-whitney u tests", "mann whitney u tests",
         "wilcoxon signed-rank test", "wilcoxon signed rank test",
         "wilcoxon signed-rank tests", "wilcoxon signed rank tests",

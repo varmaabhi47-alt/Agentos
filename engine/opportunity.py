@@ -68,7 +68,9 @@ def score_candidate(candidate, papers_by_url):
       "partial_observability_latent_state","missing_or_incomplete_observations",
       "small_sample_regime","high_dimensional_predictors","missing_or_weak_labels",
       "coarse_or_limited_resolution","single_modality_information","model_opacity_interpretability",
-      "cross_sectional_design_constraint","self_report_measurement_bias","limited_external_validity"}
+      "cross_sectional_design_constraint","self_report_measurement_bias","limited_external_validity",
+      "causal_identification_confounding","class_imbalance_rare_events","uncertainty_calibration",
+      "computational_scalability_constraint"}
     structural_paths=[x for x in paths if x.get("problem_concept") in structural_names
       and x.get("bridge_type")=="curated_method_transfer"]
     structural_ok=bool(structural_paths)
@@ -81,8 +83,11 @@ def score_candidate(candidate, papers_by_url):
     title_strength=min(15,title_alignment)
     lexical_strength=min(15,round(lexical*75))
     structural_strength=20 if structural_ok else 0
+    problem_evidence_score=int(candidate.get("problem_evidence_score") or 0)
+    method_evidence_score=int(candidate.get("method_evidence_score") or 0)
+    source_evidence_strength=min(10,round((problem_evidence_score+method_evidence_score)/4))
     transfer_score=max(0,min(100,bridge_strength+task_strength+title_strength+
-      lexical_strength+structural_strength))
+      lexical_strength+structural_strength+source_evidence_strength))
     aid=a.get("id",""); bid=b.get("id","")
     arefs=set(a.get("referenced_works") or []); brefs=set(b.get("referenced_works") or [])
     arelated=set(a.get("related_works") or []); brelated=set(b.get("related_works") or [])
@@ -123,6 +128,13 @@ def score_candidate(candidate, papers_by_url):
     candidate["shared_title_task_terms"]=shared_title_terms
     candidate["shared_problem_method_task_terms"]=shared_task_terms
     candidate["structural_problem_abstractions"]=sorted({x.get("problem_concept") for x in structural_paths})
+    candidate["source_evidence_quality"]={
+      "problem_source":candidate.get("problem_evidence_source","unknown"),
+      "problem_score":problem_evidence_score,
+      "method_source":candidate.get("method_evidence_source","unknown"),
+      "method_score":method_evidence_score,
+      "ranking_bonus":source_evidence_strength,
+      "score_is_heuristic_not_probability":True}
     candidate["transfer_evidence_tier"]=(
       "structural_problem_bridge" if structural_ok else
       "direct_shared_concept_with_task_alignment" if direct_bridge and ai_review_eligible else
@@ -144,6 +156,7 @@ def score_candidate(candidate, papers_by_url):
       "specific_problem_method_title_alignment":title_strength,
       "specific_title_task_alignment":title_strength,"problem_method_sentence_alignment":lexical_strength,
       "structural_abstraction_bridge":structural_strength,
+      "source_evidence_quality_bonus":source_evidence_strength,
       "distance_penalty_direct_citation":35 if direct_citation else 0,
       "distance_penalty_related_work":20 if direct_related else 0,
       "distance_penalty_shared_references":min(20,len(shared_references)*5),
