@@ -174,7 +174,7 @@ def fetch_europe_pmc(days=7,limit=100):
         record_source=(item.get("source") or "MED").strip()
         pmid=(item.get("pmid") or "").strip()
         pmcid=(item.get("pmcid") or "").strip()
-        article_url=("https://doi.org/"+doi if doi else
+        article_url=(doi if doi else
           (f"https://europepmc.org/article/{record_source}/{source_id}" if source_id else ""))
         abstract=re.sub(r"<[^>]+>"," ",item.get("abstractText") or "")
         abstract=" ".join(abstract.replace("&lt;","<").replace("&gt;",">").split())
