@@ -217,5 +217,5 @@ def opportunity_stats(papers,candidates,selected,source_limit=100):
         "citation_expansion_cap":20,"is_exhaustive_global_corpus":False,
         "coverage_note":"This is a bounded recent-literature sample, not a crawl or search of hundreds of thousands of papers."},
       "ranking_method":"Two axes: transfer_plausibility_score measures phrase-grounded transfer fit; cross_field_distance_score is a novelty/distance proxy reduced by citations, shared references/topics and prior-art hits. Open PDF availability is operational metadata only.",
-      "ai_review_gate":"Explicit bridge plus concrete task alignment, OR a phrase-grounded structural problem abstraction linked to a compatible method family; broad ML vocabulary alone is not eligible.",
+      "ai_review_gate":"Requires problem evidence score >=4, concrete method evidence score >=4, a primary-method paper (not a labelled review/survey), and a phrase-grounded bridge plus task alignment or structural method-family link. Structural bridges cannot bypass evidence checks.",
       "scores_are_probabilities":False}
