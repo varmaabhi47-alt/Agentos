@@ -576,7 +576,7 @@ def fetch_openalex_underlying_methods(survey_paper, max_methods=5, per_method=4)
     phrases = []
     for pattern in patterns:
         for match in re.finditer(pattern, text_blob, re.I):
-            for part in re.split(r",|;|\\band\\b|\\bor\\b", match.group(1), flags=re.I):
+            for part in re.split(r",|;|\band\b|\bor\b", match.group(1), flags=re.I):
                 phrase = re.sub(r"\([^)]*\)", "", part).strip(" .()")
                 phrase = re.sub(r"^(?:the|a|an)\s+", "", phrase, flags=re.I)
                 if 2 <= len(phrase.split()) <= 8 and len(phrase) <= 90:
