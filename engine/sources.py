@@ -302,7 +302,10 @@ def fetch_europe_pmc(days=7,limit=100):
           "field":"Life Sciences","topics":[],"topic_names":[],
           "primary_topic":{},"abstract":abstract,
           "open_access":str(item.get("isOpenAccess","")).upper()=="Y",
-          "full_text_pdf_url":pdf_url,"full_text":"","full_text_status":"not_attempted",
+          "full_text_pdf_url":pdf_url,
+          "full_text_xml_url":(f"https://www.ebi.ac.uk/europepmc/webservices/rest/{pmcid}/fullTextXML"
+            if pmcid and str(item.get("isOpenAccess","")).upper()=="Y" else ""),
+          "full_text":"","full_text_status":"not_attempted",
           "referenced_works":[],"related_works":[],
           "cited_by_count":int(item.get("citedByCount") or 0)})
     return output
@@ -456,6 +459,32 @@ def _target_pdf_sections(text):
     return {k:"\n".join(v)[:12000] for k,v in found.items() if v}
 
 
+
+def _target_xml_sections(xml_content):
+    """Extract explicitly headed sections from Europe PMC JATS full-text XML."""
+    root=ET.fromstring(xml_content)
+    lines=[]
+    def local_name(tag):
+        return str(tag).rsplit("}",1)[-1].casefold()
+    for section in root.iter():
+        if local_name(section.tag)!="sec":
+            continue
+        children=list(section)
+        title=next((child for child in children if local_name(child.tag)=="title"),None)
+        if title is None:
+            continue
+        heading=" ".join("".join(title.itertext()).split())
+        body=[]
+        for child in children:
+            if local_name(child.tag)=="p":
+                paragraph=" ".join("".join(child.itertext()).split())
+                if paragraph: body.append(paragraph)
+        if heading and body:
+            lines.append(heading)
+            lines.extend(body)
+    return _target_pdf_sections("\n".join(lines))
+
+
 def select_limitations_full_text_papers(papers,max_documents=5):
     """Prioritize OA full-text papers most likely to contain explicit limitations."""
     markers=("limitation","limitations","future work","future research","future direction",
@@ -466,7 +495,7 @@ def select_limitations_full_text_papers(papers,max_documents=5):
     for index,paper in enumerate(papers):
         if paper.get("source") not in {"OpenAlex","arXiv","Europe PMC"}:
             continue
-        if not paper.get("full_text_pdf_url"):
+        if not (paper.get("full_text_pdf_url") or paper.get("full_text_xml_url")):
             continue
         abstract=(paper.get("abstract") or "").casefold()
         title=(paper.get("title") or "").casefold()
@@ -479,35 +508,52 @@ def select_limitations_full_text_papers(papers,max_documents=5):
     return [row[4] for row in ranked[:cap]]
 
 
+
 def fetch_open_access_full_text(papers,max_documents=5):
-    """Read only openly linked PDFs and retain targeted scientific sections."""
+    """Read openly linked PDFs or Europe PMC OA XML and retain targeted sections."""
     errors=[]
-    try: import fitz
-    except ImportError: return papers,[{"source":"full_text","error":"PyMuPDF unavailable; abstract fallback used."}]
     attempted=0
     for paper in papers:
-        url=paper.get("full_text_pdf_url")
-        if not url or attempted>=min(5,max(0,int(max_documents))): continue
+        pdf_url=paper.get("full_text_pdf_url")
+        xml_url=paper.get("full_text_xml_url")
+        if not (pdf_url or xml_url) or attempted>=min(5,max(0,int(max_documents))):
+            continue
         attempted+=1
         try:
-            req=urllib.request.Request(url,headers={"User-Agent":USER_AGENT})
-            with urllib.request.urlopen(req,timeout=30) as response: raw=response.read(8_000_001)
-            if len(raw)>8_000_000 or not raw.startswith(b"%PDF"): raise ValueError("Not a valid PDF or file too large")
-            doc=fitz.open(stream=raw,filetype="pdf"); chunks=[]
-            for page in doc:
-                chunks.append(page.get_text("text"))
-                if sum(map(len,chunks))>80000: break
-            doc.close(); extracted="\n".join(chunks)
-            if len(extracted.strip())<500: raise ValueError("No usable embedded text; likely scanned PDF")
-            sections=_target_pdf_sections(extracted)
+            if xml_url:
+                req=urllib.request.Request(xml_url,headers={"User-Agent":USER_AGENT,"Accept":"application/xml"})
+                with urllib.request.urlopen(req,timeout=30) as response:
+                    raw=response.read(8_000_001)
+                if len(raw)>8_000_000: raise ValueError("Full-text XML exceeded size limit")
+                sections=_target_xml_sections(raw)
+                extraction_mode="europe_pmc_full_text_xml"
+            else:
+                try:
+                    import fitz
+                except ImportError as exc:
+                    raise RuntimeError("PyMuPDF unavailable for PDF extraction") from exc
+                req=urllib.request.Request(pdf_url,headers={"User-Agent":USER_AGENT})
+                with urllib.request.urlopen(req,timeout=30) as response:
+                    raw=response.read(8_000_001)
+                if len(raw)>8_000_000 or not raw.startswith(b"%PDF"):
+                    raise ValueError("Not a valid PDF or file too large")
+                doc=fitz.open(stream=raw,filetype="pdf"); chunks=[]
+                for page in doc:
+                    chunks.append(page.get_text("text"))
+                    if sum(map(len,chunks))>80000: break
+                doc.close(); extracted="\n".join(chunks)
+                if len(extracted.strip())<500:
+                    raise ValueError("No usable embedded text; likely scanned PDF")
+                sections=_target_pdf_sections(extracted)
+                extraction_mode="targeted_pdf_sections"
             paper["full_text_sections"]=sections
             targeted="\n\n".join("## "+k.replace("_"," ").title()+"\n"+v for k,v in sections.items())
             paper["full_text"]=targeted[:30000] if targeted else ""
             paper["full_text_status"]="extracted" if targeted else "extracted_no_target_sections"
-            paper["full_text_extraction_mode"]="targeted_sections" if targeted else "abstract_only_fallback_no_target_headings"
-            paper["full_text_raw_excerpt"]=extracted[:1500] if not targeted else ""
+            paper["full_text_extraction_mode"]=extraction_mode if targeted else extraction_mode+"_no_target_headings"
         except Exception as exc:
             paper["full_text_status"]="failed"
-            errors.append({"source":"full_text","paper":paper.get("title",""),"error":f"{type(exc).__name__}: {exc}"[:350]})
+            errors.append({"source":"full_text","paper":paper.get("title",""),
+              "error":f"{type(exc).__name__}: {exc}"[:350]})
         time.sleep(.25)
     return papers,errors
