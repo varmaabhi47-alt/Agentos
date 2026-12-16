@@ -15,7 +15,9 @@ def _title_task_alignment(problem_title, method_title):
     """Count concrete shared task/population terms in paper titles, not generic method words."""
     ignored={"the","and","for","with","from","into","among","using","study","analysis",
       "effect","impact","empirical","evidence","research","new","based","approach",
-      "method","methods","model","models","paper","case","a","an","of","in","on","to"}
+      "method","methods","model","models","paper","case","a","an","of","in","on","to",
+      # Population, geography and broad outcomes are not task/mechanism alignment.
+      "india","nursing","student","students","allied","health","knowledge","intervention","training","education"}
     left={w for w in __import__("re").findall(r"[a-z][a-z0-9-]{2,}",(problem_title or "").casefold()) if w not in ignored}
     right={w for w in __import__("re").findall(r"[a-z][a-z0-9-]{2,}",(method_title or "").casefold()) if w not in ignored}
     shared=left & right
