@@ -37,6 +37,20 @@ def main():
             recent_keys.add(key)
     # Recent problem retrieval remains 7 days by default; established methods
     # are supplied by the separately persisted 6-36 month method index.
+    # Limitations-first: spend the bounded PDF budget before generic pair ranking.
+    selected=select_limitations_full_text_papers(papers,max_documents=5)
+    if selected:
+        selected, pdf_errors=fetch_open_access_full_text(selected,max_documents=5)
+        errors.extend(pdf_errors)
+    else:
+        pdf_errors=[]
+    # Merge section evidence back into the original records.
+    by_url={p.get("url"):p for p in selected}
+    for paper in papers:
+        fetched=by_url.get(paper.get("url"))
+        if fetched:
+            paper["full_text"]=fetched.get("full_text","")
+            paper["full_text_status"]=fetched.get("full_text_status","not_attempted")
     # Structural retrieval runs only for explicitly abstractable problem cues.
     # Semantic and Boolean queries are separate OpenAlex requests, capped at
     # three problem sentences (six requests maximum) and eight records/request.
@@ -91,22 +105,8 @@ def main():
     structural_stats["method_statement_records_accepted"]=len(accepted_structural)
     structural_stats["returned_records_rejected_without_method_statement"]=(
       structural_stats["records_returned"]-len(accepted_structural))
-    # Limitations-first: spend the bounded PDF budget before generic pair ranking.
-    selected=select_limitations_full_text_papers(papers,max_documents=5)
-    if selected:
-        selected, pdf_errors=fetch_open_access_full_text(selected,max_documents=5)
-        errors.extend(pdf_errors)
-    else:
-        pdf_errors=[]
-    # Merge section evidence back into the original records.
-    by_url={p.get("url"):p for p in selected}
     # Only after full-text extraction do we construct problem/method pairs.
     abstract_candidates=rank_candidates(find_problem_solution_candidates(papers),papers)
-    for paper in papers:
-        fetched=by_url.get(paper.get("url"))
-        if fetched:
-            paper["full_text"]=fetched.get("full_text","")
-            paper["full_text_status"]=fetched.get("full_text_status","not_attempted")
     final_candidates=rank_candidates(find_problem_solution_candidates(papers),papers)
     screening=opportunity_stats(papers,abstract_candidates,selected,source_limit=limit)
     screening["persistent_method_index"]=index_stats
