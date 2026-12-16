@@ -32,7 +32,8 @@ def _get(url, timeout=40, max_bytes=8_000_000):
                     delay=float(retry_after)
                 except (TypeError,ValueError):
                     try:
-                        parsed_retry=parsedate_to_datetime(retry_after)\n                        delay=max(0,(parsed_retry-datetime.now(parsed_retry.tzinfo)).total_seconds())
+                        parsed_retry=parsedate_to_datetime(retry_after)
+                        delay=max(0,(parsed_retry-datetime.now(parsed_retry.tzinfo)).total_seconds())
                     except (TypeError,ValueError,OverflowError):
                         delay=None
             if delay is None:
