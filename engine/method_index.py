@@ -56,3 +56,18 @@ def write_method_index(path,rows):
     """Write deterministic UTF-8 JSONL for persistence through repository commits."""
     target=Path(path); target.parent.mkdir(parents=True,exist_ok=True)
     target.write_text("".join(json.dumps(x,ensure_ascii=False,sort_keys=True)+"\n" for x in rows),encoding="utf-8")
+
+def load_method_index_state(path):
+    """Read the persisted historical-source page cursor, defaulting safely to page one."""
+    target=Path(path)
+    if not target.exists(): return {"page":1}
+    try:
+        value=json.loads(target.read_text(encoding="utf-8"))
+        return {"page":max(1,min(int(value.get("page",1)),100))}
+    except (ValueError,TypeError,AttributeError):
+        return {"page":1}
+
+def write_method_index_state(path,state):
+    """Persist the next page cursor so each successful run explores new historical records."""
+    target=Path(path); target.parent.mkdir(parents=True,exist_ok=True)
+    target.write_text(json.dumps({"page":max(1,min(int(state.get("page",1)),100))},indent=2),encoding="utf-8")
