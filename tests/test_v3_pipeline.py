@@ -53,7 +53,7 @@ class V3PipelineTests(unittest.TestCase):
         a={"id":"arxiv:1","source":"arXiv","title":"A Method: For Sparse Signals!",
           "authors":["Jane Doe"],"doi":"","url":"https://arxiv.org/abs/1","abstract":"preprint"}
         b={"id":"W1","source":"OpenAlex","title":"A method for sparse signals",
-          "authors":["Jane Doe","Other Author"],"doi":"10.1/example","url":"https://doi.org/10.1/example",
+          "authors":["Doe J","Other Author"],"doi":"10.1/example","url":"https://doi.org/10.1/example",
           "abstract":"journal version"}
         with mock.patch.object(sources,"fetch_openalex",return_value=[b]), \
              mock.patch.object(sources,"fetch_arxiv",return_value=[a]), \
