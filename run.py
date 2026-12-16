@@ -7,7 +7,9 @@ from engine.sources import fetch_all, fetch_openalex_method_backfill, fetch_open
 from engine.structural_abstractor import abstract_problem, select_diverse_structural_abstractions
 from engine.method_index import load_method_index, refresh_method_index, write_method_index, load_method_index_state, write_method_index_state
 from engine.problem_solution import extract_statements
-from engine.historical_problem_library import (load_library, load_state, write_library, write_state,\n    next_historical_slice, fetch_historical_problem_slice, refresh_problem_library)\n
+from engine.historical_problem_library import (load_library, load_state, write_library, write_state,
+    next_historical_slice, fetch_historical_problem_slice, refresh_problem_library)
+
 def write_checkpoint(root, stage, papers, errors, **extra):
     """Persist a small, source-grounded progress marker for interrupted scans."""
     payload = {
