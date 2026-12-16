@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-12-16T02:14:36.886232+00:00",
+  "generated_at": "2026-12-16T02:16:13.345145+00:00",
   "window_days": 7,
   "paper_count": 215,
   "ontology_version": "2.5",
   "concept_count": 51,
   "mapped_paper_count": 34,
   "full_text_paper_count": 0,
-  "papers_with_problem_statements": 29,
+  "papers_with_problem_statements": 30,
   "papers_with_method_statements": 16,
   "candidate_count": 0,
   "candidate_count_after_adversarial_review": 0,
@@ -42,11 +42,11 @@
     "scores_are_probabilities": false
   },
   "candidate_generation_diagnostics": {
-    "problem_statements_checked": 39,
+    "problem_statements_checked": 40,
     "method_statements_checked": 19,
-    "method_cue_sentences_seen": 291,
-    "method_cues_rejected_without_mapped_method_family": 272,
-    "cross_field_paper_pairs_considered": 445,
+    "method_cue_sentences_seen": 293,
+    "method_cues_rejected_without_mapped_method_family": 274,
+    "cross_field_paper_pairs_considered": 461,
     "cross_field_pairs_with_phrase_grounded_bridge": 0,
     "problem_concept_frequency": {
       "causal inference": 1,
@@ -1710,12 +1710,32 @@
       },
       {
         "source": "https://openalex.org/W7220933817",
-        "target": "https://openalex.org/W7220959516",
+        "target": "https://openalex.org/W7220946253",
         "relation": "related_work"
       },
       {
         "source": "https://openalex.org/W7220933817",
-        "target": "https://openalex.org/W7220946253",
+        "target": "https://openalex.org/W7220959516",
+        "relation": "related_work"
+      },
+      {
+        "source": "https://openalex.org/W7220946253",
+        "target": "https://openalex.org/W7220951317",
+        "relation": "related_work"
+      },
+      {
+        "source": "https://openalex.org/W7220946253",
+        "target": "https://openalex.org/W7220892613",
+        "relation": "related_work"
+      },
+      {
+        "source": "https://openalex.org/W7220946253",
+        "target": "https://openalex.org/W7220959516",
+        "relation": "related_work"
+      },
+      {
+        "source": "https://openalex.org/W7220946253",
+        "target": "https://openalex.org/W7220948830",
         "relation": "related_work"
       },
       {
@@ -1725,27 +1745,7 @@
       },
       {
         "source": "https://openalex.org/W7220946253",
-        "target": "https://openalex.org/W7220951317",
-        "relation": "related_work"
-      },
-      {
-        "source": "https://openalex.org/W7220946253",
-        "target": "https://openalex.org/W7220892613",
-        "relation": "related_work"
-      },
-      {
-        "source": "https://openalex.org/W7220946253",
-        "target": "https://openalex.org/W7220959516",
-        "relation": "related_work"
-      },
-      {
-        "source": "https://openalex.org/W7220946253",
         "target": "https://openalex.org/W7220933817",
-        "relation": "related_work"
-      },
-      {
-        "source": "https://openalex.org/W7220946253",
-        "target": "https://openalex.org/W7220948830",
         "relation": "related_work"
       },
       {
@@ -1765,17 +1765,17 @@
       },
       {
         "source": "https://openalex.org/W7220951317",
+        "target": "https://openalex.org/W7220946253",
+        "relation": "related_work"
+      },
+      {
+        "source": "https://openalex.org/W7220951317",
         "target": "https://openalex.org/W7220959516",
         "relation": "related_work"
       },
       {
         "source": "https://openalex.org/W7220951317",
         "target": "https://openalex.org/W7220933817",
-        "relation": "related_work"
-      },
-      {
-        "source": "https://openalex.org/W7220951317",
-        "target": "https://openalex.org/W7220946253",
         "relation": "related_work"
       },
       {
@@ -1790,12 +1790,12 @@
       },
       {
         "source": "https://openalex.org/W7220959516",
-        "target": "https://openalex.org/W7220933817",
+        "target": "https://openalex.org/W7220946253",
         "relation": "related_work"
       },
       {
         "source": "https://openalex.org/W7220959516",
-        "target": "https://openalex.org/W7220946253",
+        "target": "https://openalex.org/W7220933817",
         "relation": "related_work"
       },
       {
@@ -1810,12 +1810,12 @@
       },
       {
         "source": "https://openalex.org/W7221029331",
-        "target": "https://openalex.org/W7220948830",
+        "target": "https://openalex.org/W7220946253",
         "relation": "related_work"
       },
       {
         "source": "https://openalex.org/W7221029331",
-        "target": "https://openalex.org/W7220946253",
+        "target": "https://openalex.org/W7220948830",
         "relation": "related_work"
       },
       {
@@ -1855,17 +1855,12 @@
       },
       {
         "source": "https://openalex.org/W7250342356",
-        "target": "https://openalex.org/W2478965046",
-        "relation": "cites"
-      },
-      {
-        "source": "https://openalex.org/W7250342356",
         "target": "https://openalex.org/W2896041025",
         "relation": "cites"
       },
       {
-        "source": "https://openalex.org/W7250400693",
-        "target": "https://openalex.org/W2076374339",
+        "source": "https://openalex.org/W7250342356",
+        "target": "https://openalex.org/W2478965046",
         "relation": "cites"
       },
       {
@@ -1875,12 +1870,17 @@
       },
       {
         "source": "https://openalex.org/W7250400693",
+        "target": "https://openalex.org/W2076374339",
+        "relation": "cites"
+      },
+      {
+        "source": "https://openalex.org/W7250400693",
         "target": "https://openalex.org/W4285020871",
         "relation": "cites"
       },
       {
         "source": "https://openalex.org/W7251601395",
-        "target": "https://openalex.org/W2029737723",
+        "target": "https://openalex.org/W2144497308",
         "relation": "cites"
       },
       {
@@ -1890,7 +1890,12 @@
       },
       {
         "source": "https://openalex.org/W7251601395",
-        "target": "https://openalex.org/W2144497308",
+        "target": "https://openalex.org/W2029737723",
+        "relation": "cites"
+      },
+      {
+        "source": "https://openalex.org/W7251843349",
+        "target": "https://openalex.org/W1205215586",
         "relation": "cites"
       },
       {
@@ -1901,11 +1906,6 @@
       {
         "source": "https://openalex.org/W7251843349",
         "target": "https://openalex.org/W239833042",
-        "relation": "cites"
-      },
-      {
-        "source": "https://openalex.org/W7251843349",
-        "target": "https://openalex.org/W1205215586",
         "relation": "cites"
       },
       {
