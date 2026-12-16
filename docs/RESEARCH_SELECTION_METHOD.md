@@ -6,7 +6,7 @@ Last updated: 2026-12-16 (ontology v3.0 pipeline upgrade)
 
 The engine is a staged literature-triage system. It does not ask an AI model to read every paper. It first retrieves a bounded set of recent records, removes duplicates, extracts problem and method statements using deterministic rules, maps exact phrases to a versioned technical ontology, and only then forms cross-disciplinary paper pairs. A small number of the strongest, task-aligned pairs may receive a free-tier adversarial AI review.
 
-**Important coverage boundary:** the current production workflow is not yet searching hundreds of thousands of papers per run. Its default is a seven-day publication window and up to 100 results from each of OpenAlex, arXiv and Europe PMC, plus at most 20 older OpenAlex citation-expansion records. That produced 315 unique records in the latest successful scan. The large-scale design is described at the end of this document; it must not be confused with what is currently deployed.
+**Important coverage boundary:** the current production workflow is not yet searching hundreds of thousands of papers per run. Its default is a seven-day publication window and up to 100 results from each of OpenAlex, arXiv and Europe PMC, plus at most 20 older OpenAlex citation-expansion records. A pre-v3.0 baseline produced 315 unique recent records before the persistent historical method index was added. The large-scale design is described at the end of this document; it must not be confused with what is currently deployed.
 
 The engine produces research leads and testable hypotheses, not validated discoveries.
 
@@ -201,7 +201,7 @@ Recommended scale architecture:
 
 The current code has not implemented this entire scale architecture. In particular, it does not yet maintain a persistent multi-hundred-thousand-paper index or use a vector database/embedding search. Those are future upgrades, not hidden capabilities.
 
-## 14. Latest verified scan snapshot
+## 14. Pre-v3.0 baseline snapshot
 
 The latest successful scan retrieved 315 unique records:
 - OpenAlex: 100
@@ -215,7 +215,7 @@ It identified 65 papers with problem statements, 24 with method statements and 2
 
 A candidate is a question to investigate. It becomes a scientific finding only after the original papers are checked, assumptions and baselines are understood, an experiment is run, and the result survives independent scrutiny—including negative results.
 
-## 14. Evaluation benchmark and live audit
+## 15. Evaluation benchmark and live audit
 
 eval/benchmark_pairs.jsonl is the versioned benchmark input and eval/runner.py computes precision, recall and pass-through rates overall, by evidence tier and by field pair. Labels are true_transfer, false_positive and hard_negative. The checked-in seed records are explicitly marked provisional regression fixtures; they are **not** a 50–100-pair human-labelled gold set and must not be presented as validated benchmark performance. The harness accepts additional human-labelled records in the same JSONL schema. Run it with:
 
@@ -225,9 +225,9 @@ python eval/runner.py
 
 Every live run writes data/audit/latest.json with bounded samples of unresolved problem cues, rejected method cue sentences and pairs gated out of AI review. This makes false negatives and deterministic gate exclusions inspectable without sending them to an LLM.
 
-## 15. Integrity and operational limits
+## 16. Integrity and operational limits
 
-The historical method index and recent problem window are separate. The method backfill is capped at 100 OpenAlex results per run and stores only records with an explicit extracted method statement and a publication date between approximately six and 36 months old. This is not a complete backfill and may still starve uncommon method families. The index is repository-persisted JSONL, not a distributed database.
+The historical method index and recent problem window are separate. The method backfill is capped at 100 OpenAlex results per run, with a persisted rotating page cursor and stores only records with an explicit extracted method statement and a publication date between approximately six and 36 months old. This is not a complete backfill and may still starve uncommon method families. The index is repository-persisted JSONL, not a distributed database.
 
 The prior-art query is a bounded phrase search, not a systematic novelty review. A positive hit is a warning; zero hits do not establish novelty. Title-plus-first-author fallback deduplication helps merge arXiv/journal versions when primary identifiers are absent or differ, but title/author collisions remain possible.
 
