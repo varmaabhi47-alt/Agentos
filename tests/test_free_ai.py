@@ -70,6 +70,23 @@ class GroqProviderTests(unittest.TestCase):
 
     @patch.dict(os.environ, {"GEMINI_API_KEY": "test-key", "GROQ_API_KEY": "", "OPENROUTER_API_KEY": ""})
     @patch("engine.free_ai._gemini")
+    def test_full_text_verdict_flip_is_logged_separately(self, mocked):
+        mocked.return_value=json.dumps({"analyses":[{
+          "id":0,"abstract_only_verdict":"investigate","full_text_verdict":"reject",
+          "verdict_reason":"Methods section reveals incompatible input requirements.","confidence":"low"}]})
+        candidates=[{"problem_url":"a","method_url":"b","ai_review_eligible":True}]
+        papers=[{"url":"a","abstract":"Problem abstract","full_text":"## Methods\\nMethod detail"},
+          {"url":"b","abstract":"Method abstract"}]
+        got,status=free_ai.analyse(candidates,papers,max_pairs=1)
+        analysis=got[0]["ai_analysis"]
+        self.assertEqual(analysis["abstract_only_verdict"],"investigate")
+        self.assertEqual(analysis["full_text_verdict"],"reject")
+        self.assertEqual(analysis["verdict"],"reject")
+        self.assertTrue(analysis["verdict_flipped_by_full_text"])
+        self.assertIn("Methods, Limitations and Discussion",mocked.call_args.args[0])
+
+    @patch.dict(os.environ, {"GEMINI_API_KEY": "test-key", "GROQ_API_KEY": "", "OPENROUTER_API_KEY": ""})
+    @patch("engine.free_ai._gemini")
     def test_ai_review_keeps_adversarial_counterargument_and_kill_condition(self, mocked):
         mocked.return_value=json.dumps({"analyses":[{
           "id":0,"verdict":"reject","verdict_reason":"The method does not target the measured outcome.",
