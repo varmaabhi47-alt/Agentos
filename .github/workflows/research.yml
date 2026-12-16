@@ -5,6 +5,9 @@ on:
     paths:
       - "engine/**"
       - "run.py"
+      - "docs/**"
+      - "README.md"
+      - ".github/workflows/**"
   workflow_dispatch:
     inputs:
       days:
