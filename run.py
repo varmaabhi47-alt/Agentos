@@ -25,6 +25,9 @@ def main():
     except Exception as exc:
         index_stats={"indexed_method_papers":len(indexed),"added":0,"updated":0,
           "error":f"{type(exc).__name__}: {str(exc)[:300]}"}
+        write_method_index(index_path,indexed)
+        write_method_index_state(state_path,index_state)
+        errors.append({"source":"OpenAlex historical method index","error":index_stats["error"]})
     recent_keys={(p.get("doi") or p.get("id") or p.get("url")) for p in papers}
     for method_paper in indexed:
         key=method_paper.get("doi") or method_paper.get("id") or method_paper.get("url")
