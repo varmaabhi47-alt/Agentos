@@ -40,6 +40,7 @@ def _post_json(req, timeout=65, max_attempts=3):
 GEMINI_MODEL="gemini-3.5-flash-lite"
 GROQ_URL = "https://api.groq.com/openai/v1/chat/completions"
 GROQ_FREE_MODELS = ("openai/gpt-oss-120b", "openai/gpt-oss-20b", "qwen/qwen3.8-27b")
+GROQ_ACTIVE_MODEL = None
 
 def _gemini(prompt,key):
     url="https://generativelanguage.googleapis.com/v1beta/models/"+GEMINI_MODEL+":generateContent?key="+key
@@ -75,7 +76,8 @@ def _gemini(prompt,key):
 
 def _groq(prompt,key):
     """Try the configured free Groq model, then rotate through free models on quota/service/model errors."""
-    requested=os.environ.get("GROQ_MODEL",GROQ_FREE_MODELS[0]).strip()
+    global GROQ_ACTIVE_MODEL
+    requested=(GROQ_ACTIVE_MODEL or os.environ.get("GROQ_MODEL",GROQ_FREE_MODELS[0])).strip()
     configured=[m.strip() for m in os.environ.get("GROQ_MODELS","").split(",") if m.strip()]
     order=[]
     for model in [requested]+configured+list(GROQ_FREE_MODELS):
@@ -92,6 +94,7 @@ def _groq(prompt,key):
             result=_post_json(req)
             content=result.get("choices",[{}])[0].get("message",{}).get("content")
             if not isinstance(content,str) or not content.strip(): raise ValueError("Groq returned no text content")
+            GROQ_ACTIVE_MODEL=model
             return content,model
         except Exception as exc:
             message=str(exc)
@@ -187,7 +190,7 @@ def _apply_review(candidate, review, papers_by_url):
       "label":"AI-generated hypothesis and adversarial review; independently verify against both papers."}
     return True
 
-def analyse(candidates,papers,max_pairs=20):
+def analyse(candidates,papers,max_pairs=None):
     gemini_key=os.environ.get("GEMINI_API_KEY","").strip()
     groq_key=os.environ.get("GROQ_API_KEY","").strip()
     status={"enabled":bool(gemini_key or groq_key),"provider":"None","model":"none",
@@ -217,7 +220,7 @@ def analyse(candidates,papers,max_pairs=20):
       seen_method_papers.add(method_key); seen_problem_papers.add(problem_key)
       diversified.append(candidate)
     skipped_low_evidence=sum(not c.get("ai_review_eligible",False) for c in candidates)
-    chosen=diversified[:max(0,max_pairs)]
+    chosen=diversified if max_pairs is None else diversified[:max(0,max_pairs)]
     status.update(candidate_pairs_available=len(candidates),ai_review_eligible_pairs=len(diversified),
       skipped_insufficient_task_specific_evidence=skipped_low_evidence,
       skipped_reused_method_paper_pairs=skipped_methods,skipped_reused_problem_paper_pairs=skipped_problems,
