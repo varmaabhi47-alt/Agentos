@@ -106,12 +106,15 @@ def analyse(candidates,papers,max_pairs=2):
     for i,c in enumerate(chosen):
       a=by_url.get(c.get("problem_url"),{}); b=by_url.get(c.get("method_url"),{})
       pairs.append({"id":i,"problem_paper":c.get("problem_paper"),"problem_field":c.get("problem_field"),
-        "problem_sentence":c.get("problem_statement"),"problem_text":(a.get("full_text") or a.get("abstract") or "")[:2500],
+        "problem_sentence":c.get("problem_statement"),"problem_abstract":(a.get("abstract") or "")[:1800],
+        "problem_full_text_sections":(a.get("full_text") or "")[:3500],
+        "problem_sentence":c.get("problem_statement"),
         "method_paper":c.get("method_paper"),"method_field":c.get("method_field"),
-        "method_sentence":c.get("candidate_method_statement"),"method_text":(b.get("full_text") or b.get("abstract") or "")[:2500],
+        "method_sentence":c.get("candidate_method_statement"),"method_abstract":(b.get("abstract") or "")[:1800],
+        "method_full_text_sections":(b.get("full_text") or "")[:3500],
         "mapped_bridges":c.get("transfer_paths",[]),"shared_task_terms":c.get("shared_problem_method_task_terms",[]),
-        "title_task_terms":c.get("shared_title_task_terms",[]),"retrieval_score":c.get("opportunity_score"),
-        "evidence_tier":c.get("transfer_evidence_tier")})
+        "title_task_terms":c.get("shared_title_task_terms",[]),"transfer_plausibility_score":c.get("transfer_plausibility_score"),
+        "cross_field_distance_score":c.get("cross_field_distance_score"),"evidence_tier":c.get("transfer_evidence_tier")})
     prompt=("Act as an adversarial scientific reviewer. Assess whether each method could plausibly address "
       "the other paper's problem, and actively look for reasons the transfer may fail. Return concise JSON only: "
       "{\"analyses\":[{\"id\":0,\"verdict\":\"reject|investigate\",\"verdict_reason\":\"...\","
@@ -142,8 +145,18 @@ def analyse(candidates,papers,max_pairs=2):
         for i,c in enumerate(chosen):
           x=results.get(i)
           if x:
-            verdict=x.get("verdict") if x.get("verdict") in ("reject","investigate") else "unreviewed"
-            c["ai_analysis"]={"verdict":verdict,
+            abstract_verdict=x.get("abstract_only_verdict")
+            if abstract_verdict not in ("reject","investigate"):
+              abstract_verdict=x.get("verdict") if x.get("verdict") in ("reject","investigate") else "unreviewed"
+            full_verdict=x.get("full_text_verdict")
+            has_full_text=bool(a.get("full_text") or b.get("full_text"))
+            if not has_full_text or full_verdict not in ("reject","investigate"):
+              full_verdict=None
+            verdict=full_verdict or abstract_verdict
+            c["abstract_only_verdict"]=abstract_verdict
+            c["full_text_verdict"]=full_verdict
+            c["ai_analysis"]={"verdict":verdict,"abstract_only_verdict":abstract_verdict,
+              "full_text_verdict":full_verdict,"verdict_flipped_by_full_text":bool(full_verdict and full_verdict!=abstract_verdict),
               "verdict_reason":str(x.get("verdict_reason",""))[:700],
               "mechanism":str(x.get("mechanism",""))[:1000],
               "compatibility_checks":[str(v)[:250] for v in x.get("compatibility_checks",[])[:5]],
