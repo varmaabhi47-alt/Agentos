@@ -119,6 +119,7 @@ class SourceRetryTests(unittest.TestCase):
         query=urllib.parse.parse_qs(urllib.parse.urlparse(get.call_args.args[0]).query)
         self.assertEqual(query["resultType"],["core"])
         self.assertIn("FIRST_PDATE",query["query"][0])
+        self.assertEqual(query["sort"],["P_PDATE_D desc"])
 
     def test_europe_pmc_does_not_expose_subscription_pdf(self):
         payload={"resultList":{"result":[{
