@@ -1,8 +1,35 @@
 import json
 import os
+import io
+import urllib.error
 import unittest
 from unittest.mock import patch, MagicMock
 from engine import free_ai
+
+class ProviderTransportTests(unittest.TestCase):
+    @patch("engine.free_ai.time.sleep")
+    @patch("engine.free_ai.urllib.request.urlopen")
+    def test_transient_503_is_retried_and_succeeds(self, mocked, sleep):
+        response = MagicMock()
+        response.__enter__.return_value.read.return_value = b'{"ok": true}'
+        failure = urllib.error.HTTPError("https://provider.test", 503, "busy", {}, io.BytesIO(b'{"error":{"message":"busy"}}'))
+        mocked.side_effect = [failure, response]
+        request = __import__("urllib.request").request.Request("https://provider.test")
+        self.assertEqual(free_ai._post_json(request), {"ok": True})
+        self.assertEqual(mocked.call_count, 2)
+        sleep.assert_called_once_with(1)
+
+    @patch("engine.free_ai.time.sleep")
+    @patch("engine.free_ai.urllib.request.urlopen")
+    def test_cloudflare_1010_is_not_retried(self, mocked, sleep):
+        failure = urllib.error.HTTPError("https://provider.test", 403, "blocked", {}, io.BytesIO(b"error code: 1010"))
+        mocked.side_effect = failure
+        request = __import__("urllib.request").request.Request("https://provider.test")
+        with self.assertRaisesRegex(RuntimeError, "Cloudflare error 1010"):
+            free_ai._post_json(request)
+        self.assertEqual(mocked.call_count, 1)
+        sleep.assert_not_called()
+
 
 class GroqProviderTests(unittest.TestCase):
     @patch.dict(os.environ, {"GROQ_MODEL": "openai/gpt-oss-120b"})
@@ -20,6 +47,7 @@ class GroqProviderTests(unittest.TestCase):
         self.assertEqual(model, "openai/gpt-oss-120b")
         self.assertEqual(payload["model"], "openai/gpt-oss-120b")
         self.assertEqual(request.get_header("Authorization"), "Bearer test-secret")
+        self.assertIn("AgentOS", request.get_header("User-agent"))
         self.assertIn("analyses", raw)
 
     @patch.dict(os.environ, {"GROQ_MODEL": "some-paid-model"})
