@@ -158,7 +158,7 @@ def main():
     screening["persistent_method_index"]=index_stats
     screening["structural_query_retrieval"]=structural_stats
     screening["recent_problem_source_records"]=max(0,len(papers)-len(indexed)-len(accepted_structural))
-    report=build_problem_solution_report(papers,errors,days,screening)
+    report=build_problem_solution_report(papers,errors,days,screening,generated_candidates)
     write_checkpoint(root, "report_generated", papers, errors,
       candidate_count=len(report.get("problem_solution_candidates", [])),
       ontology_version=report.get("ontology_version"))
