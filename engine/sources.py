@@ -147,6 +147,70 @@ def fetch_openalex_prior_art(problem_phrase,method_phrase,limit=5):
       "query_terms":[x for x in (problem_phrase,method_phrase) if x]}
 
 
+
+def fetch_openalex_structural_methods(abstractions, per_query=8, max_problem_queries=3):
+    """Retrieve method candidates using separate semantic and Boolean OpenAlex calls.
+
+    OpenAlex semantic search is issued independently from ordinary Boolean
+    search. Results are metadata candidates only; downstream method-statement
+    extraction must still verify that a record actually describes a method.
+    """
+    query_specs=[]
+    seen=set()
+    for item in abstractions:
+        if not isinstance(item,dict) or not item.get("is_abstractable"):
+            continue
+        for mode,key in (("semantic","semantic_query"),("boolean","boolean_query")):
+            query=str(item.get(key) or "").strip()
+            if not query or (mode,query.casefold()) in seen:
+                continue
+            seen.add((mode,query.casefold()))
+            query_specs.append((mode,query))
+        if len({q for _,q in query_specs}) >= max_problem_queries*2:
+            break
+    output=[]
+    seen_ids=set()
+    errors=[]
+    for mode,query in query_specs[:max_problem_queries*2]:
+        params={"per-page":str(min(max(int(per_query),1),10)),
+          "select":"id,doi,title,publication_date,authorships,primary_topic,topics,abstract_inverted_index,ids,open_access,best_oa_location,primary_location,locations,cited_by_count"}
+        params["search.semantic" if mode=="semantic" else "search"]=query
+        try:
+            payload=json.loads(_get(OPENALEX+"?"+urllib.parse.urlencode(params)).decode())
+            for item in payload.get("results",[]):
+                ident=item.get("id","")
+                if not ident or ident in seen_ids:
+                    continue
+                seen_ids.add(ident)
+                authors=[(a.get("author") or {}).get("display_name") for a in item.get("authorships",[])]
+                topic=item.get("primary_topic") or {}
+                rows=[_topic_record(t) for t in (item.get("topics") or [])]
+                output.append({"id":ident,"source":"OpenAlex structural "+mode+" retrieval",
+                  "retrieval_mode":mode,"retrieval_query":query,
+                  "title":(item.get("title") or "").strip(),
+                  "date":item.get("publication_date") or "",
+                  "url":(item.get("ids") or {}).get("doi") or ident,
+                  "doi":item.get("doi") or "",
+                  "pmid":str((item.get("ids") or {}).get("pmid","")).rstrip("/").rsplit("/",1)[-1],
+                  "pmcid":str((item.get("ids") or {}).get("pmcid","")).rstrip("/").rsplit("/",1)[-1],
+                  "authors":[a for a in authors[:8] if a],
+                  "field":(topic.get("field") or {}).get("display_name","Unclassified"),
+                  "primary_topic":_topic_record(topic),"topics":rows,
+                  "topic_names":[x["name"] for x in rows if x.get("name")],
+                  "abstract":_abstract(item.get("abstract_inverted_index")),
+                  "open_access":(item.get("open_access") or {}).get("is_oa"),
+                  "full_text_pdf_url":_pdf_url(item),"full_text":"",
+                  "full_text_status":"not_attempted","referenced_works":[],
+                  "related_works":[],"cited_by_count":item.get("cited_by_count",0)})
+        except Exception as exc:
+            errors.append({"mode":mode,"query":query[:240],
+              "error":f"{type(exc).__name__}: {str(exc)[:240]}"})
+    return output,{"queries_attempted":len(query_specs[:max_problem_queries*2]),
+      "records_returned":len(output),"errors":errors,
+      "strategy":"Separate OpenAlex search.semantic and search requests; deduplicated by OpenAlex work ID.",
+      "interpretation":"Search results are candidates, not confirmed method papers or evidence of transfer."}
+
+
 def fetch_arxiv(days=7,limit=100):
     # Bound the server-side search to the requested publication window. A
     # catalogue-wide all:* query can be needlessly expensive and has been
