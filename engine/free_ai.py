@@ -77,16 +77,24 @@ def analyse(candidates,papers,max_pairs=2):
       return candidates,status
     # Do not spend multiple model calls on different problem papers paired
     # with the same generic method paper in a single scan.
-    diversified=[]; seen_method_papers=set()
+    diversified=[]; seen_method_papers=set(); seen_problem_papers=set()
+    skipped_methods=0; skipped_problems=0
     for candidate in candidates:
       method_key=candidate.get("method_url") or candidate.get("method_paper")
+      problem_key=candidate.get("problem_url") or candidate.get("problem_paper")
       if method_key in seen_method_papers:
+        skipped_methods+=1
+        continue
+      if problem_key in seen_problem_papers:
+        skipped_problems+=1
         continue
       seen_method_papers.add(method_key)
+      seen_problem_papers.add(problem_key)
       diversified.append(candidate)
     chosen=diversified[:max_pairs]
     status["candidate_pairs_available"]=len(candidates)
-    status["skipped_reused_method_paper_pairs"]=len(candidates)-len(diversified)
+    status["skipped_reused_method_paper_pairs"]=skipped_methods
+    status["skipped_reused_problem_paper_pairs"]=skipped_problems
     status["skipped_by_ai_budget"]=max(0,len(diversified)-len(chosen))
     if not chosen: status["status"]="no_candidates"; return candidates,status
     by_url={p.get("url"):p for p in papers}; pairs=[]
