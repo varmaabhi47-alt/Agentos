@@ -3,7 +3,7 @@ from pathlib import Path
 from engine.problem_solution import build_problem_solution_report, find_problem_solution_candidates
 from engine.opportunity import rank_candidates, select_full_text_papers, opportunity_stats
 from engine.sources import fetch_all, fetch_openalex_method_backfill, fetch_openalex_structural_methods, fetch_open_access_full_text
-from engine.structural_abstractor import abstract_problem
+from engine.structural_abstractor import abstract_problem, select_diverse_structural_abstractions
 from engine.method_index import load_method_index, refresh_method_index, write_method_index, load_method_index_state, write_method_index_state
 from engine.problem_solution import extract_statements
 
@@ -40,19 +40,40 @@ def main():
     # Structural retrieval runs only for explicitly abstractable problem cues.
     # Semantic and Boolean queries are separate OpenAlex requests, capped at
     # three problem sentences (six requests maximum) and eight records/request.
-    structural_abstractions=[]
+    structural_candidates=[]
+    structural_examined=0
+    structural_rejections={}
+    # Only recent problem-paper sources feed this route. Historical method-index
+    # and citation-expansion records must not crowd out current problem statements.
+    recent_problem_sources={"OpenAlex","arXiv","Europe PMC"}
     for paper in papers:
+        if paper.get("source") not in recent_problem_sources:
+            continue
         extracted=extract_statements(paper)
         for statement in extracted.get("problems",[]):
+            structural_examined+=1
             abstraction=abstract_problem(paper.get("title",""),paper.get("field",""),statement)
             if abstraction.get("is_abstractable"):
-                structural_abstractions.append(abstraction)
-            if len(structural_abstractions)>=3:
-                break
-        if len(structural_abstractions)>=3:
-            break
+                evidence=abstraction.setdefault("source_evidence",{})
+                evidence["paper_source"]=paper.get("source","")
+                evidence["paper_url"]=paper.get("url","")
+                structural_candidates.append(abstraction)
+            else:
+                reason=abstraction.get("reject_reason","unknown")
+                structural_rejections[reason]=structural_rejections.get(reason,0)+1
+    structural_abstractions=select_diverse_structural_abstractions(
+        structural_candidates,max_items=3)
     structural_records,structural_stats=fetch_openalex_structural_methods(
         structural_abstractions,per_query=8,max_problem_queries=3)
+    structural_stats.update({
+      "problem_sentences_examined":structural_examined,
+      "abstractable_sentences_found":len(structural_candidates),
+      "selected_problem_sentences":len(structural_abstractions),
+      "selected_bottleneck_types":sorted({b.get("bottleneck") for item in structural_abstractions
+        for b in item.get("structural_bottlenecks",[]) if b.get("bottleneck")}),
+      "rejections_by_reason":structural_rejections,
+      "selection_policy":"Recent problem sources only; deterministic bottleneck-diverse selection, maximum three sentences."
+    })
     existing_keys={(p.get("doi") or p.get("id") or p.get("url")) for p in papers}
     accepted_structural=[]
     for record in structural_records:
