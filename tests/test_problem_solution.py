@@ -1,4 +1,5 @@
 import unittest
+from unittest.mock import patch
 from engine.problem_solution import extract_statements,find_problem_solution_candidates,build_problem_solution_report,candidate_generation_diagnostics,_grounded_problem_concepts
 from engine.discovery import ONTOLOGY_VERSION, CONCEPTS, concepts as concepts_for_test
 
@@ -161,6 +162,13 @@ class ProblemSolutionTests(unittest.TestCase):
     def test_full_text_preferred(self):
         p={"abstract":"Short abstract.","full_text":"The limitation of current methods remains challenging in difficult operating conditions. We propose a new framework to address this challenge."}
         self.assertEqual(extract_statements(p)["evidence_scope"],"open_access_full_text")
+
+    @patch("engine.problem_solution.analyse")
+    def test_report_does_not_apply_a_two_pair_total_ai_review_cap(self, mocked_analyse):
+        mocked_analyse.return_value=([],{"enabled":False,"status":"not_configured"})
+        build_problem_solution_report([],[],7)
+        self.assertIsNone(mocked_analyse.call_args.kwargs["max_pairs"])
+
     def test_report_labels_ai_optional(self):
         r=build_problem_solution_report([],[],7); self.assertFalse(r["ai_reasoning"]["enabled"])
         self.assertEqual(r["ontology_version"],ONTOLOGY_VERSION)
