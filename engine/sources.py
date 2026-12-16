@@ -304,7 +304,30 @@ def fetch_all(days=7,limit=100):
     for p in papers:
         key=p.get("doi") or p.get("pmid") or p.get("id") or p.get("url")
         if key and key not in unique and p.get("title"): unique[key]=p
-    base=list(unique.values())
+    # Secondary arXiv-to-journal dedup: normalized title plus first-author surname.
+    # Keep the richer first record and merge only absent metadata from the duplicate.
+    def title_author_key(paper):
+        title=re.sub(r"[^a-z0-9]+"," ",(paper.get("title") or "").casefold()).strip()
+        authors=paper.get("authors") or []
+        first=(authors[0] if authors else "").strip().casefold()
+        surname=re.sub(r"[^a-z0-9]+","",first.split()[-1]) if first else ""
+        return (title,surname) if title and surname else None
+    merged={}
+    for paper in unique.values():
+        secondary=title_author_key(paper)
+        if secondary is None:
+            merged[paper.get("doi") or paper.get("pmid") or paper.get("id") or paper.get("url")]=paper
+            continue
+        if secondary not in merged:
+            merged[secondary]=paper
+        else:
+            primary=merged[secondary]
+            for field,value in paper.items():
+                if primary.get(field) in (None,"",[],{}) and value not in (None,"",[],{}):
+                    primary[field]=value
+            primary.setdefault("duplicate_source_records",[]).append({
+              "source":paper.get("source"),"id":paper.get("id"),"url":paper.get("url")})
+    base=list(merged.values())
     try:
         for cited in fetch_openalex_references(base,max_references=20):
             key=cited.get("doi") or cited.get("id") or cited.get("url")
