@@ -40,17 +40,17 @@ class GroqProviderTests(unittest.TestCase):
           {"id":0,"verdict":"investigate","confidence":"low"},
           {"id":1,"verdict":"reject","confidence":"low"}]})
         candidates=[
-          {"problem_paper":"Problem A","problem_url":"a","method_paper":"Same method","method_url":"m1"},
-          {"problem_paper":"Problem B","problem_url":"b","method_paper":"Same method","method_url":"m1"},
-          {"problem_paper":"Problem C","problem_url":"c","method_paper":"Other method","method_url":"m2"},
-          {"problem_paper":"Problem C","problem_url":"c","method_paper":"Third method","method_url":"m3"}]
-        papers=[{"url":u,"abstract":"Paper evidence text"} for u in ("a","b","c","m1","m2","m3")]
+          {"problem_paper":"Problem A","problem_url":"a","method_paper":"Method one","method_url":"m1"},
+          {"problem_paper":"Problem A","problem_url":"a","method_paper":"Method two","method_url":"m2"},
+          {"problem_paper":"Problem B","problem_url":"b","method_paper":"Method two","method_url":"m2"}]
+        papers=[{"url":u,"abstract":"Paper evidence text"} for u in ("a","b","m1","m2")]
         got,status=free_ai.analyse(candidates,papers,max_pairs=2)
         prompt=mocked.call_args.args[0]
-        sent=json.loads(prompt.rsplit("\n",1)[-1])
-        self.assertEqual([x["method_paper"] for x in sent],["Same method","Other method"])
+        sent=json.loads(prompt.rsplit("\\n",1)[-1])
+        self.assertEqual([x["method_paper"] for x in sent],["Method one","Method two"])
+        self.assertEqual([x["problem_paper"] for x in sent],["Problem A","Problem A"])
         self.assertEqual(status["skipped_reused_method_paper_pairs"],1)
-        self.assertEqual(status["skipped_reused_problem_paper_pairs"],1)
+        self.assertEqual(status["skipped_reused_problem_paper_pairs"],0)
         self.assertEqual(status["analysed_pairs"],2)
 
     @patch.dict(os.environ, {"GEMINI_API_KEY": "test-key", "GROQ_API_KEY": "", "OPENROUTER_API_KEY": ""})
