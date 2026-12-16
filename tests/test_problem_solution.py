@@ -66,6 +66,26 @@ class ProblemSolutionTests(unittest.TestCase):
         self.assertEqual(got[0]["problem_url"],"https://example.org/remote-pair")
         self.assertEqual(got[0]["method_url"],"https://example.org/graph-pair")
 
+    def test_anaphoric_problem_can_use_immediately_adjacent_technical_context(self):
+        papers=[
+          {"title":"Remote sensing limitation","url":"https://example.org/anaphoric-remote","field":"Earth Science",
+           "abstract":"Accurate remote sensing classification is required for cloudy coastal regions. However, these limitations remain difficult to overcome."},
+          {"title":"Graph learning method","url":"https://example.org/anaphoric-graph","field":"Computer Science",
+           "abstract":"We propose a graph neural network for spatial feature learning and classification."}]
+        got=find_problem_solution_candidates(papers)
+        self.assertTrue(got)
+        self.assertIn("remote sensing",got[0]["problem_concepts"])
+        self.assertEqual(got[0]["problem_statement"],
+                         "However, these limitations remain difficult to overcome.")
+
+    def test_non_anaphoric_problem_does_not_import_neighbouring_topic(self):
+        papers=[
+          {"title":"Unrelated topic beside generic cue","url":"https://example.org/non-anaphoric","field":"Earth Science",
+           "abstract":"This paper briefly discusses remote sensing classification. However, the limitation remains unclear."},
+          {"title":"Graph learning method","url":"https://example.org/non-anaphoric-method","field":"Computer Science",
+           "abstract":"We propose a graph neural network for spatial feature learning and classification."}]
+        self.assertEqual(find_problem_solution_candidates(papers),[])
+
     def test_unrelated_abstract_topic_does_not_leak_into_generic_problem_cue(self):
         papers=[
           {"title":"Generic training knowledge gap","url":"https://example.org/training-gap","field":"Health",
