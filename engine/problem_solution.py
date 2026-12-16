@@ -355,6 +355,8 @@ def build_problem_solution_report(papers,errors,days,opportunity=None):
       "records_with_abstract":abstract_papers,
       "records_with_ontology_phrases":mapped_papers,
       "papers_with_unresolved_problem_cues":problem_papers,
+      "papers_with_dedicated_limitations_sections":sum(bool(x.get("dedicated_limitations_sections_found")) for x in extracted),
+      "problem_statements_from_dedicated_limitations_or_future_work":sum(1 for x in extracted for source in x.get("problem_evidence_sources",{}).values() if source in ("dedicated_limitations","dedicated_future_work")),
       "papers_with_eligible_method_statements":method_papers,
       "method_index_papers":(opportunity or {}).get("persistent_method_index",{}).get("indexed_method_papers",0),
       "structural_queries_attempted":(opportunity or {}).get("structural_query_retrieval",{}).get("queries_attempted",0),
