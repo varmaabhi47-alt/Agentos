@@ -87,7 +87,7 @@ class HistoricalProblemLibraryTests(unittest.TestCase):
             path = Path(folder) / "problem_state.json"
             state = {"next_start_year": 2000, "next_end_year": 2009, "search_slot": 1}
             write_state(path, state)
-            self.assertEqual(load_state(path), state)
+            self.assertEqual(load_state(path), {**state, "exhausted": False})
 
 
 if __name__ == "__main__":
