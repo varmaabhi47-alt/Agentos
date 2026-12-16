@@ -10,7 +10,7 @@ class GroqProviderTests(unittest.TestCase):
     def test_groq_uses_free_plan_model_and_auth(self, mocked):
         response = MagicMock()
         response.__enter__.return_value.read.return_value = json.dumps({
-            "choices": [{"message": {"content": "{\"analyses\": []}"}}]
+            "choices": [{"message": {"content": "{\\"analyses\\": []}"}}]
         }).encode()
         mocked.return_value = response
         raw, model = free_ai._groq("test prompt", "test-secret")
@@ -33,34 +33,62 @@ class GroqProviderTests(unittest.TestCase):
         _, model = free_ai._groq("test", "key")
         self.assertEqual(model, free_ai.GROQ_FREE_MODELS[0])
 
-    @patch.dict(os.environ, {"GEMINI_API_KEY": "", "GROQ_API_KEY": "test-key", "OPENROUTER_API_KEY": ""})
+    @patch.dict(os.environ, {"GEMINI_API_KEY": "gem-key", "GROQ_API_KEY": "groq-key"})
     @patch("engine.free_ai._groq")
-    def test_ai_budget_uses_distinct_method_papers(self, mocked):
-        mocked.return_value=(json.dumps({"analyses":[
-          {"id":0,"verdict":"investigate","confidence":"low"},
-          {"id":1,"verdict":"reject","confidence":"low"}]}), free_ai.GROQ_FREE_MODELS[0])
+    @patch("engine.free_ai._gemini")
+    def test_gemini_gets_strongest_pair_and_groq_gets_next(self, gemini, groq):
+        gemini.return_value=json.dumps({"analyses":[{"id":0,"verdict":"investigate"}]})
+        groq.return_value=(json.dumps({"analyses":[{"id":0,"verdict":"reject"}]}),free_ai.GROQ_FREE_MODELS[0])
         candidates=[
-          {"problem_paper":"Problem A","problem_url":"a","method_paper":"Method one","method_url":"m1","ai_review_eligible":True},
-          {"problem_paper":"Problem A","problem_url":"a","method_paper":"Method two","method_url":"m2","ai_review_eligible":True},
-          {"problem_paper":"Problem B","problem_url":"b","method_paper":"Method two","method_url":"m2","ai_review_eligible":True}]
+          {"problem_paper":"Lower","problem_url":"a","method_paper":"Method one","method_url":"m1","ai_review_eligible":True,"transfer_plausibility_score":70},
+          {"problem_paper":"Strongest","problem_url":"b","method_paper":"Method two","method_url":"m2","ai_review_eligible":True,"transfer_plausibility_score":95},
+          {"problem_paper":"Duplicate","problem_url":"c","method_paper":"Method two","method_url":"m2","ai_review_eligible":True,"transfer_plausibility_score":80}]
+        papers=[{"url":u,"abstract":"Paper evidence text"} for u in ("a","b","c","m1","m2")]
+        got,status=free_ai.analyse(candidates,papers,max_pairs=2)
+        gemini_pair=json.loads(gemini.call_args.args[0].rsplit("\\n",1)[-1])["analyses"][0]
+        groq_pair=json.loads(groq.call_args.args[0].rsplit("\\n",1)[-1])["analyses"][0]
+        self.assertIn("Strongest",gemini.call_args.args[0])
+        self.assertIn("Lower",groq.call_args.args[0])
+        self.assertEqual(status["providers_used"],["Gemini","Groq"])
+        self.assertEqual(status["analysed_pairs"],2)
+        self.assertEqual(status["skipped_reused_method_paper_pairs"],1)
+        self.assertEqual(got[1]["ai_analysis"]["provider"],"Gemini")
+        self.assertEqual(got[0]["ai_analysis"]["provider"],"Groq")
+
+    @patch.dict(os.environ, {"GEMINI_API_KEY": "", "GROQ_API_KEY": "test-key"})
+    @patch("engine.free_ai._groq")
+    def test_groq_reviews_all_selected_pairs_when_gemini_not_configured(self, mocked):
+        mocked.side_effect=[
+          (json.dumps({"analyses":[{"id":0,"verdict":"investigate"}]}),free_ai.GROQ_FREE_MODELS[0]),
+          (json.dumps({"analyses":[{"id":0,"verdict":"reject"}]}),free_ai.GROQ_FREE_MODELS[0])]
+        candidates=[
+          {"problem_url":"a","method_url":"m1","ai_review_eligible":True,"transfer_plausibility_score":90},
+          {"problem_url":"b","method_url":"m2","ai_review_eligible":True,"transfer_plausibility_score":80}]
         papers=[{"url":u,"abstract":"Paper evidence text"} for u in ("a","b","m1","m2")]
         got,status=free_ai.analyse(candidates,papers,max_pairs=2)
-        prompt=mocked.call_args.args[0]
-        sent=json.loads(prompt.rsplit("\n",1)[-1])
-        self.assertEqual([x["method_paper"] for x in sent],["Method one","Method two"])
-        self.assertEqual([x["problem_paper"] for x in sent],["Problem A","Problem A"])
-        self.assertEqual(status["skipped_reused_method_paper_pairs"],1)
-        self.assertEqual(status["skipped_reused_problem_paper_pairs"],0)
         self.assertEqual(status["analysed_pairs"],2)
+        self.assertEqual(status["providers_used"],["Groq"])
 
-    @patch.dict(os.environ, {"GEMINI_API_KEY": "", "GROQ_API_KEY": "test-key", "OPENROUTER_API_KEY": ""})
+    @patch.dict(os.environ, {"GEMINI_API_KEY": "gem-key", "GROQ_API_KEY": "groq-key"})
+    @patch("engine.free_ai._groq")
+    @patch("engine.free_ai._gemini", side_effect=RuntimeError("Gemini quota"))
+    def test_groq_fallback_is_used_if_gemini_fails(self, gemini, groq):
+        groq.return_value=(json.dumps({"analyses":[{"id":0,"verdict":"investigate"}]}),free_ai.GROQ_FREE_MODELS[0])
+        candidates=[{"problem_url":"a","method_url":"b","ai_review_eligible":True,"transfer_plausibility_score":90}]
+        papers=[{"url":"a","abstract":"Problem"},{"url":"b","abstract":"Method"}]
+        got,status=free_ai.analyse(candidates,papers,max_pairs=1)
+        self.assertEqual(got[0]["ai_analysis"]["provider"],"Groq")
+        self.assertTrue(status["partial_provider_failures"])
+        self.assertEqual(status["analysed_pairs"],1)
+
+    @patch.dict(os.environ, {"GEMINI_API_KEY": "", "GROQ_API_KEY": "test-key"})
     @patch("engine.free_ai._groq")
     def test_low_evidence_pairs_do_not_consume_ai_budget(self, mocked):
         candidates=[
           {"problem_url":"a","method_url":"weak","ai_review_eligible":False},
           {"problem_url":"a","method_url":"strong","ai_review_eligible":True}]
         papers=[{"url":u,"abstract":"Paper evidence text"} for u in ("a","weak","strong")]
-        mocked.return_value=(json.dumps({"analyses":[{"id":0,"verdict":"investigate","confidence":"low"}]}), free_ai.GROQ_FREE_MODELS[0])
+        mocked.return_value=(json.dumps({"analyses":[{"id":0,"verdict":"investigate"}]}),free_ai.GROQ_FREE_MODELS[0])
         got,status=free_ai.analyse(candidates,papers,max_pairs=1)
         self.assertEqual(status["ai_review_eligible_pairs"],1)
         self.assertEqual(status["skipped_insufficient_task_specific_evidence"],1)
@@ -68,12 +96,12 @@ class GroqProviderTests(unittest.TestCase):
         self.assertNotIn("ai_analysis",got[0])
         self.assertEqual(got[1]["ai_analysis"]["verdict"],"investigate")
 
-    @patch.dict(os.environ, {"GEMINI_API_KEY": "", "GROQ_API_KEY": "test-key", "OPENROUTER_API_KEY": ""})
+    @patch.dict(os.environ, {"GEMINI_API_KEY": "", "GROQ_API_KEY": "test-key"})
     @patch("engine.free_ai._groq")
     def test_full_text_verdict_flip_is_logged_separately(self, mocked):
         mocked.return_value=(json.dumps({"analyses":[{
           "id":0,"abstract_only_verdict":"investigate","full_text_verdict":"reject",
-          "verdict_reason":"Methods section reveals incompatible input requirements.","confidence":"low"}]}), free_ai.GROQ_FREE_MODELS[0])
+          "verdict_reason":"Methods section reveals incompatible input requirements.","confidence":"low"}]}),free_ai.GROQ_FREE_MODELS[0])
         candidates=[{"problem_url":"a","method_url":"b","ai_review_eligible":True}]
         papers=[{"url":"a","abstract":"Problem abstract","full_text":"## Methods\\nMethod detail"},
           {"url":"b","abstract":"Method abstract"}]
@@ -85,7 +113,7 @@ class GroqProviderTests(unittest.TestCase):
         self.assertTrue(analysis["verdict_flipped_by_full_text"])
         self.assertIn("Methods, Limitations and Discussion",mocked.call_args.args[0])
 
-    @patch.dict(os.environ, {"GEMINI_API_KEY": "", "GROQ_API_KEY": "test-key", "OPENROUTER_API_KEY": ""})
+    @patch.dict(os.environ, {"GEMINI_API_KEY": "", "GROQ_API_KEY": "test-key"})
     @patch("engine.free_ai._groq")
     def test_ai_review_keeps_adversarial_counterargument_and_kill_condition(self, mocked):
         mocked.return_value=(json.dumps({"analyses":[{
@@ -94,7 +122,7 @@ class GroqProviderTests(unittest.TestCase):
           "strongest_counterargument":"The target data may violate model assumptions.",
           "hidden_assumptions":["Sufficient data quality"],"risks":["Distribution shift"],
           "experiment":"Compare with baseline","kill_condition":"Reject if baseline remains better.",
-          "confidence":"low"}]}), free_ai.GROQ_FREE_MODELS[0])
+          "confidence":"low"}]}),free_ai.GROQ_FREE_MODELS[0])
         candidates=[{"problem_url":"a","method_url":"b","ai_review_eligible":True}]
         papers=[{"url":"a","abstract":"Problem paper text"},{"url":"b","abstract":"Method paper text"}]
         got,status=free_ai.analyse(candidates,papers)
