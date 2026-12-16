@@ -1,12 +1,10 @@
-"""Zero-cost AI reasoning using Groq free plan only.
+"""Evidence-gated, zero-cost adversarial review using Gemini and Groq free tiers.
 
-Only candidates marked AI-review-eligible by deterministic task-evidence screening
-are sent to a provider; broad curated bridges remain visible but do not consume calls.
-
-No paid model IDs, paid fallbacks, or billing activation are used. API access and
-quotas depend on the user's eligibility and the provider's current free-tier limits.
+Gemini receives the strongest eligible pair; Groq receives remaining pairs. Only
+candidates marked AI-review-eligible by deterministic screening are sent to a model.
+No paid model IDs, paid fallbacks, or billing activation are used.
 """
-import json,os,time,urllib.request,urllib.error
+import json,os,urllib.request,urllib.error
 
 
 def _post_json(req, timeout=65):
@@ -26,7 +24,6 @@ def _post_json(req, timeout=65):
     except (UnicodeDecodeError,json.JSONDecodeError) as exc:
         raise ValueError(f"Provider returned invalid/truncated JSON ({type(exc).__name__}); response_bytes={len(raw)}") from None
 GEMINI_MODEL="gemini-3.5-flash-lite"
-OPENROUTER_MODEL="openrouter/free"
 GROQ_URL = "https://api.groq.com/openai/v1/chat/completions"
 GROQ_FREE_MODELS = ("openai/gpt-oss-120b", "openai/gpt-oss-20b", "qwen/qwen3.8-27b")
 
@@ -51,19 +48,6 @@ def _groq(prompt,key):
     content=result.get("choices",[{}])[0].get("message",{}).get("content")
     if not isinstance(content,str) or not content.strip(): raise ValueError("Groq returned no text content")
     return content,model
-
-def _openrouter(prompt,key):
-    url="https://openrouter.ai/api/v1/chat/completions"
-    payload={"model":OPENROUTER_MODEL,"messages":[
-      {"role":"system","content":"You are a skeptical scientific analyst. Return valid JSON only. All conclusions are hypotheses."},
-      {"role":"user","content":prompt}],"temperature":0.1,"max_tokens":1400}
-    req=urllib.request.Request(url,data=json.dumps(payload).encode(),method="POST",headers={
-      "Authorization":"Bearer "+key,"Content-Type":"application/json",
-      "HTTP-Referer":"https://varmaabhi47-alt.github.io/Agentos/","X-Title":"Agentos Scientific Discovery"})
-    result=_post_json(req)
-    content=result.get("choices",[{}])[0].get("message",{}).get("content")
-    if not isinstance(content,str) or not content.strip(): raise ValueError("OpenRouter returned no text content")
-    return content
 
 def _parse_review(raw):
     """Parse the common JSON review contract returned by either provider."""
