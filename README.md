@@ -3,7 +3,8 @@
 A lean, evidence-first scientific research network. This repository replaces the previous Agentos Reddit application. The previous code is preserved on branch `backup/reddit-agent-before-scientific-engine`.
 
 ## First working milestone
-- Discover recent research from OpenAlex and arXiv public APIs.
+- Discover recent research from OpenAlex, arXiv and Europe PMC public APIs.
+- Use Europe PMC's life-science abstracts and only explicitly Open Access PDF links, with DOI/PMID deduplication.
 - Normalise papers with source URLs, authors, dates, abstracts and disciplines.
 - Rank papers using transparent recency and concept-coverage triage (not scientific quality).
 - Extract problem/limitation statements and methods, then identify cross-field problem-to-method hypotheses.
@@ -46,6 +47,7 @@ Providers are attempted in that order. If one fails or reaches its quota, the ne
 ## Sources
 - OpenAlex Works API: https://api.openalex.org/works
 - arXiv API: https://export.arxiv.org/api/query
+- Europe PMC REST API: https://www.ebi.ac.uk/europepmc/webservices/rest/search (public keyless search; article-level reuse licences still apply)
 
 The scan may retrieve up to five openly linked PDFs per run for text extraction; it does not bypass paywalls or copy PDFs into the repository. Abstracts are used when full text is unavailable. Respect source terms, rate limits and copyright. Missing data is never fabricated.
 
