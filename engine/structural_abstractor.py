@@ -7,7 +7,7 @@ claims that a method will solve the source problem.
 from __future__ import annotations
 import re
 
-ABSTRACTOR_VERSION = "1.0"
+ABSTRACTOR_VERSION = "1.1"
 
 _PATTERNS = [
     ("irregularly_sampled_time_series", [
@@ -64,6 +64,20 @@ _PATTERNS = [
         r"black[- ]box", r"opaque model", r"lack of interpretability",
         r"poor interpretability", r"uninterpretable model", r"difficult to interpret",
     ], ["interpretable modelling", "explainable machine learning", "model transparency"]),
+    ("cross_sectional_design_constraint", [
+        r"cross[- ]sectional (?:design|study|data)", r"lack of longitudinal follow[- ]up",
+        r"no longitudinal follow[- ]up", r"absence of temporal ordering",
+    ], ["longitudinal study design", "panel data analysis", "quasi-experimental design"]),
+    ("self_report_measurement_bias", [
+        r"self[- ]reported (?:measures|data|outcomes)", r"self[- ]report bias",
+        r"recall bias", r"response bias", r"common method bias", r"measurement error",
+    ], ["psychometric validation", "measurement invariance", "measurement error modelling"]),
+    ("limited_external_validity", [
+        r"limited generalisability", r"limited generalizability", r"poor generalisability",
+        r"poor generalizability", r"limited external validity", r"single[- ]regional context",
+        r"single[- ]site", r"single[- ]center", r"single[- ]centre",
+        r"unrepresentative sample", r"narrow sample",
+    ], ["transportability analysis", "domain adaptation", "external validation"]),
 ]
 
 _DOMAIN_PATTERNS = [
@@ -84,6 +98,9 @@ _SEMANTIC_DESCRIPTORS = {
  "coarse_or_limited_resolution":"coarse or limited spatial and temporal resolution",
  "single_modality_information":"single-modality observations and limited information sources",
  "model_opacity_interpretability":"opaque models and limited interpretability",
+ "cross_sectional_design_constraint":"cross-sectional study designs and limited temporal identification",
+ "self_report_measurement_bias":"self-reported measurements and measurement bias",
+ "limited_external_validity":"limited external validity and poor transportability across populations",
 }
 _BOOLEAN_PHRASES = {
  "irregularly_sampled_time_series":["irregular sampling","state estimation"],
@@ -99,6 +116,9 @@ _BOOLEAN_PHRASES = {
  "coarse_or_limited_resolution":["coarse resolution","super resolution","multiscale modelling"],
  "single_modality_information":["single modality","multimodal fusion","sensor fusion"],
  "model_opacity_interpretability":["black box","model interpretability","explainable machine learning"],
+ "cross_sectional_design_constraint":["cross-sectional design","longitudinal study design","panel data analysis"],
+ "self_report_measurement_bias":["self-report bias","measurement invariance","measurement error"],
+ "limited_external_validity":["limited external validity","transportability analysis","domain adaptation"],
 }
 
 _GENERIC = {"the","and","for","with","from","into","among","using","study","analysis","effect",
