@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-16T02:31:46.192583+00:00",
+  "generated_at": "2026-12-16T02:36:30.999123+00:00",
   "window_days": 7,
   "paper_count": 215,
   "ontology_version": "2.6",
@@ -89,18 +89,10 @@
         "related_work_link": false,
         "caveat": "This is a citation-screening warning only. No direct link does not establish novelty; the search is incomplete."
       },
-      "shared_title_task_terms": [
-        "allied",
-        "health",
-        "india",
-        "intervention",
-        "knowledge",
-        "nursing",
-        "students"
-      ],
-      "opportunity_score": 70,
+      "shared_title_task_terms": [],
+      "opportunity_score": 50,
       "score_components": {
-        "specific_problem_method_title_alignment": 20,
+        "specific_problem_method_title_alignment": 0,
         "explicit_phrase_grounded_transfer_bridge": 20,
         "problem_method_text_alignment": 0,
         "cross_field_transfer": 15,
@@ -117,21 +109,26 @@
       "score_type": "heuristic_retrieval_score_not_probability",
       "ai_analysis": {
         "verdict": "reject",
-        "verdict_reason": "The method addresses Ayushvigilance (safety of Ayurveda, Yoga, Unani, Siddha, and Homoeopathy products) through specialized training modules, whereas the problem paper focuses on hemovigilance (blood transfusion adverse reaction reporting).",
-        "mechanism": "Targeting distinct adverse event monitoring systems and reporting frameworks (AYUSH drugs versus blood transfusion safety).",
+        "verdict_reason": "Method addresses audit expectation gap, not hemovigilance knowledge or reporting channels",
+        "mechanism": "N/A",
         "compatibility_checks": [
-          "Both target nursing and allied health students",
-          "Both utilize brief educational interventions via pre-post designs"
+          "Domain mismatch (medicine vs business)",
+          "Outcome measures unrelated (audit duties vs knowledge scores)",
+          "No plausible causal link"
         ],
-        "strongest_counterargument": "Educational delivery mechanisms (45-minute PowerPoint modules) share structural similarities, but the domain-specific reporting channels and regulatory forms do not overlap.",
+        "strongest_counterargument": "The method studies stakeholder perceptions of audit duties, which cannot influence student knowledge of hemovigilance reporting",
         "hidden_assumptions": [
-          "Assumes knowledge of herbal product safety reporting translates directly to blood transfusion reaction reporting channels."
+          "That audit training would translate to hemovigilance education (unsupported)",
+          "That audit stakeholders influence nursing students' reporting behavior (unfounded)",
+          "That the questionnaire content is relevant to medical education (invalid)"
         ],
         "risks": [
-          "Intervention content fails to address transfusion-specific protocols like TRRF (Transfusion Reaction Reporting Form) and nodal agencies."
+          "Data irrelevant to problem context",
+          "No mechanism to affect knowledge or reporting",
+          "Study population (auditors) unrelated to target students"
         ],
-        "experiment": "Deploy the Ayushvigilance module to measure hemovigilance knowledge scores and verify whether transfusion-specific reporting barriers remain unaddressed.",
-        "kill_condition": "Post-intervention scores on hemovigilance-specific items show no statistically significant improvement compared to baseline.",
+        "experiment": "Not applicable",
+        "kill_condition": "Clear domain and outcome mismatch",
         "confidence": "low",
         "label": "AI-generated hypothesis and adversarial review; independently verify against both papers."
       }
@@ -208,12 +205,10 @@
         "related_work_link": false,
         "caveat": "This is a citation-screening warning only. No direct link does not establish novelty; the search is incomplete."
       },
-      "shared_title_task_terms": [
-        "india"
-      ],
-      "opportunity_score": 54,
+      "shared_title_task_terms": [],
+      "opportunity_score": 50,
       "score_components": {
-        "specific_problem_method_title_alignment": 4,
+        "specific_problem_method_title_alignment": 0,
         "explicit_phrase_grounded_transfer_bridge": 20,
         "problem_method_text_alignment": 0,
         "cross_field_transfer": 15,
@@ -396,12 +391,10 @@
         "related_work_link": false,
         "caveat": "This is a citation-screening warning only. No direct link does not establish novelty; the search is incomplete."
       },
-      "shared_title_task_terms": [
-        "students"
-      ],
-      "opportunity_score": 49,
+      "shared_title_task_terms": [],
+      "opportunity_score": 45,
       "score_components": {
-        "specific_problem_method_title_alignment": 4,
+        "specific_problem_method_title_alignment": 0,
         "explicit_phrase_grounded_transfer_bridge": 20,
         "problem_method_text_alignment": 0,
         "cross_field_transfer": 15,
@@ -689,8 +682,8 @@
   ],
   "ai_reasoning": {
     "enabled": true,
-    "provider": "Gemini free tier",
-    "model": "gemini-3.5-flash-lite",
+    "provider": "OpenRouter free router",
+    "model": "openrouter/free",
     "status": "success",
     "fallback_order": [
       "Gemini free tier",
@@ -700,9 +693,19 @@
     "paid_fallback": false,
     "candidate_pairs_available": 7,
     "skipped_reused_method_paper_pairs": 0,
-    "skipped_reused_problem_paper_pairs": 6,
-    "skipped_by_ai_budget": 0,
-    "analysed_pairs": 1
+    "skipped_reused_problem_paper_pairs": 0,
+    "skipped_by_ai_budget": 5,
+    "analysed_pairs": 1,
+    "fallback_events": [
+      {
+        "provider": "Gemini free tier",
+        "error": "RuntimeError: HTTP 503: This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."
+      },
+      {
+        "provider": "Groq free plan",
+        "error": "RuntimeError: HTTP 403: error code: 1010\n"
+      }
+    ]
   },
   "opportunity_screening": {
     "metadata_screened_papers": 215,
@@ -2363,27 +2366,17 @@
     "edges": [
       {
         "source": "https://openalex.org/W7220892613",
+        "target": "https://openalex.org/W7220959516",
+        "relation": "related_work"
+      },
+      {
+        "source": "https://openalex.org/W7220892613",
         "target": "https://openalex.org/W7220933817",
         "relation": "related_work"
       },
       {
         "source": "https://openalex.org/W7220892613",
         "target": "https://openalex.org/W7220951317",
-        "relation": "related_work"
-      },
-      {
-        "source": "https://openalex.org/W7220892613",
-        "target": "https://openalex.org/W7220959516",
-        "relation": "related_work"
-      },
-      {
-        "source": "https://openalex.org/W7220933817",
-        "target": "https://openalex.org/W7220951317",
-        "relation": "related_work"
-      },
-      {
-        "source": "https://openalex.org/W7220933817",
-        "target": "https://openalex.org/W7220946253",
         "relation": "related_work"
       },
       {
@@ -2393,22 +2386,27 @@
       },
       {
         "source": "https://openalex.org/W7220933817",
+        "target": "https://openalex.org/W7220946253",
+        "relation": "related_work"
+      },
+      {
+        "source": "https://openalex.org/W7220933817",
         "target": "https://openalex.org/W7220959516",
         "relation": "related_work"
       },
       {
+        "source": "https://openalex.org/W7220933817",
+        "target": "https://openalex.org/W7220951317",
+        "relation": "related_work"
+      },
+      {
         "source": "https://openalex.org/W7220946253",
-        "target": "https://openalex.org/W7220933817",
+        "target": "https://openalex.org/W7220892613",
         "relation": "related_work"
       },
       {
         "source": "https://openalex.org/W7220946253",
         "target": "https://openalex.org/W7220948830",
-        "relation": "related_work"
-      },
-      {
-        "source": "https://openalex.org/W7220946253",
-        "target": "https://openalex.org/W7220951317",
         "relation": "related_work"
       },
       {
@@ -2418,16 +2416,16 @@
       },
       {
         "source": "https://openalex.org/W7220946253",
-        "target": "https://openalex.org/W7220892613",
+        "target": "https://openalex.org/W7220959516",
         "relation": "related_work"
       },
       {
         "source": "https://openalex.org/W7220946253",
-        "target": "https://openalex.org/W7220959516",
+        "target": "https://openalex.org/W7220933817",
         "relation": "related_work"
       },
       {
-        "source": "https://openalex.org/W7220948830",
+        "source": "https://openalex.org/W7220946253",
         "target": "https://openalex.org/W7220951317",
         "relation": "related_work"
       },
@@ -2437,13 +2435,8 @@
         "relation": "related_work"
       },
       {
-        "source": "https://openalex.org/W7220951317",
-        "target": "https://openalex.org/W7220933817",
-        "relation": "related_work"
-      },
-      {
-        "source": "https://openalex.org/W7220951317",
-        "target": "https://openalex.org/W7220946253",
+        "source": "https://openalex.org/W7220948830",
+        "target": "https://openalex.org/W7220951317",
         "relation": "related_work"
       },
       {
@@ -2453,7 +2446,27 @@
       },
       {
         "source": "https://openalex.org/W7220951317",
+        "target": "https://openalex.org/W7220946253",
+        "relation": "related_work"
+      },
+      {
+        "source": "https://openalex.org/W7220951317",
         "target": "https://openalex.org/W7220959516",
+        "relation": "related_work"
+      },
+      {
+        "source": "https://openalex.org/W7220951317",
+        "target": "https://openalex.org/W7220933817",
+        "relation": "related_work"
+      },
+      {
+        "source": "https://openalex.org/W7220959516",
+        "target": "https://openalex.org/W7220892613",
+        "relation": "related_work"
+      },
+      {
+        "source": "https://openalex.org/W7220959516",
+        "target": "https://openalex.org/W7220946253",
         "relation": "related_work"
       },
       {
@@ -2464,21 +2477,16 @@
       {
         "source": "https://openalex.org/W7220959516",
         "target": "https://openalex.org/W7220951317",
-        "relation": "related_work"
-      },
-      {
-        "source": "https://openalex.org/W7220959516",
-        "target": "https://openalex.org/W7220946253",
-        "relation": "related_work"
-      },
-      {
-        "source": "https://openalex.org/W7220959516",
-        "target": "https://openalex.org/W7220892613",
         "relation": "related_work"
       },
       {
         "source": "https://openalex.org/W7221010493",
         "target": "https://openalex.org/W7220892613",
+        "relation": "related_work"
+      },
+      {
+        "source": "https://openalex.org/W7221029331",
+        "target": "https://openalex.org/W7220946253",
         "relation": "related_work"
       },
       {
@@ -2492,24 +2500,14 @@
         "relation": "related_work"
       },
       {
-        "source": "https://openalex.org/W7221029331",
-        "target": "https://openalex.org/W7220946253",
+        "source": "https://openalex.org/W7221037842",
+        "target": "https://openalex.org/W7220892613",
         "relation": "related_work"
       },
       {
         "source": "https://openalex.org/W7221037842",
         "target": "https://openalex.org/W7220951317",
         "relation": "related_work"
-      },
-      {
-        "source": "https://openalex.org/W7221037842",
-        "target": "https://openalex.org/W7220892613",
-        "relation": "related_work"
-      },
-      {
-        "source": "https://openalex.org/W7250241878",
-        "target": "https://openalex.org/W1480663984",
-        "relation": "cites"
       },
       {
         "source": "https://openalex.org/W7250241878",
@@ -2519,6 +2517,11 @@
       {
         "source": "https://openalex.org/W7250241878",
         "target": "https://openalex.org/W1984844785",
+        "relation": "cites"
+      },
+      {
+        "source": "https://openalex.org/W7250241878",
+        "target": "https://openalex.org/W1480663984",
         "relation": "cites"
       },
       {
@@ -2573,17 +2576,17 @@
       },
       {
         "source": "https://openalex.org/W7251843349",
+        "target": "https://openalex.org/W239833042",
+        "relation": "cites"
+      },
+      {
+        "source": "https://openalex.org/W7251843349",
         "target": "https://openalex.org/W1205215586",
         "relation": "cites"
       },
       {
         "source": "https://openalex.org/W7251843349",
         "target": "https://openalex.org/W1641003075",
-        "relation": "cites"
-      },
-      {
-        "source": "https://openalex.org/W7251843349",
-        "target": "https://openalex.org/W239833042",
         "relation": "cites"
       },
       {
