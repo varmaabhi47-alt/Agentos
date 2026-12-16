@@ -106,8 +106,9 @@ def extract_named_research_sections(full_text):
         elif name in ("conclusion","conclusions","concluding remarks"):
             kind="conclusion"
         elif name in ("methods","materials and methods","materials methods","methodology",
-          "research methodology","proposed method","proposed approach","methodological approach",
-          "experimental methods","model architecture","algorithm design","implementation details"):
+          "research methodology","proposed method","proposed approach","methodological approach","approach",
+          "methods and materials","materials & methods","method and materials","experimental methods",
+          "experimental setup","data and methods","model development","model architecture","algorithm design","implementation details"):
             kind="methods"
         elif name in ("introduction","background","literature review","related work","results",
           "results and discussion","findings","experiments","evaluation","case study",
