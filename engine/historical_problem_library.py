@@ -29,7 +29,8 @@ def load_state(path: Path) -> dict:
         slot = int(value.get("search_slot", 0))
         return {"next_start_year": max(1600, min(start, date.today().year)),
                 "next_end_year": max(1600, min(end, date.today().year)),
-                "search_slot": max(0, min(slot, len(SEARCH_TERMS)-1))}
+                "search_slot": max(0, min(slot, len(SEARCH_TERMS)-1)),
+                "exhausted": bool(value.get("exhausted", False))}
     except (OSError, ValueError, TypeError, AttributeError):
         year = date.today().year
         return {"next_start_year": year, "next_end_year": year, "search_slot": 0}
