@@ -360,7 +360,7 @@ def _target_pdf_sections(text):
         if matched:
             current=matched
             continue
-        if re.match(r"^(references|bibliography|acknowledg(e)?ments|appendix)\b",low):
+        if re.match(r"^(references|bibliography|acknowledg(e)?ments|appendix)\b",normalized):
             current=None
         if current and value:
             found[current].append(value)
