@@ -1,6 +1,6 @@
 """Free public research-source adapters with bounded open-access PDF extraction."""
 from __future__ import annotations
-import json, time, urllib.error, urllib.parse, urllib.request, xml.etree.ElementTree as ET
+import json, re, time, urllib.error, urllib.parse, urllib.request, xml.etree.ElementTree as ET
 from datetime import date, datetime, timedelta
 from email.utils import parsedate_to_datetime
 
