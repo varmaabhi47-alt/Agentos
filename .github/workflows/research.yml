@@ -43,10 +43,8 @@ jobs:
         run: python eval/runner.py
       - name: Fetch and analyse real research
         env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           GROQ_MODEL: openai/gpt-oss-120b
-          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
         run: |
           DAYS="${{ github.event.inputs.days || '7' }}"
           LIMIT="${{ github.event.inputs.limit || '100' }}"
