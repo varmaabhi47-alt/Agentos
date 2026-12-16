@@ -419,29 +419,63 @@ def fetch_all(days=7,limit=100):
     return list(merged.values()),errors
 
 def _target_pdf_sections(text):
-    """Extract and prioritize Methods, Limitations and Discussion sections from PDF text."""
-    headings={"methods":("methods","materials and methods","methods and materials","methodology","experimental methods"),
-      "limitations":("limitations","study limitations","limitations and future work","limitations and future research"),
-      "discussion":("discussion","results and discussion","discussion and conclusion","discussion and conclusions")}
+    """Extract section-aware evidence, including common journal heading variants."""
+    headings={
+      "methods":("methods","materials and methods","methods and materials","methodology","experimental methods"),
+      "limitations":("limitations","study limitations","research limitations","research limitations/implications",
+        "limitations and future work","limitations and future research","limitations and future directions",
+        "strengths and limitations","limitations and implications","study limitations and implications"),
+      "future_work":("future work","future research","future directions","directions for future research",
+        "recommendations for future research"),
+      "discussion":("discussion","results and discussion","discussion and conclusion","discussion and conclusions"),
+      "conclusion":("conclusion","conclusions","concluding remarks","summary and conclusion")}
     lines=(text or "").splitlines()
     found={key:[] for key in headings}
     current=None
     for line in lines:
         value=" ".join(line.strip().split()).strip(" .:-")
-        low=value.casefold()
-        normalized=re.sub(r"^\d+(?:\.\d+)*\s+","",low).strip(" .:-")
-        matched=None
+        normalized=re.sub(r"^\\d+(?:\\.\\d+)*\\s+","",value.casefold()).strip(" .:-")
+        matched=None; body_inline=""
         for section,names in headings.items():
-            if normalized in names or any(normalized.startswith(name+" ") for name in names):
-                matched=section; break
+            for name in sorted(names,key=len,reverse=True):
+                if normalized==name:
+                    matched=section; break
+                if normalized.startswith(name+" "):
+                    matched=section
+                    body_inline=value[len(name):].strip(" .:-")
+                    break
+            if matched: break
         if matched:
             current=matched
+            if body_inline: found[current].append(body_inline)
             continue
-        if re.match(r"^(references|bibliography|acknowledg(e)?ments|appendix)\b",normalized):
+        if re.match(r"^(references|bibliography|acknowledg(e)?ments|appendix|supplementary material)\\b",normalized):
             current=None
         if current and value:
             found[current].append(value)
-    return {k:"\n".join(v)[:12000] for k,v in found.items() if v}
+    return {k:"\\n".join(v)[:12000] for k,v in found.items() if v}
+
+
+def select_limitations_full_text_papers(papers,max_documents=5):
+    """Prioritize OA full-text papers most likely to contain explicit limitations."""
+    markers=("limitation","limitations","future work","future research","future direction",
+      "research gap","remain challenging","remains challenging","remain difficult","remains difficult",
+      "cannot","unable to","lack of","insufficient","inadequate","not well understood",
+      "single-centre","single center","cross-sectional","self-reported","generalizability")
+    ranked=[]
+    for index,paper in enumerate(papers):
+        if not paper.get("full_text_pdf_url"):
+            continue
+        abstract=(paper.get("abstract") or "").casefold()
+        title=(paper.get("title") or "").casefold()
+        hits=sum(1 for marker in markers if marker in abstract)
+        title_hits=sum(1 for marker in markers if marker in title)
+        ranked.append((hits*3+title_hits*2,int(bool(paper.get("open_access"))),
+          str(paper.get("date") or ""),-index,paper))
+    ranked.sort(key=lambda row:(row[0],row[1],row[2],row[3]),reverse=True)
+    cap=max(0,min(int(max_documents),5))
+    return [row[4] for row in ranked[:cap]]
+
 
 def fetch_open_access_full_text(papers,max_documents=5):
     """Read only openly linked PDFs and retain targeted scientific sections."""
