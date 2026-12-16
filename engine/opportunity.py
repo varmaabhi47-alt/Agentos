@@ -23,6 +23,17 @@ def _title_task_alignment(problem_title, method_title):
     shared=left & right
     return min(20,len(shared)*4),sorted(shared)
 
+def _task_terms(text):
+    """Extract concrete task/mechanism terms; discard generic research vocabulary."""
+    ignored={"the","and","for","with","from","into","among","using","study","analysis",
+      "effect","impact","empirical","evidence","research","new","based","approach",
+      "method","methods","model","models","paper","case","a","an","of","in","on","to",
+      "problem","problems","challenge","challenges","remain","remains","difficult",
+      "challenging","lack","limited","significant","results","result","proposed",
+      "used","use","using","we","our","their","this","that","these","those",
+      "data","paper","study","work","also","can","may","could","would","should"}
+    return {w for w in __import__("re").findall(r"[a-z][a-z0-9-]{3,}",(text or "").casefold()) if w not in ignored}
+
 def score_candidate(candidate, papers_by_url):
     """Attach a 0-100 heuristic score and explicit score components."""
     a=papers_by_url.get(candidate.get("problem_url"),{})
@@ -31,9 +42,21 @@ def score_candidate(candidate, papers_by_url):
     lexical=float(candidate.get("lexical_overlap") or 0)
     title_alignment, shared_title_terms = _title_task_alignment(a.get("title") or candidate.get("problem_paper"),
                                                                   b.get("title") or candidate.get("method_paper"))
+    problem_task_terms=_task_terms(candidate.get("problem_statement",""))
+    method_task_terms=_task_terms(candidate.get("candidate_method_statement",""))
+    shared_task_terms=sorted(problem_task_terms & method_task_terms)
+    direct_bridge=any(path.get("bridge_type")=="shared_concept" for path in candidate.get("transfer_paths",[]))
+    # A curated bridge is a search lead, not evidence of a usable transfer.
+    # Give it full weight only when the actual task wording also aligns.
+    curated_bridge=any(path.get("bridge_type")=="curated_method_transfer" for path in candidate.get("transfer_paths",[]))
+    grounded_bridge_points=(20 if direct_bridge else (20 if curated_bridge and
+      (len(shared_task_terms)>=2 or title_alignment>=4) else (8 if curated_bridge else 0)))
+    ai_review_eligible=bool(direct_bridge or (curated_bridge and
+      (len(shared_task_terms)>=2 or title_alignment>=4)))
     score_parts={
       "specific_problem_method_title_alignment":title_alignment,
-      "explicit_phrase_grounded_transfer_bridge":min(35,bridge_count*20),
+      "problem_method_task_term_alignment":min(15,len(shared_task_terms)*5),
+      "explicit_phrase_grounded_transfer_bridge":min(35,bridge_count*grounded_bridge_points),
       "problem_method_text_alignment":min(15,round(lexical*75)),
       "cross_field_transfer":15 if candidate.get("problem_field","").casefold()!=candidate.get("method_field","").casefold() else 0,
       "problem_and_method_cues":10,
@@ -83,6 +106,14 @@ def score_candidate(candidate, papers_by_url):
     if score_parts["open_access_full_text_potential"]: reasons.append("both papers expose an open PDF link")
     if not reasons: reasons.append("abstract cue and cross-field match only")
     candidate["shared_title_task_terms"]=shared_title_terms
+    candidate["shared_problem_method_task_terms"]=shared_task_terms
+    candidate["transfer_evidence_tier"]=("direct_shared_concept" if direct_bridge else
+      ("curated_bridge_with_task_alignment" if ai_review_eligible else
+       ("curated_bridge_only" if curated_bridge else "unclassified")))
+    candidate["ai_review_eligible"]=ai_review_eligible
+    candidate["ai_review_eligibility_reason"]=("direct phrase-grounded shared method concept" if direct_bridge else
+      ("curated bridge plus concrete task overlap" if ai_review_eligible else
+       "insufficient task-specific overlap; retain as a low-priority lead without spending an AI call"))
     candidate["opportunity_score"]=score
     candidate["score_components"]=score_parts
     candidate["score_reasons"]=reasons
@@ -92,7 +123,7 @@ def score_candidate(candidate, papers_by_url):
 def rank_candidates(candidates,papers):
     by_url={p.get("url"):p for p in papers if p.get("url")}
     ranked=[score_candidate(dict(c),by_url) for c in candidates]
-    return sorted(ranked,key=lambda c:(c.get("opportunity_score",0),c.get("lexical_overlap",0)),reverse=True)
+    return sorted(ranked,key=lambda c:(bool(c.get("ai_review_eligible")),c.get("opportunity_score",0),c.get("lexical_overlap",0)),reverse=True)
 
 def select_full_text_papers(candidates,papers,max_documents=5):
     """Select distinct OA papers participating in the best pairs, within a hard cap."""
