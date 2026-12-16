@@ -1,5 +1,5 @@
 import unittest
-from engine.structural_abstractor import abstract_problem
+from engine.structural_abstractor import abstract_problem, select_diverse_structural_abstractions
 
 class StructuralAbstractorTests(unittest.TestCase):
     def test_wearable_ecg_extracts_only_explicit_noise_and_dropouts(self):
@@ -40,6 +40,37 @@ class StructuralAbstractorTests(unittest.TestCase):
           "The intervention remains difficult to evaluate across several clinical settings.")
         self.assertFalse(result["is_abstractable"])
         self.assertEqual(result["reject_reason"],"no_supported_structural_bottleneck")
+
+
+    def test_explicit_missing_labels_and_resolution_are_detected(self):
+        labels=abstract_problem("Image classification","Computer Science",
+          "The lack of labels and insufficient annotations make reliable classification difficult.")
+        resolution=abstract_problem("Environmental mapping","Earth Science",
+          "Coarse-resolution observations limit accurate spatial prediction across regions.")
+        self.assertIn("missing_or_weak_labels",{x["bottleneck"] for x in labels["structural_bottlenecks"]})
+        self.assertIn("coarse_or_limited_resolution",{x["bottleneck"] for x in resolution["structural_bottlenecks"]})
+
+    def test_single_modality_and_black_box_are_explicit_structural_cues(self):
+        result=abstract_problem("Multimodal analysis","Computer Science",
+          "Existing systems remain limited to single-modality inputs and rely on black-box models.")
+        names={x["bottleneck"] for x in result["structural_bottlenecks"]}
+        self.assertIn("single_modality_information",names)
+        self.assertIn("model_opacity_interpretability",names)
+
+    def test_selection_prefers_bottleneck_diversity_and_is_bounded(self):
+        def item(title, sentence, kinds):
+            return {"is_abstractable":True,"structural_bottlenecks":[{"bottleneck":x} for x in kinds],
+              "source_evidence":{"title":title,"problem_sentence":sentence}}
+        candidates=[
+          item("A","Repeated noise bottleneck sentence",["sparse_noisy_observations"]),
+          item("B","Labels and resolution bottleneck sentence",["missing_or_weak_labels","coarse_or_limited_resolution"]),
+          item("C","Another noise bottleneck sentence",["sparse_noisy_observations"]),
+          item("D","Single modality bottleneck sentence",["single_modality_information"])]
+        chosen=select_diverse_structural_abstractions(candidates,3)
+        kinds={x["bottleneck"] for item in chosen for x in item["structural_bottlenecks"]}
+        self.assertEqual(len(chosen),3)
+        self.assertIn("missing_or_weak_labels",kinds)
+        self.assertIn("single_modality_information",kinds)
 
     def test_short_sentence_rejected(self):
         self.assertEqual(abstract_problem("x","x","Too short")["reject_reason"],
