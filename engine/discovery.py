@@ -80,6 +80,7 @@ CONCEPTS = {
         "queueing theory", "queuing theory", "facility location",
         "supply chain optimization", "supply chain optimisation",
     ),
+    "distributed computing": ("distributed computing", "parallel computing", "distributed optimization", "distributed optimisation", "edge computing"),
     "network science": (
         "network science", "complex network", "complex networks",
         "network topology", "community detection", "network centrality",
