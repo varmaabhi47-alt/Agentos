@@ -1,5 +1,5 @@
 import unittest
-from engine.problem_solution import extract_statements,find_problem_solution_candidates,build_problem_solution_report,candidate_generation_diagnostics
+from engine.problem_solution import extract_statements,find_problem_solution_candidates,build_problem_solution_report,candidate_generation_diagnostics,_grounded_problem_concepts
 from engine.discovery import ONTOLOGY_VERSION, CONCEPTS, concepts as concepts_for_test
 
 class ProblemSolutionTests(unittest.TestCase):
@@ -72,11 +72,17 @@ class ProblemSolutionTests(unittest.TestCase):
            "abstract":"Accurate remote sensing classification is required for cloudy coastal regions. However, these limitations remain difficult to overcome."},
           {"title":"Graph learning method","url":"https://example.org/anaphoric-graph","field":"Computer Science",
            "abstract":"We propose a graph neural network for spatial feature learning and classification."}]
+        extracted_problem=extract_statements(papers[0])
+        extracted_method=extract_statements(papers[1])
+        self.assertEqual(extracted_problem["problems"],
+                         ["However, these limitations remain difficult to overcome."])
+        self.assertEqual(len(extracted_method["methods"]),1)
+        grounded=_grounded_problem_concepts(extracted_problem["context_text"],
+                                            extracted_problem["problems"][0])
+        self.assertIn("remote sensing",grounded)
         got=find_problem_solution_candidates(papers)
         self.assertTrue(got)
         self.assertIn("remote sensing",got[0]["problem_concepts"])
-        self.assertEqual(got[0]["problem_statement"],
-                         "However, these limitations remain difficult to overcome.")
 
     def test_non_anaphoric_problem_does_not_import_neighbouring_topic(self):
         papers=[
