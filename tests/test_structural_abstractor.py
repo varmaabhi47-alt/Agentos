@@ -72,6 +72,17 @@ class StructuralAbstractorTests(unittest.TestCase):
         self.assertIn("missing_or_weak_labels",kinds)
         self.assertIn("single_modality_information",kinds)
 
+    def test_common_research_limitations_are_abstracted_explicitly(self):
+        sentence=("The study is limited by its cross-sectional design, reliance on "
+          "self-reported measures and focus on a single regional context.")
+        result=abstract_problem("Student anxiety survey","Education",sentence)
+        names={x["bottleneck"] for x in result["structural_bottlenecks"]}
+        self.assertIn("cross_sectional_design_constraint",names)
+        self.assertIn("self_report_measurement_bias",names)
+        self.assertIn("limited_external_validity",names)
+        self.assertIn("transportability analysis",result["semantic_query"])
+        self.assertIn('"measurement invariance"',result["boolean_query"])
+
     def test_short_sentence_rejected(self):
         self.assertEqual(abstract_problem("x","x","Too short")["reject_reason"],
           "problem_sentence_too_short")
