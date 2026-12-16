@@ -4,6 +4,7 @@ on:
     branches: [main]
     paths:
       - "engine/**"
+      - "tests/**"
       - "run.py"
       - "docs/**"
       - "eval/**"
