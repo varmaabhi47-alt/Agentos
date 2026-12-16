@@ -1,5 +1,8 @@
 """Zero-cost AI reasoning: Gemini, Groq, then OpenRouter free tiers.
 
+Only candidates marked AI-review-eligible by deterministic task-evidence screening
+are sent to a provider; broad curated bridges remain visible but do not consume calls.
+
 No paid model IDs, paid fallbacks, or billing activation are used. API access and
 quotas depend on the user's eligibility and the provider's current free-tier limits.
 """
