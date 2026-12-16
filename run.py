@@ -1,4 +1,5 @@
 import argparse, json
+from datetime import datetime, timezone
 from pathlib import Path
 from engine.problem_solution import build_problem_solution_report, find_problem_solution_candidates
 from engine.opportunity import rank_candidates, select_full_text_papers, opportunity_stats
@@ -7,12 +8,32 @@ from engine.structural_abstractor import abstract_problem, select_diverse_struct
 from engine.method_index import load_method_index, refresh_method_index, write_method_index, load_method_index_state, write_method_index_state
 from engine.problem_solution import extract_statements
 
+def write_checkpoint(root, stage, papers, errors, **extra):
+    """Persist a small, source-grounded progress marker for interrupted scans."""
+    payload = {
+        "updated_at": datetime.now(timezone.utc).isoformat(),
+        "stage": stage,
+        "paper_count": len(papers),
+        "source_counts": {
+            source: sum(1 for paper in papers if paper.get("source") == source)
+            for source in sorted({paper.get("source", "Unknown") for paper in papers})
+        },
+        "error_count": len(errors),
+        "errors": errors[-20:],
+        **extra,
+    }
+    (root / ".run-checkpoint.json").write_text(
+        json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8"
+    )
+
+
 def main():
     parser=argparse.ArgumentParser(description="Find cross-field research methods that may address stated research problems.")
     parser.add_argument("--days",type=int,default=7); parser.add_argument("--limit",type=int,default=100)
     args=parser.parse_args(); days=max(1,min(args.days,30)); limit=max(1,min(args.limit,100))
     papers,errors=fetch_all(days=days,limit=limit)
     root=Path(__file__).parent
+    write_checkpoint(root, "sources_fetched", papers, errors, days=days, limit=limit)
     index_path=root/"data"/"method_index.jsonl"
     state_path=root/"data"/"method_index_state.json"
     indexed=load_method_index(index_path)
@@ -53,6 +74,8 @@ def main():
             paper["full_text_status"]=fetched.get("full_text_status","not_attempted")
             paper["full_text_sections"]=fetched.get("full_text_sections",{})
             paper["full_text_extraction_mode"]=fetched.get("full_text_extraction_mode","")
+    write_checkpoint(root, "full_text_extraction_finished", papers, errors,
+      full_text_selected=len(selected), full_text_extracted=sum(1 for p in selected if p.get("full_text_status")=="extracted"))
     # Structural retrieval runs only for explicitly abstractable problem cues.
     # Semantic and Boolean queries are separate OpenAlex requests, capped at
     # three problem sentences (six requests maximum) and eight records/request.
@@ -107,9 +130,14 @@ def main():
     structural_stats["method_statement_records_accepted"]=len(accepted_structural)
     structural_stats["returned_records_rejected_without_method_statement"]=(
       structural_stats["records_returned"]-len(accepted_structural))
+    write_checkpoint(root, "structural_retrieval_finished", papers, errors,
+      structural_method_records=len(accepted_structural),
+      selected_problem_sentences=len(structural_abstractions))
     # Only after full-text extraction do we construct problem/method pairs.
-    abstract_candidates=rank_candidates(find_problem_solution_candidates(papers),papers)
-    final_candidates=rank_candidates(find_problem_solution_candidates(papers),papers)
+    # Generate this expensive cross-field candidate set once and reuse it.
+    generated_candidates=find_problem_solution_candidates(papers)
+    abstract_candidates=rank_candidates(generated_candidates,papers)
+    final_candidates=abstract_candidates
     screening=opportunity_stats(papers,abstract_candidates,selected,source_limit=limit)
     section_audits=[extract_statements(p) for p in selected]
     screening["limitations_first"]={
@@ -117,6 +145,7 @@ def main():
       "full_text_candidates_available":sum(1 for p in papers if p.get("source") in {"OpenAlex","arXiv","Europe PMC"} and (p.get("full_text_pdf_url") or p.get("full_text_xml_url"))),
       "pdf_candidates_available":sum(1 for p in papers if p.get("source") in {"OpenAlex","arXiv","Europe PMC"} and p.get("full_text_pdf_url")),
       "pdf_documents_selected":len(selected),
+      "full_text_documents_selected":len(selected),
       "full_text_extracted":sum(1 for p in selected if p.get("full_text_status")=="extracted"),
       "dedicated_limitations_sections_found":sum(1 for x in section_audits if x.get("dedicated_limitations_sections_found")),
       "dedicated_limitations_statements_found":sum(1 for x in section_audits for source in x.get("problem_evidence_sources",{}).values() if source=="dedicated_limitations"),
@@ -130,6 +159,9 @@ def main():
     screening["structural_query_retrieval"]=structural_stats
     screening["recent_problem_source_records"]=max(0,len(papers)-len(indexed)-len(accepted_structural))
     report=build_problem_solution_report(papers,errors,days,screening)
+    write_checkpoint(root, "report_generated", papers, errors,
+      candidate_count=len(report.get("problem_solution_candidates", [])),
+      ontology_version=report.get("ontology_version"))
     out=root/"data"/"latest.json"; out.parent.mkdir(parents=True,exist_ok=True)
     out.write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding="utf-8")
     audit={"generated_at":report.get("generated_at"),"ontology_version":report.get("ontology_version"),
