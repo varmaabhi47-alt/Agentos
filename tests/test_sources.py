@@ -5,6 +5,7 @@ import urllib.parse
 from unittest import mock
 import urllib.error
 
+from engine import sources
 from engine.sources import _get, fetch_openalex_references, fetch_openalex, fetch_europe_pmc
 
 class SourceRetryTests(unittest.TestCase):
