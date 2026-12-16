@@ -86,7 +86,7 @@ def fetch_openalex(days=7,limit=100):
         primary=_topic_record(topic)
         output.append({"id":item.get("id",""),"source":"OpenAlex","title":(item.get("title") or "").strip(),
           "date":item.get("publication_date") or "","url":(item.get("ids") or {}).get("doi") or item.get("id",""),
-          "doi":item.get("doi") or "","authors":[a for a in authors[:8] if a],
+          "doi":item.get("doi") or "","pmid":(item.get("ids") or {}).get("pmid",""),"pmcid":(item.get("ids") or {}).get("pmcid",""),"authors":[a for a in authors[:8] if a],
           "field":(topic.get("field") or {}).get("display_name","Unclassified"),
           "primary_topic":primary,"topics":topic_rows,
           "topic_names":[t["name"] for t in topic_rows if t.get("name")],
@@ -134,6 +134,59 @@ def fetch_arxiv(days=7,limit=100):
           "primary_topic":{},"abstract":" ".join((entry.findtext("a:summary",default="",namespaces=ns) or "").split()),
           "open_access":True,"full_text_pdf_url":"https://arxiv.org/pdf/"+ident.rsplit("/",1)[-1],
           "full_text":"","full_text_status":"not_attempted","referenced_works":[],"related_works":[],"cited_by_count":0})
+    return output
+
+
+def fetch_europe_pmc(days=7,limit=100):
+    """Fetch recent life-science papers and preprints from Europe PMC.
+
+    Metadata/abstract search is public and keyless. Full text is only linked
+    when Europe PMC explicitly marks a PDF as Open Access; no paywall bypass.
+    """
+    today=date.today()
+    since=today-timedelta(days=max(1,days))
+    query=f"FIRST_PDATE:[{since.isoformat()} TO {today.isoformat()}]"
+    params={"query":query,"format":"json","resultType":"core",
+      "pageSize":str(min(max(int(limit),1),100)),"sort":"FIRST_PDATE desc"}
+    payload=json.loads(_get("https://www.ebi.ac.uk/europepmc/webservices/rest/search?"+
+      urllib.parse.urlencode(params)).decode())
+    output=[]
+    for item in (payload.get("resultList") or {}).get("result",[]):
+        published=(item.get("firstPublicationDate") or item.get("firstIndexDate") or
+          item.get("publicationDate") or "")
+        if published:
+            try:
+                if date.fromisoformat(published[:10])>today: continue
+            except ValueError:
+                published=""
+        links=((item.get("fullTextUrlList") or {}).get("fullTextUrl") or [])
+        pdf_url=""
+        for link in links:
+            if (str(link.get("availability","")).casefold()=="open access" and
+                str(link.get("documentStyle","")).casefold()=="pdf" and
+                str(link.get("url","")).startswith("https://")):
+                pdf_url=link["url"]
+                break
+        doi=(item.get("doi") or "").strip()
+        source_id=(item.get("id") or "").strip()
+        record_source=(item.get("source") or "MED").strip()
+        pmid=(item.get("pmid") or "").strip()
+        pmcid=(item.get("pmcid") or "").strip()
+        article_url=("https://doi.org/"+doi if doi else
+          (f"https://europepmc.org/article/{record_source}/{source_id}" if source_id else ""))
+        abstract=re.sub(r"<[^>]+>"," ",item.get("abstractText") or "")
+        abstract=" ".join(abstract.replace("&lt;","<").replace("&gt;",">").split())
+        authors=(item.get("authorString") or "").split(", ")
+        output.append({"id":f"EuropePMC:{record_source}:{source_id}" if source_id else article_url,
+          "source":"Europe PMC","title":" ".join((item.get("title") or "").split()),
+          "date":published[:10] if published else "","url":article_url,"doi":doi,
+          "pmid":pmid,"pmcid":pmcid,"authors":authors[:8],
+          "field":"Life Sciences","topics":[],"topic_names":[],
+          "primary_topic":{},"abstract":abstract,
+          "open_access":str(item.get("isOpenAccess","")).upper()=="Y",
+          "full_text_pdf_url":pdf_url,"full_text":"","full_text_status":"not_attempted",
+          "referenced_works":[],"related_works":[],
+          "cited_by_count":int(item.get("citedByCount") or 0)})
     return output
 
 def fetch_openalex_references(papers,max_references=20):
@@ -197,13 +250,13 @@ def fetch_openalex_references(papers,max_references=20):
 
 def fetch_all(days=7,limit=100):
     papers=[]; errors=[]
-    for name,fn in (("OpenAlex",fetch_openalex),("arXiv",fetch_arxiv)):
+    for name,fn in (("OpenAlex",fetch_openalex),("arXiv",fetch_arxiv),("Europe PMC",fetch_europe_pmc)):
         try: papers.extend(fn(days=days,limit=limit))
         except Exception as exc: errors.append({"source":name,"error":f"{type(exc).__name__}: {exc}"})
         time.sleep(3)
     unique={}
     for p in papers:
-        key=p.get("doi") or p.get("id") or p.get("url")
+        key=p.get("doi") or p.get("pmid") or p.get("id") or p.get("url")
         if key and key not in unique and p.get("title"): unique[key]=p
     base=list(unique.values())
     try:
