@@ -2,13 +2,33 @@ import argparse, json
 from pathlib import Path
 from engine.problem_solution import build_problem_solution_report, find_problem_solution_candidates
 from engine.opportunity import rank_candidates, select_full_text_papers, opportunity_stats
-from engine.sources import fetch_all, fetch_open_access_full_text
+from engine.sources import fetch_all, fetch_openalex_method_backfill, fetch_open_access_full_text
+from engine.method_index import load_method_index, refresh_method_index, write_method_index
+from engine.problem_solution import extract_statements
 
 def main():
     parser=argparse.ArgumentParser(description="Find cross-field research methods that may address stated research problems.")
     parser.add_argument("--days",type=int,default=7); parser.add_argument("--limit",type=int,default=100)
     args=parser.parse_args(); days=max(1,min(args.days,30)); limit=max(1,min(args.limit,100))
     papers,errors=fetch_all(days=days,limit=limit)
+    root=Path(__file__).parent
+    index_path=root/"data"/"method_index.jsonl"
+    indexed=load_method_index(index_path)
+    try:
+        historical=fetch_openalex_method_backfill(limit=100,min_age_days=180,max_age_days=1095)
+        indexed,index_stats=refresh_method_index(indexed,historical,extract_statements)
+        write_method_index(index_path,indexed)
+    except Exception as exc:
+        index_stats={"indexed_method_papers":len(indexed),"added":0,"updated":0,
+          "error":f"{type(exc).__name__}: {str(exc)[:300]}"}
+    recent_keys={(p.get("doi") or p.get("id") or p.get("url")) for p in papers}
+    for method_paper in indexed:
+        key=method_paper.get("doi") or method_paper.get("id") or method_paper.get("url")
+        if key and key not in recent_keys:
+            papers.append(method_paper)
+            recent_keys.add(key)
+    # Recent problem retrieval remains 7 days by default; established methods
+    # are supplied by the separately persisted 6-36 month method index.
     # Cheap abstract/metadata screen first: no PDF downloads and no model calls here.
     abstract_candidates=rank_candidates(find_problem_solution_candidates(papers),papers)
     selected=select_full_text_papers(abstract_candidates,papers,max_documents=5)
@@ -27,13 +47,25 @@ def main():
             paper["full_text_status"]=fetched.get("full_text_status","not_attempted")
     final_candidates=rank_candidates(find_problem_solution_candidates(papers),papers)
     screening=opportunity_stats(papers,abstract_candidates,selected,source_limit=limit)
+    screening["persistent_method_index"]=index_stats
     report=build_problem_solution_report(papers,errors,days,screening)
-    out=Path(__file__).parent/"data"/"latest.json"; out.parent.mkdir(parents=True,exist_ok=True)
+    out=root/"data"/"latest.json"; out.parent.mkdir(parents=True,exist_ok=True)
     out.write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding="utf-8")
+    audit={"generated_at":report.get("generated_at"),"ontology_version":report.get("ontology_version"),
+      "sample_policy":"Deterministic capped audit sample; records are source-derived and not AI-reviewed unless stated.",
+      "unresolved_problem_cues":report.get("candidate_generation_diagnostics",{}).get("unmapped_problem_examples",[])[:50],
+      "rejected_method_cue_sentences":report.get("candidate_generation_diagnostics",{}).get("unmapped_method_examples",[])[:50],
+      "gated_out_pairs":[{"problem_paper":c.get("problem_paper"),"method_paper":c.get("method_paper"),
+        "problem_field":c.get("problem_field"),"method_field":c.get("method_field"),
+        "evidence_tier":c.get("transfer_evidence_tier"),"reason":c.get("ai_review_eligibility_reason"),
+        "problem_statement":c.get("problem_statement"),"method_statement":c.get("candidate_method_statement")}
+        for c in report.get("problem_solution_candidates",[]) if not c.get("ai_review_eligible")][:50]}
+    audit_path=root/"data"/"audit"/"latest.json"; audit_path.parent.mkdir(parents=True,exist_ok=True)
+    audit_path.write_text(json.dumps(audit,ensure_ascii=False,indent=2),encoding="utf-8")
     print(json.dumps({k:report[k] for k in (
       "generated_at","status","paper_count","full_text_paper_count","papers_with_problem_statements",
       "papers_with_method_statements","candidate_count","ai_reasoning","opportunity_screening",
-      "source_counts","source_errors")},indent=2))
+      "source_counts","source_errors","selection_funnel")},indent=2))
     return 0 if report["status"] in ("complete","partial") else 1
 
 if __name__=="__main__": raise SystemExit(main())
