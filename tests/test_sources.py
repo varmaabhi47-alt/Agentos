@@ -22,9 +22,9 @@ class SourceRetryTests(unittest.TestCase):
         failed = urllib.error.HTTPError(
             "https://export.arxiv.org/api/query", 500, "Internal Server Error", {}, None
         )
-        with mock.patch("urllib.request.urlopen", side_effect=[failed, io.BytesIO(b"ok")]) as opened, \\
-             mock.patch("engine.sources.time.sleep") as sleep:
-            self.assertEqual(_get("https://export.arxiv.org/api/query"), b"ok")
+        with mock.patch("urllib.request.urlopen", side_effect=[failed, io.BytesIO(b"ok")]) as opened:
+            with mock.patch("engine.sources.time.sleep") as sleep:
+                self.assertEqual(_get("https://export.arxiv.org/api/query"), b"ok")
         self.assertEqual(opened.call_count, 2)
         sleep.assert_called_once_with(3)
 
