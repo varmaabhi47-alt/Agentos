@@ -192,11 +192,24 @@ def find_problem_solution_candidates(papers,limit=30):
                     score,shared=_similarity(problem,method)
                     mconcepts={k:v for k,v in concepts(method).items() if k in METHOD_CONCEPTS}
                     bridges=transfer_bridges(pconcepts,mconcepts)
+                    # Limitation-specific bridges are allowed only when the
+                    # problem phrase and the solution method family are both
+                    # explicitly present in their respective source sentences.
+                    structural=abstract_problem(pa.get("title",""),fa,problem)
+                    if structural.get("is_abstractable"):
+                        for bottleneck in structural.get("structural_bottlenecks",[]):
+                            for family in bottleneck.get("candidate_method_families",[]):
+                                if re.search(r"(?<![a-z0-9])"+re.escape(family)+r"(?![a-z0-9])",method,re.I):
+                                    bridges.append({"problem_concept":bottleneck["bottleneck"],
+                                      "method_concept":family,"bridge_type":"curated_method_transfer",
+                                      "problem_phrases":bottleneck.get("evidence",[]),
+                                      "method_phrases":[family],
+                                      "rationale":"Explicit limitation cue and explicit candidate method-family phrase; applicability requires scientific review."})
                     if not bridges: continue
                     bridge=sorted({x["problem_concept"]+" → "+x["method_concept"] for x in bridges})
                     output.append({"problem_paper":pa.get("title","Untitled"),"problem_url":pa.get("url",""),
                       "problem_field":fa,"problem_date":pa.get("date",""),"problem_source":pa.get("source","Unknown"),
-                      "problem_statement":problem,"structural_abstraction":abstract_problem(pa.get("title",""),fa,problem),"method_paper":pb.get("title","Untitled"),
+                      "problem_statement":problem,"structural_abstraction":structural,"method_paper":pb.get("title","Untitled"),
                       "method_url":pb.get("url",""),"method_field":fb,"method_date":pb.get("date",""),
                       "method_source":pb.get("source","Unknown"),
                       "method_citation_parents":pb.get("citation_parent_papers",[]),
