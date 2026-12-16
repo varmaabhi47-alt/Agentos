@@ -150,6 +150,9 @@ def fetch_europe_pmc(days=7,limit=100):
       "pageSize":str(min(max(int(limit),1),100)),"sort":"P_PDATE_D desc"}
     payload=json.loads(_get("https://www.ebi.ac.uk/europepmc/webservices/rest/search?"+
       urllib.parse.urlencode(params)).decode())
+    result_list=payload.get("resultList") if isinstance(payload,dict) else None
+    if not isinstance(result_list,dict) or not isinstance(result_list.get("result"),list):
+        raise RuntimeError("Europe PMC returned an incomplete search response")
     output=[]
     for item in (payload.get("resultList") or {}).get("result",[]):
         published=(item.get("firstPublicationDate") or item.get("firstIndexDate") or
