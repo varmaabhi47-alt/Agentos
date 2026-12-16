@@ -7,6 +7,7 @@ transfer; negatives encode tempting but unsupported pairings.
 import unittest
 
 from engine.problem_solution import find_problem_solution_candidates
+from engine.opportunity import rank_candidates
 
 
 BENCHMARK = [
@@ -93,6 +94,28 @@ class CandidateSelectionBenchmarkTests(unittest.TestCase):
         self.assertEqual((tp, fp, fn, tn), (4, 0, 0, 6))
         self.assertEqual(precision, 1.0)
         self.assertEqual(recall, 1.0)
+
+    def test_specific_population_and_task_title_alignment_ranks_first(self):
+        papers = [
+            {"title":"Effect of a Brief Educational Intervention on Hemovigilance Knowledge among Nursing and Allied Health Students in India",
+             "url":"problem","field":"Medicine"},
+            {"title":"Impact of an Ayushvigilance Training Module on Knowledge of Nursing and Allied Health Students in India",
+             "url":"aligned","field":"Pharmacology"},
+            {"title":"Audit Duties and Stakeholder Expectations: Evidence on the Audit Expectation Gap in India",
+             "url":"generic","field":"Business"},
+        ]
+        base = {"problem_url":"problem","problem_paper":papers[0]["title"],
+                "problem_field":"Medicine","method_field":"Other",
+                "mapped_bridges":["hemovigilance → survey methods"],
+                "lexical_overlap":0}
+        candidates = [
+            {**base,"method_url":"generic","method_paper":papers[2]["title"]},
+            {**base,"method_url":"aligned","method_paper":papers[1]["title"]},
+        ]
+        ranked = rank_candidates(candidates,papers)
+        self.assertEqual(ranked[0]["method_url"],"aligned")
+        self.assertGreater(ranked[0]["score_components"]["specific_problem_method_title_alignment"],
+                           ranked[1]["score_components"]["specific_problem_method_title_alignment"])
 
 
 if __name__ == "__main__":
