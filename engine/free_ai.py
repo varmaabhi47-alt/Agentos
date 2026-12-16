@@ -1,4 +1,4 @@
-"""Zero-cost AI reasoning: Gemini, Groq, then OpenRouter free tiers.
+"""Zero-cost AI reasoning using Groq free plan only.
 
 Only candidates marked AI-review-eligible by deterministic task-evidence screening
 are sent to a provider; broad curated bridges remain visible but do not consume calls.
@@ -66,17 +66,14 @@ def _openrouter(prompt,key):
     return content
 
 def analyse(candidates,papers,max_pairs=2):
-    credentials=[
-      ("Gemini free tier",os.environ.get("GEMINI_API_KEY","").strip()),
-      ("Groq free plan",os.environ.get("GROQ_API_KEY","").strip()),
-      ("OpenRouter free router",os.environ.get("OPENROUTER_API_KEY","").strip())]
+    credentials=[("Groq free plan",os.environ.get("GROQ_API_KEY","").strip())]
     available=[(name,key) for name,key in credentials if key]
     status={"enabled":bool(available),"provider":"None","model":"none",
       "status":"pending" if available else "not_configured",
-      "fallback_order":["Gemini free tier","Groq free plan","OpenRouter free router"],
+      "fallback_order":["Groq free plan"],
       "paid_fallback":False}
     if not available:
-      status["reason"]="Add GEMINI_API_KEY, GROQ_API_KEY, or OPENROUTER_API_KEY as GitHub Actions secrets. No paid fallback."
+      status["reason"]="Add GROQ_API_KEY as a GitHub Actions secret. This project uses Groq only; no Gemini, OpenRouter, or paid fallback."
       return candidates,status
     # Spend the small AI budget on distinct methods. Multiple methods can
     # legitimately target the same problem; excluding repeated problem papers
@@ -135,12 +132,7 @@ def analyse(candidates,papers,max_pairs=2):
     failures=[]
     for provider,key in available:
       try:
-        if provider=="Gemini free tier":
-          raw=_gemini(prompt,key); model=GEMINI_MODEL
-        elif provider=="Groq free plan":
-          raw,model=_groq(prompt,key)
-        else:
-          raw=_openrouter(prompt,key); model=OPENROUTER_MODEL
+        raw,model=_groq(prompt,key)
         parsed=json.loads(raw.strip())
         results={x.get("id"):x for x in parsed.get("analyses",[]) if isinstance(x,dict)}
         for i,c in enumerate(chosen):
