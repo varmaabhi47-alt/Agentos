@@ -15,3 +15,11 @@ jobs:
         with:
           python-version: "3.11"
       - run: python -m unittest discover -s tests -v
+      - name: Run versioned selection benchmark
+        run: python eval/runner.py
+      - name: Upload selection benchmark metrics
+        uses: actions/upload-artifact@v4
+        with:
+          name: selection-evaluation-metrics
+          path: eval/latest_metrics.json
+          if-no-files-found: error
