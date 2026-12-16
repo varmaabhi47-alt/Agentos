@@ -99,6 +99,8 @@ def extract_named_research_sections(full_text):
         name=re.sub(r"\s+"," ",match.group("title").casefold()).strip()
         if name.startswith(("references","bibliography","acknowledgement","acknowledgment","appendix")):
             kind="stop"
+        elif "limitation" in name and "future" in name:
+            kind="limitations_and_future"
         elif "limitation" in name:
             kind="limitations"
         elif "future" in name or name.startswith("directions for future"):
@@ -114,7 +116,11 @@ def extract_named_research_sections(full_text):
     for pos,(line_start,kind) in enumerate(boundaries):
         line_end=boundaries[pos+1][0] if pos+1<len(boundaries) else len(lines)
         body="\n".join(lines[line_start+1:line_end]).strip()
-        if body and kind!="stop": sections.setdefault(kind,[]).append(body)
+        if body and kind!="stop":
+            if kind=="limitations_and_future":
+                sections.setdefault("limitations",[]).append(body)
+                sections.setdefault("future_work",[]).append(body)
+            else: sections.setdefault(kind,[]).append(body)
     result={kind:"\n".join(parts) for kind,parts in sections.items()}
     for kind,parts in inline_sections.items():
         result[kind]="\n".join([*parts,result.get(kind,"")]).strip()
