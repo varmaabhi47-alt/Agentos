@@ -68,11 +68,22 @@ def _readable_english_evidence(text):
     ascii_letters = sum(ch.isascii() for ch in letters)
     return ascii_letters / len(letters) >= 0.85 and "\ufffd" not in value
 
+def _is_result_only_problem(sentence):
+    """Avoid treating a reported null/weak statistical result as an unresolved research problem."""
+    value=(sentence or "").casefold()
+    patterns=(
+        r"lack of (?:a )?significant (?:correlation|association|difference|relationship)",
+        r"no significant (?:correlation|association|difference|relationship)",
+        r"(?:correlation|association|difference|relationship) was not significant",
+        r"not statistically significant",
+    )
+    return any(re.search(pattern,value) for pattern in patterns)
+
 def extract_statements(paper):
     abstract=paper.get("abstract") or ""; full=paper.get("full_text") or ""
     text=full if len(full)>=100 else abstract; sentences=_sentences(text)
     readable=[s for s in sentences if _readable_english_evidence(s)]
-    problem_candidates=[s for s in readable if any(c in s.casefold() for c in PROBLEM_CUES)]
+    problem_candidates=[s for s in readable if any(c in s.casefold() for c in PROBLEM_CUES) and not _is_result_only_problem(s)]
     method_cue_candidates=[s for s in readable if any(c in s.casefold() for c in METHOD_CUES)]
     methods=[s for s in method_cue_candidates if (set(concepts(s)) & METHOD_CONCEPTS)]
     rejected_methods=[s for s in method_cue_candidates if not (set(concepts(s)) & METHOD_CONCEPTS)]
