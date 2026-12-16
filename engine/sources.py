@@ -577,8 +577,8 @@ def fetch_openalex_underlying_methods(survey_paper, max_methods=5, per_method=4)
     for pattern in patterns:
         for match in re.finditer(pattern, text_blob, re.I):
             for part in re.split(r",|;|\\band\\b|\\bor\\b", match.group(1), flags=re.I):
-                phrase = re.sub(r"\\([^)]*\\)", "", part).strip(" .()")
-                phrase = re.sub(r"^(?:the|a|an)\\s+", "", phrase, flags=re.I)
+                phrase = re.sub(r"\([^)]*\)", "", part).strip(" .()")
+                phrase = re.sub(r"^(?:the|a|an)\s+", "", phrase, flags=re.I)
                 if 5 <= len(phrase.split()) <= 9 and len(phrase) <= 90:
                     if phrase.casefold() not in {x.casefold() for x in phrases}:
                         phrases.append(phrase)
@@ -595,7 +595,7 @@ def fetch_openalex_underlying_methods(survey_paper, max_methods=5, per_method=4)
                 abstract = _abstract(item.get("abstract_inverted_index"))
                 if not ident or ident in seen or not title or not abstract:
                     continue
-                if re.search(r"\\b(review|survey|systematic review|meta-analysis|bibliometric)\\b", title, re.I):
+                if re.search(r"\b(review|survey|systematic review|meta-analysis|bibliometric)\b", title, re.I):
                     continue
                 # Require the queried technique to be evidenced in the primary
                 # record, not merely returned by a broad search ranking.
