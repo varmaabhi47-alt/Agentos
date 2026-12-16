@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-16T02:36:30.999123+00:00",
+  "generated_at": "2026-12-16T02:43:08.343121+00:00",
   "window_days": 7,
   "paper_count": 215,
   "ontology_version": "2.6",
@@ -11,10 +11,10 @@
   "candidate_count": 7,
   "candidate_count_after_adversarial_review": 6,
   "adversarial_review": {
-    "reviewed_candidates": 1,
+    "reviewed_candidates": 2,
     "rejected_candidates": 1,
-    "investigate_candidates": 0,
-    "unreviewed_candidates": 6
+    "investigate_candidates": 1,
+    "unreviewed_candidates": 5
   },
   "problem_solution_candidates": [
     {
@@ -108,28 +108,23 @@
       ],
       "score_type": "heuristic_retrieval_score_not_probability",
       "ai_analysis": {
-        "verdict": "reject",
-        "verdict_reason": "Method addresses audit expectation gap, not hemovigilance knowledge or reporting channels",
-        "mechanism": "N/A",
+        "verdict": "investigate",
+        "verdict_reason": "Both studies utilize structured educational interventions or questionnaire-based assessments among student or professional populations in India, allowing potential methodological transfer of digital survey administration and pre-post evaluation designs.",
+        "mechanism": "Administering structured training modules and evaluating knowledge shifts via digital questionnaires.",
         "compatibility_checks": [
-          "Domain mismatch (medicine vs business)",
-          "Outcome measures unrelated (audit duties vs knowledge scores)",
-          "No plausible causal link"
+          "Are both studies conducted within Indian academic or professional training contexts?",
+          "Do both employ pre- and post-intervention survey instruments?"
         ],
-        "strongest_counterargument": "The method studies stakeholder perceptions of audit duties, which cannot influence student knowledge of hemovigilance reporting",
+        "strongest_counterargument": "Ayushvigilance focuses on traditional medicine product safety, whereas hemovigilance addresses blood transfusion reactions, meaning the specific content and regulatory channels taught do not overlap.",
         "hidden_assumptions": [
-          "That audit training would translate to hemovigilance education (unsupported)",
-          "That audit stakeholders influence nursing students' reporting behavior (unfounded)",
-          "That the questionnaire content is relevant to medical education (invalid)"
+          "Assumes that digital questionnaire delivery methods used in Ayushvigilance generalize to hemovigilance training assessments."
         ],
         "risks": [
-          "Data irrelevant to problem context",
-          "No mechanism to affect knowledge or reporting",
-          "Study population (auditors) unrelated to target students"
+          "Content domain mismatch leading to irrelevant training modules."
         ],
-        "experiment": "Not applicable",
-        "kill_condition": "Clear domain and outcome mismatch",
-        "confidence": "low",
+        "experiment": "Apply the Google Forms-based questionnaire distribution and digital module structure from the Ayushvigilance study to the hemovigilance student cohort.",
+        "kill_condition": "If digital delivery yields unreliable response rates or invalidates the validated hemovigilance questionnaire format.",
+        "confidence": "medium",
         "label": "AI-generated hypothesis and adversarial review; independently verify against both papers."
       }
     },
@@ -222,7 +217,27 @@
         "1 curated directional method-transfer path(s); expert validation required",
         "both papers expose an open PDF link"
       ],
-      "score_type": "heuristic_retrieval_score_not_probability"
+      "score_type": "heuristic_retrieval_score_not_probability",
+      "ai_analysis": {
+        "verdict": "reject",
+        "verdict_reason": "The method paper investigates financial auditing standards and the audit expectation gap among financial practitioners, which shares no mechanistic, clinical, or educational overlap with hemovigilance training for healthcare students.",
+        "mechanism": "Assessing financial statement user and auditor perceptions via Porter's framework.",
+        "compatibility_checks": [
+          "Does the method address healthcare training or adverse reaction reporting?",
+          "Is the target population clinically trained healthcare students?"
+        ],
+        "strongest_counterargument": "Both studies use structured questionnaires, but questionnaire design is a universal research tool rather than a transferable scientific mechanism.",
+        "hidden_assumptions": [
+          "Assumes financial auditing perception gaps mirror clinical safety reporting deficits."
+        ],
+        "risks": [
+          "Complete domain irrelevance resulting in invalid inferences regarding clinical training."
+        ],
+        "experiment": "Attempt to apply Porter's audit expectation framework to measure nursing student transfusion reaction reporting bottlenecks.",
+        "kill_condition": "Failure of financial auditing constructs to map onto clinical hemovigilance metrics.",
+        "confidence": "low",
+        "label": "AI-generated hypothesis and adversarial review; independently verify against both papers."
+      }
     },
     {
       "problem_paper": "Effect of a Brief Educational Intervention on Hemovigilance Knowledge among Nursing and Allied Health Students in India: A Quasi Experimental Study",
@@ -682,8 +697,8 @@
   ],
   "ai_reasoning": {
     "enabled": true,
-    "provider": "OpenRouter free router",
-    "model": "openrouter/free",
+    "provider": "Gemini free tier",
+    "model": "gemini-3.5-flash-lite",
     "status": "success",
     "fallback_order": [
       "Gemini free tier",
@@ -695,17 +710,7 @@
     "skipped_reused_method_paper_pairs": 0,
     "skipped_reused_problem_paper_pairs": 0,
     "skipped_by_ai_budget": 5,
-    "analysed_pairs": 1,
-    "fallback_events": [
-      {
-        "provider": "Gemini free tier",
-        "error": "RuntimeError: HTTP 503: This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."
-      },
-      {
-        "provider": "Groq free plan",
-        "error": "RuntimeError: HTTP 403: error code: 1010\n"
-      }
-    ]
+    "analysed_pairs": 2
   },
   "opportunity_screening": {
     "metadata_screened_papers": 215,
@@ -2371,22 +2376,12 @@
       },
       {
         "source": "https://openalex.org/W7220892613",
-        "target": "https://openalex.org/W7220933817",
-        "relation": "related_work"
-      },
-      {
-        "source": "https://openalex.org/W7220892613",
         "target": "https://openalex.org/W7220951317",
         "relation": "related_work"
       },
       {
-        "source": "https://openalex.org/W7220933817",
-        "target": "https://openalex.org/W7220892613",
-        "relation": "related_work"
-      },
-      {
-        "source": "https://openalex.org/W7220933817",
-        "target": "https://openalex.org/W7220946253",
+        "source": "https://openalex.org/W7220892613",
+        "target": "https://openalex.org/W7220933817",
         "relation": "related_work"
       },
       {
@@ -2396,7 +2391,22 @@
       },
       {
         "source": "https://openalex.org/W7220933817",
+        "target": "https://openalex.org/W7220946253",
+        "relation": "related_work"
+      },
+      {
+        "source": "https://openalex.org/W7220933817",
+        "target": "https://openalex.org/W7220892613",
+        "relation": "related_work"
+      },
+      {
+        "source": "https://openalex.org/W7220933817",
         "target": "https://openalex.org/W7220951317",
+        "relation": "related_work"
+      },
+      {
+        "source": "https://openalex.org/W7220946253",
+        "target": "https://openalex.org/W7220959516",
         "relation": "related_work"
       },
       {
@@ -2416,17 +2426,12 @@
       },
       {
         "source": "https://openalex.org/W7220946253",
-        "target": "https://openalex.org/W7220959516",
+        "target": "https://openalex.org/W7220951317",
         "relation": "related_work"
       },
       {
         "source": "https://openalex.org/W7220946253",
         "target": "https://openalex.org/W7220933817",
-        "relation": "related_work"
-      },
-      {
-        "source": "https://openalex.org/W7220946253",
-        "target": "https://openalex.org/W7220951317",
         "relation": "related_work"
       },
       {
@@ -2441,27 +2446,22 @@
       },
       {
         "source": "https://openalex.org/W7220951317",
-        "target": "https://openalex.org/W7220892613",
-        "relation": "related_work"
-      },
-      {
-        "source": "https://openalex.org/W7220951317",
-        "target": "https://openalex.org/W7220946253",
-        "relation": "related_work"
-      },
-      {
-        "source": "https://openalex.org/W7220951317",
         "target": "https://openalex.org/W7220959516",
         "relation": "related_work"
       },
       {
         "source": "https://openalex.org/W7220951317",
-        "target": "https://openalex.org/W7220933817",
+        "target": "https://openalex.org/W7220946253",
         "relation": "related_work"
       },
       {
-        "source": "https://openalex.org/W7220959516",
+        "source": "https://openalex.org/W7220951317",
         "target": "https://openalex.org/W7220892613",
+        "relation": "related_work"
+      },
+      {
+        "source": "https://openalex.org/W7220951317",
+        "target": "https://openalex.org/W7220933817",
         "relation": "related_work"
       },
       {
@@ -2471,12 +2471,17 @@
       },
       {
         "source": "https://openalex.org/W7220959516",
-        "target": "https://openalex.org/W7220933817",
+        "target": "https://openalex.org/W7220892613",
         "relation": "related_work"
       },
       {
         "source": "https://openalex.org/W7220959516",
         "target": "https://openalex.org/W7220951317",
+        "relation": "related_work"
+      },
+      {
+        "source": "https://openalex.org/W7220959516",
+        "target": "https://openalex.org/W7220933817",
         "relation": "related_work"
       },
       {
@@ -2511,12 +2516,12 @@
       },
       {
         "source": "https://openalex.org/W7250241878",
-        "target": "https://openalex.org/W2064793105",
+        "target": "https://openalex.org/W1984844785",
         "relation": "cites"
       },
       {
         "source": "https://openalex.org/W7250241878",
-        "target": "https://openalex.org/W1984844785",
+        "target": "https://openalex.org/W2064793105",
         "relation": "cites"
       },
       {
@@ -2546,7 +2551,7 @@
       },
       {
         "source": "https://openalex.org/W7250400693",
-        "target": "https://openalex.org/W1963394997",
+        "target": "https://openalex.org/W4285020871",
         "relation": "cites"
       },
       {
@@ -2556,12 +2561,7 @@
       },
       {
         "source": "https://openalex.org/W7250400693",
-        "target": "https://openalex.org/W4285020871",
-        "relation": "cites"
-      },
-      {
-        "source": "https://openalex.org/W7251601395",
-        "target": "https://openalex.org/W2144497308",
+        "target": "https://openalex.org/W1963394997",
         "relation": "cites"
       },
       {
@@ -2571,12 +2571,17 @@
       },
       {
         "source": "https://openalex.org/W7251601395",
+        "target": "https://openalex.org/W2144497308",
+        "relation": "cites"
+      },
+      {
+        "source": "https://openalex.org/W7251601395",
         "target": "https://openalex.org/W2580068344",
         "relation": "cites"
       },
       {
         "source": "https://openalex.org/W7251843349",
-        "target": "https://openalex.org/W239833042",
+        "target": "https://openalex.org/W1641003075",
         "relation": "cites"
       },
       {
@@ -2586,7 +2591,7 @@
       },
       {
         "source": "https://openalex.org/W7251843349",
-        "target": "https://openalex.org/W1641003075",
+        "target": "https://openalex.org/W239833042",
         "relation": "cites"
       },
       {
@@ -2671,8 +2676,13 @@
     "arXiv": 100,
     "OpenAlex citation expansion": 15
   },
-  "source_errors": [],
-  "status": "complete",
+  "source_errors": [
+    {
+      "source": "Europe PMC",
+      "error": "HTTPError: HTTP Error 503: "
+    }
+  ],
+  "status": "partial",
   "method": "Metadata-first opportunity triage, explicit cross-field problem-to-method evidence, then a bounded open-access PDF stage and optional free-model reasoning.",
   "evidence_policy": "Paper snippets are source text; heuristic scores rank retrieval opportunities only; AI analysis is separately labeled as a hypothesis.",
   "limitations": [
