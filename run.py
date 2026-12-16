@@ -66,15 +66,18 @@ def main():
                          "rejected_without_strong_evidence":0}
     try:
         start_year,end_year,search_term,next_state=next_historical_slice(problem_state)
-        historical_problem_hits=fetch_historical_problem_slice(
-            start_year,end_year,search_term,limit=100)
-        problem_library,problem_slice_stats=refresh_problem_library(
-            problem_library,historical_problem_hits,max_records=500)
+        historical_problem_hits=[]
+        if search_term:
+            historical_problem_hits=fetch_historical_problem_slice(
+                start_year,end_year,search_term,limit=100)
+            problem_library,problem_slice_stats=refresh_problem_library(
+                problem_library,historical_problem_hits,max_records=500)
         write_library(problem_library_path,problem_library)
         write_state(problem_state_path,next_state)
         problem_slice_stats.update({"searched_start_year":start_year,
           "searched_end_year":end_year,"search_term":search_term,
-          "records_returned":len(historical_problem_hits),"status":"completed"})
+          "records_returned":len(historical_problem_hits),
+          "status":"exhausted" if not search_term else "completed"})
     except Exception as exc:
         problem_slice_stats["error"]=f"{type(exc).__name__}: {str(exc)[:250]}"
         problem_slice_stats["status"]="error"
