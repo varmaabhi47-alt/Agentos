@@ -210,7 +210,14 @@ def abstract_problem(title, field, problem_sentence):
     task=[label for label,pattern in task_map if re.search(r"\b"+pattern+r"\w*\b",sentence,re.I)]
     task_label=", ".join(task[:2]) if task else "scientific inference"
     descriptors=[_SEMANTIC_DESCRIPTORS[x["bottleneck"]] for x in structural[:2]]
-    families=list(dict.fromkeys(f for x in structural for f in x["candidate_method_families"]))[:3]
+    families=[]
+    for position in range(max((len(x["candidate_method_families"]) for x in structural),default=0)):
+        for item in structural:
+            options=item["candidate_method_families"]
+            if position<len(options) and options[position] not in families:
+                families.append(options[position])
+            if len(families)>=3: break
+        if len(families)>=3: break
     semantic=("Methods for "+ " and ".join(descriptors)+", including "+
       ", ".join(families)+", to support "+task_label+
       " when observations or available data are limited or imperfect.")
@@ -219,10 +226,13 @@ def abstract_problem(title, field, problem_sentence):
         semantic=" ".join((semantic+" across varied scientific measurement and modelling settings").split())
     semantic=semantic[:300]
     boolean_phrases=[]
-    for item in structural:
-        for phrase in _BOOLEAN_PHRASES[item["bottleneck"]]:
-            if phrase not in boolean_phrases:
-                boolean_phrases.append(phrase)
+    for position in range(max((len(_BOOLEAN_PHRASES[x["bottleneck"]]) for x in structural),default=0)):
+        for item in structural:
+            options=_BOOLEAN_PHRASES[item["bottleneck"]]
+            if position<len(options) and options[position] not in boolean_phrases:
+                boolean_phrases.append(options[position])
+            if len(boolean_phrases)>=3: break
+        if len(boolean_phrases)>=3: break
     boolean=" OR ".join('"'+phrase+'"' for phrase in boolean_phrases[:3])
     return {"is_abstractable":True,"reject_reason":None,
       "stripped_domain_terms":domain_terms,
