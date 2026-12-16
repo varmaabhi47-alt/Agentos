@@ -1,7 +1,7 @@
 """Free public research-source adapters with bounded open-access PDF extraction."""
 from __future__ import annotations
 import json, time, urllib.error, urllib.parse, urllib.request, xml.etree.ElementTree as ET
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta
 from email.utils import parsedate_to_datetime
 
 OPENALEX="https://api.openalex.org/works"
@@ -32,7 +32,7 @@ def _get(url, timeout=40, max_bytes=8_000_000):
                     delay=float(retry_after)
                 except (TypeError,ValueError):
                     try:
-                        delay=max(0,(parsedate_to_datetime(retry_after)-__import__("datetime").datetime.now(parsedate_to_datetime(retry_after).tzinfo)).total_seconds())
+                        parsed_retry=parsedate_to_datetime(retry_after)\n                        delay=max(0,(parsed_retry-datetime.now(parsed_retry.tzinfo)).total_seconds())
                     except (TypeError,ValueError,OverflowError):
                         delay=None
             if delay is None:
