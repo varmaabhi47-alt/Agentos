@@ -28,6 +28,18 @@ BENCHMARK = [
         {"title":"Simulation method","url":"https://benchmark.invalid/simulation-method","field":"Computer Science",
          "abstract":"A Monte Carlo simulation was conducted to estimate uncertainty across operating conditions."},
     ]),
+    ("hemovigilance_to_questionnaire_methods", True, [
+        {"title":"Hemovigilance education problem","url":"https://benchmark.invalid/hemo-problem","field":"Medicine",
+         "abstract":"Hemovigilance training for nursing students remains limited, creating a patient-safety knowledge gap."},
+        {"title":"Questionnaire evaluation method","url":"https://benchmark.invalid/questionnaire-method","field":"Education",
+         "abstract":"We used a structured questionnaire to measure knowledge before and after an educational intervention."},
+    ]),
+    ("unrelated_topic_next_to_generic_health_gap", False, [
+        {"title":"Generic health knowledge gap","url":"https://benchmark.invalid/generic-health-gap","field":"Medicine",
+         "abstract":"The paper mentions transfusion safety in its background. However, a broader knowledge gap remains difficult to address."},
+        {"title":"Questionnaire evaluation method","url":"https://benchmark.invalid/questionnaire-method-2","field":"Education",
+         "abstract":"We used a structured questionnaire to measure knowledge before and after an educational intervention."},
+    ]),
     ("generic_gap_unrelated_topic", False, [
         {"title":"Generic knowledge gap","url":"https://benchmark.invalid/generic-gap","field":"Health",
          "abstract":"This study discusses remote sensing classification. However, the knowledge gap remains difficult to address."},
@@ -72,7 +84,7 @@ class CandidateSelectionBenchmarkTests(unittest.TestCase):
                 tn += 1
         precision = tp / (tp + fp) if tp + fp else 0.0
         recall = tp / (tp + fn) if tp + fn else 0.0
-        self.assertEqual((tp, fp, fn, tn), (3, 0, 0, 4))
+        self.assertEqual((tp, fp, fn, tn), (4, 0, 0, 5))
         self.assertEqual(precision, 1.0)
         self.assertEqual(recall, 1.0)
 
