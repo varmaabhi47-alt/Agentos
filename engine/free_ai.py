@@ -74,17 +74,31 @@ def _gemini(prompt,key):
     return content
 
 def _groq(prompt,key):
+    """Try the configured free Groq model, then rotate through free models on quota/service/model errors."""
     requested=os.environ.get("GROQ_MODEL",GROQ_FREE_MODELS[0]).strip()
-    model=requested if requested in GROQ_FREE_MODELS else GROQ_FREE_MODELS[0]
-    payload={"model":model,"messages":[
-      {"role":"system","content":"You are a skeptical scientific analyst. Return valid JSON only. All conclusions are hypotheses; never invent findings."},
-      {"role":"user","content":prompt}],"temperature":0.1,"max_completion_tokens":1800}
-    req=urllib.request.Request(GROQ_URL,data=json.dumps(payload).encode(),method="POST",
-      headers={"Authorization":"Bearer "+key,"Content-Type":"application/json","Accept":"application/json","User-Agent":"AgentOS/1.0 (+https://github.com/varmaabhi47-alt/Agentos)"})
-    result=_post_json(req)
-    content=result.get("choices",[{}])[0].get("message",{}).get("content")
-    if not isinstance(content,str) or not content.strip(): raise ValueError("Groq returned no text content")
-    return content,model
+    configured=[m.strip() for m in os.environ.get("GROQ_MODELS","").split(",") if m.strip()]
+    order=[]
+    for model in [requested]+configured+list(GROQ_FREE_MODELS):
+        if model in GROQ_FREE_MODELS and model not in order:
+            order.append(model)
+    errors=[]
+    for model in order:
+        payload={"model":model,"messages":[
+          {"role":"system","content":"You are a skeptical scientific analyst. Return valid JSON only. All conclusions are hypotheses; never invent findings."},
+          {"role":"user","content":prompt}],"temperature":0.1,"max_completion_tokens":1800}
+        req=urllib.request.Request(GROQ_URL,data=json.dumps(payload).encode(),method="POST",
+          headers={"Authorization":"Bearer "+key,"Content-Type":"application/json","Accept":"application/json","User-Agent":"AgentOS/1.0 (+https://github.com/varmaabhi47-alt/Agentos)"})
+        try:
+            result=_post_json(req)
+            content=result.get("choices",[{}])[0].get("message",{}).get("content")
+            if not isinstance(content,str) or not content.strip(): raise ValueError("Groq returned no text content")
+            return content,model
+        except Exception as exc:
+            message=str(exc)
+            errors.append(f"{model}: {type(exc).__name__}: {message[:180]}")
+            if not any(code in message for code in ("HTTP 429","HTTP 500","HTTP 502","HTTP 503","HTTP 504","HTTP 404")):
+                raise
+    raise RuntimeError("All configured free Groq models failed: "+" | ".join(errors))
 
 def _parse_review(raw):
     """Parse provider JSON and normalize common schema variants."""
@@ -173,12 +187,12 @@ def _apply_review(candidate, review, papers_by_url):
       "label":"AI-generated hypothesis and adversarial review; independently verify against both papers."}
     return True
 
-def analyse(candidates,papers,max_pairs=2):
+def analyse(candidates,papers,max_pairs=20):
     gemini_key=os.environ.get("GEMINI_API_KEY","").strip()
     groq_key=os.environ.get("GROQ_API_KEY","").strip()
     status={"enabled":bool(gemini_key or groq_key),"provider":"None","model":"none",
       "status":"pending" if (gemini_key or groq_key) else "not_configured",
-      "routing_policy":"Gemini reviews the single strongest eligible pair; Groq reviews remaining eligible pairs. If Gemini is unavailable or fails, that pair may be retried with Groq. Free-tier keys only.",
+      "routing_policy":"Gemini reviews up to the two strongest eligible pairs; Groq reviews every remaining selected pair. Failed Gemini pairs fall back to Groq. Groq rotates across configured free models on quota/service/model errors. Free-tier keys only.",
       "providers_configured":[name for name,key in (("Gemini",gemini_key),("Groq",groq_key)) if key],
       "providers_used":[],"provider_by_pair":{},"provider_errors":[],"paid_fallback":False,
       "gemini_attempted":False,"gemini_reviewed":False,"gemini_failed":False,"gemini_fallback_used":False}
@@ -207,7 +221,7 @@ def analyse(candidates,papers,max_pairs=2):
     status.update(candidate_pairs_available=len(candidates),ai_review_eligible_pairs=len(diversified),
       skipped_insufficient_task_specific_evidence=skipped_low_evidence,
       skipped_reused_method_paper_pairs=skipped_methods,skipped_reused_problem_paper_pairs=skipped_problems,
-      skipped_by_ai_budget=max(0,len(diversified)-len(chosen)),gemini_strongest_pair_budget=1)
+      skipped_by_ai_budget=max(0,len(diversified)-len(chosen)),gemini_strongest_pair_budget=min(2,len(chosen)),groq_remaining_pair_budget=max(0,len(chosen)-2))
     if not chosen:
       status["status"]="no_candidates"
       return candidates,status
@@ -254,16 +268,15 @@ def analyse(candidates,papers,max_pairs=2):
         failures.append({"provider":provider,"pair_index":indexes[0],
           "error":f"{type(exc).__name__}: {str(exc)[:250]}"})
 
-    # The highest-ranked eligible pair goes to Gemini when configured.
-    # Other selected pairs go to Groq. If Gemini is absent or errors, Groq
-    # may take the strongest pair, but the total pair budget never increases.
-    remaining=list(range(len(chosen)))
-    if gemini_key:
-      call_provider("Gemini",[0])
-      remaining=remaining[1:]
+    # Reserve Gemini for at most the two strongest candidates; send the rest to Groq.
+    # If either Gemini review fails, retry that exact pair with Groq.
+    gemini_indexes=list(range(min(2,len(chosen)))) if gemini_key else []
+    for idx in gemini_indexes:
+      call_provider("Gemini",[idx])
+    groq_indexes=[idx for idx in range(len(chosen)) if str(idx) not in status["provider_by_pair"]]
     if groq_key:
-      groq_indexes=([0] if gemini_key and "0" not in status["provider_by_pair"] else [])+remaining
-      if gemini_key and 0 in groq_indexes: status["gemini_fallback_used"]=True
+      if any(idx in gemini_indexes for idx in groq_indexes):
+        status["gemini_fallback_used"]=True
       for idx in groq_indexes:
         call_provider("Groq",[idx])
     status.update(status="success" if reviewed else ("error" if failures else "no_candidates"),
