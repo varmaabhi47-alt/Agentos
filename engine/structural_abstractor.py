@@ -47,7 +47,8 @@ _PATTERNS = [
         r"coupled scales", r"hierarchical temporal scales",
     ], ["multiscale modelling", "hierarchical modelling"]),
     ("missing_or_weak_labels", [
-        r"missing labels?", r"lack of labels?", r"limited labeled data", r"scarce labeled data",
+        r"missing labels?", r"lack of labels?", r"lack of label information", r"limited label information",
+        r"limited labels?", r"lack of labeled data", r"limited labeled data", r"scarce labeled data",
         r"label scarcity", r"insufficient annotations?", r"annotation bottleneck",
         r"few labeled (?:examples|samples|observations)",
     ], ["semi-supervised learning", "weak supervision", "active learning"]),
