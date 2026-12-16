@@ -65,54 +65,15 @@ def _openrouter(prompt,key):
     if not isinstance(content,str) or not content.strip(): raise ValueError("OpenRouter returned no text content")
     return content
 
-def analyse(candidates,papers,max_pairs=2):
-    credentials=[("Groq free plan",os.environ.get("GROQ_API_KEY","").strip())]
-    available=[(name,key) for name,key in credentials if key]
-    status={"enabled":bool(available),"provider":"None","model":"none",
-      "status":"pending" if available else "not_configured",
-      "fallback_order":["Groq free plan"],
-      "paid_fallback":False}
-    if not available:
-      status["reason"]="Add GROQ_API_KEY as a GitHub Actions secret. This project uses Groq only; no Gemini, OpenRouter, or paid fallback."
-      return candidates,status
-    # Spend the small AI budget on distinct methods. Multiple methods can
-    # legitimately target the same problem; excluding repeated problem papers
-    # would waste the budget when one strong problem has several candidate methods.
-    diversified=[]; seen_method_papers=set()
-    skipped_methods=0
-    skipped_low_evidence=0
-    for candidate in candidates:
-      if not candidate.get("ai_review_eligible",False):
-        skipped_low_evidence+=1
-        continue
-      method_key=candidate.get("method_url") or candidate.get("method_paper")
-      if method_key in seen_method_papers:
-        skipped_methods+=1
-        continue
-      seen_method_papers.add(method_key)
-      diversified.append(candidate)
-    chosen=diversified[:max_pairs]
-    status["candidate_pairs_available"]=len(candidates)
-    status["ai_review_eligible_pairs"]=len(diversified)
-    status["skipped_insufficient_task_specific_evidence"]=skipped_low_evidence
-    status["skipped_reused_method_paper_pairs"]=skipped_methods
-    status["skipped_reused_problem_paper_pairs"]=0
-    status["skipped_by_ai_budget"]=max(0,len(diversified)-len(chosen))
-    if not chosen: status["status"]="no_candidates"; return candidates,status
-    by_url={p.get("url"):p for p in papers}; pairs=[]
-    for i,c in enumerate(chosen):
-      a=by_url.get(c.get("problem_url"),{}); b=by_url.get(c.get("method_url"),{})
-      pairs.append({"id":i,"problem_paper":c.get("problem_paper"),"problem_field":c.get("problem_field"),
-        "problem_sentence":c.get("problem_statement"),"problem_abstract":(a.get("abstract") or "")[:1800],
-        "problem_full_text_sections":(a.get("full_text") or "")[:3500],
-        "problem_sentence":c.get("problem_statement"),
-        "method_paper":c.get("method_paper"),"method_field":c.get("method_field"),
-        "method_sentence":c.get("candidate_method_statement"),"method_abstract":(b.get("abstract") or "")[:1800],
-        "method_full_text_sections":(b.get("full_text") or "")[:3500],
-        "mapped_bridges":c.get("transfer_paths",[]),"shared_task_terms":c.get("shared_problem_method_task_terms",[]),
-        "title_task_terms":c.get("shared_title_task_terms",[]),"transfer_plausibility_score":c.get("transfer_plausibility_score"),
-        "cross_field_distance_score":c.get("cross_field_distance_score"),"evidence_tier":c.get("transfer_evidence_tier")})
-    prompt=("Act as an adversarial scientific reviewer. Assess whether each method could plausibly address "
+def _parse_review(raw):
+    """Parse the common JSON review contract returned by either provider."""
+    parsed=json.loads(raw.strip())
+    if not isinstance(parsed,dict) or not isinstance(parsed.get("analyses"),list):
+        raise ValueError("Provider response did not match the review JSON schema")
+    return {x.get("id"):x for x in parsed["analyses"] if isinstance(x,dict)}
+
+def _review_prompt(pairs):
+    return ("Act as an adversarial scientific reviewer. Assess whether each method could plausibly address "
       "the other paper's problem and actively look for failure conditions. Return concise JSON only. "
       "For every pair, first provide abstract_only_verdict using only the abstract fields and source sentences. "
       "Then, if either targeted full-text field is non-empty, independently provide full_text_verdict using "
@@ -127,46 +88,130 @@ def analyse(candidates,papers,max_pairs=2):
       "assumptions, mechanism, scale, data requirements and target outcome. Reject generic matches based on "
       "broad ML vocabulary unless a specific task/mechanism transfer is supported by paper text. "
       "Do not claim novelty or invent citations, results, datasets or facts. Label unsupported points unknown. "
-      "Keep fields concise.\n"
-      +json.dumps(pairs,ensure_ascii=False))
-    failures=[]
-    for provider,key in available:
+      "Keep fields concise.\n"+json.dumps(pairs,ensure_ascii=False))
+
+def _apply_review(candidate, review, papers_by_url):
+    """Attach one provider's review while preserving abstract/full-text provenance."""
+    if not isinstance(review,dict):
+        return False
+    abstract_verdict=review.get("abstract_only_verdict")
+    if abstract_verdict not in ("reject","investigate"):
+        abstract_verdict=review.get("verdict") if review.get("verdict") in ("reject","investigate") else "unreviewed"
+    a=papers_by_url.get(candidate.get("problem_url"),{})
+    b=papers_by_url.get(candidate.get("method_url"),{})
+    has_full_text=bool(a.get("full_text") or b.get("full_text"))
+    full_verdict=review.get("full_text_verdict")
+    if not has_full_text:
+        full_verdict=None
+    elif full_verdict not in ("reject","investigate"):
+        full_verdict="unreviewed"
+    verdict=full_verdict if full_verdict in ("reject","investigate") else abstract_verdict
+    candidate["abstract_only_verdict"]=abstract_verdict
+    candidate["full_text_verdict"]=full_verdict
+    candidate["ai_analysis"]={"verdict":verdict,"abstract_only_verdict":abstract_verdict,
+      "full_text_verdict":full_verdict,"verdict_flipped_by_full_text":bool(full_verdict and full_verdict!=abstract_verdict),
+      "verdict_reason":str(review.get("verdict_reason",""))[:700],
+      "mechanism":str(review.get("mechanism",""))[:1000],
+      "compatibility_checks":[str(v)[:250] for v in review.get("compatibility_checks",[])[:5]],
+      "strongest_counterargument":str(review.get("strongest_counterargument",""))[:700],
+      "hidden_assumptions":[str(v)[:250] for v in review.get("hidden_assumptions",[])[:5]],
+      "risks":[str(v)[:250] for v in review.get("risks",[])[:5]],
+      "experiment":str(review.get("experiment",""))[:1000],
+      "kill_condition":str(review.get("kill_condition",""))[:700],
+      "confidence":review.get("confidence") if review.get("confidence") in ("low","medium") else "low",
+      "label":"AI-generated hypothesis and adversarial review; independently verify against both papers."}
+    return True
+
+def analyse(candidates,papers,max_pairs=2):
+    gemini_key=os.environ.get("GEMINI_API_KEY","").strip()
+    groq_key=os.environ.get("GROQ_API_KEY","").strip()
+    status={"enabled":bool(gemini_key or groq_key),"provider":"None","model":"none",
+      "status":"pending" if (gemini_key or groq_key) else "not_configured",
+      "routing_policy":"Gemini reviews the single strongest eligible pair; Groq reviews remaining eligible pairs. If Gemini is unavailable or fails, that pair may be retried with Groq. Free-tier keys only.",
+      "providers_configured":[name for name,key in (("Gemini",gemini_key),("Groq",groq_key)) if key],
+      "providers_used":[],"provider_by_pair":{},"provider_errors":[],"paid_fallback":False}
+    if not (gemini_key or groq_key):
+      status["reason"]="Add GEMINI_API_KEY and/or GROQ_API_KEY as GitHub Actions secrets. Only these free-tier providers are used; no paid fallback."
+      return candidates,status
+
+    # Spend the small review budget on distinct, evidence-eligible method papers.
+    diversified=[]; seen_method_papers=set(); skipped_methods=0; skipped_low_evidence=0
+    eligible=[c for c in candidates if c.get("ai_review_eligible",False)]
+    eligible.sort(key=lambda c:(c.get("transfer_plausibility_score",c.get("opportunity_score",0)),
+      c.get("cross_field_distance_score",0),len(c.get("shared_problem_method_task_terms",[]))),reverse=True)
+    for candidate in eligible:
+      method_key=candidate.get("method_url") or candidate.get("method_paper")
+      if method_key in seen_method_papers:
+        skipped_methods+=1
+        continue
+      seen_method_papers.add(method_key)
+      diversified.append(candidate)
+    skipped_low_evidence=sum(not c.get("ai_review_eligible",False) for c in candidates)
+    chosen=diversified[:max(0,max_pairs)]
+    status.update(candidate_pairs_available=len(candidates),ai_review_eligible_pairs=len(diversified),
+      skipped_insufficient_task_specific_evidence=skipped_low_evidence,
+      skipped_reused_method_paper_pairs=skipped_methods,skipped_reused_problem_paper_pairs=0,
+      skipped_by_ai_budget=max(0,len(diversified)-len(chosen)),gemini_strongest_pair_budget=1)
+    if not chosen:
+      status["status"]="no_candidates"
+      return candidates,status
+
+    by_url={p.get("url"):p for p in papers}; pairs=[]
+    for i,c in enumerate(chosen):
+      a=by_url.get(c.get("problem_url"),{}); b=by_url.get(c.get("method_url"),{})
+      pairs.append({"id":i,"problem_paper":c.get("problem_paper"),"problem_field":c.get("problem_field"),
+        "problem_sentence":c.get("problem_statement"),"problem_abstract":(a.get("abstract") or "")[:1800],
+        "problem_full_text_sections":(a.get("full_text") or "")[:3500],
+        "method_paper":c.get("method_paper"),"method_field":c.get("method_field"),
+        "method_sentence":c.get("candidate_method_statement"),"method_abstract":(b.get("abstract") or "")[:1800],
+        "method_full_text_sections":(b.get("full_text") or "")[:3500],
+        "mapped_bridges":c.get("transfer_paths",[]),"shared_task_terms":c.get("shared_problem_method_task_terms",[]),
+        "title_task_terms":c.get("shared_title_task_terms",[]),"transfer_plausibility_score":c.get("transfer_plausibility_score"),
+        "cross_field_distance_score":c.get("cross_field_distance_score"),"evidence_tier":c.get("transfer_evidence_tier")})
+    prompt=_review_prompt(pairs)
+    reviewed=0; providers_used=[]; failures=[]
+
+    def call_provider(provider, indexes):
+      nonlocal reviewed
+      if not indexes:
+        return
+      subset=[dict(pairs[i],id=0) for i in indexes]
       try:
-        raw,model=_groq(prompt,key)
-        parsed=json.loads(raw.strip())
-        results={x.get("id"):x for x in parsed.get("analyses",[]) if isinstance(x,dict)}
-        for i,c in enumerate(chosen):
-          x=results.get(i)
-          if x:
-            abstract_verdict=x.get("abstract_only_verdict")
-            if abstract_verdict not in ("reject","investigate"):
-              abstract_verdict=x.get("verdict") if x.get("verdict") in ("reject","investigate") else "unreviewed"
-            full_verdict=x.get("full_text_verdict")
-            has_full_text=bool(a.get("full_text") or b.get("full_text"))
-            if not has_full_text:
-              full_verdict=None
-            elif full_verdict not in ("reject","investigate"):
-              full_verdict="unreviewed"
-            verdict=full_verdict if full_verdict in ("reject","investigate") else abstract_verdict
-            c["abstract_only_verdict"]=abstract_verdict
-            c["full_text_verdict"]=full_verdict
-            c["ai_analysis"]={"verdict":verdict,"abstract_only_verdict":abstract_verdict,
-              "full_text_verdict":full_verdict,"verdict_flipped_by_full_text":bool(full_verdict and full_verdict!=abstract_verdict),
-              "verdict_reason":str(x.get("verdict_reason",""))[:700],
-              "mechanism":str(x.get("mechanism",""))[:1000],
-              "compatibility_checks":[str(v)[:250] for v in x.get("compatibility_checks",[])[:5]],
-              "strongest_counterargument":str(x.get("strongest_counterargument",""))[:700],
-              "hidden_assumptions":[str(v)[:250] for v in x.get("hidden_assumptions",[])[:5]],
-              "risks":[str(v)[:250] for v in x.get("risks",[])[:5]],
-              "experiment":str(x.get("experiment",""))[:1000],
-              "kill_condition":str(x.get("kill_condition",""))[:700],
-              "confidence":x.get("confidence") if x.get("confidence") in ("low","medium") else "low",
-              "label":"AI-generated hypothesis and adversarial review; independently verify against both papers."}
-        status.update(status="success",provider=provider,model=model,analysed_pairs=len(results))
-        if failures: status["fallback_events"]=failures
-        return candidates,status
+        if provider=="Gemini":
+          raw=_gemini(_review_prompt(subset),gemini_key); model=GEMINI_MODEL
+        else:
+          raw,model=_groq(_review_prompt(subset),groq_key)
+        results=_parse_review(raw)
+        if 0 not in results:
+          raise ValueError("Provider omitted the requested pair review")
+        target=chosen[indexes[0]]
+        if _apply_review(target,results[0],by_url):
+          target["ai_analysis"]["provider"]=provider
+          target["ai_analysis"]["model"]=model
+          status["provider_by_pair"][str(indexes[0])]={"provider":provider,"model":model}
+          reviewed+=1
+          if provider not in providers_used: providers_used.append(provider)
       except Exception as exc:
-        failures.append({"provider":provider,"error":f"{type(exc).__name__}: {str(exc)[:250]}"})
-    status.update(status="error",provider="None",
-      reason="All configured free providers failed; no paid fallback was attempted.",provider_errors=failures)
+        failures.append({"provider":provider,"pair_index":indexes[0],
+          "error":f"{type(exc).__name__}: {str(exc)[:250]}"})
+
+    # The highest-ranked eligible pair goes to Gemini when configured.
+    # Other selected pairs go to Groq. If Gemini is absent or errors, Groq
+    # may take the strongest pair, but the total pair budget never increases.
+    remaining=list(range(len(chosen)))
+    if gemini_key:
+      call_provider("Gemini",[0])
+      remaining=remaining[1:]
+    if groq_key:
+      groq_indexes=([0] if gemini_key and 0 not in status["provider_by_pair"] else [])+remaining
+      for idx in groq_indexes:
+        call_provider("Groq",[idx])
+    status.update(status="success" if reviewed else ("error" if failures else "no_candidates"),
+      provider="+".join(providers_used) if providers_used else "None",
+      model="mixed" if len(providers_used)>1 else (GEMINI_MODEL if providers_used==["Gemini"] else (GROQ_FREE_MODELS[0] if providers_used==["Groq"] else "none")),
+      analysed_pairs=reviewed,providers_used=providers_used,provider_errors=failures)
+    if failures and reviewed:
+      status["partial_provider_failures"]=True
+    if not reviewed and failures:
+      status["reason"]="All configured free-provider review attempts failed; no paid fallback was attempted."
     return candidates,status
