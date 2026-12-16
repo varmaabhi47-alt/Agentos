@@ -172,7 +172,13 @@ def find_problem_solution_candidates(papers,limit=30):
 def candidate_generation_diagnostics(papers):
     """Expose where the deterministic retrieval funnel gains or loses candidates."""
     problem_total=method_total=bridge_statement_pairs=cross_field_paper_pairs=0
+    problem_statements_without_grounded_concept=0
+    problem_statements_with_grounded_concept=0
+    method_statements_without_method_family=0
     method_cue_sentences_seen=method_cues_rejected=0
+    pairs_rejected_without_problem_concept=0
+    pairs_rejected_without_compatible_bridge=0
+    pairs_with_compatible_bridge=0
     problem_counts=Counter(); method_counts=Counter()
     topic_counts=Counter(); unmapped_problem_examples=[]; unmapped_method_examples=[]
     extracted=[(p,extract_statements(p)) for p in papers]
@@ -184,6 +190,10 @@ def candidate_generation_diagnostics(papers):
             problem_total+=1
             mapped=_grounded_problem_concepts(data["context_text"], statement)
             problem_counts.update(mapped.keys())
+            if mapped:
+                problem_statements_with_grounded_concept+=1
+            else:
+                problem_statements_without_grounded_concept+=1
             if not mapped and len(unmapped_problem_examples)<8:
                 unmapped_problem_examples.append({
                   "paper":paper.get("title","Untitled"),
@@ -199,7 +209,10 @@ def candidate_generation_diagnostics(papers):
                   "field":paper.get("field","Unclassified"),"statement":statement[:500]})
         for statement in data["methods"]:
             method_total+=1
-            method_counts.update(set(concepts(statement)) & METHOD_CONCEPTS)
+            mapped_methods=set(concepts(statement)) & METHOD_CONCEPTS
+            method_counts.update(mapped_methods)
+            if not mapped_methods:
+                method_statements_without_method_family+=1
     for pa,da in extracted:
         if not da["problems"]: continue
         for pb,db in extracted:
@@ -209,20 +222,38 @@ def candidate_generation_diagnostics(papers):
             if fa==fb or "unclassified" in (fa,fb) or not db["methods"]: continue
             cross_field_paper_pairs+=1
             found=False
+            pair_had_grounded_problem=False
             for problem in da["problems"]:
                 pc=_grounded_problem_concepts(da["context_text"], problem)
+                if not pc:
+                    continue
+                pair_had_grounded_problem=True
                 for method in db["methods"]:
-                    if transfer_bridges(pc,{k:v for k,v in concepts(method).items() if k in METHOD_CONCEPTS}):
+                    mc={k:v for k,v in concepts(method).items() if k in METHOD_CONCEPTS}
+                    if transfer_bridges(pc,mc):
                         found=True
                         break
-                if found: break
-            if found: bridge_statement_pairs+=1
+                if found:
+                    break
+            if found:
+                bridge_statement_pairs+=1
+                pairs_with_compatible_bridge+=1
+            elif not pair_had_grounded_problem:
+                pairs_rejected_without_problem_concept+=1
+            else:
+                pairs_rejected_without_compatible_bridge+=1
     return {
       "problem_statements_checked":problem_total,
+      "problem_statements_with_grounded_concept":problem_statements_with_grounded_concept,
+      "problem_statements_without_grounded_concept":problem_statements_without_grounded_concept,
       "method_statements_checked":method_total,
+      "method_statements_without_method_family":method_statements_without_method_family,
       "method_cue_sentences_seen":method_cue_sentences_seen,
       "method_cues_rejected_without_mapped_method_family":method_cues_rejected,
       "cross_field_paper_pairs_considered":cross_field_paper_pairs,
+      "pairs_rejected_without_grounded_problem_concept":pairs_rejected_without_problem_concept,
+      "pairs_rejected_without_compatible_transfer_bridge":pairs_rejected_without_compatible_bridge,
+      "pairs_with_compatible_transfer_bridge":pairs_with_compatible_bridge,
       "cross_field_pairs_with_phrase_grounded_bridge":bridge_statement_pairs,
       "problem_concept_frequency":dict(problem_counts.most_common(12)),
       "method_concept_frequency":dict(method_counts.most_common(12)),
