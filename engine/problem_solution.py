@@ -139,26 +139,30 @@ def extract_named_research_sections(full_text):
     return result
 
 def _is_genuine_problem_sentence(sentence, source_kind=None):
-    """Require an actual limitation, unresolved gap, or actionable future-work claim."""
+    """Require an actual unresolved limitation or actionable future-work claim."""
     value=(sentence or "").casefold()
     if len(value)<35 or _is_result_only_problem(value): return False
     if source_kind=="limitations":
         return bool(re.search(
-          r"\b(?:limitation|limited by|constrain(?:ed|s|ing)?|restrict(?:ed|s|ing)?|"
+          r"\\b(?:limitation|limited by|constrain(?:ed|s|ing)?|restrict(?:ed|s|ing)?|"
           r"cannot|unable to|lack(?:s|ing)?|insufficient|inadequate|bias|remain(?:s)? challenging|remain(?:s)? difficult|not well understood|"
           r"not (?:been )?(?:validated|tested|examined|measured|addressed|captured)|"
-          r"single[- ](?:site|center|centre|region)|small sample|short follow[- ]up)\b",value))
+          r"did not (?:evaluate|assess|measure|test|validate|capture)|fails? to capture|cannot capture|cannot distinguish|not robust|does not generalize|does not generalise|"
+          r"single[- ](?:site|center|centre|region)|small sample|short follow[- ]up|unrepresentative sample)\\b",value))
     if source_kind=="future_work":
         return bool(re.search(
-          r"\b(?:future (?:work|research|stud(?:y|ies)|investigation)|"
+          r"\\b(?:future (?:work|research|stud(?:y|ies)|investigation)|"
           r"further (?:research|work|investigation|validation|study)|"
-          r"should (?:be )?(?:investigated|examined|tested|validated|explored|evaluated)|"
+          r"should (?:be )?(?:investigated|examined|tested|validated|explored|evaluated|extended|replicated|compared)|"
+          r"(?:future studies|future work|further research) (?:could|should|may|might)|"
+          r"we recommend (?:that )?(?:future|further)|"
           r"need(?:s)? to (?:be )?(?:investigated|examined|tested|validated|explored|evaluated)|"
           r"remain(?:s)? (?:unclear|unknown|unresolved|underexplored)|"
-          r"warrant(?:s)? further|await(?:s)? further|additional (?:studies|research|validation))\b",value))
+          r"remain(?:s)? to be (?:determined|established|tested|validated)|"
+          r"has yet to be (?:tested|validated|established)|"
+          r"warrant(?:s)? further|await(?:s)? further|additional (?:studies|research|validation))\\b",value))
     return any(cue in value for cue in PROBLEM_CUES) and not re.match(
       r"^(?:in this paper|this paper|this study) (?:we )?(?:propose|present|introduce|develop)",value)
-
 def _problem_evidence_score(sentence, source_kind=None):
     """Rank evidence by specificity and provenance; not a probability."""
     value=(sentence or "").casefold()
