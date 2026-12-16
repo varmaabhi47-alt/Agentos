@@ -7,7 +7,7 @@ claims that a method will solve the source problem.
 from __future__ import annotations
 import re
 
-ABSTRACTOR_VERSION = "1.1"
+ABSTRACTOR_VERSION = "1.2"
 
 _PATTERNS = [
     ("irregularly_sampled_time_series", [
