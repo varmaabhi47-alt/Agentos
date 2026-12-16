@@ -61,6 +61,22 @@ class GroqProviderTests(unittest.TestCase):
         _, model = free_ai._groq("test", "key")
         self.assertEqual(model, free_ai.GROQ_FREE_MODELS[0])
 
+    @patch("engine.free_ai.urllib.request.urlopen")
+    def test_gemini_request_uses_structured_review_schema(self, mocked):
+        response=MagicMock()
+        response.__enter__.return_value.read.return_value=json.dumps({
+          "candidates":[{"content":{"parts":[{"text":'{"analyses": []}'}]}}]
+        }).encode()
+        mocked.return_value=response
+        raw=free_ai._gemini("review prompt","test-secret")
+        request=mocked.call_args.args[0]
+        payload=json.loads(request.data.decode())
+        self.assertIn("analyses",payload["generationConfig"]["responseSchema"]["properties"])
+        self.assertEqual(payload["generationConfig"]["responseMimeType"],"application/json")
+        self.assertIn("abstract_only_verdict",
+          payload["generationConfig"]["responseSchema"]["properties"]["analyses"]["items"]["properties"])
+        self.assertIn("analyses",raw)
+
     def test_parser_accepts_gemini_verdict_alias_and_markdown_fence(self):
         raw='\u0060\u0060\u0060json\n{"analyses":[{"id":0,"verdict":"investigate","reason":"Mechanism is plausible.","full_text_verdict":"none"}]}\n\u0060\u0060\u0060'
         parsed=free_ai._parse_review(raw)
