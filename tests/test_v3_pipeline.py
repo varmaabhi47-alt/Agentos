@@ -54,6 +54,15 @@ class V3PipelineTests(unittest.TestCase):
         self.assertLess(b["cross_field_distance_score"],a["cross_field_distance_score"])
         self.assertIn("both_papers_open_access_pdf",b)
 
+    def test_method_citing_problem_is_also_a_known_connection_warning(self):
+        candidate={"problem_url":"p","method_url":"m","problem_field":"A","method_field":"B",
+          "mapped_bridges":["x"],"transfer_paths":[{"bridge_type":"curated_method_transfer"}]}
+        papers=[{"url":"p","id":"P","referenced_works":[]},
+          {"url":"m","id":"M","referenced_works":["P"]}]
+        result=rank_candidates([candidate],papers)[0]
+        self.assertEqual(result["prior_art_warning"]["status"],"likely_known_transfer")
+        self.assertTrue(result["citation_context"]["direct_citation_link"])
+
     def test_prior_art_hits_attach_warning_and_reduce_distance_only(self):
         candidate={"problem_url":"p","method_url":"m","problem_field":"A","method_field":"B",
           "mapped_bridges":["x"],"transfer_paths":[{"bridge_type":"curated_method_transfer"}],
