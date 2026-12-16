@@ -91,9 +91,18 @@ def find_problem_solution_candidates(papers,limit=30):
     extracted=[(p,extract_statements(p)) for p in papers]; output=[]
     for pa,da in extracted:
         for problem in da["problems"]:
-            # Cue sentences often describe a limitation generically. Map the technical
-            # domain from the same paper's abstract/full text, retaining the cue sentence.
-            pconcepts=concepts(da["context_text"])
+            # Cue sentences can be generic. Use same-paper context only when a
+            # matched technical phrase is anchored to wording in this specific
+            # problem sentence; otherwise unrelated abstract topics leak into
+            # the problem side (for example, "medicinal plants" beside a
+            # generic "knowledge gap" statement).
+            statement_terms=_terms(problem)
+            pconcepts={
+                concept:[phrase for phrase in phrases
+                    if (_terms(phrase) & statement_terms)]
+                for concept,phrases in concepts(da["context_text"]).items()
+            }
+            pconcepts={concept:phrases for concept,phrases in pconcepts.items() if phrases}
             for pb,db in extracted:
                 if pa is pb or (pa.get("doi") and pa.get("doi")==pb.get("doi")): continue
                 fa=pa.get("field") or "Unclassified"; fb=pb.get("field") or "Unclassified"
@@ -174,7 +183,10 @@ def candidate_generation_diagnostics(papers):
             cross_field_paper_pairs+=1
             found=False
             for problem in da["problems"]:
-                pc=concepts(da["context_text"])
+                statement_terms=_terms(problem)
+                pc={concept:[phrase for phrase in phrases if (_terms(phrase) & statement_terms)]
+                    for concept,phrases in concepts(da["context_text"]).items()}
+                pc={concept:phrases for concept,phrases in pc.items() if phrases}
                 for method in db["methods"]:
                     if transfer_bridges(pc,{k:v for k,v in concepts(method).items() if k in METHOD_CONCEPTS}):
                         found=True
