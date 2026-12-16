@@ -34,6 +34,22 @@ class ProblemSolutionTests(unittest.TestCase):
         self.assertIn("remote sensing → graph learning",got[0]["mapped_bridges"])
 
 
+    def test_explicit_limitations_connect_to_explicit_solution_method_families(self):
+        papers=[
+          {"title":"Cross-sectional student survey limitations","url":"https://example.org/limitations",
+           "field":"Arts and Humanities",
+           "abstract":"The study is limited by its cross-sectional design, reliance on self-reported measures and focus on a single regional context, which restrict causal inference and generalizability."},
+          {"title":"Transportability and measurement validation methods","url":"https://example.org/solution",
+           "field":"Statistics",
+           "abstract":"We propose a transportability analysis and measurement invariance framework for validating models across populations and survey instruments."}]
+        got=find_problem_solution_candidates(papers)
+        self.assertTrue(got)
+        paths=got[0]["transfer_paths"]
+        self.assertTrue(any(x["problem_concept"]=="cross_sectional_design_constraint" for x in paths))
+        self.assertTrue(any(x["problem_concept"]=="self_report_measurement_bias" for x in paths))
+        self.assertTrue(any(x["problem_concept"]=="limited_external_validity" for x in paths))
+        self.assertTrue(got[0]["ai_review_eligible"])
+
     def test_diagnostics_count_cross_field_transfer_opportunities(self):
         papers=[
           {"field":"Earth Science","abstract":"However, accurate remote sensing classification remains challenging in cloudy regions."},
