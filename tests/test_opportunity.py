@@ -9,9 +9,10 @@ class OpportunityTests(unittest.TestCase):
         candidate={"problem_url":"a","method_url":"b","problem_field":"Aerospace","method_field":"Computer Science",
           "mapped_bridges":["robotics"],"transfer_paths":[{"bridge_type":"shared_concept"}],"lexical_overlap":0.2}
         ranked=rank_candidates([candidate],papers)
-        self.assertGreaterEqual(ranked[0]["opportunity_score"],70)
+        self.assertGreaterEqual(ranked[0]["transfer_plausibility_score"],0)
+        self.assertEqual(ranked[0]["cross_field_distance_score"],50)
         self.assertEqual(ranked[0]["score_components"]["citation_neighbour_support"],12)
-        self.assertEqual(ranked[0]["score_type"],"heuristic_retrieval_score_not_probability")
+        self.assertEqual(ranked[0]["score_type"],"two_axis_heuristic_not_probability")
         self.assertTrue(ranked[0]["citation_context"]["problem_paper_cites_method_paper"])
         self.assertTrue(ranked[0]["citation_context"]["support_is_context_not_proof"])
         self.assertEqual(ranked[0]["novelty_audit"]["status"],"possible_prior_art_or_known_connection")
