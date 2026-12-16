@@ -68,7 +68,9 @@ def score_candidate(candidate, papers_by_url):
       "partial_observability_latent_state","missing_or_incomplete_observations",
       "small_sample_regime","high_dimensional_predictors","missing_or_weak_labels",
       "coarse_or_limited_resolution","single_modality_information","model_opacity_interpretability",
-      "cross_sectional_design_constraint","self_report_measurement_bias","limited_external_validity"}
+      "cross_sectional_design_constraint","self_report_measurement_bias","limited_external_validity",
+      "causal_identification_confounding","class_imbalance_rare_events","uncertainty_calibration",
+      "computational_scalability_constraint"}
     structural_paths=[x for x in paths if x.get("problem_concept") in structural_names
       and x.get("bridge_type")=="curated_method_transfer"]
     structural_ok=bool(structural_paths)
