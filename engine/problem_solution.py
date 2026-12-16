@@ -155,6 +155,12 @@ def _is_genuine_problem_sentence(sentence, source_kind=None):
 def extract_statements(paper):
     abstract=paper.get("abstract") or ""; full=paper.get("full_text") or ""
     text=full if len(full)>=100 else abstract
+    if full and text is full:
+        lines=text.splitlines()
+        for index,line in enumerate(lines):
+            if re.match(r"^\\s*(?:#{1,6}\\s*)?(?:\\d+(?:\\.\\d+)*[.)]?\\s*)?(?:references|bibliography|works cited|literature cited)\\s*$",line.strip(),re.I):
+                text="\\n".join(lines[:index])
+                break
     named_sections=extract_named_research_sections(full) if full else {}
     problem_candidates=[]; problem_sources={}
     for kind in ("limitations","future_work","discussion","conclusion"):
