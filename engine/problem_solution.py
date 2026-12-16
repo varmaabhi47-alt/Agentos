@@ -87,6 +87,39 @@ def _similarity(a,b):
     x,y=_terms(a),_terms(b); shared=sorted(x&y)
     return len(shared)/max(1,len(x|y)),shared
 
+_ANAPHORIC_PROBLEM_CUES = (
+    "these challenges", "these issues", "these limitations", "these problems",
+    "such challenges", "such issues", "this challenge", "this limitation",
+    "this problem", "this gap", "this bottleneck", "these gaps",
+)
+
+def _grounded_problem_concepts(context, problem):
+    """Map a problem using its own wording, or one explicitly linked antecedent sentence.
+
+    A neighbouring sentence is admitted only when the cue sentence contains an
+    anaphoric reference. This recovers concise statements such as 'these
+    limitations remain unresolved' without importing unrelated abstract topics.
+    """
+    sentences = _sentences(context)
+    try:
+        index = next(i for i, sentence in enumerate(sentences)
+                     if sentence.casefold() == problem.casefold())
+    except StopIteration:
+        index = -1
+    statement_terms = _terms(problem)
+    mapped = {}
+    for concept, phrases in concepts(context).items():
+        grounded = [phrase for phrase in phrases if (_terms(phrase) & statement_terms)]
+        if not grounded and index >= 0 and any(cue in problem.casefold() for cue in _ANAPHORIC_PROBLEM_CUES):
+            neighbours = sentences[max(0, index - 1):index] + sentences[index + 1:index + 2]
+            for phrase in phrases:
+                phrase_terms = _terms(phrase)
+                if any(phrase_terms & _terms(sentence) for sentence in neighbours):
+                    grounded.append(phrase)
+        if grounded:
+            mapped[concept] = grounded
+    return mapped
+
 def find_problem_solution_candidates(papers,limit=30):
     extracted=[(p,extract_statements(p)) for p in papers]; output=[]
     for pa,da in extracted:
@@ -96,13 +129,7 @@ def find_problem_solution_candidates(papers,limit=30):
             # problem sentence; otherwise unrelated abstract topics leak into
             # the problem side (for example, "medicinal plants" beside a
             # generic "knowledge gap" statement).
-            statement_terms=_terms(problem)
-            pconcepts={
-                concept:[phrase for phrase in phrases
-                    if (_terms(phrase) & statement_terms)]
-                for concept,phrases in concepts(da["context_text"]).items()
-            }
-            pconcepts={concept:phrases for concept,phrases in pconcepts.items() if phrases}
+            pconcepts=_grounded_problem_concepts(da["context_text"], problem)
             for pb,db in extracted:
                 if pa is pb or (pa.get("doi") and pa.get("doi")==pb.get("doi")): continue
                 fa=pa.get("field") or "Unclassified"; fb=pb.get("field") or "Unclassified"
@@ -155,7 +182,7 @@ def candidate_generation_diagnostics(papers):
                 topic_counts[topic["name"]]+=1
         for statement in data["problems"]:
             problem_total+=1
-            mapped=concepts(data["context_text"])
+            mapped=_grounded_problem_concepts(data["context_text"], statement)
             problem_counts.update(mapped.keys())
             if not mapped and len(unmapped_problem_examples)<8:
                 unmapped_problem_examples.append({
@@ -183,10 +210,7 @@ def candidate_generation_diagnostics(papers):
             cross_field_paper_pairs+=1
             found=False
             for problem in da["problems"]:
-                statement_terms=_terms(problem)
-                pc={concept:[phrase for phrase in phrases if (_terms(phrase) & statement_terms)]
-                    for concept,phrases in concepts(da["context_text"]).items()}
-                pc={concept:phrases for concept,phrases in pc.items() if phrases}
+                pc=_grounded_problem_concepts(da["context_text"], problem)
                 for method in db["methods"]:
                     if transfer_bridges(pc,{k:v for k,v in concepts(method).items() if k in METHOD_CONCEPTS}):
                         found=True
