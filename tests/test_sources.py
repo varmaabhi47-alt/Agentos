@@ -112,6 +112,7 @@ class SourceRetryTests(unittest.TestCase):
         self.assertEqual(len(got),1)
         self.assertEqual(got[0]["source"],"Europe PMC")
         self.assertEqual(got[0]["pmid"],"98765")
+        self.assertEqual(got[0]["url"],"https://doi.org/10.1234/example")
         self.assertEqual(got[0]["abstract"],"Problem <signal> remains.")
         self.assertEqual(got[0]["full_text_pdf_url"],"https://example.org/open.pdf")
         self.assertTrue(got[0]["open_access"])
