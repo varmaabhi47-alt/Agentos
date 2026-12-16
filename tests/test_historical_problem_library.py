@@ -90,5 +90,23 @@ class HistoricalProblemLibraryTests(unittest.TestCase):
             self.assertEqual(load_state(path), {**state, "exhausted": False})
 
 
+    def test_matching_pool_is_capped_and_bottleneck_diverse(self):
+        from engine.historical_problem_library import select_problem_papers_for_matching
+        rows = [
+            {"problem_library_key": "a", "problem_library_score": 5,
+             "cited_by_count": 100, "curated_problem_statements": [
+                 {"structural_bottlenecks": [{"bottleneck": "rare_events"}]}]},
+            {"problem_library_key": "b", "problem_library_score": 5,
+             "cited_by_count": 90, "curated_problem_statements": [
+                 {"structural_bottlenecks": [{"bottleneck": "rare_events"}]}]},
+            {"problem_library_key": "c", "problem_library_score": 4,
+             "cited_by_count": 20, "curated_problem_statements": [
+                 {"structural_bottlenecks": [{"bottleneck": "missing_data"}]}]},
+        ]
+        selected = select_problem_papers_for_matching(rows, max_papers=2)
+        self.assertEqual(len(selected), 2)
+        self.assertEqual({row["problem_library_key"] for row in selected}, {"a", "c"})
+
+
 if __name__ == "__main__":
     unittest.main()
