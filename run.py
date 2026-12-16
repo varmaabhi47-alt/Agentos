@@ -114,6 +114,7 @@ def main():
     section_audits=[extract_statements(p) for p in selected]
     screening["limitations_first"]={
       "selection_policy":"Open-access full-text problem papers are selected before pair ranking; explicit abstract limitation cues rank first.",
+      "full_text_candidates_available":sum(1 for p in papers if p.get("source") in {"OpenAlex","arXiv","Europe PMC"} and (p.get("full_text_pdf_url") or p.get("full_text_xml_url"))),
       "pdf_candidates_available":sum(1 for p in papers if p.get("source") in {"OpenAlex","arXiv","Europe PMC"} and p.get("full_text_pdf_url")),
       "pdf_documents_selected":len(selected),
       "full_text_extracted":sum(1 for p in selected if p.get("full_text_status")=="extracted"),
