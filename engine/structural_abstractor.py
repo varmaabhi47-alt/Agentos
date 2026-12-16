@@ -218,9 +218,9 @@ def abstract_problem(title, field, problem_sentence):
                 families.append(options[position])
             if len(families)>=3: break
         if len(families)>=3: break
-    semantic=("Methods for "+ " and ".join(descriptors)+", including "+
-      ", ".join(families)+", to support "+task_label+
-      " when observations or available data are limited or imperfect.")
+    semantic=("Methods for "+ " and ".join(descriptors)+
+      "; candidate methods: "+", ".join(families)+
+      "; support "+task_label+" under these constraints.")
     semantic=" ".join(semantic.split())
     if len(semantic.split())<15:
         semantic=" ".join((semantic+" across varied scientific measurement and modelling settings").split())
