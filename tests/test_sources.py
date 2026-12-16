@@ -217,10 +217,10 @@ class SourceRetryTests(unittest.TestCase):
         self.assertEqual(len(selected),2)
 
     def test_pdf_section_extractor_recognizes_journal_heading_variants(self):
-        text=("Introduction\\nBackground.\\nResearch limitations/implications\\n"
-          "The cross-sectional design limits causal inference.\\nFuture directions\\n"
-          "A larger multi-site study is needed.\\nConcluding remarks\\n"
-          "The method is useful.\\nReferences\\nA citation.")
+        text=("Introduction\nBackground.\nResearch limitations/implications\n"
+          "The cross-sectional design limits causal inference.\nFuture directions\n"
+          "A larger multi-site study is needed.\nConcluding remarks\n"
+          "The method is useful.\nReferences\nA citation.")
         sections=sources._target_pdf_sections(text)
         self.assertIn("causal inference",sections["limitations"])
         self.assertIn("multi-site",sections["future_work"])
