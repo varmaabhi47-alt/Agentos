@@ -453,7 +453,7 @@ def _target_pdf_sections(text):
             current=None
         if current and value:
             found[current].append(value)
-    return {k:"\\n".join(v)[:12000] for k,v in found.items() if v}
+    return {k:"\n".join(v)[:12000] for k,v in found.items() if v}
 
 
 def select_limitations_full_text_papers(papers,max_documents=5):
