@@ -511,8 +511,8 @@ def build_problem_solution_report(papers,errors,days,opportunity=None,candidates
                   "Survey/review retained as a lead; named underlying methods searched. "
                   "Do not reject the survey-level connection without primary-method evidence.")
     prior_art_errors=[]
-    # One bounded phrase-combination OpenAlex query per deterministic-gated pair;
-    # cap at two per run to match the AI-review budget and bound source retries.
+    # Prior-art retrieval remains independently capped at two queries per run;
+    # this does not cap adversarial AI reviews, which cover every eligible pair.
     checked=0
     for candidate in candidates:
         if not candidate.get("ai_review_eligible") or checked>=2: continue
@@ -528,7 +528,9 @@ def build_problem_solution_report(papers,errors,days,opportunity=None,candidates
             candidate["prior_art_query_error"]=f"{type(exc).__name__}: {str(exc)[:200]}"
             prior_art_errors.append(candidate["prior_art_query_error"])
     candidates=rank_candidates(candidates,papers)
-    candidates,ai_status=analyse(candidates,papers,max_pairs=2)
+    # Review every eligible, diversified pair: analyse() routes the two strongest
+    # to Gemini and all remaining selected pairs to Groq (with Groq fallback).
+    candidates,ai_status=analyse(candidates,papers,max_pairs=None)
     reviewed=[c for c in candidates if c.get("ai_analysis")]
     rejected=sum(1 for c in reviewed if c.get("ai_analysis",{}).get("verdict")=="reject")
     investigate=sum(1 for c in reviewed if c.get("ai_analysis",{}).get("verdict")=="investigate")
@@ -596,7 +598,7 @@ def build_problem_solution_report(papers,errors,days,opportunity=None,candidates
       "citation_graph":build_citation_graph(papers),
       "source_counts":dict(Counter(p.get("source","Unknown") for p in papers)),
       "source_errors":errors,"status":"complete" if papers and not errors else ("partial" if papers else "no_data"),
-      "method":"Bounded recent-paper retrieval, metadata/abstract normalization and deduplication, phrase-grounded problem/method extraction, cross-field ontology bridge screening, task-specific ranking, a capped open-access full-text stage, then optional free-model adversarial review.",
+      "method":"Bounded recent-paper retrieval, metadata/abstract normalization and deduplication, phrase-grounded problem/method extraction, cross-field ontology bridge screening, task-specific ranking, a capped open-access full-text stage, then free-model adversarial review of all eligible distinct pairs (two strongest with Gemini; remaining pairs with Groq).",
       "selection_scope":{"is_exhaustive_global_search":False,
         "description":"The workflow queries bounded recent problem-paper windows from three public APIs and pairs them with a bounded persistent 6-36 month method index. It does not crawl or search hundreds of thousands of records per run.",
         "scale_path":"To cover hundreds of thousands of papers, add paginated historical ingestion, persistent metadata indexing, incremental updates and inverted-index candidate retrieval before increasing AI review."},
@@ -604,7 +606,7 @@ def build_problem_solution_report(papers,errors,days,opportunity=None,candidates
       "limitations":["Scores are deterministic retrieval heuristics, not calibrated probabilities or scientific quality estimates.",
        "Only openly linked PDFs are retrieved; paywalled papers are not bypassed.",
        "PDF extraction can fail for scanned or malformed documents; abstracts remain fallback.",
-       "AI reasoning uses a maximum of two eligible pairs per run and only configured free providers; eligible means a bridge plus concrete task alignment.",
+       "AI reasoning reviews every eligible distinct pair using only configured free providers; the two strongest go to Gemini and remaining pairs go to Groq. Provider quotas or failures may still leave some pairs unreviewed, which is reported explicitly; eligible means a bridge plus concrete task alignment.",
         "The current scan is a bounded sample (up to the configured per-source cap), not a comprehensive search of the global literature.",
        "Phrase-cue extraction can miss implicit problems or methods; citation and topic metadata are supporting context, not proof.",
        "No candidate is a validated discovery until independently checked and experimentally tested."]}
