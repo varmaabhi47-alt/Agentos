@@ -2,7 +2,7 @@ import unittest
 from engine.opportunity import rank_candidates, select_full_text_papers
 
 class OpportunityTests(unittest.TestCase):
-    def test_citation_and_topic_metadata_raise_retrieval_score(self):
+    def test_citation_and_topic_metadata_reduce_distance_score(self):
         papers=[
           {"url":"a","id":"A","referenced_works":["B"],"topics":[{"id":"T1","name":"Robotics"}],"full_text_pdf_url":"https://x/a.pdf"},
           {"url":"b","id":"B","referenced_works":[],"topics":[{"id":"T1","name":"Robotics"}],"full_text_pdf_url":"https://x/b.pdf"}]
