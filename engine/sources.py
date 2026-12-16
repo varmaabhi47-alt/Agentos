@@ -464,6 +464,8 @@ def select_limitations_full_text_papers(papers,max_documents=5):
       "single-centre","single center","cross-sectional","self-reported","generalizability")
     ranked=[]
     for index,paper in enumerate(papers):
+        if paper.get("source") not in {"OpenAlex","arXiv","Europe PMC"}:
+            continue
         if not paper.get("full_text_pdf_url"):
             continue
         abstract=(paper.get("abstract") or "").casefold()
@@ -499,7 +501,7 @@ def fetch_open_access_full_text(papers,max_documents=5):
             if len(extracted.strip())<500: raise ValueError("No usable embedded text; likely scanned PDF")
             sections=_target_pdf_sections(extracted)
             paper["full_text_sections"]=sections
-            targeted="\n\n".join("## "+k.title()+"\n"+v for k,v in sections.items())
+            targeted="\n\n".join("## "+k.replace("_"," ").title()+"\n"+v for k,v in sections.items())
             paper["full_text"]=targeted[:30000] if targeted else ""
             paper["full_text_status"]="extracted" if targeted else "extracted_no_target_sections"
             paper["full_text_extraction_mode"]="targeted_sections" if targeted else "abstract_only_fallback_no_target_headings"
