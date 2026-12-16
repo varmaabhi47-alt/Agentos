@@ -8,6 +8,21 @@ from engine import sources
 from engine.method_index import refresh_method_index, load_method_index, write_method_index, load_method_index_state, write_method_index_state
 
 class V3PipelineTests(unittest.TestCase):
+    def test_all_seven_structural_problem_abstractions_are_phrase_grounded(self):
+        from engine.discovery import concepts
+        cases={
+          "irregularly_sampled_time_series":"Irregularly sampled time series remain difficult to estimate.",
+          "small_sample_high_dimensional":"Small-sample high-dimensional settings remain difficult to analyze.",
+          "non_stationary_distribution_shift":"Non-stationary distribution shift remains challenging.",
+          "sparse_noisy_observations":"Sparse noisy observations remain difficult to reconstruct.",
+          "combinatorial_constraint_satisfaction":"Combinatorial constraint satisfaction remains difficult.",
+          "multi_scale_coupling":"Multi-scale coupling remains difficult to estimate.",
+          "partial_observability_latent_state":"Partial observability makes latent state estimation difficult.",
+        }
+        for concept,sentence in cases.items():
+            with self.subTest(concept=concept):
+                self.assertIn(concept,concepts(sentence))
+
     def test_structural_problem_bridge_unlocks_ai_gate_without_shared_task_terms(self):
         candidate={"problem_url":"p","method_url":"m","problem_field":"Earth Science",
           "method_field":"Computer Science","problem_statement":"Irregularly sampled time series remain difficult to estimate.",
