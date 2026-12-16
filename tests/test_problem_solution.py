@@ -200,8 +200,11 @@ class ProblemSolutionTests(unittest.TestCase):
           "abstract":"However, missing observations in cellular imaging remain challenging for reliable detection."}]
         for i,field in enumerate(("Physics","Chemistry","Computer Science","Engineering")):
             papers.append({"title":"Method "+str(i),"url":"m"+str(i),"field":field,
-              "abstract":"We propose a Bayesian inference method for missing observations and reliable detection."})
+              "abstract":"We propose a graph neural network for spatial feature learning and classification."})
+        papers[0]["abstract"]="However, accurate remote sensing classification remains challenging in cloudy regions."
+        papers[0]["title"]="Remote sensing classification limitation"
         got=find_problem_solution_candidates(papers,limit=30)
+        self.assertTrue(got)
         self.assertLessEqual(sum(x["problem_url"]=="p" for x in got),2)
 
     def test_named_section_parser_stops_at_next_heading(self):
