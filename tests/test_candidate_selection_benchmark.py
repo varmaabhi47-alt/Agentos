@@ -146,5 +146,32 @@ class CandidateSelectionBenchmarkTests(unittest.TestCase):
                            ranked[1]["score_components"]["specific_problem_method_title_alignment"])
 
 
+    def test_systematic_review_is_not_statistical_modelling_evidence(self):
+        from engine.discovery import concepts
+        self.assertNotIn("statistical modelling", concepts(
+            "This systematic review identifies future research challenges."
+        ))
+
+    def test_generic_title_word_mechanisms_does_not_unlock_ai_review(self):
+        papers = [
+            {"title":"Mechanisms for Detecting and Resolving Interactions in Computer-Interpretable Guidelines",
+             "url":"problem","field":"Life Sciences"},
+            {"title":"Intellectual Capital and New Product Performance: Entrepreneurial and Learning Mechanisms",
+             "url":"method","field":"Business"},
+        ]
+        candidate = {
+            "problem_url":"problem","method_url":"method",
+            "problem_paper":papers[0]["title"],"method_paper":papers[1]["title"],
+            "problem_field":"Life Sciences","method_field":"Business",
+            "problem_statement":"This review identifies challenges in clinical guideline interaction detection.",
+            "candidate_method_statement":"Partial least squares structural equation modeling is used to study organizational capability.",
+            "mapped_bridges":["statistical modelling → statistical modelling"],
+            "transfer_paths":[{"bridge_type":"shared_concept"}],
+            "lexical_overlap":0,
+        }
+        ranked = rank_candidates([candidate],papers)
+        self.assertFalse(ranked[0]["ai_review_eligible"])
+        self.assertNotIn("mechanisms",ranked[0]["shared_title_task_terms"])
+
 if __name__ == "__main__":
     unittest.main()
