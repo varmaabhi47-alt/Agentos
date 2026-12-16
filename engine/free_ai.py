@@ -187,7 +187,7 @@ def analyse(candidates,papers,max_pairs=2):
       call_provider("Gemini",[0])
       remaining=remaining[1:]
     if groq_key:
-      groq_indexes=([0] if gemini_key and 0 not in status["provider_by_pair"] else [])+remaining
+      groq_indexes=([0] if gemini_key and "0" not in status["provider_by_pair"] else [])+remaining
       for idx in groq_indexes:
         call_provider("Groq",[idx])
     status.update(status="success" if reviewed else ("error" if failures else "no_candidates"),
