@@ -8,7 +8,7 @@ OPENALEX="https://api.openalex.org/works"
 ARXIV="https://export.arxiv.org/api/query"
 USER_AGENT="ScientificDiscoveryEngine/0.3 (open research metadata client)"
 
-def _get(url, timeout=40, max_bytes=8_000_000):
+def _get(url, timeout=30, max_bytes=8_000_000):
     """Fetch a public source with conservative retries for transient failures.
 
     arXiv can intermittently return 5xx even for valid requests. Retry those
@@ -17,14 +17,14 @@ def _get(url, timeout=40, max_bytes=8_000_000):
     """
     req=urllib.request.Request(url,headers={"User-Agent":USER_AGENT,"Accept":"application/json, application/atom+xml"})
     transient=(429,500,502,503,504)
-    for attempt in range(5):
+    for attempt in range(4):
         try:
             with urllib.request.urlopen(req,timeout=timeout) as response:
                 data=response.read(max_bytes+1)
             if len(data)>max_bytes: raise ValueError("Response exceeded size limit")
             return data
         except urllib.error.HTTPError as exc:
-            if exc.code not in transient or attempt==4: raise
+            if exc.code not in transient or attempt==3: raise
             retry_after=exc.headers.get("Retry-After") if exc.headers else None
             delay=None
             if retry_after:
@@ -40,7 +40,7 @@ def _get(url, timeout=40, max_bytes=8_000_000):
                 delay=3*(2**attempt)
             time.sleep(min(max(delay,3),120))
         except (TimeoutError, urllib.error.URLError):
-            if attempt==4: raise
+            if attempt==3: raise
             time.sleep(min(3*(2**attempt),30))
     raise RuntimeError("Source retry loop ended unexpectedly")
 
@@ -110,7 +110,7 @@ def fetch_arxiv(days=7,limit=100):
     params={"search_query":f"submittedDate:[{start} TO {end}]","start":"0",
       "max_results":str(min(max(limit,1),100)),
       "sortBy":"submittedDate","sortOrder":"descending"}
-    root=ET.fromstring(_get(ARXIV+"?"+urllib.parse.urlencode(params),timeout=60).decode())
+    root=ET.fromstring(_get(ARXIV+"?"+urllib.parse.urlencode(params),timeout=30).decode())
     ns={"a":"http://www.w3.org/2005/Atom"}
     first=root.find("a:entry",ns)
     if first is not None:
