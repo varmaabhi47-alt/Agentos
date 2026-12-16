@@ -82,13 +82,9 @@ def _is_result_only_problem(sentence):
     return any(re.search(pattern,value) for pattern in patterns)
 
 def extract_named_research_sections(full_text):
-    """Extract explicitly headed Limitations/Future Work/Discussion/Conclusion sections.
-
-    Headings are detected conservatively on standalone lines so ordinary prose
-    mentioning a limitation is not mislabeled as a dedicated section.
-    """
+    """Extract explicitly headed Limitations/Future Work/Discussion/Conclusion sections."""
     lines=(full_text or "").splitlines()
-    heading=re.compile(r"^\\s{0,3}(?:#{1,6}\\s*)?(?:(?:\\d+(?:\\.\\d+)*|[A-Z])\\s*[.)]\\s*)?(limitations?(?: and future work)?|future work|future research|discussion|conclusions?)\\s*[:.]?\\s*$",re.I)
+    heading=re.compile(r"^\s{0,3}(?:#{1,6}\s*)?(?:(?:\d+(?:\.\d+)*|[A-Z])\s*[.)]\s*)?(limitations?(?: and future work)?|future work|future research|discussion|conclusions?)\s*[:.]?\s*$",re.I)
     boundaries=[]
     for i,line in enumerate(lines):
         match=heading.match(line.strip())
@@ -97,13 +93,12 @@ def extract_named_research_sections(full_text):
             kind="limitations" if name.startswith("limitation") else ("future_work" if name.startswith("future") else name.rstrip("s"))
             boundaries.append((i,kind))
     sections={}
-    for pos,(start,kind) in enumerate(boundaries):
-        end=boundaries[pos+1][0] if pos+1<len(boundaries) else len(lines)
-        body="\\n".join(lines[start+1:end]).strip()
+    for pos,(line_start,kind) in enumerate(boundaries):
+        line_end=boundaries[pos+1][0] if pos+1<len(boundaries) else len(lines)
+        body="\n".join(lines[line_start+1:line_end]).strip()
         if body:
             sections.setdefault(kind,[]).append(body)
-    return {kind:"\\n".join(parts) for kind,parts in sections.items()}
-
+    return {kind:"\n".join(parts) for kind,parts in sections.items()}
 
 def extract_statements(paper):
     abstract=paper.get("abstract") or ""; full=paper.get("full_text") or ""
@@ -112,7 +107,7 @@ def extract_statements(paper):
     # Dedicated limitations/future-work sections are first-class evidence.
     # Discussion/conclusion sections are secondary; the whole text/abstract
     # remains a fallback so papers without explicit headings are still usable.
-    priority_text="\\n".join(named_sections.get(k,"") for k in
+    priority_text="\n".join(named_sections.get(k,"") for k in
       ("limitations","future_work","discussion","conclusion"))
     priority_sentences=[s for s in _sentences(priority_text) if _readable_english_evidence(s)]
     all_sentences=[s for s in _sentences(text) if _readable_english_evidence(s)]
