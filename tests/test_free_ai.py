@@ -61,6 +61,13 @@ class GroqProviderTests(unittest.TestCase):
         _, model = free_ai._groq("test", "key")
         self.assertEqual(model, free_ai.GROQ_FREE_MODELS[0])
 
+    def test_parser_accepts_gemini_verdict_alias_and_markdown_fence(self):
+        raw='\u0060\u0060\u0060json\\n{"analyses":[{"id":0,"verdict":"investigate","reason":"Mechanism is plausible.","full_text_verdict":"none"}]}\\n\u0060\u0060\u0060'
+        parsed=free_ai._parse_review(raw)
+        self.assertEqual(parsed[0]["abstract_only_verdict"],"investigate")
+        self.assertEqual(parsed[0]["verdict_reason"],"Mechanism is plausible.")
+        self.assertIsNone(parsed[0]["full_text_verdict"])
+
     @patch.dict(os.environ, {"GEMINI_API_KEY": "gem-key", "GROQ_API_KEY": "groq-key"})
     @patch("engine.free_ai._groq")
     @patch("engine.free_ai._gemini")
@@ -80,6 +87,26 @@ class GroqProviderTests(unittest.TestCase):
         self.assertEqual(status["skipped_reused_method_paper_pairs"],1)
         self.assertEqual(got[1]["ai_analysis"]["provider"],"Gemini")
         self.assertEqual(got[0]["ai_analysis"]["provider"],"Groq")
+        self.assertTrue(status["gemini_attempted"])
+        self.assertTrue(status["gemini_reviewed"])
+        self.assertFalse(status["gemini_failed"])
+
+    @patch.dict(os.environ, {"GEMINI_API_KEY": "gem-key", "GROQ_API_KEY": "groq-key"})
+    @patch("engine.free_ai._groq")
+    @patch("engine.free_ai._gemini")
+    def test_ai_review_requires_distinct_problem_and_method_papers(self, gemini, groq):
+        gemini.return_value=json.dumps({"analyses":[{"id":0,"verdict":"investigate"}]})
+        groq.return_value=(json.dumps({"analyses":[{"id":0,"verdict":"investigate"}]}),free_ai.GROQ_FREE_MODELS[0])
+        candidates=[
+          {"problem_url":"p1","method_url":"m1","ai_review_eligible":True,"transfer_plausibility_score":95},
+          {"problem_url":"p1","method_url":"m2","ai_review_eligible":True,"transfer_plausibility_score":90},
+          {"problem_url":"p2","method_url":"m3","ai_review_eligible":True,"transfer_plausibility_score":85}]
+        papers=[{"url":u,"abstract":"Paper evidence text"} for u in ("p1","p2","m1","m2","m3")]
+        got,status=free_ai.analyse(candidates,papers,max_pairs=2)
+        self.assertEqual(status["analysed_pairs"],2)
+        self.assertEqual(status["skipped_reused_problem_paper_pairs"],1)
+        self.assertEqual(got[0]["ai_analysis"]["provider"],"Gemini")
+        self.assertEqual(got[2]["ai_analysis"]["provider"],"Groq")
 
     @patch.dict(os.environ, {"GEMINI_API_KEY": "", "GROQ_API_KEY": "test-key"})
     @patch("engine.free_ai._groq")
@@ -105,6 +132,9 @@ class GroqProviderTests(unittest.TestCase):
         got,status=free_ai.analyse(candidates,papers,max_pairs=1)
         self.assertEqual(got[0]["ai_analysis"]["provider"],"Groq")
         self.assertTrue(status["partial_provider_failures"])
+        self.assertTrue(status["gemini_attempted"])
+        self.assertTrue(status["gemini_failed"])
+        self.assertTrue(status["gemini_fallback_used"])
         self.assertEqual(status["analysed_pairs"],1)
 
     @patch.dict(os.environ, {"GEMINI_API_KEY": "", "GROQ_API_KEY": "test-key"})
