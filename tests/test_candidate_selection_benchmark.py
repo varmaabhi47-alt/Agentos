@@ -99,7 +99,7 @@ class CandidateSelectionBenchmarkTests(unittest.TestCase):
         papers = [
             {"title":"Effect of a Brief Educational Intervention on Hemovigilance Knowledge among Nursing and Allied Health Students in India",
              "url":"problem","field":"Medicine"},
-            {"title":"Impact of an Ayushvigilance Training Module on Knowledge of Nursing and Allied Health Students in India",
+            {"title":"Hemovigilance Reporting Training for Nursing Students",
              "url":"aligned","field":"Pharmacology"},
             {"title":"Audit Duties and Stakeholder Expectations: Evidence on the Audit Expectation Gap in India",
              "url":"generic","field":"Business"},
