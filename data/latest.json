@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-16T02:12:36.332791+00:00",
+  "generated_at": "2026-12-16T02:14:36.886232+00:00",
   "window_days": 7,
   "paper_count": 215,
   "ontology_version": "2.5",
@@ -49,13 +49,8 @@
     "cross_field_paper_pairs_considered": 445,
     "cross_field_pairs_with_phrase_grounded_bridge": 0,
     "problem_concept_frequency": {
-      "statistical modelling": 3,
-      "medical imaging": 1,
       "causal inference": 1,
-      "machine learning": 1,
-      "computational chemistry": 1,
-      "privacy-preserving computation": 1,
-      "reinforcement learning": 1
+      "privacy-preserving computation": 1
     },
     "method_concept_frequency": {
       "statistical modelling": 7,
@@ -85,6 +80,12 @@
       "European Politics and Security": 3
     },
     "unmapped_problem_examples": [
+      {
+        "paper": "Effect of a Brief Educational Intervention on Hemovigilance Knowledge among Nursing and Allied Health Students in India: A Quasi Experimental Study",
+        "field": "Medicine",
+        "statement": "Conclusion: A brief, structured intervention is highly effective in bridging hemovigilance knowledge gaps.",
+        "abstract_context": "Background: Hemovigilance is essential for patient safety, yet formal training for frontline healthcare students remains limited in India. Objectives: To assess baseline hemovigilance knowledge and evaluate the impact of a structured 45-minute educational intervention among Nursing and Allied Health Science (AHS) students. Materials and Methods: A quasi-experimental study was conducted involving 130 students. Knowledge was assessed using a 14-item validated questionnaire before and after a PowerPoint-based training session. Data were analyzed using Paired t-tests, Cohen’s dz, and Spearman’s correlation. Results: The mean knowledge score improved significantly from 9.28 ± 4.03 to 10.88 ± 3.10 (p < 0.001), with a medium effect size of 0.517. Item-wise analysis showed the greatest gains in procedural areas like identifying the Nodal Agency (+20.8) and the TRRF (Transfusion Reaction Reportin"
+      },
       {
         "paper": "Reconciling Importance of Equity: Evaluating and Modernising the Baseline Prescription Window in the Schedule of the Limitation Act, 1963",
         "field": "Social Sciences",
@@ -126,12 +127,6 @@
         "field": "Social Sciences",
         "statement": "Overall, the EU displayed significant but uneven actorness, highlighting both its geopolitical potential and persistent structural limitations.",
         "abstract_context": "Russia’s full-scale invasion of Ukraine in 2022 constituted a major challenge to the European Union’s capacity to act as a unified international actor. Traditionally viewed as constrained by internal divisions, the EU nevertheless responded with unprecedented measures, including extensive sanctions and military assistance to Ukraine. This article examines the extent to which this response reflects effective EU actorness. Drawing on Brattberg and Rhinard’s (2012) framework, it assesses actorness across four dimensions: context, coherence, capability, and consistency. The analysis finds strong international recognition and value coherence, but uneven preference alignment, constrained capabilities, and inconsistencies in national implementation. Overall, the EU displayed significant but uneven actorness, highlighting both its geopolitical potential and persistent structural limitations."
-      },
-      {
-        "paper": "Real-matrix validation, misclassification control, and compliance boundaries of electrochemical sensors in complex biofluids from athletes",
-        "field": "Chemistry",
-        "statement": "Design/methodology/approach Native, spiked, diluted, pooled and commercial matrices are assessed separately, linking electrochemical transduction and material failure to reference agreement, operational errors and intended use.",
-        "abstract_context": "Purpose Electrochemical sensors can measure metabolites, electrolytes, hormones, drugs and proteins in small volumes of sweat, saliva, urine and blood-derived matrices. Their relevance to athletes, however, depends less on buffer sensitivity than on performance across the complete route from physiological state to a permissible decision. This critical review aims to examine how interfacial chemistry, sample transport and validation determine useful electrochemical measurements in athletes. Design/methodology/approach Native, spiked, diluted, pooled and commercial matrices are assessed separately, linking electrochemical transduction and material failure to reference agreement, operational errors and intended use. Clinical examples serve as methodological analogies. Findings In 18 sweat samples, a lactate device reported a median difference of 0.2 mM against ion chromatography, with 80% o"
       }
     ],
     "unmapped_method_examples": [
@@ -1695,57 +1690,32 @@
       },
       {
         "source": "https://openalex.org/W7220892613",
-        "target": "https://openalex.org/W7220933817",
+        "target": "https://openalex.org/W7220959516",
         "relation": "related_work"
       },
       {
         "source": "https://openalex.org/W7220892613",
-        "target": "https://openalex.org/W7220959516",
+        "target": "https://openalex.org/W7220933817",
         "relation": "related_work"
       },
       {
         "source": "https://openalex.org/W7220933817",
         "target": "https://openalex.org/W7220951317",
+        "relation": "related_work"
+      },
+      {
+        "source": "https://openalex.org/W7220933817",
+        "target": "https://openalex.org/W7220892613",
+        "relation": "related_work"
+      },
+      {
+        "source": "https://openalex.org/W7220933817",
+        "target": "https://openalex.org/W7220959516",
         "relation": "related_work"
       },
       {
         "source": "https://openalex.org/W7220933817",
         "target": "https://openalex.org/W7220946253",
-        "relation": "related_work"
-      },
-      {
-        "source": "https://openalex.org/W7220933817",
-        "target": "https://openalex.org/W7220959516",
-        "relation": "related_work"
-      },
-      {
-        "source": "https://openalex.org/W7220933817",
-        "target": "https://openalex.org/W7220892613",
-        "relation": "related_work"
-      },
-      {
-        "source": "https://openalex.org/W7220946253",
-        "target": "https://openalex.org/W7220951317",
-        "relation": "related_work"
-      },
-      {
-        "source": "https://openalex.org/W7220946253",
-        "target": "https://openalex.org/W7220933817",
-        "relation": "related_work"
-      },
-      {
-        "source": "https://openalex.org/W7220946253",
-        "target": "https://openalex.org/W7220959516",
-        "relation": "related_work"
-      },
-      {
-        "source": "https://openalex.org/W7220946253",
-        "target": "https://openalex.org/W7220892613",
-        "relation": "related_work"
-      },
-      {
-        "source": "https://openalex.org/W7220946253",
-        "target": "https://openalex.org/W7220948830",
         "relation": "related_work"
       },
       {
@@ -1754,6 +1724,31 @@
         "relation": "related_work"
       },
       {
+        "source": "https://openalex.org/W7220946253",
+        "target": "https://openalex.org/W7220951317",
+        "relation": "related_work"
+      },
+      {
+        "source": "https://openalex.org/W7220946253",
+        "target": "https://openalex.org/W7220892613",
+        "relation": "related_work"
+      },
+      {
+        "source": "https://openalex.org/W7220946253",
+        "target": "https://openalex.org/W7220959516",
+        "relation": "related_work"
+      },
+      {
+        "source": "https://openalex.org/W7220946253",
+        "target": "https://openalex.org/W7220933817",
+        "relation": "related_work"
+      },
+      {
+        "source": "https://openalex.org/W7220946253",
+        "target": "https://openalex.org/W7220948830",
+        "relation": "related_work"
+      },
+      {
         "source": "https://openalex.org/W7220948830",
         "target": "https://openalex.org/W7220951317",
         "relation": "related_work"
@@ -1765,12 +1760,7 @@
       },
       {
         "source": "https://openalex.org/W7220951317",
-        "target": "https://openalex.org/W7220933817",
-        "relation": "related_work"
-      },
-      {
-        "source": "https://openalex.org/W7220951317",
-        "target": "https://openalex.org/W7220946253",
+        "target": "https://openalex.org/W7220892613",
         "relation": "related_work"
       },
       {
@@ -1780,7 +1770,12 @@
       },
       {
         "source": "https://openalex.org/W7220951317",
-        "target": "https://openalex.org/W7220892613",
+        "target": "https://openalex.org/W7220933817",
+        "relation": "related_work"
+      },
+      {
+        "source": "https://openalex.org/W7220951317",
+        "target": "https://openalex.org/W7220946253",
         "relation": "related_work"
       },
       {
@@ -1790,7 +1785,7 @@
       },
       {
         "source": "https://openalex.org/W7220959516",
-        "target": "https://openalex.org/W7220946253",
+        "target": "https://openalex.org/W7220892613",
         "relation": "related_work"
       },
       {
@@ -1800,7 +1795,7 @@
       },
       {
         "source": "https://openalex.org/W7220959516",
-        "target": "https://openalex.org/W7220892613",
+        "target": "https://openalex.org/W7220946253",
         "relation": "related_work"
       },
       {
@@ -1815,12 +1810,12 @@
       },
       {
         "source": "https://openalex.org/W7221029331",
-        "target": "https://openalex.org/W7220946253",
+        "target": "https://openalex.org/W7220948830",
         "relation": "related_work"
       },
       {
         "source": "https://openalex.org/W7221029331",
-        "target": "https://openalex.org/W7220948830",
+        "target": "https://openalex.org/W7220946253",
         "relation": "related_work"
       },
       {
@@ -1835,6 +1830,11 @@
       },
       {
         "source": "https://openalex.org/W7250241878",
+        "target": "https://openalex.org/W2064793105",
+        "relation": "cites"
+      },
+      {
+        "source": "https://openalex.org/W7250241878",
         "target": "https://openalex.org/W1480663984",
         "relation": "cites"
       },
@@ -1846,12 +1846,12 @@
       {
         "source": "https://openalex.org/W7250241878",
         "target": "https://openalex.org/W2064793105",
-        "relation": "cites"
+        "relation": "related_work"
       },
       {
-        "source": "https://openalex.org/W7250241878",
-        "target": "https://openalex.org/W2064793105",
-        "relation": "related_work"
+        "source": "https://openalex.org/W7250342356",
+        "target": "https://openalex.org/W2044851203",
+        "relation": "cites"
       },
       {
         "source": "https://openalex.org/W7250342356",
@@ -1864,18 +1864,8 @@
         "relation": "cites"
       },
       {
-        "source": "https://openalex.org/W7250342356",
-        "target": "https://openalex.org/W2044851203",
-        "relation": "cites"
-      },
-      {
         "source": "https://openalex.org/W7250400693",
         "target": "https://openalex.org/W2076374339",
-        "relation": "cites"
-      },
-      {
-        "source": "https://openalex.org/W7250400693",
-        "target": "https://openalex.org/W4285020871",
         "relation": "cites"
       },
       {
@@ -1884,8 +1874,13 @@
         "relation": "cites"
       },
       {
+        "source": "https://openalex.org/W7250400693",
+        "target": "https://openalex.org/W4285020871",
+        "relation": "cites"
+      },
+      {
         "source": "https://openalex.org/W7251601395",
-        "target": "https://openalex.org/W2144497308",
+        "target": "https://openalex.org/W2029737723",
         "relation": "cites"
       },
       {
@@ -1895,12 +1890,7 @@
       },
       {
         "source": "https://openalex.org/W7251601395",
-        "target": "https://openalex.org/W2029737723",
-        "relation": "cites"
-      },
-      {
-        "source": "https://openalex.org/W7251843349",
-        "target": "https://openalex.org/W1205215586",
+        "target": "https://openalex.org/W2144497308",
         "relation": "cites"
       },
       {
@@ -1911,6 +1901,11 @@
       {
         "source": "https://openalex.org/W7251843349",
         "target": "https://openalex.org/W239833042",
+        "relation": "cites"
+      },
+      {
+        "source": "https://openalex.org/W7251843349",
+        "target": "https://openalex.org/W1205215586",
         "relation": "cites"
       },
       {
