@@ -46,8 +46,6 @@ _PATTERNS = [
         r"multi.scale", r"multiple spatial scales", r"cross.scale interactions?",
         r"coupled scales", r"hierarchical temporal scales",
     ], ["multiscale modelling", "hierarchical modelling"]),
-]
-
     ("missing_or_weak_labels", [
         r"missing labels?", r"lack of labels?", r"limited labeled data", r"scarce labeled data",
         r"label scarcity", r"insufficient annotations?", r"annotation bottleneck",
@@ -65,6 +63,8 @@ _PATTERNS = [
         r"black[- ]box", r"opaque model", r"lack of interpretability",
         r"poor interpretability", r"uninterpretable model", r"difficult to interpret",
     ], ["interpretable modelling", "explainable machine learning", "model transparency"]),
+]
+
 _DOMAIN_PATTERNS = [
     r"\b(?:wearable|ecg|electrocardiogra\w*|arrhythmia|antibody|protein|sequence variant|"
     r"viscosity|patient|clinical|crop|satellite|aircraft|vessel|tumou?r|bluetooth|variants?)\b"
