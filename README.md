@@ -44,6 +44,12 @@ Add any available keys under repository **Settings → Secrets and variables →
 
 Providers are attempted in that order. If one fails or reaches its quota, the next configured free provider is tried. No paid model IDs, paid fallback, automatic billing, or plan upgrades are used. Provider free-tier availability and quotas can change; confirm the account remains on its free plan. AI output is always labelled as a hypothesis, never as a verified scientific result.
 
+## How paper selection works
+
+The complete, auditable explanation of source retrieval, deduplication, problem/method extraction, ontology matching, cross-field candidate generation, ranking, AI-review gating, evidence limits and the roadmap to hundreds of thousands of papers is in [How the Research Selection Pipeline Works](docs/RESEARCH_SELECTION_METHOD.md).
+
+**Coverage honesty:** the current scan is a bounded recent sample (default up to 100 records per source across OpenAlex, arXiv and Europe PMC, plus up to 20 citation-expanded records). It is not yet a comprehensive global-corpus search.
+
 ## Sources
 - OpenAlex Works API: https://api.openalex.org/works
 - arXiv API: https://export.arxiv.org/api/query
