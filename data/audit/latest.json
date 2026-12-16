@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-16T03:57:04.320953+00:00",
+  "generated_at": "2026-12-16T04:10:41.027708+00:00",
   "ontology_version": "3.0",
   "sample_policy": "Deterministic capped audit sample; records are source-derived and not AI-reviewed unless stated.",
   "unresolved_problem_cues": [
@@ -568,6 +568,16 @@
       "method_statement": "With the growing interest in quantum machine learning, the perceptron, a fundamental building block in traditional machine learning, has emerged as a valuable model for exploring the potential of quantum algorithms."
     },
     {
+      "problem_paper": "Model-Agnostic Interpretability of Machine Learning",
+      "method_paper": "Interpretable and Explainable Machine Learning for Materials Science and Chemistry",
+      "problem_field": "Computer Science",
+      "method_field": "Materials Science",
+      "evidence_tier": "direct_shared_concept_only",
+      "reason": "bridge exists, but insufficient task-specific overlap; retain as a lead without spending an AI call",
+      "problem_statement": "However, restricting machine learning to interpretable models is often a severe limitation.",
+      "method_statement": "We present numerous examples of the application of interpretable machine learning in a variety of experimental and simulation studies, encompassing first-principles calculations, physicochemical characterization, materials development, and integration into complex systems."
+    },
+    {
       "problem_paper": "A perspective on the role of multi-criteria decision-making in assessing the sustainability of alternative shipping fuels",
       "method_paper": "Rigorous Modeling and Industrial-Scalable Optimization of Hydroquinone–Catechol Vacuum Distillation: Aspen Plus-RSM Integration for Thermally Labile Systems",
       "problem_field": "Environmental Science",
@@ -576,6 +586,46 @@
       "reason": "bridge exists, but insufficient task-specific overlap; retain as a lead without spending an AI call",
       "problem_statement": "The work indicates that: 1) future research should use Life Cycle Assessment for a more holistic approach to assessing the environmental impact of each fuel; 2) process simulation software can be used to develop the data required for comparing different fuel production pathways; 3) objective weighting methods can be used more in future research; 4) input from port stakeholders should be considered in future research; and 5) to generate a robust comparison, infrastructural requirements should be considered.",
       "method_statement": "Integrating sensitivity analysis, response surface methodology (RSM), and multiobjective optimization, a predictive model identifies optimal operating conditions: 10 kPa operating pressure, 16 theoretical plates, 11th-tray feed position, 3.143 mass reflux ratio, and an optimized distillate-to-feed (D/F) ratio of 0.092 (reduced from the industrial baseline D/F ratio of 0.121)."
+    },
+    {
+      "problem_paper": "Model-Agnostic Interpretability of Machine Learning",
+      "method_paper": "De-paradox Tree: Breaking Down Simpson’s Paradox via A Kernel-based Partition Algorithm",
+      "problem_field": "Computer Science",
+      "method_field": "Mathematics",
+      "evidence_tier": "direct_shared_concept_only",
+      "reason": "bridge exists, but insufficient task-specific overlap; retain as a lead without spending an AI call",
+      "problem_statement": "However, restricting machine learning to interpretable models is often a severe limitation.",
+      "method_statement": "Our approach addresses the limitations of traditional causal inference and machine learning methods by introducing an interpretable"
+    },
+    {
+      "problem_paper": "A perspective on the role of multi-criteria decision-making in assessing the sustainability of alternative shipping fuels",
+      "method_paper": "Modeling the Complex Dynamics of Dual Addiction: A Co-Dynamical and Optimal Control Perspective Under Behavioral Uncertainty",
+      "problem_field": "Environmental Science",
+      "method_field": "Mathematics",
+      "evidence_tier": "curated_bridge_only",
+      "reason": "bridge exists, but insufficient task-specific overlap; retain as a lead without spending an AI call",
+      "problem_statement": "The work indicates that: 1) future research should use Life Cycle Assessment for a more holistic approach to assessing the environmental impact of each fuel; 2) process simulation software can be used to develop the data required for comparing different fuel production pathways; 3) objective weighting methods can be used more in future research; 4) input from port stakeholders should be considered in future research; and 5) to generate a robust comparison, infrastructural requirements should be considered.",
+      "method_statement": "MATLAB is used for numerical simulation and visualization of graphs."
+    },
+    {
+      "problem_paper": "Knowledge graphs as tools for explainable machine learning: A survey",
+      "method_paper": "Unsupervised and supervised approaches for breast cancer subtype classification: hierarchical clustering and machine learning with hyperparameter optimization",
+      "problem_field": "Computer Science",
+      "method_field": "Biochemistry, Genetics and Molecular Biology",
+      "evidence_tier": "direct_shared_concept_only",
+      "reason": "bridge exists, but insufficient task-specific overlap; retain as a lead without spending an AI call",
+      "problem_statement": "As of late, explainable AI has become a very active field of research by addressing the limitations of the latest machine learning solutions that often provide highly accurate, but hardly scrutable and interpretable decisions.",
+      "method_statement": "Conclusion The results highlight the effectiveness of applying clustering methods and machine learning to improve classification accuracy and interpretability, contributing to the development of more accurate diagnostic tools and to personalize treatment strategies in breast cancer."
+    },
+    {
+      "problem_paper": "De-paradox Tree: Breaking Down Simpson’s Paradox via A Kernel-based Partition Algorithm",
+      "method_paper": "On quantitative aspects of model interpretability",
+      "problem_field": "Mathematics",
+      "method_field": "Computer Science",
+      "evidence_tier": "direct_shared_concept_only",
+      "reason": "bridge exists, but insufficient task-specific overlap; retain as a lead without spending an AI call",
+      "problem_statement": "Our approach addresses the limitations of traditional causal inference and machine learning methods by introducing an interpretable",
+      "method_statement": "Despite the growing body of work in interpretable machine learning, it remains unclear how to evaluate different explainability methods without resorting to qualitative assessment and user-studies."
     },
     {
       "problem_paper": "Differentiating Ischemic From Nonischemic T-Wave Inversion Using a Multimodal Vision-Language Model With Reinforcement Learning (ECG-R1): Development and Validation Study",
@@ -588,6 +638,46 @@
       "method_statement": "Furthermore, many causal machine learning methods lack transparency and interpretability, making them difficult"
     },
     {
+      "problem_paper": "On quantitative aspects of model interpretability",
+      "method_paper": "De-paradox Tree: Breaking Down Simpson’s Paradox via A Kernel-based Partition Algorithm",
+      "problem_field": "Computer Science",
+      "method_field": "Mathematics",
+      "evidence_tier": "direct_shared_concept_only",
+      "reason": "bridge exists, but insufficient task-specific overlap; retain as a lead without spending an AI call",
+      "problem_statement": "Despite the growing body of work in interpretable machine learning, it remains unclear how to evaluate different explainability methods without resorting to qualitative assessment and user-studies.",
+      "method_statement": "Our approach addresses the limitations of traditional causal inference and machine learning methods by introducing an interpretable"
+    },
+    {
+      "problem_paper": "Differentiating Ischemic From Nonischemic T-Wave Inversion Using a Multimodal Vision-Language Model With Reinforcement Learning (ECG-R1): Development and Validation Study",
+      "method_paper": "Making machine learning models interpretable",
+      "problem_field": "Medicine",
+      "method_field": "Computer Science",
+      "evidence_tier": "direct_shared_concept_only",
+      "reason": "bridge exists, but insufficient task-specific overlap; retain as a lead without spending an AI call",
+      "problem_statement": "Furthermore, although existing deep learning models have attempted to address this clinical bottleneck, they are frequently limited to single-modality, \"black box\" architectures.",
+      "method_statement": "For this reason, interpretability is a paramount quality that machine learning methods should aim to achieve if they are to be applied in practice."
+    },
+    {
+      "problem_paper": "Model-Agnostic Interpretability of Machine Learning",
+      "method_paper": "Interlayer-aware postoperative facial appearance prediction in orthognathic surgery with bio-geometric guidance",
+      "problem_field": "Computer Science",
+      "method_field": "Dentistry",
+      "evidence_tier": "direct_shared_concept_only",
+      "reason": "bridge exists, but insufficient task-specific overlap; retain as a lead without spending an AI call",
+      "problem_statement": "However, restricting machine learning to interpretable models is often a severe limitation.",
+      "method_statement": "By incorporating bio-geometric priors into a deep learning framework, our approach enables a more physically grounded and interpretable prediction paradigm, supporting efficient and clinically reliable surgical planning."
+    },
+    {
+      "problem_paper": "De-paradox Tree: Breaking Down Simpson’s Paradox via A Kernel-based Partition Algorithm",
+      "method_paper": "Interlayer-aware postoperative facial appearance prediction in orthognathic surgery with bio-geometric guidance",
+      "problem_field": "Mathematics",
+      "method_field": "Dentistry",
+      "evidence_tier": "direct_shared_concept_only",
+      "reason": "bridge exists, but insufficient task-specific overlap; retain as a lead without spending an AI call",
+      "problem_statement": "Our approach addresses the limitations of traditional causal inference and machine learning methods by introducing an interpretable",
+      "method_statement": "By incorporating bio-geometric priors into a deep learning framework, our approach enables a more physically grounded and interpretable prediction paradigm, supporting efficient and clinically reliable surgical planning."
+    },
+    {
       "problem_paper": "De-paradox Tree: Breaking Down Simpson’s Paradox via A Kernel-based Partition Algorithm",
       "method_paper": "Knowledge-Guided Machine Learning: Illustrating the Use of Explainable Boosting Machines to Identify Overshooting Tops in Satellite Imagery",
       "problem_field": "Mathematics",
@@ -596,196 +686,6 @@
       "reason": "bridge exists, but insufficient task-specific overlap; retain as a lead without spending an AI call",
       "problem_statement": "Our approach addresses the limitations of traditional causal inference and machine learning methods by introducing an interpretable",
       "method_statement": "Interpretable machine learning methods are important in high-risk situations such as overshooting top detection as they allow forecasters to have a better understanding of how exactly an identification is made."
-    },
-    {
-      "problem_paper": "De-paradox Tree: Breaking Down Simpson’s Paradox via A Kernel-based Partition Algorithm",
-      "method_paper": "Multidata Causal Discovery for Statistical Hurricane Intensity Forecasting",
-      "problem_field": "Mathematics",
-      "method_field": "Earth and Planetary Sciences",
-      "evidence_tier": "direct_shared_concept_only",
-      "reason": "bridge exists, but insufficient task-specific overlap; retain as a lead without spending an AI call",
-      "problem_statement": "Our approach addresses the limitations of traditional causal inference and machine learning methods by introducing an interpretable",
-      "method_statement": "To address this, we leverage a multidata causal discovery framework with a replicated dataset based on the Statistical Hurricane Intensity Prediction Scheme (SHIPS) using the fifth generation ECMWF atmospheric reanalysis (ERA5) dataset."
-    },
-    {
-      "problem_paper": "Differentiating Ischemic From Nonischemic T-Wave Inversion Using a Multimodal Vision-Language Model With Reinforcement Learning (ECG-R1): Development and Validation Study",
-      "method_paper": "Understanding LLM-Centric Challenges for Deep Learning Frameworks: An Empirical Analysis",
-      "problem_field": "Medicine",
-      "method_field": "Computer Science",
-      "evidence_tier": "direct_shared_concept_only",
-      "reason": "bridge exists, but insufficient task-specific overlap; retain as a lead without spending an AI call",
-      "problem_statement": "Furthermore, although existing deep learning models have attempted to address this clinical bottleneck, they are frequently limited to single-modality, \"black box\" architectures.",
-      "method_statement": "Large language models (LLMs) have achieved remarkable success across diverse applications, but their development and deployment depend heavily on deep learning (DL) frameworks."
-    },
-    {
-      "problem_paper": "De-paradox Tree: Breaking Down Simpson’s Paradox via A Kernel-based Partition Algorithm",
-      "method_paper": "PseudoBridge: Pseudo Code as the Bridge for Better Semantic and Logic Alignment in Code Retrieval",
-      "problem_field": "Mathematics",
-      "method_field": "Computer Science",
-      "evidence_tier": "direct_shared_concept_only",
-      "reason": "bridge exists, but insufficient task-specific overlap; retain as a lead without spending an AI call",
-      "problem_statement": "Our approach addresses the limitations of traditional causal inference and machine learning methods by introducing an interpretable",
-      "method_statement": "Recent advances leverage pre-trained language models (PLMs) to bridge the semantic gap between unstructured natural language (NL) and structured programming languages (PL), yielding significant improvements over traditional information retrieval and early deep learning approaches."
-    },
-    {
-      "problem_paper": "Differentiating Ischemic From Nonischemic T-Wave Inversion Using a Multimodal Vision-Language Model With Reinforcement Learning (ECG-R1): Development and Validation Study",
-      "method_paper": "Hierarchical structuring of bilaterally expanding subtrace patterns for efficient tree-based activity suffix prediction",
-      "problem_field": "Medicine",
-      "method_field": "Business, Management and Accounting",
-      "evidence_tier": "direct_shared_concept_only",
-      "reason": "bridge exists, but insufficient task-specific overlap; retain as a lead without spending an AI call",
-      "problem_statement": "Furthermore, although existing deep learning models have attempted to address this clinical bottleneck, they are frequently limited to single-modality, \"black box\" architectures.",
-      "method_statement": "Over the last decade, deep learning methods have increasingly emerged as a product of this research field and are considered as the preferred approach when it comes to the prediction of next activities or activity suffixes."
-    },
-    {
-      "problem_paper": "A hierarchical cluster analysis of state-trait anxiety, mindfulness and self-efficacy: profiling foreign language classroom anxiety among secondary school students in Selangor, Malaysia",
-      "method_paper": "Multidata Causal Discovery for Statistical Hurricane Intensity Forecasting",
-      "problem_field": "Arts and Humanities",
-      "method_field": "Earth and Planetary Sciences",
-      "evidence_tier": "direct_shared_concept_only",
-      "reason": "bridge exists, but insufficient task-specific overlap; retain as a lead without spending an AI call",
-      "problem_statement": "Research limitations/implications The study is limited by its cross-sectional design, reliance on self-reported measures and focus on a single regional context, which may restrict causal inference and generalizability.",
-      "method_statement": "To address this, we leverage a multidata causal discovery framework with a replicated dataset based on the Statistical Hurricane Intensity Prediction Scheme (SHIPS) using the fifth generation ECMWF atmospheric reanalysis (ERA5) dataset."
-    },
-    {
-      "problem_paper": "CanadaFireSat: Towards high-resolution wildfire forecasting with multiple modalities",
-      "method_paper": "Advanced Federated Learning Techniques for Multi-Institutional Lung Disease Detection Utilizing Chest Radiographs and Computed Tomography Scans",
-      "problem_field": "Environmental Science",
-      "method_field": "Medicine",
-      "evidence_tier": "curated_bridge_only",
-      "reason": "bridge exists, but insufficient task-specific overlap; retain as a lead without spending an AI call",
-      "problem_statement": "Fire forecasting tools based on Earth observation data exist, but they are limited both by the lack of label information and by their reliance on coarse-resolution environmental drivers and satellite products, which leads to wildfire occurrence prediction of reduced resolution, typically around ∼ 0 .",
-      "method_statement": "Dimensionality reduction is performed using Principal Component Analysis (PCA) to maintain essential information while reducing complexity."
-    },
-    {
-      "problem_paper": "Differentiating Ischemic From Nonischemic T-Wave Inversion Using a Multimodal Vision-Language Model With Reinforcement Learning (ECG-R1): Development and Validation Study",
-      "method_paper": "A Survey of 3D Reconstruction with Event Cameras",
-      "problem_field": "Medicine",
-      "method_field": "Computer Science",
-      "evidence_tier": "direct_shared_concept_only",
-      "reason": "bridge exists, but insufficient task-specific overlap; retain as a lead without spending an AI call",
-      "problem_statement": "Furthermore, although existing deep learning models have attempted to address this clinical bottleneck, they are frequently limited to single-modality, \"black box\" architectures.",
-      "method_statement": "Existing approaches are systematically categorized based on input modality as stereo, monocular, or multimodal systems, and further classified according to reconstruction methodologies, including geometry-based techniques, deep learning approaches, and neural rendering techniques such as neural radiance fields (NeRFs) and 3D Gaussian splatting (3DGS)."
-    },
-    {
-      "problem_paper": "CanadaFireSat: Towards high-resolution wildfire forecasting with multiple modalities",
-      "method_paper": "AUB-Wiki: Benchmarking Uncertainty Decomposition in Language Models under Controlled Ambiguity",
-      "problem_field": "Environmental Science",
-      "method_field": "cs.LG",
-      "evidence_tier": "curated_bridge_only",
-      "reason": "bridge exists, but insufficient task-specific overlap; retain as a lead without spending an AI call",
-      "problem_statement": "Fire forecasting tools based on Earth observation data exist, but they are limited both by the lack of label information and by their reliance on coarse-resolution environmental drivers and satellite products, which leads to wildfire occurrence prediction of reduced resolution, typically around ∼ 0 .",
-      "method_statement": "We use AUB-Wiki to benchmark uncertainty quantification and uncertainty decomposition methods across several open-weight language models, evaluating whether they attribute uncertainty to ambiguity or to incomplete knowledge."
-    },
-    {
-      "problem_paper": "A perspective on the role of multi-criteria decision-making in assessing the sustainability of alternative shipping fuels",
-      "method_paper": "De-paradox Tree: Breaking Down Simpson’s Paradox via A Kernel-based Partition Algorithm",
-      "problem_field": "Environmental Science",
-      "method_field": "Mathematics",
-      "evidence_tier": "curated_bridge_only",
-      "reason": "bridge exists, but insufficient task-specific overlap; retain as a lead without spending an AI call",
-      "problem_statement": "The work indicates that: 1) future research should use Life Cycle Assessment for a more holistic approach to assessing the environmental impact of each fuel; 2) process simulation software can be used to develop the data required for comparing different fuel production pathways; 3) objective weighting methods can be used more in future research; 4) input from port stakeholders should be considered in future research; and 5) to generate a robust comparison, infrastructural requirements should be considered.",
-      "method_statement": "Traditional causal inference methods, such as matching [42, 45] and weighting [41, 82], aim to adjust"
-    },
-    {
-      "problem_paper": "Decoding monoclonal antibody viscosities via chemical interaction fingerprints.",
-      "method_paper": "Unsupervised and supervised approaches for breast cancer subtype classification: hierarchical clustering and machine learning with hyperparameter optimization",
-      "problem_field": "Life Sciences",
-      "method_field": "Biochemistry, Genetics and Molecular Biology",
-      "evidence_tier": "direct_shared_concept_only",
-      "reason": "bridge exists, but insufficient task-specific overlap; retain as a lead without spending an AI call",
-      "problem_statement": "Existing computational screening methods struggle to alleviate this bottleneck, restricted by an unviable trade-off between the prohibitive computational cost of molecular dynamics, the limited accuracy of property-based heuristics, and the black-box nature of deep learning models trained on scarce experimental data.",
-      "method_statement": "Conclusion The results highlight the effectiveness of applying clustering methods and machine learning to improve classification accuracy and interpretability, contributing to the development of more accurate diagnostic tools and to personalize treatment strategies in breast cancer."
-    },
-    {
-      "problem_paper": "CanadaFireSat: Towards high-resolution wildfire forecasting with multiple modalities",
-      "method_paper": "Biom3d, a modular framework to host and develop 3D segmentation methods",
-      "problem_field": "Environmental Science",
-      "method_field": "Biochemistry, Genetics and Molecular Biology",
-      "evidence_tier": "curated_bridge_only",
-      "reason": "bridge exists, but insufficient task-specific overlap; retain as a lead without spending an AI call",
-      "problem_statement": "Fire forecasting tools based on Earth observation data exist, but they are limited both by the lack of label information and by their reliance on coarse-resolution environmental drivers and satellite products, which leads to wildfire occurrence prediction of reduced resolution, typically around ∼ 0 .",
-      "method_statement": "Bioimage frameworks based on artificial intelligence (AI) offer powerful tools for image segmentation, but their technical overhead often creates a gap between developers and the broader bioimaging community."
-    },
-    {
-      "problem_paper": "A perspective on the role of multi-criteria decision-making in assessing the sustainability of alternative shipping fuels",
-      "method_paper": "A hierarchical cluster analysis of state-trait anxiety, mindfulness and self-efficacy: profiling foreign language classroom anxiety among secondary school students in Selangor, Malaysia",
-      "problem_field": "Environmental Science",
-      "method_field": "Arts and Humanities",
-      "evidence_tier": "curated_bridge_only",
-      "reason": "bridge exists, but insufficient task-specific overlap; retain as a lead without spending an AI call",
-      "problem_statement": "The work indicates that: 1) future research should use Life Cycle Assessment for a more holistic approach to assessing the environmental impact of each fuel; 2) process simulation software can be used to develop the data required for comparing different fuel production pathways; 3) objective weighting methods can be used more in future research; 4) input from port stakeholders should be considered in future research; and 5) to generate a robust comparison, infrastructural requirements should be considered.",
-      "method_statement": "Pearson correlation analysis was used to explore relationships between variables within each cluster and one way analysis of variance (ANOVA) was used to explore differences between clusters."
-    },
-    {
-      "problem_paper": "Decoding monoclonal antibody viscosities via chemical interaction fingerprints.",
-      "method_paper": "A Survey of 3D Reconstruction with Event Cameras",
-      "problem_field": "Life Sciences",
-      "method_field": "Computer Science",
-      "evidence_tier": "direct_shared_concept_only",
-      "reason": "bridge exists, but insufficient task-specific overlap; retain as a lead without spending an AI call",
-      "problem_statement": "Existing computational screening methods struggle to alleviate this bottleneck, restricted by an unviable trade-off between the prohibitive computational cost of molecular dynamics, the limited accuracy of property-based heuristics, and the black-box nature of deep learning models trained on scarce experimental data.",
-      "method_statement": "Existing approaches are systematically categorized based on input modality as stereo, monocular, or multimodal systems, and further classified according to reconstruction methodologies, including geometry-based techniques, deep learning approaches, and neural rendering techniques such as neural radiance fields (NeRFs) and 3D Gaussian splatting (3DGS)."
-    },
-    {
-      "problem_paper": "A perspective on the role of multi-criteria decision-making in assessing the sustainability of alternative shipping fuels",
-      "method_paper": "Scalable, fast and accurate differential gene expression testing from millions of cells of multiple patients",
-      "problem_field": "Environmental Science",
-      "method_field": "Biochemistry, Genetics and Molecular Biology",
-      "evidence_tier": "curated_bridge_only",
-      "reason": "bridge exists, but insufficient task-specific overlap; retain as a lead without spending an AI call",
-      "problem_statement": "The work indicates that: 1) future research should use Life Cycle Assessment for a more holistic approach to assessing the environmental impact of each fuel; 2) process simulation software can be used to develop the data required for comparing different fuel production pathways; 3) objective weighting methods can be used more in future research; 4) input from port stakeholders should be considered in future research; and 5) to generate a robust comparison, infrastructural requirements should be considered.",
-      "method_statement": "Leveraging multi-GPU and variational inference, our approach excels across different experimental designs and scales to analyse over 10 million cells."
-    },
-    {
-      "problem_paper": "CanadaFireSat: Towards high-resolution wildfire forecasting with multiple modalities",
-      "method_paper": "Rigorous Modeling and Industrial-Scalable Optimization of Hydroquinone–Catechol Vacuum Distillation: Aspen Plus-RSM Integration for Thermally Labile Systems",
-      "problem_field": "Environmental Science",
-      "method_field": "Engineering",
-      "evidence_tier": "curated_bridge_only",
-      "reason": "bridge exists, but insufficient task-specific overlap; retain as a lead without spending an AI call",
-      "problem_statement": "Fire forecasting tools based on Earth observation data exist, but they are limited both by the lack of label information and by their reliance on coarse-resolution environmental drivers and satellite products, which leads to wildfire occurrence prediction of reduced resolution, typically around ∼ 0 .",
-      "method_statement": "Integrating sensitivity analysis, response surface methodology (RSM), and multiobjective optimization, a predictive model identifies optimal operating conditions: 10 kPa operating pressure, 16 theoretical plates, 11th-tray feed position, 3.143 mass reflux ratio, and an optimized distillate-to-feed (D/F) ratio of 0.092 (reduced from the industrial baseline D/F ratio of 0.121)."
-    },
-    {
-      "problem_paper": "Parental prenatal attachment and termination decisions after a fetal anomaly diagnosis.",
-      "method_paper": "External Contestations of Europe: Russia and Turkey as Normative Challengers?*",
-      "problem_field": "Life Sciences",
-      "method_field": "Social Sciences",
-      "evidence_tier": "direct_shared_concept_only",
-      "reason": "bridge exists, but insufficient task-specific overlap; retain as a lead without spending an AI call",
-      "problem_statement": "In content analysis, all couples choosing termination cited anomaly severity-specifically avoidance of child suffering (58%) and parental coping limitations (42%)-whereas those continuing reported religious conviction (77%), the fetus's right to life (15%), and family/social pressure (8%).",
-      "method_statement": "By adopting the theoretical lens that exerting actorness requires justification and by conceptualizing contestation as an inherently relational and discursive process, it utilizes qualitative content analysis to trace the discursive justifications that are employed by Russia and Turkey in delegitimizing the EU in their shared neighbourhoods and at global forums."
-    },
-    {
-      "problem_paper": "A perspective on the role of multi-criteria decision-making in assessing the sustainability of alternative shipping fuels",
-      "method_paper": "Intellectual capital as a driver of new product performance: examining entrepreneurial, learning and competitive mechanisms",
-      "problem_field": "Environmental Science",
-      "method_field": "Business, Management and Accounting",
-      "evidence_tier": "curated_bridge_only",
-      "reason": "bridge exists, but insufficient task-specific overlap; retain as a lead without spending an AI call",
-      "problem_statement": "The work indicates that: 1) future research should use Life Cycle Assessment for a more holistic approach to assessing the environmental impact of each fuel; 2) process simulation software can be used to develop the data required for comparing different fuel production pathways; 3) objective weighting methods can be used more in future research; 4) input from port stakeholders should be considered in future research; and 5) to generate a robust comparison, infrastructural requirements should be considered.",
-      "method_statement": "Partial least squares structural equation modeling (PLS-SEM) is used to examine the direct and indirect relationships among intellectual capital, entrepreneurial orientation, organizational learning capability, new product competitive advantage and new product performance, enabling a rigorous assessment of the proposed capability-based value-creation mechanisms."
-    },
-    {
-      "problem_paper": "Decoding monoclonal antibody viscosities via chemical interaction fingerprints.",
-      "method_paper": "Detecting entanglement in high-spin quantum systems via a stacking ensemble of machine learning models",
-      "problem_field": "Life Sciences",
-      "method_field": "Physics and Astronomy",
-      "evidence_tier": "direct_shared_concept_only",
-      "reason": "bridge exists, but insufficient task-specific overlap; retain as a lead without spending an AI call",
-      "problem_statement": "Existing computational screening methods struggle to alleviate this bottleneck, restricted by an unviable trade-off between the prohibitive computational cost of molecular dynamics, the limited accuracy of property-based heuristics, and the black-box nature of deep learning models trained on scarce experimental data.",
-      "method_statement": "In this study, we investigate ensemble machine learning as a scalable framework for estimating entanglement, quantified by the negativity, in high-spin quantum systems."
-    },
-    {
-      "problem_paper": "Decoding monoclonal antibody viscosities via chemical interaction fingerprints.",
-      "method_paper": "De-paradox Tree: Breaking Down Simpson’s Paradox via A Kernel-based Partition Algorithm",
-      "problem_field": "Life Sciences",
-      "method_field": "Mathematics",
-      "evidence_tier": "direct_shared_concept_only",
-      "reason": "bridge exists, but insufficient task-specific overlap; retain as a lead without spending an AI call",
-      "problem_statement": "Existing computational screening methods struggle to alleviate this bottleneck, restricted by an unviable trade-off between the prohibitive computational cost of molecular dynamics, the limited accuracy of property-based heuristics, and the black-box nature of deep learning models trained on scarce experimental data.",
-      "method_statement": "Our approach addresses the limitations of traditional causal inference and machine learning methods by introducing an interpretable"
     }
   ]
 }
