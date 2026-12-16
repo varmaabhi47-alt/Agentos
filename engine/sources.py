@@ -434,7 +434,7 @@ def _target_pdf_sections(text):
     current=None
     for line in lines:
         value=" ".join(line.strip().split()).strip(" .:-")
-        normalized=re.sub(r"^\\d+(?:\\.\\d+)*\\s+","",value.casefold()).strip(" .:-")
+        normalized=re.sub(r"^\d+(?:\.\d+)*\s+","",value.casefold()).strip(" .:-")
         matched=None; body_inline=""
         for section,names in headings.items():
             for name in sorted(names,key=len,reverse=True):
@@ -449,7 +449,7 @@ def _target_pdf_sections(text):
             current=matched
             if body_inline: found[current].append(body_inline)
             continue
-        if re.match(r"^(references|bibliography|acknowledg(e)?ments|appendix|supplementary material)\\b",normalized):
+        if re.match(r"^(references|bibliography|acknowledg(e)?ments|appendix|supplementary material)\b",normalized):
             current=None
         if current and value:
             found[current].append(value)
