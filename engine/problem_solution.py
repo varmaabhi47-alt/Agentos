@@ -87,14 +87,14 @@ def extract_named_research_sections(full_text):
     boundaries=[]; inline_sections={}
     for i,line in enumerate(lines):
         candidate=line.strip()
-        candidate=re.sub(r"^#{1,6}\\s*","",candidate)
-        candidate=re.sub(r"^\\d+(?:\\.\\d+)*[.)]?\\s*","",candidate)
-        candidate=re.sub(r"^[A-Z][.)]\\s*","",candidate)
+        candidate=re.sub(r"^#{1,6}\s*","",candidate)
+        candidate=re.sub(r"^\d+(?:\.\d+)*[.)]?\s*","",candidate)
+        candidate=re.sub(r"^[A-Z][.)]\s*","",candidate)
         title,separator,inline=candidate.partition(":")
         if not separator:
             title=candidate
             inline=""
-        name=re.sub(r"\\s+"," ",title.casefold()).strip(" .-–—")
+        name=re.sub(r"\s+"," ",title.casefold()).strip(" .-–—")
         if re.fullmatch(r"(?:(?:research|study|methodological|practical) )?limitations?(?: (?:and|&) (?:implications|future (?:work|research|directions)|recommendations))?",name):
             kind="limitations_and_future" if "future" in name else "limitations"
         elif re.fullmatch(r"future (?:work|research|directions)|directions for future research",name):
@@ -113,7 +113,7 @@ def extract_named_research_sections(full_text):
     sections={}
     for pos,(line_start,kind) in enumerate(boundaries):
         line_end=boundaries[pos+1][0] if pos+1<len(boundaries) else len(lines)
-        body="\\n".join(lines[line_start+1:line_end]).strip()
+        body="\n".join(lines[line_start+1:line_end]).strip()
         if not body or kind=="stop":
             continue
         if kind=="limitations_and_future":
@@ -121,14 +121,14 @@ def extract_named_research_sections(full_text):
             sections.setdefault("future_work",[]).append(body)
         else:
             sections.setdefault(kind,[]).append(body)
-    result={kind:"\\n".join(parts) for kind,parts in sections.items()}
+    result={kind:"\n".join(parts) for kind,parts in sections.items()}
     for kind,parts in inline_sections.items():
-        inline="\\n".join(parts)
+        inline="\n".join(parts)
         if kind=="limitations_and_future":
-            result["limitations"]="\\n".join([inline,result.get("limitations","")]).strip()
-            result["future_work"]="\\n".join([inline,result.get("future_work","")]).strip()
+            result["limitations"]="\n".join([inline,result.get("limitations","")]).strip()
+            result["future_work"]="\n".join([inline,result.get("future_work","")]).strip()
         else:
-            result[kind]="\\n".join([inline,result.get(kind,"")]).strip()
+            result[kind]="\n".join([inline,result.get(kind,"")]).strip()
     return result
 
 def _is_genuine_problem_sentence(sentence, source_kind=None):
