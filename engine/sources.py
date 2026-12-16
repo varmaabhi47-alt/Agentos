@@ -101,7 +101,7 @@ def fetch_openalex(days=7,limit=100):
 def fetch_arxiv(days=7,limit=100):
     # Bound the server-side search to the requested publication window. A
     # catalogue-wide all:* query can be needlessly expensive and has been
-    # associated with intermittent arXiv 5xx responses.
+    # associated with intermittent arXiv 5xx responses. Keep to one bounded\n    # request per scan; arXiv asks clients to use one connection and no more\n    # than one request every three seconds.
     cutoff=date.today()-timedelta(days=max(1,days))
     start=cutoff.strftime("%Y%m%d")+"0000"
     end=date.today().strftime("%Y%m%d")+"2359"
