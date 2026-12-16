@@ -417,7 +417,7 @@ def build_problem_solution_report(papers,errors,days,opportunity=None,candidates
     for candidate in candidates:
         method_paper=by_url.get(candidate.get("method_url"),{})
         descriptor=" ".join((candidate.get("method_paper") or "",method_paper.get("title") or ""))
-        if re.search(r"\\b(review|survey|systematic review|meta-analysis|bibliometric)\\b",descriptor,re.I):
+        if re.search(r"\b(review|survey|systematic review|meta-analysis|bibliometric)\b",descriptor,re.I):
             survey_candidates.append(method_paper)
     if survey_candidates:
         survey_expansion.update(surveys_detected=len(survey_candidates),interpretation=
