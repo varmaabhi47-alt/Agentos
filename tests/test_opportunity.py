@@ -7,7 +7,7 @@ class OpportunityTests(unittest.TestCase):
           {"url":"a","id":"A","referenced_works":["B"],"topics":[{"id":"T1","name":"Robotics"}],"full_text_pdf_url":"https://x/a.pdf"},
           {"url":"b","id":"B","referenced_works":[],"topics":[{"id":"T1","name":"Robotics"}],"full_text_pdf_url":"https://x/b.pdf"}]
         candidate={"problem_url":"a","method_url":"b","problem_field":"Aerospace","method_field":"Computer Science",
-          "mapped_bridges":["robotics"],"lexical_overlap":0.2}
+          "mapped_bridges":["robotics"],"transfer_paths":[{"bridge_type":"shared_concept"}],"lexical_overlap":0.2}
         ranked=rank_candidates([candidate],papers)
         self.assertGreaterEqual(ranked[0]["opportunity_score"],70)
         self.assertEqual(ranked[0]["score_components"]["citation_neighbour_support"],12)
