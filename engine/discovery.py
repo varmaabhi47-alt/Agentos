@@ -13,7 +13,7 @@ from datetime import datetime, timezone
 # Versioned, phrase-based ontology. Keep entries specific enough to avoid
 # generic word collisions. Add synonyms only when they refer to the same
 # technical concept; do not infer concepts from isolated broad words.
-ONTOLOGY_VERSION = "2.7"
+ONTOLOGY_VERSION = "3.0"
 CONCEPTS = {
     "robotics": (
         "robotics", "robotic manipulation", "robot manipulation",
@@ -268,6 +268,37 @@ CONCEPTS = {
     "qualitative analysis": (
         "thematic analysis", "qualitative content analysis", "content analysis",
         "grounded theory", "semi-structured interview", "semi structured interview",
+    ),
+    # Domain-agnostic structural bottlenecks. These are problem abstractions,
+    # not claims about a specific scientific domain.
+    "irregularly_sampled_time_series": (
+        "irregularly sampled time series", "irregularly-sampled time series",
+        "irregular sampling", "unevenly sampled time series",
+    ),
+    "small_sample_high_dimensional": (
+        "small sample high dimensional", "small-sample high-dimensional",
+        "high dimensional small sample", "p greater than n", "small n large p",
+    ),
+    "non_stationary_distribution_shift": (
+        "non-stationary distribution shift", "nonstationary distribution shift",
+        "distribution shift", "concept drift", "non-stationary data",
+        "nonstationary data",
+    ),
+    "sparse_noisy_observations": (
+        "sparse noisy observations", "sparse and noisy observations",
+        "noisy sparse measurements", "sparse observations",
+    ),
+    "combinatorial_constraint_satisfaction": (
+        "combinatorial constraint satisfaction", "combinatorial constraints",
+        "constraint satisfaction problem", "combinatorial optimization under constraints",
+    ),
+    "multi_scale_coupling": (
+        "multi-scale coupling", "multiscale coupling", "cross-scale coupling",
+        "coupled across multiple scales",
+    ),
+    "partial_observability_latent_state": (
+        "partial observability", "partially observable", "latent state estimation",
+        "unobserved latent state", "partially observed system",
     ),
     "survey methods": (
         "questionnaire survey", "structured questionnaire", "cross-sectional survey",
