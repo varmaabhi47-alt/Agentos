@@ -133,6 +133,8 @@ def score_candidate(candidate, papers_by_url):
     candidate["opportunity_score"]=transfer_score
     candidate["score_components"]={
       "phrase_grounded_bridge_strength":bridge_strength,"concrete_mechanism_overlap":task_strength,
+      "specific_problem_method_title_alignment":title_strength,
+      "citation_neighbour_support":12 if direct_citation or direct_related or shared_references or shared_related else 0,
       "specific_title_task_alignment":title_strength,"problem_method_sentence_alignment":lexical_strength,
       "structural_abstraction_bridge":structural_strength,
       "distance_penalty_direct_citation":35 if direct_citation else 0,
