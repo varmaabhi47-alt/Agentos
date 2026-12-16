@@ -13,7 +13,7 @@ from datetime import datetime, timezone
 # Versioned, phrase-based ontology. Keep entries specific enough to avoid
 # generic word collisions. Add synonyms only when they refer to the same
 # technical concept; do not infer concepts from isolated broad words.
-ONTOLOGY_VERSION = "3.0"
+ONTOLOGY_VERSION = "3.1"
 CONCEPTS = {
     "robotics": (
         "robotics", "robotic manipulation", "robot manipulation",
@@ -28,7 +28,7 @@ CONCEPTS = {
     "machine learning": (
         "machine learning", "deep learning", "neural network",
         "representation learning", "self-supervised learning",
-        "transfer learning", "few-shot learning",
+        "transfer learning", "few-shot learning", "domain adaptation", "domain generalization", "domain generalisation",
     ),
     "computer vision": (
         "computer vision", "visual perception", "image segmentation",
@@ -48,7 +48,7 @@ CONCEPTS = {
     "causal inference": (
         "causal inference", "causal discovery", "causal effect estimation",
         "structural causal model", "potential outcomes framework",
-        "difference-in-differences",
+        "difference-in-differences", "transportability analysis", "transportability estimation", "generalizability analysis", "generalisability analysis",
     ),
     "optimal control": (
         "optimal control", "model predictive control", "linear quadratic regulator",
@@ -217,7 +217,7 @@ CONCEPTS = {
     ),
     "psychometrics": (
         "psychometrics", "psychometric", "measurement invariance",
-        "item response theory", "rasch model", "scale validation",
+        "item response theory", "rasch model", "scale validation", "psychometric validation", "measurement error model",
     ),
     "marine ecology": (
         "marine ecology", "marine ecosystem", "marine biodiversity",
@@ -235,7 +235,7 @@ CONCEPTS = {
         "logistic regression", "mixed-effects model", "mixed effects model",
         "analysis of variance", "anova", "survival analysis",
         "time-series analysis", "time series analysis", "sensitivity analysis",
-        "uncertainty quantification", "mann-whitney u test", "mann whitney u test",
+        "uncertainty quantification", "measurement error modelling", "measurement error modeling", "latent variable modelling", "latent variable modeling", "longitudinal data analysis", "panel data analysis", "multilevel modelling", "multilevel modeling", "external validation", "mann-whitney u test", "mann whitney u test",
         "mann-whitney u tests", "mann whitney u tests",
         "wilcoxon signed-rank test", "wilcoxon signed rank test",
         "wilcoxon signed-rank tests", "wilcoxon signed rank tests",
@@ -263,7 +263,7 @@ CONCEPTS = {
     "experimental design": (
         "design of experiments", "factorial design", "quasi-experimental design",
         "response surface methodology", "controlled experiment", "field experiment",
-        "randomized controlled trial", "randomised controlled trial",
+        "randomized controlled trial", "randomised controlled trial", "longitudinal study design", "prospective cohort design", "panel study design",
     ),
     "qualitative analysis": (
         "thematic analysis", "qualitative content analysis", "content analysis",
@@ -304,12 +304,31 @@ CONCEPTS = {
         "questionnaire survey", "structured questionnaire", "cross-sectional survey",
         "delphi method", "survey instrument", "likert scale",
     ),
+    "cross_sectional_design_constraint": (
+        "cross-sectional design", "cross sectional design", "cross-sectional study",
+        "cross sectional study", "cross-sectional data", "cross sectional data",
+        "lack of longitudinal follow-up", "no longitudinal follow-up",
+    ),
+    "self_report_measurement_bias": (
+        "self-reported measures", "self reported measures", "self-reported data",
+        "self reported data", "self-report bias", "self report bias", "recall bias",
+        "response bias", "common method bias", "measurement error",
+    ),
+    "limited_external_validity": (
+        "limited generalizability", "limited generalisability", "poor generalizability",
+        "poor generalisability", "limited external validity", "single regional context",
+        "single-site study", "single-site", "single-center", "single-centre",
+        "unrepresentative sample", "narrow sample",
+    ),
 }
 
 # Directional, curated transfer hypotheses: a problem-domain concept may benefit
 # from a method family developed elsewhere. These are retrieval bridges, not
 # claims that the method is proven to solve the target problem.
 TRANSFER_COMPATIBILITY = {
+    "cross_sectional_design_constraint": ("causal inference","experimental design","statistical modelling"),
+    "self_report_measurement_bias": ("psychometrics","statistical modelling","survey methods","bayesian inference"),
+    "limited_external_validity": ("causal inference","machine learning","statistical modelling","experimental design"),
     "robotics": ("optimal control","reinforcement learning","computer vision","graph learning","bayesian inference","formal verification","sensor fusion"),
     "remote sensing": ("computer vision","graph learning","signal processing","bayesian inference","causal inference","topological data analysis","statistical modelling","simulation methods"),
     "geospatial analysis": ("graph learning","causal inference","bayesian inference","remote sensing","optimization","network science","statistical modelling","simulation methods"),
