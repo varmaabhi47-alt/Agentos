@@ -60,7 +60,10 @@ def score_candidate(candidate, papers_by_url):
     structural_names={"irregularly_sampled_time_series","small_sample_high_dimensional",
       "non_stationary_distribution_shift","sparse_noisy_observations",
       "combinatorial_constraint_satisfaction","multi_scale_coupling",
-      "partial_observability_latent_state"}
+      "partial_observability_latent_state","missing_or_incomplete_observations",
+      "small_sample_regime","high_dimensional_predictors","missing_or_weak_labels",
+      "coarse_or_limited_resolution","single_modality_information","model_opacity_interpretability",
+      "cross_sectional_design_constraint","self_report_measurement_bias","limited_external_validity"}
     structural_paths=[x for x in paths if x.get("problem_concept") in structural_names
       and x.get("bridge_type")=="curated_method_transfer"]
     structural_ok=bool(structural_paths)
