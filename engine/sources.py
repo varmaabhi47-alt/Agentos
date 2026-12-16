@@ -86,7 +86,7 @@ def fetch_openalex(days=7,limit=100):
         primary=_topic_record(topic)
         output.append({"id":item.get("id",""),"source":"OpenAlex","title":(item.get("title") or "").strip(),
           "date":item.get("publication_date") or "","url":(item.get("ids") or {}).get("doi") or item.get("id",""),
-          "doi":item.get("doi") or "","pmid":(item.get("ids") or {}).get("pmid",""),"pmcid":(item.get("ids") or {}).get("pmcid",""),"authors":[a for a in authors[:8] if a],
+          "doi":item.get("doi") or "","pmid":str((item.get("ids") or {}).get("pmid","")).rstrip("/").rsplit("/",1)[-1],"pmcid":str((item.get("ids") or {}).get("pmcid","")).rstrip("/").rsplit("/",1)[-1],"authors":[a for a in authors[:8] if a],
           "field":(topic.get("field") or {}).get("display_name","Unclassified"),
           "primary_topic":primary,"topics":topic_rows,
           "topic_names":[t["name"] for t in topic_rows if t.get("name")],
@@ -168,6 +168,8 @@ def fetch_europe_pmc(days=7,limit=100):
                 pdf_url=link["url"]
                 break
         doi=(item.get("doi") or "").strip()
+        if doi and not doi.lower().startswith("https://doi.org/"):
+            doi="https://doi.org/"+doi
         source_id=(item.get("id") or "").strip()
         record_source=(item.get("source") or "MED").strip()
         pmid=(item.get("pmid") or "").strip()
