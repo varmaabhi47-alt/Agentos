@@ -1,65 +1,715 @@
 {
-  "generated_at": "2026-12-16T02:18:57.609171+00:00",
+  "generated_at": "2026-12-16T02:23:57.747388+00:00",
   "window_days": 7,
   "paper_count": 215,
-  "ontology_version": "2.5",
-  "concept_count": 51,
+  "ontology_version": "2.6",
+  "concept_count": 52,
   "mapped_paper_count": 34,
-  "full_text_paper_count": 0,
-  "papers_with_problem_statements": 30,
+  "full_text_paper_count": 4,
+  "papers_with_problem_statements": 33,
   "papers_with_method_statements": 16,
-  "candidate_count": 0,
-  "candidate_count_after_adversarial_review": 0,
+  "candidate_count": 7,
+  "candidate_count_after_adversarial_review": 7,
   "adversarial_review": {
-    "reviewed_candidates": 0,
+    "reviewed_candidates": 1,
     "rejected_candidates": 0,
-    "investigate_candidates": 0,
-    "unreviewed_candidates": 0
+    "investigate_candidates": 1,
+    "unreviewed_candidates": 6
   },
-  "problem_solution_candidates": [],
+  "problem_solution_candidates": [
+    {
+      "problem_paper": "Effect of a Brief Educational Intervention on Hemovigilance Knowledge among Nursing and Allied Health Students in India: A Quasi Experimental Study",
+      "problem_url": "https://doi.org/10.5281/zenodo.24359910",
+      "problem_field": "Medicine",
+      "problem_date": "2026-12-16",
+      "problem_source": "OpenAlex",
+      "problem_statement": "While senior students exhibited higher baseline and final scores (Spearman rho = 0.26), the lack of significant correlation",
+      "method_paper": "Impact of an Ayushvigilance Training Module on Knowledge of Nursing and Allied Health Students in India: A Pre-Post Intervention Study",
+      "method_url": "https://doi.org/10.5281/zenodo.24359845",
+      "method_field": "Pharmacology, Toxicology and Pharmaceutics",
+      "method_date": "2026-12-16",
+      "method_source": "OpenAlex",
+      "method_citation_parents": [],
+      "candidate_method_statement": "Wilcoxon Signed-Rank Test was used to compare pre- and post-intervention scores.",
+      "shared_terms": [
+        "scores"
+      ],
+      "mapped_bridges": [
+        "statistical modelling → statistical modelling"
+      ],
+      "transfer_paths": [
+        {
+          "problem_concept": "statistical modelling",
+          "method_concept": "statistical modelling",
+          "bridge_type": "shared_concept",
+          "problem_phrases": [
+            "spearman correlation"
+          ],
+          "method_phrases": [
+            "wilcoxon signed-rank test"
+          ],
+          "rationale": "Both statements explicitly mention the same mapped technical concept."
+        }
+      ],
+      "problem_concepts": [
+        "statistical modelling"
+      ],
+      "method_concepts": [
+        "statistical modelling"
+      ],
+      "problem_concept_evidence": {
+        "statistical modelling": [
+          "spearman correlation"
+        ]
+      },
+      "method_concept_evidence": {
+        "statistical modelling": [
+          "wilcoxon signed-rank test"
+        ]
+      },
+      "concept_evidence_scope": "same_paper_abstract_or_extracted_full_text",
+      "lexical_overlap": 0.0556,
+      "evidence_scope": "open_access_full_text",
+      "interpretation": "Unverified cross-field hypothesis. This method has not been shown to solve the target problem.",
+      "validation_needed": [
+        "Verify claims and assumptions in both papers.",
+        "Compare against the target paper's baseline.",
+        "Run a controlled experiment and report negative results too."
+      ],
+      "citation_context": {
+        "problem_paper_cites_method_paper": false,
+        "method_paper_cites_problem_paper": false,
+        "direct_related_work_link": false,
+        "shared_reference_count": 0,
+        "shared_related_work_count": 0,
+        "support_is_context_not_proof": true
+      },
+      "novelty_audit": {
+        "status": "no_direct_link_detected_in_bounded_graph",
+        "problem_paper_cites_method_paper": false,
+        "citation_expansion_parent_match": false,
+        "related_work_link": false,
+        "caveat": "This is a citation-screening warning only. No direct link does not establish novelty; the search is incomplete."
+      },
+      "opportunity_score": 54,
+      "score_components": {
+        "explicit_phrase_grounded_transfer_bridge": 20,
+        "problem_method_text_alignment": 4,
+        "cross_field_transfer": 15,
+        "problem_and_method_cues": 10,
+        "open_access_full_text_potential": 5,
+        "citation_neighbour_support": 0,
+        "topic_context": 0
+      },
+      "score_reasons": [
+        "1 phrase-grounded concept/transfer bridge(s)",
+        "both papers expose an open PDF link"
+      ],
+      "score_type": "heuristic_retrieval_score_not_probability",
+      "ai_analysis": {
+        "verdict": "investigate",
+        "verdict_reason": "Both papers evaluate a brief 45-minute structured educational intervention using pre-post quasi-experimental designs on similar student populations in India, targeting analogous safety surveillance training domains.",
+        "mechanism": "Deploying a targeted 45-minute PowerPoint educational module to improve questionnaire-assessed safety monitoring knowledge among nursing and allied health students.",
+        "compatibility_checks": [
+          "Both studies target nursing and allied health students in India.",
+          "Both use a pre-test/post-test quasi-experimental design with structured questionnaires."
+        ],
+        "strongest_counterargument": "Ayushvigilance and hemovigilance involve different reporting channels, terminologies, and clinical workflows, meaning the specific cognitive impact may not directly transfer.",
+        "hidden_assumptions": [
+          "Assumes that knowledge retention and educational responsiveness are uniform across different pharmacovigilance domains like ASU & H drugs and blood transfusion safety."
+        ],
+        "risks": [
+          "Domain-specific misconceptions in hemovigilance may require different pedagogical adjustments compared to natural product safety.",
+          "Cross-contamination if participants overlap between the two closely timed studies."
+        ],
+        "experiment": "Apply the Ayushvigilance training module structure and non-parametric statistical evaluation (Wilcoxon Signed-Rank Test) to a hemovigilance cohort to compare score gain distributions against parametric paired t-tests.",
+        "kill_condition": "If the domain-specific questionnaire items show zero score improvement or negative correlation due to confusion between adverse drug reactions and transfusion reactions.",
+        "confidence": "medium",
+        "label": "AI-generated hypothesis and adversarial review; independently verify against both papers."
+      }
+    },
+    {
+      "problem_paper": "Effect of a Brief Educational Intervention on Hemovigilance Knowledge among Nursing and Allied Health Students in India: A Quasi Experimental Study",
+      "problem_url": "https://doi.org/10.5281/zenodo.24359910",
+      "problem_field": "Medicine",
+      "problem_date": "2026-12-16",
+      "problem_source": "OpenAlex",
+      "problem_statement": "reporting of ATRs remains a major hurdle, often attributed to a lack of formal training, ignorance of reporting channels,",
+      "method_paper": "AUDITOR DUTIES AND STAKEHOLDER EXPECTATIONS: EVIDENCE ON THE AUDIT EXPECTATION GAP IN INDIA",
+      "method_url": "https://doi.org/10.69023/3v8bm240",
+      "method_field": "Business, Management and Accounting",
+      "method_date": "2026-12-16",
+      "method_source": "OpenAlex",
+      "method_citation_parents": [],
+      "candidate_method_statement": "A structured questionnaire consisting of 48 suggested duties was used to collect data from",
+      "shared_terms": [],
+      "mapped_bridges": [
+        "hemovigilance → survey methods"
+      ],
+      "transfer_paths": [
+        {
+          "problem_concept": "hemovigilance",
+          "method_concept": "survey methods",
+          "bridge_type": "curated_method_transfer",
+          "problem_phrases": [
+            "transfusion reaction reporting"
+          ],
+          "method_phrases": [
+            "structured questionnaire"
+          ],
+          "rationale": "survey methods is a curated candidate method family for problems involving hemovigilance; applicability requires scientific review."
+        }
+      ],
+      "problem_concepts": [
+        "hemovigilance"
+      ],
+      "method_concepts": [
+        "survey methods"
+      ],
+      "problem_concept_evidence": {
+        "hemovigilance": [
+          "transfusion reaction reporting"
+        ]
+      },
+      "method_concept_evidence": {
+        "survey methods": [
+          "structured questionnaire"
+        ]
+      },
+      "concept_evidence_scope": "same_paper_abstract_or_extracted_full_text",
+      "lexical_overlap": 0.0,
+      "evidence_scope": "open_access_full_text",
+      "interpretation": "Unverified cross-field hypothesis. This method has not been shown to solve the target problem.",
+      "validation_needed": [
+        "Verify claims and assumptions in both papers.",
+        "Compare against the target paper's baseline.",
+        "Run a controlled experiment and report negative results too."
+      ],
+      "citation_context": {
+        "problem_paper_cites_method_paper": false,
+        "method_paper_cites_problem_paper": false,
+        "direct_related_work_link": false,
+        "shared_reference_count": 0,
+        "shared_related_work_count": 0,
+        "support_is_context_not_proof": true
+      },
+      "novelty_audit": {
+        "status": "no_direct_link_detected_in_bounded_graph",
+        "problem_paper_cites_method_paper": false,
+        "citation_expansion_parent_match": false,
+        "related_work_link": false,
+        "caveat": "This is a citation-screening warning only. No direct link does not establish novelty; the search is incomplete."
+      },
+      "opportunity_score": 50,
+      "score_components": {
+        "explicit_phrase_grounded_transfer_bridge": 20,
+        "problem_method_text_alignment": 0,
+        "cross_field_transfer": 15,
+        "problem_and_method_cues": 10,
+        "open_access_full_text_potential": 5,
+        "citation_neighbour_support": 0,
+        "topic_context": 0
+      },
+      "score_reasons": [
+        "1 phrase-grounded concept/transfer bridge(s)",
+        "1 curated directional method-transfer path(s); expert validation required",
+        "both papers expose an open PDF link"
+      ],
+      "score_type": "heuristic_retrieval_score_not_probability"
+    },
+    {
+      "problem_paper": "Effect of a Brief Educational Intervention on Hemovigilance Knowledge among Nursing and Allied Health Students in India: A Quasi Experimental Study",
+      "problem_url": "https://doi.org/10.5281/zenodo.24359910",
+      "problem_field": "Medicine",
+      "problem_date": "2026-12-16",
+      "problem_source": "OpenAlex",
+      "problem_statement": "reporting of ATRs remains a major hurdle, often attributed to a lack of formal training, ignorance of reporting channels,",
+      "method_paper": "An Empirical Analysis of the Effectiveness of Women and Child Development Schemes in Gujarat",
+      "method_url": "https://doi.org/10.5281/zenodo.25017188",
+      "method_field": "Social Sciences",
+      "method_date": "2026-12-16",
+      "method_source": "OpenAlex",
+      "method_citation_parents": [],
+      "candidate_method_statement": "Frequency, percentage, cross-tabulation and Chi-square tests were used for data",
+      "shared_terms": [],
+      "mapped_bridges": [
+        "hemovigilance → statistical modelling"
+      ],
+      "transfer_paths": [
+        {
+          "problem_concept": "hemovigilance",
+          "method_concept": "statistical modelling",
+          "bridge_type": "curated_method_transfer",
+          "problem_phrases": [
+            "transfusion reaction reporting"
+          ],
+          "method_phrases": [
+            "chi-square tests"
+          ],
+          "rationale": "statistical modelling is a curated candidate method family for problems involving hemovigilance; applicability requires scientific review."
+        }
+      ],
+      "problem_concepts": [
+        "hemovigilance"
+      ],
+      "method_concepts": [
+        "statistical modelling"
+      ],
+      "problem_concept_evidence": {
+        "hemovigilance": [
+          "transfusion reaction reporting"
+        ]
+      },
+      "method_concept_evidence": {
+        "statistical modelling": [
+          "chi-square tests"
+        ]
+      },
+      "concept_evidence_scope": "same_paper_abstract_or_extracted_full_text",
+      "lexical_overlap": 0.0,
+      "evidence_scope": "open_access_full_text",
+      "interpretation": "Unverified cross-field hypothesis. This method has not been shown to solve the target problem.",
+      "validation_needed": [
+        "Verify claims and assumptions in both papers.",
+        "Compare against the target paper's baseline.",
+        "Run a controlled experiment and report negative results too."
+      ],
+      "citation_context": {
+        "problem_paper_cites_method_paper": false,
+        "method_paper_cites_problem_paper": false,
+        "direct_related_work_link": false,
+        "shared_reference_count": 0,
+        "shared_related_work_count": 0,
+        "support_is_context_not_proof": true
+      },
+      "novelty_audit": {
+        "status": "no_direct_link_detected_in_bounded_graph",
+        "problem_paper_cites_method_paper": false,
+        "citation_expansion_parent_match": false,
+        "related_work_link": false,
+        "caveat": "This is a citation-screening warning only. No direct link does not establish novelty; the search is incomplete."
+      },
+      "opportunity_score": 50,
+      "score_components": {
+        "explicit_phrase_grounded_transfer_bridge": 20,
+        "problem_method_text_alignment": 0,
+        "cross_field_transfer": 15,
+        "problem_and_method_cues": 10,
+        "open_access_full_text_potential": 5,
+        "citation_neighbour_support": 0,
+        "topic_context": 0
+      },
+      "score_reasons": [
+        "1 phrase-grounded concept/transfer bridge(s)",
+        "1 curated directional method-transfer path(s); expert validation required",
+        "both papers expose an open PDF link"
+      ],
+      "score_type": "heuristic_retrieval_score_not_probability"
+    },
+    {
+      "problem_paper": "Effect of a Brief Educational Intervention on Hemovigilance Knowledge among Nursing and Allied Health Students in India: A Quasi Experimental Study",
+      "problem_url": "https://doi.org/10.5281/zenodo.24359910",
+      "problem_field": "Medicine",
+      "problem_date": "2026-12-16",
+      "problem_source": "OpenAlex",
+      "problem_statement": "While senior students exhibited higher baseline and final scores (Spearman rho = 0.26), the lack of significant correlation",
+      "method_paper": "A hierarchical cluster analysis of state-trait anxiety, mindfulness and self-efficacy: profiling foreign language classroom anxiety among secondary school students in Selangor, Malaysia",
+      "method_url": "https://doi.org/10.1108/aeds-08-2025-0422",
+      "method_field": "Arts and Humanities",
+      "method_date": "2026-12-16",
+      "method_source": "OpenAlex",
+      "method_citation_parents": [],
+      "candidate_method_statement": "Pearson correlation analysis was used to explore relationships between variables within each cluster and one way analysis of variance (ANOVA) was used to explore differences between clusters.",
+      "shared_terms": [
+        "correlation"
+      ],
+      "mapped_bridges": [
+        "statistical modelling → statistical modelling"
+      ],
+      "transfer_paths": [
+        {
+          "problem_concept": "statistical modelling",
+          "method_concept": "statistical modelling",
+          "bridge_type": "shared_concept",
+          "problem_phrases": [
+            "spearman correlation"
+          ],
+          "method_phrases": [
+            "analysis of variance",
+            "anova",
+            "pearson correlation"
+          ],
+          "rationale": "Both statements explicitly mention the same mapped technical concept."
+        }
+      ],
+      "problem_concepts": [
+        "statistical modelling"
+      ],
+      "method_concepts": [
+        "statistical modelling"
+      ],
+      "problem_concept_evidence": {
+        "statistical modelling": [
+          "spearman correlation"
+        ]
+      },
+      "method_concept_evidence": {
+        "statistical modelling": [
+          "analysis of variance",
+          "anova",
+          "pearson correlation"
+        ]
+      },
+      "concept_evidence_scope": "same_paper_abstract_or_extracted_full_text",
+      "lexical_overlap": 0.037,
+      "evidence_scope": "mixed_full_text_and_abstract",
+      "interpretation": "Unverified cross-field hypothesis. This method has not been shown to solve the target problem.",
+      "validation_needed": [
+        "Verify claims and assumptions in both papers.",
+        "Compare against the target paper's baseline.",
+        "Run a controlled experiment and report negative results too."
+      ],
+      "citation_context": {
+        "problem_paper_cites_method_paper": false,
+        "method_paper_cites_problem_paper": false,
+        "direct_related_work_link": false,
+        "shared_reference_count": 0,
+        "shared_related_work_count": 0,
+        "support_is_context_not_proof": true
+      },
+      "novelty_audit": {
+        "status": "no_direct_link_detected_in_bounded_graph",
+        "problem_paper_cites_method_paper": false,
+        "citation_expansion_parent_match": false,
+        "related_work_link": false,
+        "caveat": "This is a citation-screening warning only. No direct link does not establish novelty; the search is incomplete."
+      },
+      "opportunity_score": 48,
+      "score_components": {
+        "explicit_phrase_grounded_transfer_bridge": 20,
+        "problem_method_text_alignment": 3,
+        "cross_field_transfer": 15,
+        "problem_and_method_cues": 10,
+        "open_access_full_text_potential": 0,
+        "citation_neighbour_support": 0,
+        "topic_context": 0
+      },
+      "score_reasons": [
+        "1 phrase-grounded concept/transfer bridge(s)"
+      ],
+      "score_type": "heuristic_retrieval_score_not_probability"
+    },
+    {
+      "problem_paper": "Effect of a Brief Educational Intervention on Hemovigilance Knowledge among Nursing and Allied Health Students in India: A Quasi Experimental Study",
+      "problem_url": "https://doi.org/10.5281/zenodo.24359910",
+      "problem_field": "Medicine",
+      "problem_date": "2026-12-16",
+      "problem_source": "OpenAlex",
+      "problem_statement": "reporting of ATRs remains a major hurdle, often attributed to a lack of formal training, ignorance of reporting channels,",
+      "method_paper": "Intellectual capital as a driver of new product performance: examining entrepreneurial, learning and competitive mechanisms",
+      "method_url": "https://doi.org/10.1108/vjikms-11-2024-0393",
+      "method_field": "Business, Management and Accounting",
+      "method_date": "2026-12-16",
+      "method_source": "OpenAlex",
+      "method_citation_parents": [],
+      "candidate_method_statement": "Partial least squares structural equation modeling (PLS-SEM) is used to examine the direct and indirect relationships among intellectual capital, entrepreneurial orientation, organizational learning capability, new product competitive advantage and new product performance, enabling a rigorous assessment of the proposed capability-based value-creation mechanisms.",
+      "shared_terms": [],
+      "mapped_bridges": [
+        "hemovigilance → statistical modelling"
+      ],
+      "transfer_paths": [
+        {
+          "problem_concept": "hemovigilance",
+          "method_concept": "statistical modelling",
+          "bridge_type": "curated_method_transfer",
+          "problem_phrases": [
+            "transfusion reaction reporting"
+          ],
+          "method_phrases": [
+            "structural equation modeling"
+          ],
+          "rationale": "statistical modelling is a curated candidate method family for problems involving hemovigilance; applicability requires scientific review."
+        }
+      ],
+      "problem_concepts": [
+        "hemovigilance"
+      ],
+      "method_concepts": [
+        "statistical modelling"
+      ],
+      "problem_concept_evidence": {
+        "hemovigilance": [
+          "transfusion reaction reporting"
+        ]
+      },
+      "method_concept_evidence": {
+        "statistical modelling": [
+          "structural equation modeling"
+        ]
+      },
+      "concept_evidence_scope": "same_paper_abstract_or_extracted_full_text",
+      "lexical_overlap": 0.0,
+      "evidence_scope": "mixed_full_text_and_abstract",
+      "interpretation": "Unverified cross-field hypothesis. This method has not been shown to solve the target problem.",
+      "validation_needed": [
+        "Verify claims and assumptions in both papers.",
+        "Compare against the target paper's baseline.",
+        "Run a controlled experiment and report negative results too."
+      ],
+      "citation_context": {
+        "problem_paper_cites_method_paper": false,
+        "method_paper_cites_problem_paper": false,
+        "direct_related_work_link": false,
+        "shared_reference_count": 0,
+        "shared_related_work_count": 0,
+        "support_is_context_not_proof": true
+      },
+      "novelty_audit": {
+        "status": "no_direct_link_detected_in_bounded_graph",
+        "problem_paper_cites_method_paper": false,
+        "citation_expansion_parent_match": false,
+        "related_work_link": false,
+        "caveat": "This is a citation-screening warning only. No direct link does not establish novelty; the search is incomplete."
+      },
+      "opportunity_score": 45,
+      "score_components": {
+        "explicit_phrase_grounded_transfer_bridge": 20,
+        "problem_method_text_alignment": 0,
+        "cross_field_transfer": 15,
+        "problem_and_method_cues": 10,
+        "open_access_full_text_potential": 0,
+        "citation_neighbour_support": 0,
+        "topic_context": 0
+      },
+      "score_reasons": [
+        "1 phrase-grounded concept/transfer bridge(s)",
+        "1 curated directional method-transfer path(s); expert validation required"
+      ],
+      "score_type": "heuristic_retrieval_score_not_probability"
+    },
+    {
+      "problem_paper": "Effect of a Brief Educational Intervention on Hemovigilance Knowledge among Nursing and Allied Health Students in India: A Quasi Experimental Study",
+      "problem_url": "https://doi.org/10.5281/zenodo.24359910",
+      "problem_field": "Medicine",
+      "problem_date": "2026-12-16",
+      "problem_source": "OpenAlex",
+      "problem_statement": "reporting of ATRs remains a major hurdle, often attributed to a lack of formal training, ignorance of reporting channels,",
+      "method_paper": "Forging a new path: path–goal leader behaviors, satisfaction, employee engagement and change confidence in law enforcement",
+      "method_url": "https://doi.org/10.1108/pijpsm-07-2026-0219",
+      "method_field": "Business, Management and Accounting",
+      "method_date": "2026-12-16",
+      "method_source": "OpenAlex",
+      "method_citation_parents": [],
+      "candidate_method_statement": "Design/methodology/approach Structural equation modeling (SEM) was used to examine the relationships among path–goal leadership behaviors (directive, supportive, participative, achievement-oriented), satisfaction with leadership, employee engagement and change confidence with data collected from 522 employees representing 31 law enforcement agencies in the United States.",
+      "shared_terms": [],
+      "mapped_bridges": [
+        "hemovigilance → statistical modelling"
+      ],
+      "transfer_paths": [
+        {
+          "problem_concept": "hemovigilance",
+          "method_concept": "statistical modelling",
+          "bridge_type": "curated_method_transfer",
+          "problem_phrases": [
+            "transfusion reaction reporting"
+          ],
+          "method_phrases": [
+            "structural equation modeling"
+          ],
+          "rationale": "statistical modelling is a curated candidate method family for problems involving hemovigilance; applicability requires scientific review."
+        }
+      ],
+      "problem_concepts": [
+        "hemovigilance"
+      ],
+      "method_concepts": [
+        "statistical modelling"
+      ],
+      "problem_concept_evidence": {
+        "hemovigilance": [
+          "transfusion reaction reporting"
+        ]
+      },
+      "method_concept_evidence": {
+        "statistical modelling": [
+          "structural equation modeling"
+        ]
+      },
+      "concept_evidence_scope": "same_paper_abstract_or_extracted_full_text",
+      "lexical_overlap": 0.0,
+      "evidence_scope": "mixed_full_text_and_abstract",
+      "interpretation": "Unverified cross-field hypothesis. This method has not been shown to solve the target problem.",
+      "validation_needed": [
+        "Verify claims and assumptions in both papers.",
+        "Compare against the target paper's baseline.",
+        "Run a controlled experiment and report negative results too."
+      ],
+      "citation_context": {
+        "problem_paper_cites_method_paper": false,
+        "method_paper_cites_problem_paper": false,
+        "direct_related_work_link": false,
+        "shared_reference_count": 0,
+        "shared_related_work_count": 0,
+        "support_is_context_not_proof": true
+      },
+      "novelty_audit": {
+        "status": "no_direct_link_detected_in_bounded_graph",
+        "problem_paper_cites_method_paper": false,
+        "citation_expansion_parent_match": false,
+        "related_work_link": false,
+        "caveat": "This is a citation-screening warning only. No direct link does not establish novelty; the search is incomplete."
+      },
+      "opportunity_score": 45,
+      "score_components": {
+        "explicit_phrase_grounded_transfer_bridge": 20,
+        "problem_method_text_alignment": 0,
+        "cross_field_transfer": 15,
+        "problem_and_method_cues": 10,
+        "open_access_full_text_potential": 0,
+        "citation_neighbour_support": 0,
+        "topic_context": 0
+      },
+      "score_reasons": [
+        "1 phrase-grounded concept/transfer bridge(s)",
+        "1 curated directional method-transfer path(s); expert validation required"
+      ],
+      "score_type": "heuristic_retrieval_score_not_probability"
+    },
+    {
+      "problem_paper": "Effect of a Brief Educational Intervention on Hemovigilance Knowledge among Nursing and Allied Health Students in India: A Quasi Experimental Study",
+      "problem_url": "https://doi.org/10.5281/zenodo.24359910",
+      "problem_field": "Medicine",
+      "problem_date": "2026-12-16",
+      "problem_source": "OpenAlex",
+      "problem_statement": "reporting of ATRs remains a major hurdle, often attributed to a lack of formal training, ignorance of reporting channels,",
+      "method_paper": "Leveraging AI capability into sustainable performance: integrating circular economy and organizational green culture in firm-level hospitality",
+      "method_url": "https://doi.org/10.1108/jhti-04-2026-0555",
+      "method_field": "Business, Management and Accounting",
+      "method_date": "2026-12-16",
+      "method_source": "OpenAlex",
+      "method_citation_parents": [],
+      "candidate_method_statement": "Partial least squares structural equation modeling (PLS-SEM) was employed to test the hypothesized relationships, including mediation and moderation effects.",
+      "shared_terms": [],
+      "mapped_bridges": [
+        "hemovigilance → statistical modelling"
+      ],
+      "transfer_paths": [
+        {
+          "problem_concept": "hemovigilance",
+          "method_concept": "statistical modelling",
+          "bridge_type": "curated_method_transfer",
+          "problem_phrases": [
+            "transfusion reaction reporting"
+          ],
+          "method_phrases": [
+            "structural equation modeling"
+          ],
+          "rationale": "statistical modelling is a curated candidate method family for problems involving hemovigilance; applicability requires scientific review."
+        }
+      ],
+      "problem_concepts": [
+        "hemovigilance"
+      ],
+      "method_concepts": [
+        "statistical modelling"
+      ],
+      "problem_concept_evidence": {
+        "hemovigilance": [
+          "transfusion reaction reporting"
+        ]
+      },
+      "method_concept_evidence": {
+        "statistical modelling": [
+          "structural equation modeling"
+        ]
+      },
+      "concept_evidence_scope": "same_paper_abstract_or_extracted_full_text",
+      "lexical_overlap": 0.0,
+      "evidence_scope": "mixed_full_text_and_abstract",
+      "interpretation": "Unverified cross-field hypothesis. This method has not been shown to solve the target problem.",
+      "validation_needed": [
+        "Verify claims and assumptions in both papers.",
+        "Compare against the target paper's baseline.",
+        "Run a controlled experiment and report negative results too."
+      ],
+      "citation_context": {
+        "problem_paper_cites_method_paper": false,
+        "method_paper_cites_problem_paper": false,
+        "direct_related_work_link": false,
+        "shared_reference_count": 0,
+        "shared_related_work_count": 0,
+        "support_is_context_not_proof": true
+      },
+      "novelty_audit": {
+        "status": "no_direct_link_detected_in_bounded_graph",
+        "problem_paper_cites_method_paper": false,
+        "citation_expansion_parent_match": false,
+        "related_work_link": false,
+        "caveat": "This is a citation-screening warning only. No direct link does not establish novelty; the search is incomplete."
+      },
+      "opportunity_score": 45,
+      "score_components": {
+        "explicit_phrase_grounded_transfer_bridge": 20,
+        "problem_method_text_alignment": 0,
+        "cross_field_transfer": 15,
+        "problem_and_method_cues": 10,
+        "open_access_full_text_potential": 0,
+        "citation_neighbour_support": 0,
+        "topic_context": 0
+      },
+      "score_reasons": [
+        "1 phrase-grounded concept/transfer bridge(s)",
+        "1 curated directional method-transfer path(s); expert validation required"
+      ],
+      "score_type": "heuristic_retrieval_score_not_probability"
+    }
+  ],
   "ai_reasoning": {
     "enabled": true,
-    "provider": "None",
-    "model": "none",
-    "status": "no_candidates",
+    "provider": "Gemini free tier",
+    "model": "gemini-3.5-flash-lite",
+    "status": "success",
     "fallback_order": [
       "Gemini free tier",
       "Groq free plan",
       "OpenRouter free router"
     ],
     "paid_fallback": false,
-    "candidate_pairs_available": 0,
+    "candidate_pairs_available": 7,
     "skipped_reused_method_paper_pairs": 0,
-    "skipped_reused_problem_paper_pairs": 0,
-    "skipped_by_ai_budget": 0
+    "skipped_reused_problem_paper_pairs": 6,
+    "skipped_by_ai_budget": 0,
+    "analysed_pairs": 1
   },
   "opportunity_screening": {
     "metadata_screened_papers": 215,
-    "candidate_pairs_before_full_text": 0,
-    "full_text_papers_selected": 0,
+    "candidate_pairs_before_full_text": 7,
+    "full_text_papers_selected": 4,
     "full_text_document_budget": 5,
     "ranking_method": "Deterministic heuristic: mapped concept bridge, lexical alignment, cross-field status, open-PDF availability, citation-neighbour and OpenAlex topic context.",
     "scores_are_probabilities": false
   },
   "candidate_generation_diagnostics": {
-    "problem_statements_checked": 40,
-    "problem_statements_with_grounded_concept": 2,
-    "problem_statements_without_grounded_concept": 38,
-    "method_statements_checked": 19,
+    "problem_statements_checked": 57,
+    "problem_statements_with_grounded_concept": 4,
+    "problem_statements_without_grounded_concept": 53,
+    "method_statements_checked": 32,
     "method_statements_without_method_family": 0,
-    "method_cue_sentences_seen": 293,
-    "method_cues_rejected_without_mapped_method_family": 274,
-    "cross_field_paper_pairs_considered": 461,
-    "pairs_rejected_without_grounded_problem_concept": 430,
-    "pairs_rejected_without_compatible_transfer_bridge": 31,
-    "pairs_with_compatible_transfer_bridge": 0,
-    "cross_field_pairs_with_phrase_grounded_bridge": 0,
+    "method_cue_sentences_seen": 379,
+    "method_cues_rejected_without_mapped_method_family": 342,
+    "cross_field_paper_pairs_considered": 502,
+    "pairs_rejected_without_grounded_problem_concept": 456,
+    "pairs_rejected_without_compatible_transfer_bridge": 39,
+    "pairs_with_compatible_transfer_bridge": 7,
+    "cross_field_pairs_with_phrase_grounded_bridge": 7,
     "problem_concept_frequency": {
+      "hemovigilance": 1,
+      "statistical modelling": 1,
       "causal inference": 1,
       "privacy-preserving computation": 1
     },
     "method_concept_frequency": {
-      "statistical modelling": 7,
+      "statistical modelling": 20,
       "machine learning": 5,
       "survey methods": 3,
       "graph learning": 2,
@@ -89,50 +739,50 @@
       {
         "paper": "Effect of a Brief Educational Intervention on Hemovigilance Knowledge among Nursing and Allied Health Students in India: A Quasi Experimental Study",
         "field": "Medicine",
-        "statement": "Conclusion: A brief, structured intervention is highly effective in bridging hemovigilance knowledge gaps.",
-        "abstract_context": "Background: Hemovigilance is essential for patient safety, yet formal training for frontline healthcare students remains limited in India. Objectives: To assess baseline hemovigilance knowledge and evaluate the impact of a structured 45-minute educational intervention among Nursing and Allied Health Science (AHS) students. Materials and Methods: A quasi-experimental study was conducted involving 130 students. Knowledge was assessed using a 14-item validated questionnaire before and after a PowerPoint-based training session. Data were analyzed using Paired t-tests, Cohen’s dz, and Spearman’s correlation. Results: The mean knowledge score improved significantly from 9.28 ± 4.03 to 10.88 ± 3.10 (p < 0.001), with a medium effect size of 0.517. Item-wise analysis showed the greatest gains in procedural areas like identifying the Nodal Agency (+20.8) and the TRRF (Transfusion Reaction Reportin"
+        "statement": "knowledge gap among these students in a tertiary care setting in India [6].",
+        "abstract_context": "Kumaraswamy KC, et al. Effect of a Brief Educational Intervention on Hemovigilance Knowledge among Nursing and \nAllied Health Students in India: A Quasi Experimental Study. Int. J Med. Pharm. Res., 7(1): 1865‐1870, 2026 \n1865 \n \n \nInternational Journal of Medical \nand Pharmaceutical Research \nOnline ISSN-2958-3683 | Print ISSN-2958-3675 \nFrequency: Bi-Monthly \nAvailable online on: https://ijmpr.in/  \nOriginal Article \n \nEffect of a Brief Educational Intervention on Hemovigilance Knowledge \namong Nursing and Allied Health Students in India: A Quasi Experimental \nStudy  \n \nKumaraswamy KC1, Bharath Kumar VD2, Vinay Kiran BS3 \n \n1,2Associate Professor, Department of Pharmacology, BGS Global Institute of Medical Sciences, Bengaluru, Karnataka, India  \n3Associate Professor, Department of Physiology, BGS Global Institute of Medical Sciences, Bengaluru, Karnataka, India.  \n \nA B S T R A C T \n \nC"
       },
       {
-        "paper": "Reconciling Importance of Equity: Evaluating and Modernising the Baseline Prescription Window in the Schedule of the Limitation Act, 1963",
-        "field": "Social Sciences",
-        "statement": "In this Paper, the author attempts to conduct a critical analysis of the normative and pragmatic look of the standard three-year baseline prescription window that determines the contractual and money recovery suits under the Schedule to the Limitation Act, 1963.",
-        "abstract_context": "In this Paper, the author attempts to conduct a critical analysis of the normative and pragmatic look of the standard three-year baseline prescription window that determines the contractual and money recovery suits under the Schedule to the Limitation Act, 1963. Having been enacted in a period where manual paper ledger management and postal transit norms reigned supreme, the three-year window has become increasingly anachronistic in the face of flash digital banking, electronic bill receipts and modern jurisprudential standards. In comparison with the two-year limitation period codified under Section 69 of the Consumer Protection Act, 2019, it is in this context that the author urges to scale down the common prescriptive baseline from three years to two years so as to triple the economic velocity. However, the author emphasizes on balancing this procedural acceleration with the fundament"
+        "paper": "Effect of a Brief Educational Intervention on Hemovigilance Knowledge among Nursing and Allied Health Students in India: A Quasi Experimental Study",
+        "field": "Medicine",
+        "statement": "This lack of significance is visually represented in the scatter plot (Figure 1), where the distribution of gain",
+        "abstract_context": "Kumaraswamy KC, et al. Effect of a Brief Educational Intervention on Hemovigilance Knowledge among Nursing and \nAllied Health Students in India: A Quasi Experimental Study. Int. J Med. Pharm. Res., 7(1): 1865‐1870, 2026 \n1865 \n \n \nInternational Journal of Medical \nand Pharmaceutical Research \nOnline ISSN-2958-3683 | Print ISSN-2958-3675 \nFrequency: Bi-Monthly \nAvailable online on: https://ijmpr.in/  \nOriginal Article \n \nEffect of a Brief Educational Intervention on Hemovigilance Knowledge \namong Nursing and Allied Health Students in India: A Quasi Experimental \nStudy  \n \nKumaraswamy KC1, Bharath Kumar VD2, Vinay Kiran BS3 \n \n1,2Associate Professor, Department of Pharmacology, BGS Global Institute of Medical Sciences, Bengaluru, Karnataka, India  \n3Associate Professor, Department of Physiology, BGS Global Institute of Medical Sciences, Bengaluru, Karnataka, India.  \n \nA B S T R A C T \n \nC"
       },
       {
-        "paper": "Reconciling Importance of Equity: Evaluating and Modernising the Baseline Prescription Window in the Schedule of the Limitation Act, 1963",
-        "field": "Social Sciences",
-        "statement": "In comparison with the two-year limitation period codified under Section 69 of the Consumer Protection Act, 2019, it is in this context that the author urges to scale down the common prescriptive baseline from three years to two years so as to triple the economic velocity.",
-        "abstract_context": "In this Paper, the author attempts to conduct a critical analysis of the normative and pragmatic look of the standard three-year baseline prescription window that determines the contractual and money recovery suits under the Schedule to the Limitation Act, 1963. Having been enacted in a period where manual paper ledger management and postal transit norms reigned supreme, the three-year window has become increasingly anachronistic in the face of flash digital banking, electronic bill receipts and modern jurisprudential standards. In comparison with the two-year limitation period codified under Section 69 of the Consumer Protection Act, 2019, it is in this context that the author urges to scale down the common prescriptive baseline from three years to two years so as to triple the economic velocity. However, the author emphasizes on balancing this procedural acceleration with the fundament"
+        "paper": "Effect of a Brief Educational Intervention on Hemovigilance Knowledge among Nursing and Allied Health Students in India: A Quasi Experimental Study",
+        "field": "Medicine",
+        "statement": "strategy can bridge significant knowledge gaps, transform student attitudes, and ultimately create a safer environment for",
+        "abstract_context": "Kumaraswamy KC, et al. Effect of a Brief Educational Intervention on Hemovigilance Knowledge among Nursing and \nAllied Health Students in India: A Quasi Experimental Study. Int. J Med. Pharm. Res., 7(1): 1865‐1870, 2026 \n1865 \n \n \nInternational Journal of Medical \nand Pharmaceutical Research \nOnline ISSN-2958-3683 | Print ISSN-2958-3675 \nFrequency: Bi-Monthly \nAvailable online on: https://ijmpr.in/  \nOriginal Article \n \nEffect of a Brief Educational Intervention on Hemovigilance Knowledge \namong Nursing and Allied Health Students in India: A Quasi Experimental \nStudy  \n \nKumaraswamy KC1, Bharath Kumar VD2, Vinay Kiran BS3 \n \n1,2Associate Professor, Department of Pharmacology, BGS Global Institute of Medical Sciences, Bengaluru, Karnataka, India  \n3Associate Professor, Department of Physiology, BGS Global Institute of Medical Sciences, Bengaluru, Karnataka, India.  \n \nA B S T R A C T \n \nC"
       },
       {
-        "paper": "ROBO-PEDAGOGY IN ENGLISH LANGUAGE TEACHING: A CONCEPTUAL STUDY OF TRENDS AND CHALLENGES WITH SPECIAL REFERENCE TO HIGHER EDUCATION IN GUJARAT",
-        "field": "Social Sciences",
-        "statement": "It also takes into account issues including inadequate emotional comprehension, accent identification, expense, infrastructure, privacy, and instructor readiness.",
-        "abstract_context": "English language instruction now has more options thanks to the expanding usage of educational technologies. Robo-pedagogy, which investigates how robotic technologies might enhance teaching and learning, is one emerging field. With a focus on Gujarati higher education, this study explores the growing importance of robots in English as a Foreign Language (EFL) and English as a Second Language (ESL) instruction. It talks about how robot-assisted language learning can help with vocabulary growth, speaking practice, listening, and pronunciation. It also takes into account issues including inadequate emotional comprehension, accent identification, expense, infrastructure, privacy, and instructor readiness. The study does not use surveys, interviews, or classroom observations; instead, it takes a qualitative conceptual approach and draws from published research and secondary sources. The pape"
+        "paper": "Impact of an Ayushvigilance Training Module on Knowledge of Nursing and Allied Health Students in India: A Pre-Post Intervention Study",
+        "field": "Pharmacology, Toxicology and Pharmaceutics",
+        "statement": "Educational interventions have been identified as a highly effective tool for bridging this knowledge gap.",
+        "abstract_context": "Bharath Kumar VD, et al. Impact of an Ayushvigilance Training Module on Knowledge of Nursing and Allied Health \nStudents in India: A Pre-Post Intervention Study. Int. J Med. Pharm. Res., 7(1): 1859‐1864, 2026 \n1859 \n \n \nInternational Journal of Medical \nand Pharmaceutical Research \nOnline ISSN-2958-3683 | Print ISSN-2958-3675 \nFrequency: Bi-Monthly \nAvailable online on: https://ijmpr.in/  \nOriginal Article \n \nImpact of an Ayushvigilance Training Module on Knowledge of Nursing \nand Allied Health Students in India: A Pre-Post Intervention Study  \n \nBharath Kumar VD1, Kumaraswamy KC2, Vidya KS3 \n \n1,2Associate Professor, Department of Pharmacology, BGS Global Institute of Medical Sciences, Bengaluru, Karnataka, India  \n3Associate Professor, Department of Anatomy, BGS Global Institute of Medical Sciences, Bengaluru, Karnataka, India  \n \nA B S T R A C T \n \nCorresponding Author: \nDr. Bharath K"
       },
       {
-        "paper": "Calibrated Human–Generative AI Decision Intelligence: A Governance-Aware Framework for Managerial Analytics",
-        "field": "Decision Sciences",
-        "statement": "It specifies two coupled layers: a calibration layer that makes uncertainty, evidence quality, and model limitations visible, and a collaboration layer that allocates tasks, preserves human contestability, and creates explicit escalation paths.",
-        "abstract_context": "Generative Artificial Intelligence (GenAI) is moving from an experimental productivity tool to an embedded component of managerial analytics, yet organizations still lack a decision architecture that explains when managers should delegate, challenge, verify, or override model outputs. This conceptual study develops a calibrated human–GenAI decision intelligence framework that integrates evidence from management, behavioral decision research, human–automation interaction, explainable artificial intelligence, and responsible artificial intelligence governance. The framework treats decision performance as a joint property of task characteristics, human expertise, model capability, calibration mechanisms, and organizational controls rather than as a property of the model alone. It specifies two coupled layers: a calibration layer that makes uncertainty, evidence quality, and model limitation"
+        "paper": "Impact of an Ayushvigilance Training Module on Knowledge of Nursing and Allied Health Students in India: A Pre-Post Intervention Study",
+        "field": "Pharmacology, Toxicology and Pharmaceutics",
+        "statement": "Bridging the Knowledge Gap The significant negative correlation found between baseline scores and knowledge gain",
+        "abstract_context": "Bharath Kumar VD, et al. Impact of an Ayushvigilance Training Module on Knowledge of Nursing and Allied Health \nStudents in India: A Pre-Post Intervention Study. Int. J Med. Pharm. Res., 7(1): 1859‐1864, 2026 \n1859 \n \n \nInternational Journal of Medical \nand Pharmaceutical Research \nOnline ISSN-2958-3683 | Print ISSN-2958-3675 \nFrequency: Bi-Monthly \nAvailable online on: https://ijmpr.in/  \nOriginal Article \n \nImpact of an Ayushvigilance Training Module on Knowledge of Nursing \nand Allied Health Students in India: A Pre-Post Intervention Study  \n \nBharath Kumar VD1, Kumaraswamy KC2, Vidya KS3 \n \n1,2Associate Professor, Department of Pharmacology, BGS Global Institute of Medical Sciences, Bengaluru, Karnataka, India  \n3Associate Professor, Department of Anatomy, BGS Global Institute of Medical Sciences, Bengaluru, Karnataka, India  \n \nA B S T R A C T \n \nCorresponding Author: \nDr. Bharath K"
       },
       {
-        "paper": "Empathy-based teaching as a truth-telling practice: lessons from teaching the transatlantic slave trade in a post-colonial context",
-        "field": "Social Sciences",
-        "statement": "However, the study also identified significant challenges: three students experienced emotional overwhelm when confronting traumatic content, indicating that emotional engagement without adequate support can impede rather than facilitate learning.",
-        "abstract_context": "This study examined the integration of empathy-based teaching and truth-telling pedagogy in secondary history education, specifically investigating how these approaches facilitate students’ understanding of the transatlantic slave trade. Using a qualitative case study design, twenty second-year history students from Winneba Secondary School in Ghana participated in a three-phase intervention incorporating personal narratives, visual materials and reflective discussions. Data were collected through pre- and post-intervention reflective journals and focus group discussions. It was found that empathy-based pedagogy enhanced students’ understanding of enslaved Africans’ experiences and challenged misconceptions about historical agency. Twelve out of 20 students demonstrated the capacity to hold multiple truths about both African victimisation and African participation in the slave trade. Sev"
+        "paper": "Impact of an Ayushvigilance Training Module on Knowledge of Nursing and Allied Health Students in India: A Pre-Post Intervention Study",
+        "field": "Pharmacology, Toxicology and Pharmaceutics",
+        "statement": "\"how\" of reporting is often the bottleneck in pharmacovigilance programs.",
+        "abstract_context": "Bharath Kumar VD, et al. Impact of an Ayushvigilance Training Module on Knowledge of Nursing and Allied Health \nStudents in India: A Pre-Post Intervention Study. Int. J Med. Pharm. Res., 7(1): 1859‐1864, 2026 \n1859 \n \n \nInternational Journal of Medical \nand Pharmaceutical Research \nOnline ISSN-2958-3683 | Print ISSN-2958-3675 \nFrequency: Bi-Monthly \nAvailable online on: https://ijmpr.in/  \nOriginal Article \n \nImpact of an Ayushvigilance Training Module on Knowledge of Nursing \nand Allied Health Students in India: A Pre-Post Intervention Study  \n \nBharath Kumar VD1, Kumaraswamy KC2, Vidya KS3 \n \n1,2Associate Professor, Department of Pharmacology, BGS Global Institute of Medical Sciences, Bengaluru, Karnataka, India  \n3Associate Professor, Department of Anatomy, BGS Global Institute of Medical Sciences, Bengaluru, Karnataka, India  \n \nA B S T R A C T \n \nCorresponding Author: \nDr. Bharath K"
       },
       {
-        "paper": "Assessing the European Union’s Actorness in Response to Russia’s Invasion of Ukraine",
-        "field": "Social Sciences",
-        "statement": "Russia’s full-scale invasion of Ukraine in 2022 constituted a major challenge to the European Union’s capacity to act as a unified international actor.",
-        "abstract_context": "Russia’s full-scale invasion of Ukraine in 2022 constituted a major challenge to the European Union’s capacity to act as a unified international actor. Traditionally viewed as constrained by internal divisions, the EU nevertheless responded with unprecedented measures, including extensive sanctions and military assistance to Ukraine. This article examines the extent to which this response reflects effective EU actorness. Drawing on Brattberg and Rhinard’s (2012) framework, it assesses actorness across four dimensions: context, coherence, capability, and consistency. The analysis finds strong international recognition and value coherence, but uneven preference alignment, constrained capabilities, and inconsistencies in national implementation. Overall, the EU displayed significant but uneven actorness, highlighting both its geopolitical potential and persistent structural limitations."
+        "paper": "Impact of an Ayushvigilance Training Module on Knowledge of Nursing and Allied Health Students in India: A Pre-Post Intervention Study",
+        "field": "Pharmacology, Toxicology and Pharmaceutics",
+        "statement": "Limitations While the results are encouraging, the study is limited by its quasi-experimental nature and the assessment of",
+        "abstract_context": "Bharath Kumar VD, et al. Impact of an Ayushvigilance Training Module on Knowledge of Nursing and Allied Health \nStudents in India: A Pre-Post Intervention Study. Int. J Med. Pharm. Res., 7(1): 1859‐1864, 2026 \n1859 \n \n \nInternational Journal of Medical \nand Pharmaceutical Research \nOnline ISSN-2958-3683 | Print ISSN-2958-3675 \nFrequency: Bi-Monthly \nAvailable online on: https://ijmpr.in/  \nOriginal Article \n \nImpact of an Ayushvigilance Training Module on Knowledge of Nursing \nand Allied Health Students in India: A Pre-Post Intervention Study  \n \nBharath Kumar VD1, Kumaraswamy KC2, Vidya KS3 \n \n1,2Associate Professor, Department of Pharmacology, BGS Global Institute of Medical Sciences, Bengaluru, Karnataka, India  \n3Associate Professor, Department of Anatomy, BGS Global Institute of Medical Sciences, Bengaluru, Karnataka, India  \n \nA B S T R A C T \n \nCorresponding Author: \nDr. Bharath K"
       },
       {
-        "paper": "Assessing the European Union’s Actorness in Response to Russia’s Invasion of Ukraine",
-        "field": "Social Sciences",
-        "statement": "Overall, the EU displayed significant but uneven actorness, highlighting both its geopolitical potential and persistent structural limitations.",
-        "abstract_context": "Russia’s full-scale invasion of Ukraine in 2022 constituted a major challenge to the European Union’s capacity to act as a unified international actor. Traditionally viewed as constrained by internal divisions, the EU nevertheless responded with unprecedented measures, including extensive sanctions and military assistance to Ukraine. This article examines the extent to which this response reflects effective EU actorness. Drawing on Brattberg and Rhinard’s (2012) framework, it assesses actorness across four dimensions: context, coherence, capability, and consistency. The analysis finds strong international recognition and value coherence, but uneven preference alignment, constrained capabilities, and inconsistencies in national implementation. Overall, the EU displayed significant but uneven actorness, highlighting both its geopolitical potential and persistent structural limitations."
+        "paper": "Impact of an Ayushvigilance Training Module on Knowledge of Nursing and Allied Health Students in India: A Pre-Post Intervention Study",
+        "field": "Pharmacology, Toxicology and Pharmaceutics",
+        "statement": "Future research should focus on the long-term retention of this knowledge and, more",
+        "abstract_context": "Bharath Kumar VD, et al. Impact of an Ayushvigilance Training Module on Knowledge of Nursing and Allied Health \nStudents in India: A Pre-Post Intervention Study. Int. J Med. Pharm. Res., 7(1): 1859‐1864, 2026 \n1859 \n \n \nInternational Journal of Medical \nand Pharmaceutical Research \nOnline ISSN-2958-3683 | Print ISSN-2958-3675 \nFrequency: Bi-Monthly \nAvailable online on: https://ijmpr.in/  \nOriginal Article \n \nImpact of an Ayushvigilance Training Module on Knowledge of Nursing \nand Allied Health Students in India: A Pre-Post Intervention Study  \n \nBharath Kumar VD1, Kumaraswamy KC2, Vidya KS3 \n \n1,2Associate Professor, Department of Pharmacology, BGS Global Institute of Medical Sciences, Bengaluru, Karnataka, India  \n3Associate Professor, Department of Anatomy, BGS Global Institute of Medical Sciences, Bengaluru, Karnataka, India  \n \nA B S T R A C T \n \nCorresponding Author: \nDr. Bharath K"
       }
     ],
     "unmapped_method_examples": [
@@ -1691,6 +2341,11 @@
     "edges": [
       {
         "source": "https://openalex.org/W7220892613",
+        "target": "https://openalex.org/W7220959516",
+        "relation": "related_work"
+      },
+      {
+        "source": "https://openalex.org/W7220892613",
         "target": "https://openalex.org/W7220951317",
         "relation": "related_work"
       },
@@ -1700,13 +2355,18 @@
         "relation": "related_work"
       },
       {
-        "source": "https://openalex.org/W7220892613",
+        "source": "https://openalex.org/W7220933817",
         "target": "https://openalex.org/W7220959516",
         "relation": "related_work"
       },
       {
         "source": "https://openalex.org/W7220933817",
         "target": "https://openalex.org/W7220951317",
+        "relation": "related_work"
+      },
+      {
+        "source": "https://openalex.org/W7220933817",
+        "target": "https://openalex.org/W7220892613",
         "relation": "related_work"
       },
       {
@@ -1715,13 +2375,8 @@
         "relation": "related_work"
       },
       {
-        "source": "https://openalex.org/W7220933817",
+        "source": "https://openalex.org/W7220946253",
         "target": "https://openalex.org/W7220959516",
-        "relation": "related_work"
-      },
-      {
-        "source": "https://openalex.org/W7220933817",
-        "target": "https://openalex.org/W7220892613",
         "relation": "related_work"
       },
       {
@@ -1736,17 +2391,7 @@
       },
       {
         "source": "https://openalex.org/W7220946253",
-        "target": "https://openalex.org/W7220959516",
-        "relation": "related_work"
-      },
-      {
-        "source": "https://openalex.org/W7220946253",
         "target": "https://openalex.org/W7220892613",
-        "relation": "related_work"
-      },
-      {
-        "source": "https://openalex.org/W7220946253",
-        "target": "https://openalex.org/W7221029331",
         "relation": "related_work"
       },
       {
@@ -1755,6 +2400,11 @@
         "relation": "related_work"
       },
       {
+        "source": "https://openalex.org/W7220946253",
+        "target": "https://openalex.org/W7221029331",
+        "relation": "related_work"
+      },
+      {
         "source": "https://openalex.org/W7220948830",
         "target": "https://openalex.org/W7220951317",
         "relation": "related_work"
@@ -1762,16 +2412,6 @@
       {
         "source": "https://openalex.org/W7220948830",
         "target": "https://openalex.org/W7220946253",
-        "relation": "related_work"
-      },
-      {
-        "source": "https://openalex.org/W7220951317",
-        "target": "https://openalex.org/W7220946253",
-        "relation": "related_work"
-      },
-      {
-        "source": "https://openalex.org/W7220951317",
-        "target": "https://openalex.org/W7220933817",
         "relation": "related_work"
       },
       {
@@ -1781,17 +2421,22 @@
       },
       {
         "source": "https://openalex.org/W7220951317",
+        "target": "https://openalex.org/W7220933817",
+        "relation": "related_work"
+      },
+      {
+        "source": "https://openalex.org/W7220951317",
         "target": "https://openalex.org/W7220892613",
+        "relation": "related_work"
+      },
+      {
+        "source": "https://openalex.org/W7220951317",
+        "target": "https://openalex.org/W7220946253",
         "relation": "related_work"
       },
       {
         "source": "https://openalex.org/W7220959516",
         "target": "https://openalex.org/W7220951317",
-        "relation": "related_work"
-      },
-      {
-        "source": "https://openalex.org/W7220959516",
-        "target": "https://openalex.org/W7220946253",
         "relation": "related_work"
       },
       {
@@ -1802,6 +2447,11 @@
       {
         "source": "https://openalex.org/W7220959516",
         "target": "https://openalex.org/W7220892613",
+        "relation": "related_work"
+      },
+      {
+        "source": "https://openalex.org/W7220959516",
+        "target": "https://openalex.org/W7220946253",
         "relation": "related_work"
       },
       {
@@ -1816,12 +2466,12 @@
       },
       {
         "source": "https://openalex.org/W7221029331",
-        "target": "https://openalex.org/W7220946253",
+        "target": "https://openalex.org/W7220948830",
         "relation": "related_work"
       },
       {
         "source": "https://openalex.org/W7221029331",
-        "target": "https://openalex.org/W7220948830",
+        "target": "https://openalex.org/W7220946253",
         "relation": "related_work"
       },
       {
@@ -1836,17 +2486,17 @@
       },
       {
         "source": "https://openalex.org/W7250241878",
+        "target": "https://openalex.org/W1984844785",
+        "relation": "cites"
+      },
+      {
+        "source": "https://openalex.org/W7250241878",
         "target": "https://openalex.org/W1480663984",
         "relation": "cites"
       },
       {
         "source": "https://openalex.org/W7250241878",
         "target": "https://openalex.org/W2064793105",
-        "relation": "cites"
-      },
-      {
-        "source": "https://openalex.org/W7250241878",
-        "target": "https://openalex.org/W1984844785",
         "relation": "cites"
       },
       {
@@ -1861,17 +2511,17 @@
       },
       {
         "source": "https://openalex.org/W7250342356",
-        "target": "https://openalex.org/W2044851203",
-        "relation": "cites"
-      },
-      {
-        "source": "https://openalex.org/W7250342356",
         "target": "https://openalex.org/W2478965046",
         "relation": "cites"
       },
       {
+        "source": "https://openalex.org/W7250342356",
+        "target": "https://openalex.org/W2044851203",
+        "relation": "cites"
+      },
+      {
         "source": "https://openalex.org/W7250400693",
-        "target": "https://openalex.org/W4285020871",
+        "target": "https://openalex.org/W1963394997",
         "relation": "cites"
       },
       {
@@ -1881,12 +2531,12 @@
       },
       {
         "source": "https://openalex.org/W7250400693",
-        "target": "https://openalex.org/W1963394997",
+        "target": "https://openalex.org/W4285020871",
         "relation": "cites"
       },
       {
         "source": "https://openalex.org/W7251601395",
-        "target": "https://openalex.org/W2580068344",
+        "target": "https://openalex.org/W2144497308",
         "relation": "cites"
       },
       {
@@ -1896,12 +2546,12 @@
       },
       {
         "source": "https://openalex.org/W7251601395",
-        "target": "https://openalex.org/W2144497308",
+        "target": "https://openalex.org/W2580068344",
         "relation": "cites"
       },
       {
         "source": "https://openalex.org/W7251843349",
-        "target": "https://openalex.org/W239833042",
+        "target": "https://openalex.org/W1641003075",
         "relation": "cites"
       },
       {
@@ -1911,7 +2561,7 @@
       },
       {
         "source": "https://openalex.org/W7251843349",
-        "target": "https://openalex.org/W1641003075",
+        "target": "https://openalex.org/W239833042",
         "relation": "cites"
       },
       {
