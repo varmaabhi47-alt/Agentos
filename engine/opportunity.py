@@ -102,7 +102,7 @@ def score_candidate(candidate, papers_by_url):
       "shared_related_work_count":len(shared_related),"shared_openalex_topics":shared_topics,
       "support_is_context_not_proof":True}
     candidate["prior_art_warning"]={
-      "status":"likely_known_transfer" if prior_hits>0 or prior_art_link or parent_link or direct_related
+      "status":"likely_known_transfer" if prior_hits>0 or direct_citation or parent_link or direct_related
         else "no_match_detected_in_bounded_query",
       "prior_art_hit_count":prior_hits,"top_matching_work_ids":candidate.get("prior_art_work_ids",[])[:5],
       "caveat":"A hit is a warning for manual inspection; no hits do not establish novelty."}
