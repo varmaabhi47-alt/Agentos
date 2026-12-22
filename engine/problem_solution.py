@@ -612,7 +612,7 @@ def build_problem_solution_report(papers,errors,days,opportunity=None,candidates
       "citation_graph":build_citation_graph(papers),
       "source_counts":dict(Counter(p.get("source","Unknown") for p in papers)),
       "source_errors":errors,"status":"complete" if papers and not errors else ("partial" if papers else "no_data"),
-      "method":"Bounded recent-paper retrieval, metadata/abstract normalization and deduplication, phrase-grounded problem/method extraction, cross-field ontology bridge screening, task-specific ranking, a capped open-access full-text stage, then free-model adversarial review of all eligible distinct pairs (two strongest with Gemini; remaining pairs with Groq).",
+      "method":"Bounded recent-paper retrieval, phrase-grounded problem/method extraction, cross-field screening, evidence-gated primary-method matching, capped open-access full-text review, then free-model adversarial review of all eligible distinct pairs (two strongest with Gemini; remaining pairs with Groq).",
       "selection_scope":{"is_exhaustive_global_search":False,
         "description":"The workflow queries bounded recent problem-paper windows from three public APIs and pairs them with a bounded persistent 6-36 month method index. It does not crawl or search hundreds of thousands of records per run.",
         "scale_path":"To cover hundreds of thousands of papers, add paginated historical ingestion, persistent metadata indexing, incremental updates and inverted-index candidate retrieval before increasing AI review."},
@@ -620,7 +620,7 @@ def build_problem_solution_report(papers,errors,days,opportunity=None,candidates
       "limitations":["Scores are deterministic retrieval heuristics, not calibrated probabilities or scientific quality estimates.",
        "Only openly linked PDFs are retrieved; paywalled papers are not bypassed.",
        "PDF extraction can fail for scanned or malformed documents; abstracts remain fallback.",
-       "AI reasoning reviews every eligible distinct pair using only configured free providers; the two strongest go to Gemini and remaining pairs go to Groq. Provider quotas or failures may still leave some pairs unreviewed, which is reported explicitly; eligible means a bridge plus concrete task alignment.",
+       "AI reasoning reviews every eligible distinct pair using configured free providers; the two strongest go to Gemini and remaining pairs go to Groq. Eligibility requires problem evidence score >=4, method evidence score >=4, a primary-method source (not a labelled review/survey), and a phrase-grounded bridge plus task alignment or structural method-family link. Provider failures remain visible.",
         "The current scan is a bounded sample (up to the configured per-source cap), not a comprehensive search of the global literature.",
        "Phrase-cue extraction can miss implicit problems or methods; citation and topic metadata are supporting context, not proof.",
        "No candidate is a validated discovery until independently checked and experimentally tested."]}
