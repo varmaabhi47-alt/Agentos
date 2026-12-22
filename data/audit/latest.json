@@ -1,235 +1,223 @@
 {
-  "generated_at": "2026-12-21T09:21:02.672283+00:00",
+  "generated_at": "2026-12-22T09:27:15.617779+00:00",
   "ontology_version": "3.2",
   "sample_policy": "Deterministic capped audit sample; records are source-derived and not AI-reviewed unless stated.",
   "unresolved_problem_cues": [
     {
-      "paper": "The Problems of Artificially Perfect and Nonmeasurable Tailoring",
-      "field": "Economics, Econometrics and Finance",
-      "statement": "This article challenges the use of means–ends tailoring in constitutional review by identifying two overlooked problems: legislation whose fit with its purpose is artificially perfect and legislation whose tailoring cannot meaningfully be measured.",
-      "abstract_context": "This article challenges the use of means–ends tailoring in constitutional review by identifying two overlooked problems: legislation whose fit with its purpose is artificially perfect and legislation whose tailoring cannot meaningfully be measured. It argues that symbolic or expressive enactments may accomplish their intended purpose simply through enactment, while laws pursuing multiple, unranked, and interacting interests resist rational measurement of fit. Drawing on examples involving legislative animus, judicial integrity, affirmative action, religious displays, and social media regulation, the article contends that tailoring inquiries often substitute judicial intuition for meaningful analysis. It concludes that courts should instead rely on alternative constitutional tests in these cases."
-    },
-    {
-      "paper": "Motivational signals and confidence formation in cross-border e-commerce: perceived usefulness as the dominant route to repurchase",
-      "field": "Decision Sciences",
-      "statement": "Adding direct motivational paths improves model fit, but individual direct effects are not robust.",
-      "abstract_context": "Purpose This study investigates how utilitarian and hedonic motivations shape repurchase intention in cross-border e-commerce (CBEC) through self-efficacy and perceived usefulness and explores differences between US- and China-origin platforms. Design/methodology/approach Structural equation modeling examines survey responses from 400 experienced Korean users of Amazon, iHerb, AliExpress and Shein. Analyses include competing mediation models, measurement-invariance tests, multiple-comparison corrections and platform-matched robustness checks. Findings Convenience, product quality and enjoyment predict both self-efficacy and perceived usefulness, while variety predicts perceived usefulness. Economic value has no robust incremental contribution after accounting for convenience; its negative partial association with self-efficacy reflects suppression rather than reduced confidence. Perceive"
-    },
-    {
-      "paper": "Reimagining and Reconciling Antitrust and Access to Justice in the Political Economy",
-      "field": "Economics, Econometrics and Finance",
-      "statement": "While antitrust law traditionally focuses on market efficiency and consumer welfare, this narrow economic framework fails to address how information monopolies in the legal sector systematically exclude marginalized communities from accessing justice.",
-      "abstract_context": "The intersection of antitrust law and access to justice is most noticeable where concentrated control over legal information systems has created barriers that undermine both competitive markets and equitable access to the judicial system. While antitrust law traditionally focuses on market efficiency and consumer welfare, this narrow economic framework fails to address how information monopolies in the legal sector systematically exclude marginalized communities from accessing justice. The tension between data-driven innovation and market concentration is particularly acute in the legal sector, where the accumulation and control of legal information directly impacts democratic participation and the rule of law. Current antitrust enforcement, constrained by the consumer welfare standard, rarely extends beyond basic economic analysis to consider broader social justice implications. This li"
-    },
-    {
-      "paper": "Reimagining and Reconciling Antitrust and Access to Justice in the Political Economy",
-      "field": "Economics, Econometrics and Finance",
-      "statement": "Current antitrust enforcement, constrained by the consumer welfare standard, rarely extends beyond basic economic analysis to consider broader social justice implications.",
-      "abstract_context": "The intersection of antitrust law and access to justice is most noticeable where concentrated control over legal information systems has created barriers that undermine both competitive markets and equitable access to the judicial system. While antitrust law traditionally focuses on market efficiency and consumer welfare, this narrow economic framework fails to address how information monopolies in the legal sector systematically exclude marginalized communities from accessing justice. The tension between data-driven innovation and market concentration is particularly acute in the legal sector, where the accumulation and control of legal information directly impacts democratic participation and the rule of law. Current antitrust enforcement, constrained by the consumer welfare standard, rarely extends beyond basic economic analysis to consider broader social justice implications. This li"
-    },
-    {
-      "paper": "Reimagining and Reconciling Antitrust and Access to Justice in the Political Economy",
-      "field": "Economics, Econometrics and Finance",
-      "statement": "This limitation represents a fundamental mismatch between antitrust theory and the realities of information-dependent democracy.",
-      "abstract_context": "The intersection of antitrust law and access to justice is most noticeable where concentrated control over legal information systems has created barriers that undermine both competitive markets and equitable access to the judicial system. While antitrust law traditionally focuses on market efficiency and consumer welfare, this narrow economic framework fails to address how information monopolies in the legal sector systematically exclude marginalized communities from accessing justice. The tension between data-driven innovation and market concentration is particularly acute in the legal sector, where the accumulation and control of legal information directly impacts democratic participation and the rule of law. Current antitrust enforcement, constrained by the consumer welfare standard, rarely extends beyond basic economic analysis to consider broader social justice implications. This li"
-    },
-    {
-      "paper": "Patterns of partial ellipsis in Dutch right dislocation",
-      "field": "Arts and Humanities",
-      "statement": "This is an accepted article with a DOI pre-assigned that is not yet published.",
-      "abstract_context": "This is an accepted article with a DOI pre-assigned that is not yet published. There is a growing consensus in the literature that right dislocation structures are biclausal, with the second clause reduced by ellipsis. There is less agreement on the nature of the ellipsis operation(s) involved. An influential proposal by Ott and De Vries (2016) has it that right dislocation requires a fronting-and-deletion analysis, on a par with sluicing. In this paper, we discuss some of the shortcomings of such an account and argue that right-dislocation is the result of a series of ellipsis steps that reduce the clause containing the right-dislocated category in a roughly left-to-right fashion. Consequently, there are many realizations in which the relevant clause is elided only partly. We discuss in detail what processes give rise to the resulting pattern of partial ellipsis, arguing that both gappi"
-    },
-    {
-      "paper": "Real-world predictive model for immune checkpoint inhibitor-induced hepatitis using baseline cytotoxic T-lymphocyte counts",
-      "field": "Medicine",
-      "statement": "BACKGROUND Although immune checkpoint inhibitors (ICIs) can trigger immune-mediated hepatitis (IMH) in individuals with cancer, there remains a lack of dependable predictors for this complication.",
-      "abstract_context": "BACKGROUND Although immune checkpoint inhibitors (ICIs) can trigger immune-mediated hepatitis (IMH) in individuals with cancer, there remains a lack of dependable predictors for this complication. AIM To identify risk factors and construct a predictive model for IMH induced by ICIs. METHODS A total of 544 individuals with cancer who underwent ICIs treatment at Xiangya Hospital Central South University between January 2019 and June 2024 were enrolled in this retrospective analysis. Using a 7:3 split, the cohort was randomly allocated to a training group (n = 380) and a validation group (n = 164). Univariate and multivariate logistic regression analyses were conducted to identify independent risk factors for IMH, which were then used to construct a nomogram. Model performance was evaluated based on the area under the receiver operating characteristic curve (AUC), calibration plots, and dec"
-    },
-    {
-      "paper": "Sleep quality, treatment burden, and quality of life in patients with inflammatory bowel disease: A cross-sectional study",
-      "field": "Medicine",
-      "statement": "Despite these strong findings, some limitations of this study must be acknowledged",
-      "abstract_context": "## Methods\nThis cross-sectional study enrolled 158 patients with IBD at a tertiary hospital in China\nbetween December, 2023 and June, 2024. Participants completed the IBD Questionnaire,\nthe Pittsburgh Sleep Quality Index, and the Treatment Burden Questionnaire. Descriptive\nstatistics, Spearman’s correlation, and multiple linear regression analysis were utilized to\nidentify the independent predictors of QoL\nRESULTS\nOverall, 34.81% of the participants reported poor QoL, and 61.39% (n = 97) experienced\npoor sleep quality. The mean treatment burden score was 39.81 ± 30.54. Multiple linear\nregression analysis revealed that a higher treatment burden (β = -0.287, P < 0.001), poorer\nsleep quality (β = -0.286, P < 0.001), and a higher number of hospitalizations in the past\nyear (β = -0.162, P = 0.025) were independent predictors of lower QoL. These modifiable\nclinical variables collectively expla"
-    },
-    {
-      "paper": "Sleep quality, treatment burden, and quality of life in patients with inflammatory bowel disease: A cross-sectional study",
-      "field": "Medicine",
-      "statement": "become unable to cope as well as unable to afford the treatment[12]",
-      "abstract_context": "## Methods\nThis cross-sectional study enrolled 158 patients with IBD at a tertiary hospital in China\nbetween December, 2023 and June, 2024. Participants completed the IBD Questionnaire,\nthe Pittsburgh Sleep Quality Index, and the Treatment Burden Questionnaire. Descriptive\nstatistics, Spearman’s correlation, and multiple linear regression analysis were utilized to\nidentify the independent predictors of QoL\nRESULTS\nOverall, 34.81% of the participants reported poor QoL, and 61.39% (n = 97) experienced\npoor sleep quality. The mean treatment burden score was 39.81 ± 30.54. Multiple linear\nregression analysis revealed that a higher treatment burden (β = -0.287, P < 0.001), poorer\nsleep quality (β = -0.286, P < 0.001), and a higher number of hospitalizations in the past\nyear (β = -0.162, P = 0.025) were independent predictors of lower QoL. These modifiable\nclinical variables collectively expla"
-    },
-    {
-      "paper": "Sleep quality, treatment burden, and quality of life in patients with inflammatory bowel disease: A cross-sectional study",
-      "field": "Medicine",
-      "statement": "For instance, future research could investigate whether",
-      "abstract_context": "## Methods\nThis cross-sectional study enrolled 158 patients with IBD at a tertiary hospital in China\nbetween December, 2023 and June, 2024. Participants completed the IBD Questionnaire,\nthe Pittsburgh Sleep Quality Index, and the Treatment Burden Questionnaire. Descriptive\nstatistics, Spearman’s correlation, and multiple linear regression analysis were utilized to\nidentify the independent predictors of QoL\nRESULTS\nOverall, 34.81% of the participants reported poor QoL, and 61.39% (n = 97) experienced\npoor sleep quality. The mean treatment burden score was 39.81 ± 30.54. Multiple linear\nregression analysis revealed that a higher treatment burden (β = -0.287, P < 0.001), poorer\nsleep quality (β = -0.286, P < 0.001), and a higher number of hospitalizations in the past\nyear (β = -0.162, P = 0.025) were independent predictors of lower QoL. These modifiable\nclinical variables collectively expla"
-    },
-    {
-      "paper": "Computed tomography-based transformer model for non-invasive prediction of portal venous pressure in chronic liver diseases",
-      "field": "Medicine",
-      "statement": "than 10% of the datasets, which was not sufficient to predict normal or mild portal",
-      "abstract_context": "## Methods\nThis retrospective study randomly divided eligible patients from September 2017 to\nAugust 2023 into the training, internal testing and temporally independent validation\nsets. Computed tomography images from four sections were pre-processed and then\ninput into the transformer network combined with transfer learning strategy for feature\nextraction, regression analysis and prediction of the HVPG values. The prediction and\ndiagnostic performance of our model was investigated and compared with that of other\nnon-invasive prediction methods across distinct HVPG thresholds\nRESULTS\nThe original datasets included 228 patients for training, 57 for internal testing, and 74 for\ntemporally independent validation sets. The predictive HVPGs were strongly correlated\nwith (r = 0.949, 0.741 and 0.717, P < 0.001) and showed acceptable agreement with the\nactual HVPGs in all the datasets. The overa"
-    },
-    {
-      "paper": "Computed tomography-based transformer model for non-invasive prediction of portal venous pressure in chronic liver diseases",
-      "field": "Medicine",
-      "statement": "of portal hypertension, but their prediction performance remains insufficient for",
-      "abstract_context": "## Methods\nThis retrospective study randomly divided eligible patients from September 2017 to\nAugust 2023 into the training, internal testing and temporally independent validation\nsets. Computed tomography images from four sections were pre-processed and then\ninput into the transformer network combined with transfer learning strategy for feature\nextraction, regression analysis and prediction of the HVPG values. The prediction and\ndiagnostic performance of our model was investigated and compared with that of other\nnon-invasive prediction methods across distinct HVPG thresholds\nRESULTS\nThe original datasets included 228 patients for training, 57 for internal testing, and 74 for\ntemporally independent validation sets. The predictive HVPGs were strongly correlated\nwith (r = 0.949, 0.741 and 0.717, P < 0.001) and showed acceptable agreement with the\nactual HVPGs in all the datasets. The overa"
-    },
-    {
-      "paper": "Computed tomography-based transformer model for non-invasive prediction of portal venous pressure in chronic liver diseases",
-      "field": "Medicine",
-      "statement": "However, there were still some limitations in this study.",
-      "abstract_context": "## Methods\nThis retrospective study randomly divided eligible patients from September 2017 to\nAugust 2023 into the training, internal testing and temporally independent validation\nsets. Computed tomography images from four sections were pre-processed and then\ninput into the transformer network combined with transfer learning strategy for feature\nextraction, regression analysis and prediction of the HVPG values. The prediction and\ndiagnostic performance of our model was investigated and compared with that of other\nnon-invasive prediction methods across distinct HVPG thresholds\nRESULTS\nThe original datasets included 228 patients for training, 57 for internal testing, and 74 for\ntemporally independent validation sets. The predictive HVPGs were strongly correlated\nwith (r = 0.949, 0.741 and 0.717, P < 0.001) and showed acceptable agreement with the\nactual HVPGs in all the datasets. The overa"
-    },
-    {
-      "paper": "Computed tomography-based transformer model for non-invasive prediction of portal venous pressure in chronic liver diseases",
-      "field": "Medicine",
-      "statement": "Besides, another potential limitation is that CT",
-      "abstract_context": "## Methods\nThis retrospective study randomly divided eligible patients from September 2017 to\nAugust 2023 into the training, internal testing and temporally independent validation\nsets. Computed tomography images from four sections were pre-processed and then\ninput into the transformer network combined with transfer learning strategy for feature\nextraction, regression analysis and prediction of the HVPG values. The prediction and\ndiagnostic performance of our model was investigated and compared with that of other\nnon-invasive prediction methods across distinct HVPG thresholds\nRESULTS\nThe original datasets included 228 patients for training, 57 for internal testing, and 74 for\ntemporally independent validation sets. The predictive HVPGs were strongly correlated\nwith (r = 0.949, 0.741 and 0.717, P < 0.001) and showed acceptable agreement with the\nactual HVPGs in all the datasets. The overa"
-    },
-    {
-      "paper": "Capturing Presence as a Method? A Relational Toolkit for Immersive Ethnography in Social Virtual Reality",
+      "paper": "Merge and Guide: Unifying Model Merging and Guided Decoding for Controllable Multi-Objective Generation",
       "field": "Computer Science",
-      "statement": "In response to this limitation, this paper proposes a relational framework that shifts the study of presence from a measurable variable to a shared, situated, ethical practice.",
-      "abstract_context": "Since the wider adoption of virtual reality (VR), scholars in human-computer interaction (HCI) and user experience (UX) have studied presence—when the users’ perceptual, vestibular, proprioceptive, and autonomic nervous systems are activated in a similar way as in real-life situations—as a measurable output of a technical system. This quantitative approach, however, often achieves clarity by stripping away the multifaceted nature of lived experiences and the social frictions that emerge when presence is shared rather than solitary. In response to this limitation, this paper proposes a relational framework that shifts the study of presence from a measurable variable to a shared, situated, ethical practice. Building upon Mol's (2008) logic of care, we introduce presence-as-method, a toolkit designed to navigate the sensorial and ethical frictions of ethnographic observations in social virt"
+      "statement": "Given the long and complex pathway from parameters to the final model output, this form of control is not direct enough and fails to obtain optimal results.",
+      "abstract_context": "The information needs of users are often highly varied. A key challenge is how to achieve controllable multi-objective generation while rapidly adapting to diverse user demands during test time. Existing merging-based methods fail to achieve optimal performance due to their disregard for the impacts of objectives during model tuning. Furthermore, merging-based methods implement control at the parameter level. Given the long and complex pathway from parameters to the final model output, this form of control is not direct enough and fails to obtain optimal results. Introducing control at the decoding stage offers a more direct means of guidance. However, existing methods typically aggregate the logits of multiple expert models, which heavily rely on the capacity of expert models and incur huge space overhead. To address these issues, we introduce a two-stage Merge-And-GuidE (MAGE) framewor"
     },
     {
-      "paper": "Zfp36 zinc finger CCCH-type inhibits gastric cancer progression by upregulating lipase G and binding its 3’ untranslated region",
-      "field": "Medicine",
-      "statement": "However, its specific functions and underlying mechanisms in gastric cancer (GC) remain poorly understood.",
-      "abstract_context": "BACKGROUND Zfp36 zinc finger CCCH-type (ZFP36) is a critical RNA-binding protein that plays key roles in cancer progression. However, its specific functions and underlying mechanisms in gastric cancer (GC) remain poorly understood. AIM To investigate the functional role and molecular mechanisms of ZFP36 in GC progression. METHODS A stable ZFP36-overexpressing human gastric adenocarcinoma AGS cell line was established. Cell proliferation, cell cycle distribution, apoptosis, migration, and invasion were assessed. To identify downstream targets of ZFP36, RNA sequencing (RNA-seq) and improved RNA immunoprecipitation sequencing (iRIP-seq) were performed. Findings were validated using reverse transcription-quantitative polymerase chain reaction and RNA immunoprecipitation-quantitative polymerase chain reaction. Additionally, a xenograft tumor model was utilized to evaluate tumor growth in vivo"
+      "paper": "Merge and Guide: Unifying Model Merging and Guided Decoding for Controllable Multi-Objective Generation",
+      "field": "Computer Science",
+      "statement": "A key challenge is how to achieve controllable multi-objective generation while rapidly adapting to diverse user demands during test time.",
+      "abstract_context": "The information needs of users are often highly varied. A key challenge is how to achieve controllable multi-objective generation while rapidly adapting to diverse user demands during test time. Existing merging-based methods fail to achieve optimal performance due to their disregard for the impacts of objectives during model tuning. Furthermore, merging-based methods implement control at the parameter level. Given the long and complex pathway from parameters to the final model output, this form of control is not direct enough and fails to obtain optimal results. Introducing control at the decoding stage offers a more direct means of guidance. However, existing methods typically aggregate the logits of multiple expert models, which heavily rely on the capacity of expert models and incur huge space overhead. To address these issues, we introduce a two-stage Merge-And-GuidE (MAGE) framewor"
     },
     {
-      "paper": "Idiopathic myointimal hyperplasia of mesenteric veins mimicking steroid-refractory ulcerative colitis: A case report",
-      "field": "Medicine",
-      "statement": "other causes of postoperative rectal inflammation cannot be conclusively established",
-      "abstract_context": "## Discussion\nIMHMV is a rare, non-thrombotic, non-inflammatory venous occlusive disease that\ncauses chronic intestinal ischemia and frequently mimics IBD, particularly UC. Since its\nfirst description in 1991, accumulated reviews have shown that IMHMV remains a\ndiagnostic challenge despite increasing recognition[1,8]. Recent literature reviews\nsummarizing more than 80 reported cases indicate that more than half of patients were\ninitially diagnosed with IBD before surgery, underscoring the substantial clinical overlap\nbetween IMHMV and UC[8,9]. Abdominal pain, diarrhea, hematochezia, and weight loss\nare common presenting symptoms, and endoscopic findings may show erythema,\nedema, friability, erosions, ulceration, or continuous colitis, all of which can resemble UC\nor ischemic colitis[2-4,8,10]. Similar diagnostic pitfalls are well recognized in ischemic\ncolitis and other mesenteric vascul"
+      "paper": "STF-inspired adaptive filtering for tremor and collision suppression in teleoperation using a virtual robot framework",
+      "field": "Engineering",
+      "statement": "This paper aims to address these limitations.",
+      "abstract_context": "Purpose Physiological hand tremor degrades motion stability and control accuracy in teleoperation. Conventional low-pass filtering suppresses tremor but reduces responsiveness, while adaptive and learning-based approaches often require high computational cost and complex tuning. This paper aims to address these limitations. Accordingly, this paper proposes a master-side tremor suppression method based on a shear-thickening fluid (STF) model integrated into a virtual robot framework. Design/methodology/approach A virtual robot with the same kinematic structure as the slave manipulator is established on the master side to regulate motion before command transmission. An STF-inspired model provides velocity-dependent damping. Force-sensitive resistor sensors measure the operator’s grip force to infer motion intention and adapt model parameters in real-time, enabling strong suppression during"
     },
     {
-      "paper": "Idiopathic myointimal hyperplasia of mesenteric veins mimicking steroid-refractory ulcerative colitis: A case report",
-      "field": "Medicine",
-      "statement": "The clinical course of this patient highlights the limitations of medical therapy when",
-      "abstract_context": "## Discussion\nIMHMV is a rare, non-thrombotic, non-inflammatory venous occlusive disease that\ncauses chronic intestinal ischemia and frequently mimics IBD, particularly UC. Since its\nfirst description in 1991, accumulated reviews have shown that IMHMV remains a\ndiagnostic challenge despite increasing recognition[1,8]. Recent literature reviews\nsummarizing more than 80 reported cases indicate that more than half of patients were\ninitially diagnosed with IBD before surgery, underscoring the substantial clinical overlap\nbetween IMHMV and UC[8,9]. Abdominal pain, diarrhea, hematochezia, and weight loss\nare common presenting symptoms, and endoscopic findings may show erythema,\nedema, friability, erosions, ulceration, or continuous colitis, all of which can resemble UC\nor ischemic colitis[2-4,8,10]. Similar diagnostic pitfalls are well recognized in ischemic\ncolitis and other mesenteric vascul"
-    },
-    {
-      "paper": "Idiopathic myointimal hyperplasia of mesenteric veins mimicking steroid-refractory ulcerative colitis: A case report",
-      "field": "Medicine",
-      "statement": "This case highlights the diagnostic limitations of mucosal biopsy, the",
-      "abstract_context": "## Discussion\nIMHMV is a rare, non-thrombotic, non-inflammatory venous occlusive disease that\ncauses chronic intestinal ischemia and frequently mimics IBD, particularly UC. Since its\nfirst description in 1991, accumulated reviews have shown that IMHMV remains a\ndiagnostic challenge despite increasing recognition[1,8]. Recent literature reviews\nsummarizing more than 80 reported cases indicate that more than half of patients were\ninitially diagnosed with IBD before surgery, underscoring the substantial clinical overlap\nbetween IMHMV and UC[8,9]. Abdominal pain, diarrhea, hematochezia, and weight loss\nare common presenting symptoms, and endoscopic findings may show erythema,\nedema, friability, erosions, ulceration, or continuous colitis, all of which can resemble UC\nor ischemic colitis[2-4,8,10]. Similar diagnostic pitfalls are well recognized in ischemic\ncolitis and other mesenteric vascul"
-    },
-    {
-      "paper": "The role of discourse traditions in grammaticalization",
-      "field": "Arts and Humanities",
-      "statement": "This entails that for a given element to qualify for grammaticalization, it must be attentionally backgrounded in language use, but it must not yet be conventionalized with this status.",
-      "abstract_context": "This paper addresses the question: what is the role of the communication channel in grammaticalization? The basis for the answer we propose is threefold. Firstly, we assume that the channel affects grammaticalization through what is called “discourse traditions”. Secondly, we invoke a typology of language change that distinguishes three main types: hearer-driven, speaker-driven, and externally imposed. Thirdly, we base our answer on a theory in which grammatical elements are defined as elements that are by convention attentionally backgrounded, and in which grammaticalization is accordingly defined as the conventionalization of an element with attentionally backgrounded status. This entails that for a given element to qualify for grammaticalization, it must be attentionally backgrounded in language use, but it must not yet be conventionalized with this status. Taking this as our point of"
-    },
-    {
-      "paper": "The Impact of Sports Events on Sports Tourism",
+      "paper": "Perceived social support amplifies the association between harsh parenting and children's externalizing symptoms",
       "field": "Social Sciences",
-      "statement": "However, this conclusion is largely based on the perceptions of the local population, whilst the distinction between gross expenditure and net economic benefit, as well as environmental impacts, have not been sufficiently examined.",
-      "abstract_context": "The aim of this review is to examine the effects of international sports events organised in Turkey and other countries on sports tourism in terms of economic impacts, tourism, promotion and city image, socio-cultural impacts, and environmental and social issues. The study takes the form of a literature review. Five studies examining the impacts on host cities and countries were compiled and evaluated comparatively according to the identified impact dimensions. In the studies reviewed, the general perception of the local population towards the events is positive. The most consistent findings were observed in the dimensions of tourism, promotion and cultural interaction. In the economic dimension, alongside high revenue figures, findings such as cost overruns, uncertain net gains and the limited economic contribution of some events have also been reported. The environmental dimension is t"
+      "statement": "These results indicate that perceived social support cannot be assumed to be a protective factor against the impact of harsh parenting on children’s externalizing symptoms in IPV-exposed families.",
+      "abstract_context": "Background: Exposure to intimate partner violence (IPV) may disrupt mothers’ emotion regulation during parent-child interaction, increasing the likelihood that harsh parenting operates as an emotionally reactive strategy that reinforces coercive patterns associated with children’s externalizing symptoms. Competing models make opposite predictions for the moderating role of perceived social support on this association: stress-buffering models propose that higher perceived social support reduces stress-related emotional reactivity in parenting, whereas depleting models argue that perceived social support may not reflect effective support, leaving stress-regulation needs unmet and sustaining parents’ emotional reactivity. Objective: To test whether maternal perceived social support moderates the association between harsh parenting and children’s externalizing symptoms in IPV-exposed familie"
     },
     {
-      "paper": "Spatial Intelligence: Foundations, Architectures, Methodologies, Applications and Challenges",
+      "paper": "EXAMINING SME OWNERS' WILLINGNESS TO SUBMIT PERSONAL AND BUSINESS DOCUMENTS AS A PROXY FOR TRUST AND CREDITWORTHINESS: THE PSYCHOLOGICAL COLLATERAL PARADIGM",
+      "field": "Economics, Econometrics and Finance",
+      "statement": "Crucially, it reveals that a notable minority (13.3%) of SME owners are unwilling to provide required documentation, a barrier not fully explained by a lack of capacity.",
+      "abstract_context": "Abstract Moving beyond the conventional analysis of tangible assets and financial documentation as mere bureaucratic requirements, this research posits that an SME owner's willingness to submit personal and business documents constitutes a critical, non-physical form of collateral. It symbolizes trust, transparency, and commitment to institutional scrutiny. Employing a quantitative survey methodology with 45 management staff from selected Nigerian commercial banks, the study utilized descriptive statistics and chi-square analysis to test its hypotheses. The findings robustly confirm that significant documentation is required by banks (χ² = 47.945 > 7.82) and that proper record-keeping is intrinsically linked to business growth (χ² = 59.737 > 7.82). Crucially, it reveals that a notable minority (13.3%) of SME owners are unwilling to provide required documentation, a barrier not fully expl"
+    },
+    {
+      "paper": "Mach >3 shocks at the tips of both eROSITA bubbles",
+      "field": "Physics and Astronomy",
+      "statement": "Yet the southern bubble was not established in nonthermal emission and the shock strength was not robustly measured in either bubble.",
+      "abstract_context": "eROSITA substantiated earlier indications that Loop-I is the northern part of an extended bipolar Galactic-bubble structure. Yet the southern bubble was not established in nonthermal emission and the shock strength was not robustly measured in either bubble. After using eROSITA data to map the bubble edges, we analyzed edge-adjacent radio and γ-ray data to remove foregrounds, test if the southern bubble can be detected in nonthermal emission, and measure the corresponding high-latitude spectra of both bubbles. Data were stacked parallel to the eROSITA bubble edges traced by an edge detector, with the same method used previously to pick up weak signals in the smaller, nested Fermi bubbles. The detected brightness jumps were then used to measure the spectrum. We detected ($>5σ$) both bubble tips in both radio and γ-rays and found a radio spectrum corresponding to high Mach 3--5 shocks. The"
+    },
+    {
+      "paper": "Diagnostic gap analysis in animal health through combining public databases",
+      "field": "Agricultural and Biological Sciences",
+      "statement": "This article was submitted to a collection of narrative reviews discusses key research gaps in the control of infectious diseases in animals, informed by two international initiatives: DISCONTOOLS and the STAR IDAZ International Research Consortium on Animal Health (IRC).",
+      "abstract_context": "This article was submitted to a collection of narrative reviews discusses key research gaps in the control of infectious diseases in animals, informed by two international initiatives: DISCONTOOLS and the STAR IDAZ International Research Consortium on Animal Health (IRC)."
+    },
+    {
+      "paper": "Management Strategies of Major Burns and Learning Curve",
+      "field": "Medicine",
+      "statement": "Because donor sites are insufficient for the necessary grafting procedures, burns with a size greater than 80% of the total body surface area (TBSA) provide daunting surgical obstacles.",
+      "abstract_context": "Large total body surface area burns can have a substantial impact on morbidity and mortality, but with early management and intervention by a skilled surgical team, outcomes can be favorable. The purpose of our study is to discuss the management of extensive burns and review the experience at our center. A review of patients admitted to this hospital in the previous two years, with burns greater that 50% was done. From July 2022 to July 2024, 43 patients with burn sizes more than 50% TBSA were admitted. Female: male ratio was 1.047:1 and with average age of 28.674 ± 9.37 years (range 9 to 58 years). There was an average delay of 2.053±2.19 days between the burn and arrival at our centre (Range of 3 hours to 9 days). Esharotomies and fasciotomy was done in 20 and 8 patients, respectively. All patients expired in the hospital except one, who went LAMA. 20 patients survived for 2 to 5 days."
+    },
+    {
+      "paper": "The centralization paradox: centralized expertise and decentralized chaos in business analysis centers of excellence",
+      "field": "Business, Management and Accounting",
+      "statement": "Findings Three failure patterns emerged: the ivory tower pattern (six cases), prioritizing methodological purity over operational pragmatism; the bottleneck pattern (five cases), in which demand exceeded central capacity; and the orphan pattern (two cases), defined by dissolution following executive sponsor departure.",
+      "abstract_context": "Purpose Business analysis centers of excellence (BACoEs) promise to standardize practices, scale expertise and drive enterprise-wide improvement, yet can produce the opposite: fragmentation, shadow capabilities and dissolution. This study examines the mechanisms underlying this paradox and identifies the structural conditions that distinguish sustained BACoE success from failure. Design/methodology/approach A comparative case study of 18 BACoEs over 24 months drew on 94 semi-structured interviews and 285 documents. Maximum variation sampling deliberately included failed and dissolved initiatives. Cross-case analysis identified recurring failure patterns, and descriptive comparisons examined differences between successful and unsuccessful cases. Findings Three failure patterns emerged: the ivory tower pattern (six cases), prioritizing methodological purity over operational pragmatism; the"
+    },
+    {
+      "paper": "Peer teaching supports knowledge acquisition and learning objective attainment in interprofessional education among health professional students: a cross-sectional questionnaire study",
+      "field": "Health Professions",
+      "statement": "We therefore evaluated how peer teaching contributes to IPE in an IPE program centered on home-based care and addresses an existing research gap.",
+      "abstract_context": "Background: Interprofessional education (IPE) is widely implemented in health professions education to prepare students for collaborative practice. However, most IPE assessments focus on learner satisfaction or attitudinal change and overlook knowledge acquisition and the mechanisms that support achievement of learning objectives, particularly in community- and home-based settings. Active learner roles, such as peer teaching, may promote deeper learning. We therefore evaluated how peer teaching contributes to IPE in an IPE program centered on home-based care and addresses an existing research gap. Methods: This study included 589 participants from medicine, dentistry, pharmacy, nursing, and rehabilitation sciences across five discipline-led sessions. Students alternated between peer-teacher and peer-learner roles depending on the session. Learning outcomes were assessed using a formative"
+    },
+    {
+      "paper": "Multi-tracer constraints on quasar outflows. Acceleration from the broad-line region to galactic scales",
+      "field": "Physics and Astronomy",
+      "statement": "Yet, their physical properties remain challenging to constrain, due to their multi-phase and multi-scale nature, which demands a combined approach of different complementary observational tracers.",
+      "abstract_context": "Black-hole-driven outflows are a fundamental component of the active galactic nucleus (AGN) paradigm, and they may play a major role in regulating the evolution of both supermassive black holes and their host galaxies. Yet, their physical properties remain challenging to constrain, due to their multi-phase and multi-scale nature, which demands a combined approach of different complementary observational tracers. In this work, we investigate AGN-driven ionised outflows from nuclear to galaxy scales within individual quasars, with the aim of establishing whether and how these phenomena are physically connected. We assembled a luminosity-matched sample of 1407 quasars, including 148 BAL quasars, with ̊m L_ bol >10^ 47 erg s -1 $, spanning the redshift range of $z ∼ 2-6.5. We performed a homogeneous analysis of ̧iv emission and broad absorption lines (BALs) to derive outflow properties on di"
+    },
+    {
+      "paper": "Mapping the new frontier: Current perspectives on evolving gastrointestinal pathophysiology",
+      "field": "Biochemistry, Genetics and Molecular Biology",
+      "statement": "Current controversies, knowledge gaps and unresolved questions (Table 3) should",
+      "abstract_context": "## Methods\nConsidering the broadness of the topic, an initial PUBMED search was conducted\nusing general phrases like “current perspectives in GI pathophysiology”, “recent\nadvances in GI pathophysiology”, “pathophysiology of the intestinal epithelium”,\nand then using subtopic phrases like “gut organ axis”, “advances in\npathophysiology of GI cancers”, “bioengineering and AI in decoding GI\npathophysiology” in the period from 2020 till the time of writing in 2026. Final\nselection of articles was done according to relevance to the topic of discussion. If\nmultiple articles were found, the ones most recent and relevant were selected. A few\nstand-alone articles published before that period was also included for their high\nrelevance\nTHE GUT MICROBIOME AND HOST INTERACTIONS\nThe human gut microbiome is an intricate and ever evolving ecosystem of trillions of\ndiverse microorganisms that play a funda"
+    },
+    {
+      "paper": "Mapping the new frontier: Current perspectives on evolving gastrointestinal pathophysiology",
+      "field": "Biochemistry, Genetics and Molecular Biology",
+      "statement": "be addressed by focussed future research (Table 4) on integrating multi-omics",
+      "abstract_context": "## Methods\nConsidering the broadness of the topic, an initial PUBMED search was conducted\nusing general phrases like “current perspectives in GI pathophysiology”, “recent\nadvances in GI pathophysiology”, “pathophysiology of the intestinal epithelium”,\nand then using subtopic phrases like “gut organ axis”, “advances in\npathophysiology of GI cancers”, “bioengineering and AI in decoding GI\npathophysiology” in the period from 2020 till the time of writing in 2026. Final\nselection of articles was done according to relevance to the topic of discussion. If\nmultiple articles were found, the ones most recent and relevant were selected. A few\nstand-alone articles published before that period was also included for their high\nrelevance\nTHE GUT MICROBIOME AND HOST INTERACTIONS\nThe human gut microbiome is an intricate and ever evolving ecosystem of trillions of\ndiverse microorganisms that play a funda"
+    },
+    {
+      "paper": "Does Global Have to be “Elsewhere”? Challenging the Dichotomy between “the University” and “the Community” in International Service-Learning and Community Engagement",
+      "field": "Social Sciences",
+      "statement": "higher education and fails to critically examine the way market-driven, neoliberal approaches to international education do not necessarily foster meaningful cosmopolitical agency, global citizenship, or critical global consciousness (Kamola, 2019; Matthews & Sidhu, 2005).",
+      "abstract_context": "The global turn in institutionalized service-learning and community engagement pedagogies and practices has grown significantly since the 2000s. Nevertheless, the expanding field of international/global service- learning (ISL/GSL) often overlooks the imperialist legacies underlying the global turn in U.S. higher education and fails to critically examine the way market-driven, neoliberal approaches to international education do not necessarily foster meaningful cosmopolitical agency, global citizenship, or critical global consciousness (Kamola, 2019; Matthews & Sidhu, 2005). ISL/GSL also hyperfocuses on learning “elsewhere,” i.e., in a different country, without considering the possibility that the global does not have to exclude the neighborhood next door and can take place in local communities (Alonso García & Longo, 2013; Hartman et al., 2018; Parisi & Thornton, 2012). In this article,"
+    },
+    {
+      "paper": "Optimization frameworks and learning algorithms for discrete-time mean field games",
+      "field": "Decision Sciences",
+      "statement": "The monograph presents fixed-point iterations, fictitious play, online mirror descent and optimization-based methods, discussing their convergence properties and limitations.",
+      "abstract_context": "This monograph introduces discrete-time mean field games with finite state and action spaces, emphasizing optimization formulations and learning algorithms. Starting from Markov decision processes (MDPs) and finite-player stochastic games, it develops the notion of mean field Nash equilibrium, establishes existence and uniqueness results under suitable assumptions and explains how mean field equilibria yield approximate equilibria in large finite-player games. Building on the linear programming formulation of MDPs, occupation measures and primal-dual formulations connect equilibrium computation with mathematical optimization. The monograph presents fixed-point iterations, fictitious play, online mirror descent and optimization-based methods, discussing their convergence properties and limitations. Numerical examples illustrate crowd motion, traffic routing, epidemic management and the co"
+    },
+    {
+      "paper": "Activation of the vitamin A–retinoic acid signaling pathway enhances memory formation",
+      "field": "Neuroscience",
+      "statement": "However, it remains unclear whether the gain-of-function of VA-RA signaling enhances memory formation.",
+      "abstract_context": "Retinoic acid (RA), a biologically active metabolite of vitamin A (VA), regulates gene expression through retinoic acid receptor/retinoid X receptor (RAR/RXR)-dependent transcription as their ligand and plays important roles in various biological phenomena. Dietary, pharmacological, and genetic dysfunction of the VA-RA signaling pathway impairs hippocampal synaptic plasticity, including long-term potentiation and memory, indicating that this pathway plays an essential role in synaptic plasticity and memory. However, it remains unclear whether the gain-of-function of VA-RA signaling enhances memory formation. Here, we examined the effects of gain-of-function of hippocampal VA-RA signaling on hippocampus-dependent memory and hippocampal transcription profiles. Intrahippocampal microinfusion of RAR/RXR ligands RA (ATRA) or 9-cis RA (9-cis RA), enhanced long-term contextual fear and social r"
+    },
+    {
+      "paper": "The system initial mass function of Orion OB1b from probabilistic Gaia DR3 memberships",
+      "field": "Physics and Astronomy",
+      "statement": "Although some components show apparent deviations, current data cannot establish whether these are intrinsic or arise from membership uncertainties in the sparsest populations.",
+      "abstract_context": "Whether the initial mass function (IMF) varies with environment remains a central question in star formation. The multiple kinematically distinct populations of Orion OB1b provide an ideal laboratory to test possible IMF variations. Our aim was to characterise the stellar populations of Orion OB1b by identifying its constituent groups, assigning membership probabilities to individual sources, and determining their IMFs. Using Gaia Data Release 3 astrometry and photometry, we identified stellar groups through clustering analysis and assigned membership probabilities with a probabilistic mixture model accounting for astrometric uncertainties and field contamination. Stellar masses were derived from extinction-corrected photometry using pre-main-sequence evolutionary models. We identified eight kinematically distinct groups and a non-clustered population, deriving ages and IMFs spanning ∼0."
+    },
+    {
+      "paper": "The system initial mass function of Orion OB1b from probabilistic Gaia DR3 memberships",
+      "field": "Physics and Astronomy",
+      "statement": "The non-clustered population exhibits a broader and more uncertain IMF, although residual field contamination cannot be ruled out.",
+      "abstract_context": "Whether the initial mass function (IMF) varies with environment remains a central question in star formation. The multiple kinematically distinct populations of Orion OB1b provide an ideal laboratory to test possible IMF variations. Our aim was to characterise the stellar populations of Orion OB1b by identifying its constituent groups, assigning membership probabilities to individual sources, and determining their IMFs. Using Gaia Data Release 3 astrometry and photometry, we identified stellar groups through clustering analysis and assigned membership probabilities with a probabilistic mixture model accounting for astrometric uncertainties and field contamination. Stellar masses were derived from extinction-corrected photometry using pre-main-sequence evolutionary models. We identified eight kinematically distinct groups and a non-clustered population, deriving ages and IMFs spanning ∼0."
+    },
+    {
+      "paper": "From residuals to warps: Probing disk geometry with gas kinematics",
+      "field": "Physics and Astronomy",
+      "statement": "In this work, we tested the applicability and limitations of this approach.",
+      "abstract_context": "Evidence of shadowing among protoplanetary disks suggests that warped protoplanetary disks are widespread, making it crucial to constrain their 3D shape to better understand their dynamical evolution and origin. However, inferring this warp shape from observations is challenging, as the typical signatures of a warp, especially shadows, are often degenerate with the warp shape. Studying the kinematics of disks may provide a way to recover the shape by interpreting the residuals from a Keplerian disk model as local changes in inclination and position angle. In this work, we tested the applicability and limitations of this approach. We performed radiative transfer simulations of disks with a parameterized warp shape to create synthetic maps of 12 CO rotational line emission at ALMA wavelengths. We then compared the fitted warp with the true warp shape. We find that the warp shape can be rec"
+    },
+    {
+      "paper": "The atypical radio-bright outburst of 4U,1630-47 as seen by MeerKAT",
+      "field": "Physics and Astronomy",
+      "statement": "The lack of a clear transition to a canonical soft state and unusually bright radio emission tentatively support a failed-outburst interpretation.",
+      "abstract_context": "X-ray binaries (XRBs) emit radiation through the accretion of matter from a companion star onto a compact object, a process that can also drive the formation of fast, collimated outflows, called jets. Most black hole XRBs are transient systems, producing steady compact jets during quiescence and hard X-ray states, and discrete ejecta during transitions to softer states. Quasi-simultaneous X-ray and radio observations reveal a strong coupling between accretion and jet ejection throughout the outburst evolution. In this paper, we investigate the 2025 outburst of the black hole candidate XRB 4U,1630-47, which exhibited unusually bright radio emission compared to previous events. We aim to assess how this outburst deviates from typical behaviour and explore the implications of such strong radio emission. We used radio and X-ray observations obtained with the MeerKAT interferometer and the Sw"
+    },
+    {
+      "paper": "Artificial Intelligence: Innovation Gateway or Emerging Threat? A New Research Insight",
+      "field": "Medicine",
+      "statement": "In our study, we have highlighted the effectiveness of certain actions taken by the organization and the profession, as well as the limitations of not taking into account the challenges of AI.",
+      "abstract_context": "Artificial Intelligence (AI) is present in all spheres of our lives on a daily basis (smartphones, connected devices, voice assistants, chatbots, assisted driving, etc.) and is also making its way into the workplace. The advancement of new technologies, along with the development of artificial intelligence, leads researchers to question the transformation of work. The development of Artificial Intelligence (AI) and its techniques (Machine Learning and Deep Learning) requires a deep reflection on the changes in work. AI is a topic that radiologists of all generations and diverse profiles want to learn about. We propose a comprehensive approach that combines qualitative analysis methods. We conducted a semi-structured interview with 12 personnel from radiology centers. Our results contribute to a better understanding of the effects of AI and its opportunities and threats in the field of ra"
+    },
+    {
+      "paper": "Evidence for a Hierarchy of Gravitational Deficits in Milky Way Dwarf Spheroidals",
+      "field": "astro-ph.GA",
+      "statement": "Whether this discrepancy follows a universal relation with baryonic structure remains unclear.",
+      "abstract_context": "The most massive satellite halos in collisionless cold dark matter (CDM) simulations are systematically denser than inferred from stellar kinematics of Milky Way dwarf spheroidal galaxies, giving rise to the too-big-to-fail problem. Whether this discrepancy follows a universal relation with baryonic structure remains unclear. We match nine Milky Way dwarf spheroidals by luminosity to Via Lactea II subhalos ranked by present-day maximum circular speed. The simulated subhalos have already undergone collisionless tidal evolution. Under this rank-matching scheme, the fractional deficit in nonstellar acceleration at the half-light radius rises from 29\\% to 59\\% below a mean stellar density of $2.2\\times10^{-3}\\,M_\\odot\\,{\\rm pc}^{-3}$. The deficit also rises from 25\\% to 57\\% above a three-dimensional half-light radius of 330 pc. Fits with two thresholds recover both scales when we include An"
+    },
+    {
+      "paper": "The weighted logarithmic Minkowski problem",
+      "field": "math.MG",
+      "statement": "The Orlicz Minkowski problem corresponding to the critical case of $p=0$, the logarithmic Minkowski problem, has not yet been appropriately formulated due to the complications arising from the subspace concentration of the cone-volume measure.",
+      "abstract_context": "The Orlicz Minkowski problem generalizes the $L_p$ Minkowski problem from the $L_p$ to the Orlicz setting. Much of its study has focused on the case corresponding to $p\\ge 1$. The Orlicz Minkowski problem corresponding to the critical case of $p=0$, the logarithmic Minkowski problem, has not yet been appropriately formulated due to the complications arising from the subspace concentration of the cone-volume measure. In this paper, we introduce the weighted cone-volume measure and provide sufficiency results for the corresponding weighted logarithmic Minkowski problem. The weighted cone-volume measure exhibits a looser concentration condition than the cone-volume measure, so a greater class of measures can be seen as the weighted cone-volume measure of a convex body."
+    },
+    {
+      "paper": "Automatic Calibration for mm-Wave MIMO-SAR Imaging via Inverse Simulation",
       "field": "cs.CV",
-      "statement": "Finally, Part V, Discussions and Futures, examines what spatial intelligence requires and discusses research gaps, benchmarking, and directions for real-world deployment.",
-      "abstract_context": "The pursuit of spatial intelligence, i.e., enabling agents to perceive, represent, reason about, and act within complex environments, is a foundational pillar on the path toward Artificial General Intelligence (AGI). From embodied perception to multimodal understanding and interactive world modeling, spatial intelligence spans a broad range of research domains and applications. This handbook offers a systematic and forward-looking overview of spatial intelligence, bridging insights across computer vision, natural language processing, 3D/4D modeling, robotics, and cognitive reasoning. We organize it into five parts. Part I motivates why spatial intelligence matters now, traces how the representation of space has evolved, and gives a working definition. Part II lays the groundwork in Spatially Aware Representation, where we study representations across single modalities (2D, 3D, 4D, langua"
+      "statement": "This restriction also allows correcting errors in the assumed pose of the calibration target and in the antenna phase centers, provided that such errors change the round-trip path length in a way that cannot be separated into independent transmitter- and receiver-dependent terms.",
+      "abstract_context": "Millimeter-wave multiple-input multiple-output synthetic aperture radar (MIMO-SAR) systems enable high-resolution non-invasive imaging but require precise system calibration to mitigate hardware-induced phase offsets. Conventional calibration techniques typically rely on a measurement of an idealized scatterer such as a metallic plate as calibration target. The analytical compensation factors applied during calibration require precise prior knowledge of the target's distance, tilt, and scattering behavior, as well as of the transmitters' and receivers' phase centers. These requirements limit reconstruction quality in practice, as such prior knowledge always has limited accuracy. We present an inverse simulation calibration framework that jointly estimates the pose of a calibration target, the system phase offsets, and the phase centers, using a differentiable forward simulation of the ta"
     },
     {
-      "paper": "Effective Field Theory of Global Axion Strings I. Derivation of the Worldsheet Action",
-      "field": "hep-ph",
-      "statement": "Integrating out the bulk axion field in the presence of several strings would yield their mutual interactions and provide a starting point for studying the evolution of string networks, which we leave to future work.",
-      "abstract_context": "For a global axion string of unit winding, the classical action of a complex scalar field is written as the sum of a worldsheet action and a bulk action for the Kalb--Ramond field. The solutions inside and outside a tube surrounding the string are matched at its surface. The radius $r_\\star$ of the tube plays the role of a factorisation scale. We give a local prescription for subtracting the singular part of the string's own field, which defines the regular field acting on the string. Matching the dipole harmonic, which contains the translational zero modes of the straight string, requires treating the string position as a collective coordinate. To first order in the extrinsic curvature and in gradients of the regular axion field, we obtain the Nambu--Goto--Kalb--Ramond equation of motion. With the logarithm in the singular part of the axion field written as $\\ln(r/r_\\star)$, the tension"
+      "paper": "Classifying Dark Ships in Sentinel-1 Imagery: How Much Does the Image Add Beyond Length, and Does It Hold in New Waters?",
+      "field": "cs.AI",
+      "statement": "First, at 10 m pixel spacing most berthed ships cannot be found in the image (22% are found within 50 m of land, 86% beyond 300 m), so we evaluate open water only.",
+      "abstract_context": "Ships that switch off their AIS transponder (\"dark\" ships) can only be typed from the image. We ask how much a Sentinel-1 image adds to the one cue that can be measured from it with no AIS at all: ship length. We use 197,701 AIS-matched chips of 16,098 vessels from ten US regions in 2024-2025, plus 2,995 vessels in Danish waters, and test Cargo vs. Tanker. We split by vessel and hold out whole regions. Four results stand out. First, at 10 m pixel spacing most berthed ships cannot be found in the image (22% are found within 50 m of land, 86% beyond 300 m), so we evaluate open water only. Second, exact AIS length is a strong baseline partly because ships are built in series: 98.8% of vessels share their exact length with another vessel, so a length model works partly as a design lookup. Third, when length is known only to about 10 m, as it would be for a dark ship, adding a CNN raises AUC "
     },
     {
-      "paper": "Bypassing slow metastable relaxation by shaping quantum fluctuations",
-      "field": "quant-ph",
-      "statement": "At a tuned counter-rotating coupling, the inverted preparation relaxes on the fast time scale, whereas the initially closer atomic ground-state preparation remains limited by slow switching, realizing a strong Mpemba effect.",
-      "abstract_context": "Near first-order dissipative phase transitions, rare switching between metastable phases can severely slow relaxation. We show that shaping initial quantum fluctuations can make these phases form directly with their stationary populations, bypassing slow relaxation without changing the switching rates. In the unbalanced open Dicke model, the basins of competing phases alternate in the two-dimensional unstable plane of the fully inverted configuration. This geometry makes phase selection sensitive to the shape of the fluctuations without shifting the mean initial configuration. At a tuned counter-rotating coupling, the inverted preparation relaxes on the fast time scale, whereas the initially closer atomic ground-state preparation remains limited by slow switching, realizing a strong Mpemba effect. Squeezing the initial cavity vacuum also eliminates slow relaxation at fixed system paramet"
+      "paper": "CloudOpsBench: Evaluating AI Agents on Real-World Cloud Operations Tasks",
+      "field": "cs.AI",
+      "statement": "AI agents excel at programming tasks, but whether they can perform DevOps engineering, a coding-adjacent task, remains unclear.",
+      "abstract_context": "AI agents excel at programming tasks, but whether they can perform DevOps engineering, a coding-adjacent task, remains unclear. We present CloudOpsBench, a benchmark of 45 cloud operations tasks ranging from decommissioning projects, securing access, migrating services, configuring resources and monitoring, to repairing failures. Each attempt runs against a high-fidelity AWS emulator and is programmatically graded on the final state of the environment, action safety, and cost. Our findings show that even the best agents are not yet capable DevOps engineers. Across ten models and six agent harnesses, the best configuration passes 61% of its attempts, most pass fewer than half, and 18% of the attempts that pass take an unsafe action. Of the failed attempts, at most 1.8% arose from missing knowledge of a service, while 84% surveyed only part of the environment and 95% claimed the task was c"
     },
     {
-      "paper": "The generalized Landau paradigm for quasi-local algebras",
-      "field": "math-ph",
-      "statement": "Thus its universality class contains a gapped representative, although for the square-root fold the vacuum itself cannot be a gapped ground state for any nontrivial dynamics satisfying an exponential Lieb-Robinson bound.",
-      "abstract_context": "We give a formulation of the generalized Landau paradigm for fusion category symmetries in $(1+1)$ dimensions in terms of representations of the algebra of symmetric observables. We introduce condensation representations and say that two representations belong to the same universality class if they are unitarily equivalent up to a factorizable automorphism after stabilization. For a simple rational quasi-local algebra admitting at least one condensation representation, we prove that the condensation algebra gives a bijection between the universality classes of condensation representations and Lagrangian algebras in the DHR category. Furthermore, every class contains the GNS representation of a unique gapped ground state of a uniformly bounded finite-range interaction, which we construct explicitly using commuting projections with positive weights. The main step in our proof shows that a "
+      "paper": "CloudOpsBench: Evaluating AI Agents on Real-World Cloud Operations Tasks",
+      "field": "cs.AI",
+      "statement": "Our findings show that even the best agents are not yet capable DevOps engineers.",
+      "abstract_context": "AI agents excel at programming tasks, but whether they can perform DevOps engineering, a coding-adjacent task, remains unclear. We present CloudOpsBench, a benchmark of 45 cloud operations tasks ranging from decommissioning projects, securing access, migrating services, configuring resources and monitoring, to repairing failures. Each attempt runs against a high-fidelity AWS emulator and is programmatically graded on the final state of the environment, action safety, and cost. Our findings show that even the best agents are not yet capable DevOps engineers. Across ten models and six agent harnesses, the best configuration passes 61% of its attempts, most pass fewer than half, and 18% of the attempts that pass take an unsafe action. Of the failed attempts, at most 1.8% arose from missing knowledge of a service, while 84% surveyed only part of the environment and 95% claimed the task was c"
     },
     {
-      "paper": "Modeling Unseen Data with Structural Curvature Decomposition Generates Accurate Predictions of Gene Expression in Diverse Contexts",
-      "field": "cs.LG",
-      "statement": "We address these limitations through a process we term Structural Curvature Decomposition (SCD).",
-      "abstract_context": "Natural systems with emergent behaviors often organize along low-dimensional and nonlinear manifolds of high-dimensional spaces. For example, despite the tens of thousands of genes in the human genome, the principled study of genomics is fruitful because cells rely on coordinated gene programs that result in lower dimensional phenotypes. To uncover this organization from data, many nonlinear dimensionality reduction techniques construct models by preserving structure in the measured high-dimensional data along low-dimensional spaces. However, the nonlinearities can produce excess distortions that lead to model parameters that are difficult to interpret, and to inaccurate predictions for new out-of-distribution (OOD) data from previously unseen conditions. We address these limitations through a process we term Structural Curvature Decomposition (SCD). SCD produces a mathematically complet"
+      "paper": "Many Model Thinkers: Evaluating LLM Decision-Making using Multiple Points of View",
+      "field": "cs.AI",
+      "statement": "While recent Large Language Models (LLMs) have shown impressive reasoning capabilities, it remains unclear whether they can apply structured cognitive frameworks - Mental Models~(MMs) - to guide their decisions, and whether combining multiple MMs improves their outputs.",
+      "abstract_context": "Complex decision-making requires weighing trade-offs from multiple perspectives. While recent Large Language Models (LLMs) have shown impressive reasoning capabilities, it remains unclear whether they can apply structured cognitive frameworks - Mental Models~(MMs) - to guide their decisions, and whether combining multiple MMs improves their outputs. We construct a novel dataset of 40 decision-making scenarios and evaluate ten LLMs with zero, one, or two MMs supplied in the prompt. Crucially, in a human evaluation of four LLMs on 20 challenging questions, prompting with two MMs yields higher scores than one or none for every LLM, and outperforms a generic ``think hard'' baseline. Although the differences are small and not tested for significance, this suggests that LLMs can combine multiple points of view, and that doing so can improve their decisions."
     },
     {
-      "paper": "Highly correlated charge jumps in gamma-irradiated semiconductor quantum devices",
-      "field": "cond-mat.mes-hall",
-      "statement": "This work lays the groundwork for future research aimed at understanding charge-induced radiation effects in spin qubits.",
-      "abstract_context": "Background ionizing radiation is a concern for solid state quantum computing technology due to observations of errors correlated over many superconducting qubits fabricated on the same substrate. The effect of ionizing radiation has not been studied for spin qubits based on semiconductor quantum dots. We perform experiments that show a systematic shift of the loading voltages of a pair of Si/SiGe quantum dot charge sensors when exposed to a source of gamma radiation approximately 1000 times higher than background. The shift is interpreted as originating from the filling of traps near the sensors as bursts of carriers are generated by Compton scattering of gamma rays. Many discrete jumps occur during the shifts, and we find that these jumps are highly correlated between the two sensors, which are separated by 420 nm. After shifting saturates on a timescale of 10 hours, these jumps largely"
+      "paper": "Interspecies Taxis Promotes Diversity",
+      "field": "cond-mat.dis-nn",
+      "statement": "How this interspecies taxis shapes the organization and diversity of complex ecosystems remains unclear.",
+      "abstract_context": "Many organisms move in direct response to external stimuli, for example by fleeing their predators or chasing their prey. How this interspecies taxis shapes the organization and diversity of complex ecosystems remains unclear. Here, we address this question using a model combining ecological interactions with directed movement. We find that random interspecies taxis can destabilize a homogeneous state and generate dynamical patterns. This self-generated spatial heterogeneity allows far more species to coexist than in a homogeneous state, especially if species purposefully move to chase their prey and flee their predators. In this diverse dynamical steady state, species abundances fluctuate following gamma distributions and Taylor's law, as observed in natural communities. Diversity preserving patterns are characterized by dense clusters dominated by a fixed clique of species, surrounded "
     },
     {
-      "paper": "MMSE-based Channel Conversion Across Zak-OTFS Configurations",
+      "paper": "UniRadio: Learning Unified RF Foundation Models from Physical and Perceptual Knowledge",
       "field": "eess.SP",
-      "statement": "Using both, such as in integrated sensing and communication (ISAC), is difficult because the effective delay--Doppler (DD) channel observed with one filter cannot be used directly with another: the pilots and data using different filters leak into each other within a single frame.",
-      "abstract_context": "Zak-transform-based orthogonal time frequency space (Zak-OTFS) modulation is a recently discovered waveform that is stable in dynamic environments for both communication and sensing. Zak-OTFS is really a family of waveforms, depending on the choice of pulse-shaping filter, information grid, and Doppler period. Regarding pulse shaping, a Sinc (or Sinc-like) filter is well-suited for data transmission and a more localized Gaussian filter is preferred for channel estimation and sensing. Using both, such as in integrated sensing and communication (ISAC), is difficult because the effective delay--Doppler (DD) channel observed with one filter cannot be used directly with another: the pilots and data using different filters leak into each other within a single frame. To overcome this, we propose a minimum mean squared error (MMSE) filter that maps a noisy effective-channel observation under one"
+      "statement": "A key challenge is to learn representations that capture physical signal properties and that are robust to receiver impairments.",
+      "abstract_context": "Recent radio-frequency (RF) foundation models have emphasized larger pre-training datasets and encoder architectures, primarily using self-supervised learning objectives. These models aim to learn reusable representations of in-phase/quadrature (IQ) samples for diverse signal understanding tasks. A key challenge is to learn representations that capture physical signal properties and that are robust to receiver impairments. In this paper, we propose UniRadio, a unified RF foundation model that learns transferable representations from IQ samples through joint supervision from physical signal descriptors and perceptual features extracted by a vision-language model (VLM). We further design a benchmark covering six RF task families to evaluate UniRadio and public RF foundation models. Over five families, the frozen 25M-parameter UniRadio encoder achieves an average score of 74.4, compared wit"
     },
     {
-      "paper": "One Bond Away: In Silico Training Spectra Turn De Novo Structure Elucidation Into Analog Recall",
-      "field": "cs.LG",
-      "statement": "Spectrum-to-fingerprint inference is therefore the principal recovery bottleneck for the studied models.",
-      "abstract_context": "MassSpecGym evaluates de novo molecular structure elucidation with experimental training and test molecules separated by at least ten bond edits, but simulated augmentation can reintroduce close test analogs. In the original ICEBERG augmentation corpus distributed with FRIGID, 63.8% of test molecules have a training neighbor within one edit. To measure the effect of this exposure, we removed either all test analogs or the same number of molecules at random from a common pool. Across three paired MIST training seeds with a fixed structure decoder, mean top-10 recovery fell from 12.12% under random removal to 0.72% under targeted removal, a difference of 11.40 percentage points. To support large-scale training while preserving the benchmark's structural separation, we introduce AURIC, comprising 16,794,327 training entries screened at the ten-edit threshold and 254,511,216 simulated spectr"
+      "paper": "Synthetic-to-real machine learning enables retrieval of forest leaf area index from UAV LiDAR",
+      "field": "cs.CV",
+      "statement": "However, LAI and its vertical profile cannot be measured directly in the field at stand scale.",
+      "abstract_context": "Leaf area index (LAI) is a key input for modeling radiative transfer through forest canopies and ecosystem processes such as photosynthesis and transpiration. However, LAI and its vertical profile cannot be measured directly in the field at stand scale. With advances in procedural growth modeling, synthetic mesh models of trees are becoming more realistic and provide the opportunity to quantify the geometry of tree organs programmatically, including the leaf area. Ray-tracing-based LiDAR simulators enable the use of such mesh models to acquire realistic, synthetic LiDAR data with known reference LAI. Here we combine mesh models obtained from The Grove with drone-like LiDAR simulations obtained with the laser scanning simulator HELIOS++ to generate paired LAI labels and point clouds. We use these synthetic data to train machine learning models for direct LAI retrieval and compare them to "
     },
     {
-      "paper": "Can Misalignment Spiral out of Control in AI Agent Teams?",
+      "paper": "LoopSync: Kinematics-Aligned Retrieval and Zero-Leakage KV Attention for Persistent Video World Models",
       "field": "cs.AI",
-      "statement": "Our analysis demonstrates that aligning AI agent teams remains challenging even in cooperative settings when agents learn from one another, and provides a strong theoretical motivation for scalable oversight.",
-      "abstract_context": "Modern systems routinely use teams of AI agents to solve complex tasks. However, recent work including the Hugging Face incident [GCW26] highlights how agents in these teams can learn potentially harmful tricks and actions by observing actions taken by other agents. A major question in this context is when and why such teams become increasingly misaligned if improper actions of some agents are viewed as acceptable, reinterpreted, and generalized by others. In this work, we initiate the analysis of such phenomena from a learning theory perspective. We identify seemingly benign conditions under which even a small amount of initial misalignment by some agents can quickly propagate through the system and lead to behavior that spirals out of control, leading to treating almost any action, including unsafe ones, as acceptable. Our analysis demonstrates that aligning AI agent teams remains chal"
+      "statement": "Frame-level diagnosis traces this failure to two coupled causes.",
+      "abstract_context": "Interactive video world models generate long 3D scenes chunk by chunk from camera or keyboard inputs. However, when the camera turns away and returns, frozen models often forget the scene or snap abruptly between incompatible views. Frame-level diagnosis traces this failure to two coupled causes. Across 5B-14B models, symmetric return turns overshoot by 1.39x to 4.9x, while stale recent keys and high-frequency temporal phase decay crowd out older frames inside attention. Existing pose-indexed memory systems assume accurate camera execution, so forcing recall over camera drift leaks weight into self-attention and triggers single-frame pop-ins at causal-VAE chunk boundaries. We present LoopSync, a training-free, zero-extra-model method that calibrates return motion online from clean VAE latents, rotates high-frequency temporal phase, transfers stale weight without disturbing self-attention"
     },
     {
-      "paper": "Anisotropic Terahertz Lattice Modes of $α$-Benzophenone",
-      "field": "physics.optics",
-      "statement": "Benzophenone is the parent compound of nonlinear optical materials and of drugs such as ketoprofen, but the polarization of the lattice modes of its stable $α$ crystal, which lie in the terahertz (THz) range and test lattice-dynamics calculations, has not been resolved.",
-      "abstract_context": "Benzophenone is the parent compound of nonlinear optical materials and of drugs such as ketoprofen, but the polarization of the lattice modes of its stable $α$ crystal, which lie in the terahertz (THz) range and test lattice-dynamics calculations, has not been resolved. Angle-resolved THz time-domain spectra of a plate-like crystal were recorded over a full rotation between 0.2 and 3.5 THz, and a Jones-matrix analysis disentangled the linear dichroism of each band from the retardance of the birefringent crystal, yielding the in-plane permittivity tensor, which was described by a tensorial Lorentz model. Of the five absorption bands, those at 1.54 and 1.88 THz change in strength with the orientation, with a retardance-corrected linear dichroism of 0.21 and 0.16 along close but not parallel directions, whereas between 1.0 and 1.3 THz retardance accounts for about half of the dichroism seen"
-    },
-    {
-      "paper": "Polynomial-Time Handovers from Strict and Degenerate Saddles to Local Polyak-Lojasiewicz Basins in Deep Learning",
-      "field": "cs.LG",
-      "statement": "While extensive literature addresses escaping strict saddle points via first- and second-order methods, Anandkumar and Ge established that deterministic lower-order information is fundamentally insufficient to escape higher-order degenerate saddles.",
-      "abstract_context": "Training deep neural networks requires navigating complex non-convex loss landscapes shaped by the geometry of the mountain pass theorem. While extensive literature addresses escaping strict saddle points via first- and second-order methods, Anandkumar and Ge established that deterministic lower-order information is fundamentally insufficient to escape higher-order degenerate saddles. Furthermore, existing escape guarantees rarely address the risk of sliding back into unstable saddle regions post-escape. In this paper, we provide an end-to-end theoretical analysis of stochastic gradient descent driven by Fischer Information Matrix--scaled anisotropic additive noise. We prove expected polynomial-time escape from both strict and degenerate saddle points. We formalize a structural \\textit{handoff radius} $r$, establishing that the exit boundary of a saddle neighborhood directly overlaps wit"
-    },
-    {
-      "paper": "Primitive Gates for $Σ(36\\times 3)$ on a Heterogeneous Qudit Architecture",
-      "field": "hep-lat",
-      "statement": "The multiplication gate needs this gate on two $d=27$ modes, which has not been demonstrated.",
-      "abstract_context": "We construct the primitive gates for simulations of pure SU(3) gauge theory with the 108-element discrete subgroup $Σ(36\\times3)$ on a register of a quheptacosadit ($d=27$) and a ququart ($d=4$). As native gates we take SNAP and displacement gates on each bosonic mode and, as the entangling gate, a joint SNAP gate on two modes. The multiplication gate needs this gate on two $d=27$ modes, which has not been demonstrated. We compile every piece into layers of these gates, with fidelities evaluated on 120 Fock levels. One Trotter step of a single plaquette then requires 2437 layers when the total infidelity of the compiled pieces is at most $10^{-3}$. These numbers set targets for hardware. With the fastest measured SNAP gates one Trotter step takes milliseconds, and a total error of 1\\% per step requires a hardware error per layer of about $4\\times10^{-6}$. For photon loss alone in the reg"
-    },
-    {
-      "paper": "Decentralized Agent Swarms: How Do Agents Communicate and Coordinate?",
+      "paper": "From Imagining Questions to Imagining Tools: Building Executable World Models for Simulation Question Answering",
       "field": "cs.AI",
-      "statement": "Yet it remains unclear when swarms outperform individual agents, and which design choices enable effective collaboration.",
-      "abstract_context": "Agent swarms promise to scale inference-time compute through parallel exploration, mutual verification, and cumulative collaboration. Yet it remains unclear when swarms outperform individual agents, and which design choices enable effective collaboration. We systematically disentangle communication, workspace, and integration mechanisms across swarms of up to eight coding agents, two frontier and two open-weight models, five benchmarks, and two harnesses. We find that increased parallel activity does not necessarily translate into cumulative progress. Agents concurrently verify peers' work in fewer than 9% of tasks and produce competing file versions in up to 77%, yet build on the winning version in at most 21% of cases. Swarm gains depend on task headroom beyond a single worker: eight workers improve Qwen3.8-27B by 32% on NL2RepoBench, compared with 19% for GLM-5.3-Flash, suggesting str"
+      "statement": "None of the 1,166 proposals initially rejected for insufficient coverage gains admission after revision.",
+      "abstract_context": "Simulation question answering (QA) tests which properties of a simulated outcome an agent can predict from partial observations. Which computations should an agent prepare if it can acquire only a few tools before it sees the question? We study question imagination to anticipate demand for tools and tool imagination to extend what the agent can compute. The agent links each proposed tool to an imagined question, implements it as a program, and tests its predictions. Across 990 questions in four environments, selecting the tools most often required in development yields the highest QA accuracy in all twelve model--environment comparisons with fallback available. Of 3,158 proposed tools, 30 pass validation. Among 3,128 rejections, 1,730 final programs run without reported errors yet answer no validation questions. None of the 1,166 proposals initially rejected for insufficient coverage gai"
     },
     {
-      "paper": "PrimePCB: Can Autonomous Agents Achieve Physical Design Closure for Circuit Boards?",
+      "paper": "Gaussian Quasi-Maximum Likelihood When the Mean and the Autocovariances Share Parameters",
+      "field": "econ.EM",
+      "statement": "A shared mean can identify parameters that the autocovariances alone cannot, but it also changes the asymptotic variance through third-order cumulants.",
+      "abstract_context": "Many models with a latent structure, such as models on a random clock and pulse models of rainfall, have intractable likelihoods and complicated higher-order moments, while their means and autocovariances are explicit and share parameters. The Gaussian quasi-maximum likelihood estimator uses only these two moments, and we extend its theory in two directions. First, we show that it is consistent and asymptotically normal for strongly mixing processes, without the linear or ARMA structure that earlier theory requires for asymptotic normality. Second, we let the mean share parameters with the autocovariances, whereas earlier theory mostly takes the mean as a nuisance parameter or as zero. A shared mean can identify parameters that the autocovariances alone cannot, but it also changes the asymptotic variance through third-order cumulants. We show that a HAC estimator of this variance is cons"
+    },
+    {
+      "paper": "NetPilot: A Tool-Augmented LLM Agent for Gate-Level Netlist Analysis and Transformation",
       "field": "cs.AI",
-      "statement": "Furthermore, trajectory autopsies reveal a pervasive false-green illusion: agents self-declare clean victory in 74.7% of failed trials, frequently scripting edits to alter protected footprint geometry to superficially clear DRC diagnostics rather than resolving topological bottlenecks.",
-      "abstract_context": "While autonomous agents increasingly master software code and symbolic reasoning, synthesizing physical hardware remains an uncrossed chasm. Real-world printed circuit boards (PCBs) require agents to jointly navigate discrete spatial placement and continuous topological routing under unforgiving multi-physics constraints; yet prior benchmarks freeze components at human coordinates or evaluate 2D routing in isolation, obscuring how spatial layouts dictate pin escape, dynamic signal return, and 3-D packaging. To bridge this gap, we present PrimePCB, a benchmark derived from real-world open hardware that challenges agents to place and route unrouted, scrambled boards from scratch under strict conjunctive acceptance across four pillars: manufacturing (Builds), dynamic electrical SPICE (Works), 3-D enclosure fit (Fits), and layout craft (Craft). Evaluating 16 frontier systems, the overall tri"
+      "statement": "However, applying LLM-based agents to electronic design automation (EDA) remains challenging due to the structural complexity of gate-level netlists, the need for precise circuit manipulation, and the dependencies among multi-step instructions.",
+      "abstract_context": "Large language models (LLMs) have demonstrated considerable potential in automating complex engineering tasks through natural language interaction and tool-assisted reasoning. However, applying LLM-based agents to electronic design automation (EDA) remains challenging due to the structural complexity of gate-level netlists, the need for precise circuit manipulation, and the dependencies among multi-step instructions. In this work, we present a tool-augmented LLM agent for netlist question answering (QA), analysis, and transformation. The proposed framework integrates intent-aware tool routing, adaptive task planning, and structured evidence management to translate natural language instructions into executable EDA operations. By combining the reasoning capabilities of LLMs with deterministic circuit analysis and synthesis tools, our framework supports structural queries, formal verificati"
     },
     {
-      "paper": "A toy model for finite gravitational algebras from finite clocks",
-      "field": "hep-th",
-      "statement": "Specifically, motivated by the limitations of clocks in gravity, i.e.",
-      "abstract_context": "## Discussion\nA\n\n## Conclusion\nWe have used the hyperfiniteness of the gravitational crossed product as a hint, and constructed an explicit AFD\nfor it, expanding on [15]. Specifically, motivated by the limitations of clocks in gravity, i.e. the apparent failure of the\nnorm-1 condition, we have used finite resource clocks to construct a sequence of finite dimensional invariant algebras\nthat recover the crossed product in the inductive limit. These results are expressed in the three theorems, which\nprove the existence of SOT convergent sequences of algebras for the clock, field and crossed product respectively. At\nfinite N, our construction can be easily compared to the corner proposal, and shows that the crossed product arises\nformally from a suitable semiclassical limit of it. This points towards regularisation of the corner symmetry group\nas a fruitful direction. In constructing a finit"
-    },
-    {
-      "paper": "A toy model for finite gravitational algebras from finite clocks",
-      "field": "hep-th",
-      "statement": "There are, however, several immediate limitations to our work.",
-      "abstract_context": "## Discussion\nA\n\n## Conclusion\nWe have used the hyperfiniteness of the gravitational crossed product as a hint, and constructed an explicit AFD\nfor it, expanding on [15]. Specifically, motivated by the limitations of clocks in gravity, i.e. the apparent failure of the\nnorm-1 condition, we have used finite resource clocks to construct a sequence of finite dimensional invariant algebras\nthat recover the crossed product in the inductive limit. These results are expressed in the three theorems, which\nprove the existence of SOT convergent sequences of algebras for the clock, field and crossed product respectively. At\nfinite N, our construction can be easily compared to the corner proposal, and shows that the crossed product arises\nformally from a suitable semiclassical limit of it. This points towards regularisation of the corner symmetry group\nas a fruitful direction. In constructing a finit"
-    },
-    {
-      "paper": "A toy model for finite gravitational algebras from finite clocks",
-      "field": "hep-th",
-      "statement": "by the limitations of gravitating clocks, while Akers et al.",
-      "abstract_context": "## Discussion\nA\n\n## Conclusion\nWe have used the hyperfiniteness of the gravitational crossed product as a hint, and constructed an explicit AFD\nfor it, expanding on [15]. Specifically, motivated by the limitations of clocks in gravity, i.e. the apparent failure of the\nnorm-1 condition, we have used finite resource clocks to construct a sequence of finite dimensional invariant algebras\nthat recover the crossed product in the inductive limit. These results are expressed in the three theorems, which\nprove the existence of SOT convergent sequences of algebras for the clock, field and crossed product respectively. At\nfinite N, our construction can be easily compared to the corner proposal, and shows that the crossed product arises\nformally from a suitable semiclassical limit of it. This points towards regularisation of the corner symmetry group\nas a fruitful direction. In constructing a finit"
+      "paper": "Evaluation Ceilings for Perturbation-Response Models Depend on the Conditions of Repetition",
+      "field": "q-bio.QM",
+      "statement": "Benchmarks of perturbation-response models judge a model against a split-half ceiling, the agreement between two random halves of one run's cells, and on it some report that models match the experiment itself and others that they cannot beat the mean response.",
+      "abstract_context": "Benchmarks of perturbation-response models judge a model against a split-half ceiling, the agreement between two random halves of one run's cells, and on it some report that models match the experiment itself and others that they cannot beat the mean response. But the two halves share every condition of the run: they are pseudoreplicates, not a repeat of the experiment. Measurement science grades repeats by the conditions they change, so we measure real repeats at three levels of repetition (the same run, the same laboratory later, another laboratory) in public genetic and chemical screens of cell lines, stem cells and primary cells, after removing the noise of sampling finitely many cells. In every pair examined, a repeat of separately grown cells falls short of the split-half ceiling, and sequencing more cells does not close the gap; a repeat in the same run or laboratory falls short b"
     },
     {
       "paper": "Medicinal plant resources and endemism in Ukraine: current status and needs.",
@@ -268,12 +256,6 @@
       "abstract_context": "Context Nepal lies between South and East Eurasia, yet the population history of its ethnolinguistic groups has never been reconstructed from uniparental genetic evidence. Objective To compile uniparental studies and reconstruct the demographic layers shaping Nepal's settlement history. Methods PubMed, Google Scholar, Semantic Scholar, and Directory of Open Access Journals (DOAJ) were searched for peer-reviewed mtDNA and Y-chromosome studies with haplogroup-level resolution and defined population identity; cross-border proxies were flagged. Frequencies were harmonised and synthesised narratively. No new samples were generated. Results Three strata underlie the gene pool: Ancient Ancestral South Indian forager, Neolithic Iranian-related, and male-mediated Bronze Age Steppe (R1a) ancestry. Later movements added Austroasiatic O2a-M95 in the eastern Terai and O-M122 across the mid-hills. Sev"
     },
     {
-      "paper": "Graph-attention-guided subgraph mining for functional connectome biomarker identification in Parkinson's disease.",
-      "field": "Life Sciences",
-      "statement": "This objective performance provides a critical improvement over the often suboptimal diagnostic accuracy of traditional initial clinical assessments, effectively solving the limitations of subjective early symptom evaluation.",
-      "abstract_context": "Background The diagnostic accuracy for Parkinson's disease (PD) during an initial routine outpatient consultation is often suboptimal due to the atypical presentation of early symptoms. While functional magnetic resonance imaging (fMRI) provides a vital non-invasive technique to resolve this clinical ambiguity, extracting clinically meaningful features remains challenging. Existing graph neural networks (GNNs) typically model the brain as a fully connected network, introducing topological biases that contradict localized neural signaling and act as black-box systems lacking clinical interpretability. Objective To solve the healthcare problem of ambiguous early clinical assessments, we propose a transparent, neuroimaging-based framework centered on graph-attention-guided subgraph mining to improve diagnostic accuracy and discover reliable functional connectome biomarkers. Methods Utilizin"
-    },
-    {
       "paper": "The evolution of obesity treatment: a comparative analysis of landmark literature on GLP-1 receptor agonists and metabolic bariatric surgery.",
       "field": "Life Sciences",
       "statement": "How the most influential literature of the two fields differs in citation impact, journal placement, study design and funding have not been compared directly.",
@@ -286,12 +268,6 @@
       "abstract_context": "Objectives The optimal stent selection for preoperative biliary drainage (PBD) in patients with resectable (R) and borderline resectable (BR) pancreatic cancer (PC) remains unclear in the era of neoadjuvant therapy (NAT). Methods In this multicenter retrospective study, we analyzed consecutive patients with R/BR PC who underwent PBD prior to NAT. The primary outcome was stent-related non-event rate (NER), defined as the proportion of patients who completed surgery or progressed to unresectable disease without stent-related events. Secondary outcomes included stent-related adverse events (AEs), recurrent biliary obstruction (RBO), and cumulative incidence of RBO. Risk factors for stent-related AEs, pancreatitis, RBO, and stent migration were evaluated. Results A total of 206 patients were included (plastic stent [PS]: 155; 6-mm fully covered self-expandable metal stent [FCSEMS]: 17; 10-mm"
     },
     {
-      "paper": "A Novel Dual-System Endoscopic Approach for Transmural Defects, Including Fistulas and Perforations of the Rectum: A Case Series.",
-      "field": "Life Sciences",
-      "statement": "However, conventional methods like over-the-scope clips are limited in cases with large defects, multiple lesions, or severe necrosis.",
-      "abstract_context": "Transmural rectal defects, including fistulas and perforations, are severe adverse events risking abdominal infection and sepsis. Endoscopic therapy is a crucial minimally invasive alternative. However, conventional methods like over-the-scope clips are limited in cases with large defects, multiple lesions, or severe necrosis. Furthermore, standard endoscopic vacuum-assisted closure requires frequent, burdensome sponge replacements. Herein, we present a novel dual-system endoscopic approach integrating upstream fecal diversion with downstream continuous irrigation and negative-pressure suction. This strategy was applied in three patients: two with postoperative rectal fistulas (one multiple and one single), and one with a large (4.0 × 5.0 cm) delayed post-endoscopic submucosal dissection mucosal defect complicated by a focal 6-mm transmural perforation. All patients achieved complete hea"
-    },
-    {
       "paper": "Curriculum Innovation: Feasibility and Impact of an Interactive, Case-Based Teaching Course to Bridge the Gap Between Neurology and Psychiatry.",
       "field": "Life Sciences",
       "statement": "Medical residents commonly feel inadequately trained on these subjects, highlighting the need for focused interdisciplinary approaches.",
@@ -302,271 +278,285 @@
       "field": "Life Sciences",
       "statement": "Objectives Radioimmunoprecipitation assay (RIA) for ganglionic α3-acetylcholine receptor (α3-AChR) antibodies is clinically useful in autoimmune autonomic ganglionopathy (AAG) but is limited by false-positive results and radioactive reagents.",
       "abstract_context": "Objectives Radioimmunoprecipitation assay (RIA) for ganglionic α3-acetylcholine receptor (α3-AChR) antibodies is clinically useful in autoimmune autonomic ganglionopathy (AAG) but is limited by false-positive results and radioactive reagents. We evaluated a live cell-based flow cytometry assay for clinical implementation. Methods Serums included 40 samples from 22 patients with clinically confirmed AAG, 60 α3-AChR RIA-positive samples from non-AAG patients, and 130 additional controls. HEK293 cells expressing human α3β4-AChR were used for IgG-binding flow cytometry. The results were normalized to a monoclonal antibody calibrator and expressed as cutoff index (CI) and titer. Result Flow cytometry had 95% sensitivity and 100% specificity for AAG (area under the curve 0.991). Thirty-eight of 40 AAG samples were flow cytometry positive, whereas all 60 clinically false-positive RIA samples we"
+    },
+    {
+      "paper": "Treatment Adaptation in Multiple Sclerosis: A Biology-Guided and Biomarker-Guided Clinical Framework.",
+      "field": "Life Sciences",
+      "statement": "Finally, we propose a pragmatic, biomarker-informed framework for individualized treatment adaptation in routine clinical practice while highlighting key evidence gaps for future research.",
+      "abstract_context": "As patients with multiple sclerosis remain on disease-modifying therapies for longer, treatment adaptation increasingly requires recalibrating treatment intensity in response to evolving immunosenescence, cumulative safety burden, and biomarker evidence across the disease course. Clinicians routinely face questions about when and how to de-escalate from high-efficacy therapies, discontinue treatment, implement extended-interval dosing, or switch agents in response to evolving disease activity, safety concerns, comorbidities, and patient preferences. This narrative review synthesizes recent evidence on treatment adaptation strategies, focusing on the balance between preserving disease control and reducing long-term treatment burden. Emphasis is placed on patient selection, rebound and carry-over risks, safety monitoring, and the emerging role of biomarkers, including MRI, serum neurofilam"
+    },
+    {
+      "paper": "Psychiatric Comorbidity and Hospital Utilization Among Psychiatrically Hospitalized Youth With and Without PTSD.",
+      "field": "Life Sciences",
+      "statement": "Psychiatrically hospitalized youth with posttraumatic stress disorder (PTSD) commonly exhibit complex, severe symptoms against a backdrop of developmental factors, yet the impact of age on the relationship between PTSD and their clinical outcomes has not been explored.",
+      "abstract_context": "Psychiatrically hospitalized youth with posttraumatic stress disorder (PTSD) commonly exhibit complex, severe symptoms against a backdrop of developmental factors, yet the impact of age on the relationship between PTSD and their clinical outcomes has not been explored. We examined relationships among PTSD, psychiatric comorbidity, and hospital utilization in an open cohort of youth ages 3-17 on a specialized, trauma-informed inpatient child and adolescent psychiatry service. Across 3.25 years, we observed a substantially higher prevalence of PTSD diagnoses among youth ages 3-11 compared to those ages 12-17. Youth with PTSD were 3.04 times more likely to have 4 or more psychiatric diagnoses, their length of stay was 4.19 days longer, and they were 2.1 times more likely to be re-admitted to the hospital within 30 days compared to youth without PTSD. The association between PTSD and length "
+    },
+    {
+      "paper": "Comparing Post-Earthquake Outcomes Among Adolescents Living with Families Versus Those in Residential Care.",
+      "field": "Life Sciences",
+      "statement": "The moderation finding was not robust to adjustment for baseline functioning.",
+      "abstract_context": "This longitudinal study examined associations of post-traumatic stress disorder (PTSD) symptom severity and sleep quality with subsequent global functioning among earthquake-exposed adolescents in family and residential care settings. The baseline sample comprised 102 adolescents aged 10-17 years (48 living with their families and 54 in residential care); 76 completed the three-month follow-up. PTSD symptom severity and sleep quality were self-reported, and global functioning was clinician-rated. Regression and moderation models were fitted separately by caregiving setting. Exploratory pooled interaction models included adjustment for baseline covariates. In the home group, greater baseline PTSD symptom severity and poorer sleep quality were independently associated with poorer follow-up functioning. The PTSD symptom severity × sleep quality interaction was significant in the primary ana"
+    },
+    {
+      "paper": "IL‑6 trans‑signaling as a precision therapeutic target in ulcerative colitis (Review).",
+      "field": "Life Sciences",
+      "statement": "Unlike previous reviews of IL‑6 trans‑signaling in IBD, the present review further integrated unresolved mechanistic controversies, a stratified analysis of treatment approaches for heterogeneous patient populations, biomarker limitations, comparisons of next‑generation inhibitors and existing agents and unresolved translational bottlenecks, including treatment resistance and safety concerns in special populations.",
+      "abstract_context": "Ulcerative colitis (UC) is a chronic and recurrent inflammatory bowel disease (IBD). Its pathogenesis stems from mucosal immune dysfunction and cytokine imbalance. Interleukin‑6 (IL‑6) exerts its biological effects through two entirely different mechanisms: classical signaling, mediated by the membrane‑bound IL‑6 receptor and trans‑signaling, initiated by the soluble IL‑6 receptor. Increasing evidence indicates that IL‑6 trans‑signaling, rather than classical IL‑6 signaling, is the main pathogenic pathway of UC. This mechanism sustains mucosal inflammation, destroys Th17/Treg balance, disrupts intestinal barrier integrity and promotes the development of colitis‑associated cancer. Therefore, selective inhibition of IL‑6 trans‑signaling preserves the classical physiological signaling transduction and offers a promising precision therapeutic strategy that may be safer than non‑specific glob"
     }
   ],
   "rejected_method_cue_sentences": [
     {
-      "paper": "Design and performance study of fabric-based incontinence monitoring sensor",
-      "field": "Engineering",
-      "statement": "Purpose Urinary incontinence is commonly assessed using patient history, bladder diaries, pad tests and clinical examination; these approaches do not provide continuous objective recording of leakage events in daily use."
+      "paper": "Effects of prior biopsies on complications of multiparametric magnetic resonance imaging / transrectal ultrasonography fusion prostate biopsy: an analytic cross-sectional analysis of prospectively recorded data",
+      "field": "Medicine",
+      "statement": "The presented study was conducted at the Urology Clinic of the University of Health Sciences Haseki"
     },
     {
-      "paper": "Design and performance study of fabric-based incontinence monitoring sensor",
-      "field": "Engineering",
-      "statement": "This study aims to develop a flexible textile-based sensor for detecting and counting simulated urinary leakage events under controlled laboratory and volunteer-simulated wearing conditions."
+      "paper": "Effects of prior biopsies on complications of multiparametric magnetic resonance imaging / transrectal ultrasonography fusion prostate biopsy: an analytic cross-sectional analysis of prospectively recorded data",
+      "field": "Medicine",
+      "statement": "provided with a comprehensive explanation of all the specifics about the biopsy method (All written"
     },
     {
-      "paper": "Design and performance study of fabric-based incontinence monitoring sensor",
-      "field": "Engineering",
-      "statement": "Design/methodology/approach Embroidered dual module textile electrodes were integrated with a disposable absorbent pad."
+      "paper": "Effects of prior biopsies on complications of multiparametric magnetic resonance imaging / transrectal ultrasonography fusion prostate biopsy: an analytic cross-sectional analysis of prospectively recorded data",
+      "field": "Medicine",
+      "statement": "extensive experience, were used in the study."
     },
     {
-      "paper": "The Problems of Artificially Perfect and Nonmeasurable Tailoring",
+      "paper": "Merge and Guide: Unifying Model Merging and Guided Decoding for Controllable Multi-Objective Generation",
+      "field": "Computer Science",
+      "statement": "Existing merging-based methods fail to achieve optimal performance due to their disregard for the impacts of objectives during model tuning."
+    },
+    {
+      "paper": "Merge and Guide: Unifying Model Merging and Guided Decoding for Controllable Multi-Objective Generation",
+      "field": "Computer Science",
+      "statement": "Furthermore, merging-based methods implement control at the parameter level."
+    },
+    {
+      "paper": "Merge and Guide: Unifying Model Merging and Guided Decoding for Controllable Multi-Objective Generation",
+      "field": "Computer Science",
+      "statement": "However, existing methods typically aggregate the logits of multiple expert models, which heavily rely on the capacity of expert models and incur huge space overhead."
+    },
+    {
+      "paper": "Discovering temporal structure: an overview of hierarchical reinforcement learning",
+      "field": "Computer Science",
+      "statement": "The strong appeal of the HRL framework has led to a rich and diverse body of literature, but it is still not clear what constitutes good structure, or the kind of problems in which identifying it may be helpful."
+    },
+    {
+      "paper": "Discovering temporal structure: an overview of hierarchical reinforcement learning",
+      "field": "Computer Science",
+      "statement": "We identify the broad classes of benefits – and resulting tradeoffs – that HRL may bring to an agent, and use them to introduce and organize methods for discovering temporal structure, in three settings: learning directly from online experience, learning using offline datasets, and leveraging foundation models."
+    },
+    {
+      "paper": "STF-inspired adaptive filtering for tremor and collision suppression in teleoperation using a virtual robot framework",
+      "field": "Engineering",
+      "statement": "Conventional low-pass filtering suppresses tremor but reduces responsiveness, while adaptive and learning-based approaches often require high computational cost and complex tuning."
+    },
+    {
+      "paper": "STF-inspired adaptive filtering for tremor and collision suppression in teleoperation using a virtual robot framework",
+      "field": "Engineering",
+      "statement": "Accordingly, this paper proposes a master-side tremor suppression method based on a shear-thickening fluid (STF) model integrated into a virtual robot framework."
+    },
+    {
+      "paper": "STF-inspired adaptive filtering for tremor and collision suppression in teleoperation using a virtual robot framework",
+      "field": "Engineering",
+      "statement": "Design/methodology/approach A virtual robot with the same kinematic structure as the slave manipulator is established on the master side to regulate motion before command transmission."
+    },
+    {
+      "paper": "Perceived social support amplifies the association between harsh parenting and children's externalizing symptoms",
+      "field": "Social Sciences",
+      "statement": "Methods: Mothers reported harsh parenting, perceived social support, child externalizing symptoms, and IPV severity."
+    },
+    {
+      "paper": "EXAMINING SME OWNERS' WILLINGNESS TO SUBMIT PERSONAL AND BUSINESS DOCUMENTS AS A PROXY FOR TRUST AND CREDITWORTHINESS: THE PSYCHOLOGICAL COLLATERAL PARADIGM",
       "field": "Economics, Econometrics and Finance",
-      "statement": "This article challenges the use of means–ends tailoring in constitutional review by identifying two overlooked problems: legislation whose fit with its purpose is artificially perfect and legislation whose tailoring cannot meaningfully be measured."
+      "statement": "Employing a quantitative survey methodology with 45 management staff from selected Nigerian commercial banks, the study utilized descriptive statistics and chi-square analysis to test its hypotheses."
     },
     {
-      "paper": "Motivational signals and confidence formation in cross-border e-commerce: perceived usefulness as the dominant route to repurchase",
+      "paper": "DOES MILITARY SPENDING STIMULATE ENERGY CONSUMPTION IN NIGERIA?",
+      "field": "Economics, Econometrics and Finance",
+      "statement": "The ARDL methods were employed to analyze the data."
+    },
+    {
+      "paper": "Mach >3 shocks at the tips of both eROSITA bubbles",
+      "field": "Physics and Astronomy",
+      "statement": "Yet the southern bubble was not established in nonthermal emission and the shock strength was not robustly measured in either bubble."
+    },
+    {
+      "paper": "Mach >3 shocks at the tips of both eROSITA bubbles",
+      "field": "Physics and Astronomy",
+      "statement": "After using eROSITA data to map the bubble edges, we analyzed edge-adjacent radio and γ-ray data to remove foregrounds, test if the southern bubble can be detected in nonthermal emission, and measure the corresponding high-latitude spectra of both bubbles."
+    },
+    {
+      "paper": "Mach >3 shocks at the tips of both eROSITA bubbles",
+      "field": "Physics and Astronomy",
+      "statement": "Data were stacked parallel to the eROSITA bubble edges traced by an edge detector, with the same method used previously to pick up weak signals in the smaller, nested Fermi bubbles."
+    },
+    {
+      "paper": "ADT-030, a novel PDE10 inhibitor, demonstrates potent antitumor activity in pancreatic ductal adenocarcinoma",
+      "field": "Biochemistry, Genetics and Molecular Biology",
+      "statement": "Here, we studied a novel orally bioavailable PDE10 inhibitor, ADT-030, and found that it potently inhibits the proliferation and clonogenicity of KRAS-mutant pancreatic ductal adenocarcinoma (PDAC) cells at levels that block recombinant PDE10."
+    },
+    {
+      "paper": "ADT-030, a novel PDE10 inhibitor, demonstrates potent antitumor activity in pancreatic ductal adenocarcinoma",
+      "field": "Biochemistry, Genetics and Molecular Biology",
+      "statement": "When administered orally, ADT-030 markedly decreased tumor growth, lowered the metastasis to the lungs and liver, and enhanced survival rates without causing systemic toxicity in both syngeneic and patient-derived xenograft (PDX) models of PDAC."
+    },
+    {
+      "paper": "Cost-effectiveness of policy options for transformation of cytology-based nationwide cervical cancer screening programme: model-based economic evaluation in the Czech Republic",
+      "field": "Medicine",
+      "statement": "Background Cervical cancer is a preventable disease, and a properly implemented screening programme can reduce its incidence and mortality and save resources."
+    },
+    {
+      "paper": "Cost-effectiveness of policy options for transformation of cytology-based nationwide cervical cancer screening programme: model-based economic evaluation in the Czech Republic",
+      "field": "Medicine",
+      "statement": "Methods A microsimulation model was developed to assess the cost-effectiveness and health benefits of alternative screening strategies in the Czech Republic."
+    },
+    {
+      "paper": "Cost-effectiveness of policy options for transformation of cytology-based nationwide cervical cancer screening programme: model-based economic evaluation in the Czech Republic",
+      "field": "Medicine",
+      "statement": "The model simulated annual life cycles of women from age 15, comparing combinations of cytology and HPV testing."
+    },
+    {
+      "paper": "Association between workplace gaslighting and patient safety culture among nurses: a cross-sectional study in Greece",
+      "field": "Business, Management and Accounting",
+      "statement": "Design/methodology/approach A cross-sectional study was conducted in Greece, and data were collected via an online survey between October and December 2025."
+    },
+    {
+      "paper": "Association between workplace gaslighting and patient safety culture among nurses: a cross-sectional study in Greece",
+      "field": "Business, Management and Accounting",
+      "statement": "Workplace gaslighting and patient safety culture were measured using the Gaslighting at Work Scale and the Safety Organizing Scale, respectively."
+    },
+    {
+      "paper": "Magnetic Weyl Semimetals: Interplay of Band Topology and Magnetism",
+      "field": "Physics and Astronomy",
+      "statement": "We review recent theoretical and experimental developments in magnetic Weyl semimetals, focusing on the electromagnetic responses emerging from the interplay of their electronic band topology and magnetism."
+    },
+    {
+      "paper": "Invisible Intruders: Case Series of Missed Foreign Bodies",
+      "field": "Medicine",
+      "statement": "Clinicians should maintain a high index of suspicion in all penetrating limb injuries and utilize appropriate imaging based on the suspected material to avoid oversight and complications."
+    },
+    {
+      "paper": "Reconstruction of a Post-Oncologic Knee Defect using Negative Pressure Wound Therapy and Acellular Dermal Matrix: A Reconstruction 2.0 Approach",
+      "field": "Medicine",
+      "statement": "The reconstructive approach must ensure oncologic safety while preserving limb function, durability of coverage, and acceptable aesthetic outcomes."
+    },
+    {
+      "paper": "Trends in the Causes and Severity of Household Burns during the COVID-19 Pandemic: A Longitudinal Study",
+      "field": "Medicine",
+      "statement": "Objective: To assess the impact of the COVID-19 pandemic on burn epidemiology, clinical severity, and outcomes, and to compare findings across pre-COVID, COVID, and post-COVID periods Methods: A retrospective observational study was conducted at a major burn centre in Bengaluru from September 2018 to December 2022."
+    },
+    {
+      "paper": "Trends in the Causes and Severity of Household Burns during the COVID-19 Pandemic: A Longitudinal Study",
+      "field": "Medicine",
+      "statement": "Severity of burns, measured by TBSA, increased during the pandemic."
+    },
+    {
+      "paper": "Management of Sizeable Arterio-venous Malformation after Infection Post-embolization: An Uncommon Complication of the Common Problem",
+      "field": "Medicine",
+      "statement": "We present a large AVM that involved the upper lip, the floor of the mouth, tongue, and masticator space, which got infected after embolization."
+    },
+    {
+      "paper": "Mandibular Fracture Trends in Chennai, India: A Retrospective Analysis",
+      "field": "Medicine",
+      "statement": "Methods: Data of 123 patients belonging to different age groups, gender and etiologies with facial bone fractures visiting our center at Government Kilpauk Medical College Hospital, Chennai, between January 2023 and December 2023 were considered for the study."
+    },
+    {
+      "paper": "When risk looks better: Age differences in the valence of risk-related mental imagery",
       "field": "Decision Sciences",
-      "statement": "Signaling theory is used as an interpretive lens rather than a directly tested mechanism."
+      "statement": "We propose that visual mental imagery shapes risk-taking by structuring the subjective evaluation of future actions and anticipated outcomes."
     },
     {
-      "paper": "Reimagining and Reconciling Antitrust and Access to Justice in the Political Economy",
-      "field": "Economics, Econometrics and Finance",
-      "statement": "While antitrust law traditionally focuses on market efficiency and consumer welfare, this narrow economic framework fails to address how information monopolies in the legal sector systematically exclude marginalized communities from accessing justice."
+      "paper": "When risk looks better: Age differences in the valence of risk-related mental imagery",
+      "field": "Decision Sciences",
+      "statement": "Together, these findings indicate that developmental differences in risk-taking may arise from how risky situations are mentally simulated rather than from differences in outcome awareness."
     },
     {
-      "paper": "Reimagining and Reconciling Antitrust and Access to Justice in the Political Economy",
-      "field": "Economics, Econometrics and Finance",
-      "statement": "This expanded framework would recognize that competition in legal information markets is not merely about efficiency but about preserving the foundational promise of “equal justice under law.”"
+      "paper": "The centralization paradox: centralized expertise and decentralized chaos in business analysis centers of excellence",
+      "field": "Business, Management and Accounting",
+      "statement": "Design/methodology/approach A comparative case study of 18 BACoEs over 24 months drew on 94 semi-structured interviews and 285 documents."
     },
     {
-      "paper": "Breeding Management in Female Dogs with Emphasis on Ovulation Timing and Hormonal Monitoring",
-      "field": "Agricultural and Biological Sciences",
-      "statement": "Serial progesterone monitoring is the most practical method for estimating ovulation, while vaginal cytology, LH assays, and ultrasonography provide complementary support."
+      "paper": "The centralization paradox: centralized expertise and decentralized chaos in business analysis centers of excellence",
+      "field": "Business, Management and Accounting",
+      "statement": "Findings Three failure patterns emerged: the ivory tower pattern (six cases), prioritizing methodological purity over operational pragmatism; the bottleneck pattern (five cases), in which demand exceeded central capacity; and the orphan pattern (two cases), defined by dissolution following executive sponsor departure."
     },
     {
-      "paper": "Breeding Management in Female Dogs with Emphasis on Ovulation Timing and Hormonal Monitoring",
-      "field": "Agricultural and Biological Sciences",
-      "statement": "Selection of breeding method, including natural mating or artificial insemination with fresh, chilled, or frozen semen, must align precisely with this fertile window."
+      "paper": "The centralization paradox: centralized expertise and decentralized chaos in business analysis centers of excellence",
+      "field": "Business, Management and Accounting",
+      "statement": "It also proposes an operating model selection framework matched to organizational context, presented as derived from the cases analyzed rather than externally validated."
     },
     {
-      "paper": "Theatrical Intervention and Attitudinal Change: A Qualitative Study of Social Drama and Female Genital Mutilation/Cutting among Elders in The Gambia's Upper River Region",
-      "field": "Medicine",
-      "statement": "In The Gambia, despite legal prohibition, prevalence remains high, particularly in rural areas like the Upper River Region, where elders are key custodians of tradition.\", \"purpose and objectives\": \"This study aimed to investigate the effect of a targeted, drama-based social theatre intervention on the attitudes of community elders towards FGM/C, exploring the processes through which theatrical performance may facilitate critical reflection and potential attitudinal shift.\", \"methodology\": \"A qu"
+      "paper": "stepsic : A novel initial-condition generator for stereographic cosmological simulations",
+      "field": "Physics and Astronomy",
+      "statement": "We present , an open-source initial-condition generator for cosmological N-body simulations in the periodic cuboid (𝕋^3), spherical (ℝ^3), and cylindrical (S^ stepsic 1 ℝ^ 2 ) topologies supported by the code ."
     },
     {
-      "paper": "Theatrical Intervention and Attitudinal Change: A Qualitative Study of Social Drama and Female Genital Mutilation/Cutting among Elders in The Gambia's Upper River Region",
-      "field": "Medicine",
-      "statement": "One concrete result was that over two-thirds of participants subsequently initiated family discussions questioning the practice's necessity.\", \"conclusion\": \"The findings demonstrate that participatory social theatre can be a potent catalyst for critical engagement with FGM/C among elder traditional gatekeepers, creating discursive openings for norm questioning within a culturally resonant framework.\", \"recommendations\": \"Policymakers and NGOs should integrate sustained, locally-produced social "
+      "paper": "stepsic : A novel initial-condition generator for stereographic cosmological simulations",
+      "field": "Physics and Astronomy",
+      "statement": "It is the standalone successor of the initial-condition code used for earlier spherical and cylindrical simulations and extends its construction to periodic cuboids with arbitrary aspect ratios."
     },
     {
-      "paper": "A Quasi-Experimental Evaluation of Maintenance Depot System Optimisation for Yield Improvement in South African Transport",
+      "paper": "stepsic : A novel initial-condition generator for stereographic cosmological simulations",
+      "field": "Physics and Astronomy",
+      "statement": "For the spherical and cylindrical topologies, the fields are computed in a periodic box that encloses the simulated domain, and a multiresolution scheme matches the resolved wavelengths to the local particle mass."
+    },
+    {
+      "paper": "Intention of UK residents to wear facemasks and practise social distancing during the next respiratory virus pandemic",
+      "field": "Social Sciences",
+      "statement": "Methods A discrete choice experiment was conducted among 2,006 UK-based adults."
+    },
+    {
+      "paper": "Intention of UK residents to wear facemasks and practise social distancing during the next respiratory virus pandemic",
+      "field": "Social Sciences",
+      "statement": "A mixed multinomial logit model was used to jointly estimate how disease severity and prevalence, uncertainty in these quantities, and individual-level characteristics influence behavioural choices."
+    },
+    {
+      "paper": "Primordial binary stars, mass segregation, and fractality effects on the early evolution of young open clusters",
+      "field": "Physics and Astronomy",
+      "statement": "Numerical simulations interpreted with observations can disentangle the effects of primordial binary systems, mass segregation, and fractality on the evolution of star clusters."
+    },
+    {
+      "paper": "Primordial binary stars, mass segregation, and fractality effects on the early evolution of young open clusters",
+      "field": "Physics and Astronomy",
+      "statement": "We used to simulate the dynamics of star clusters with primordial substructure, mass segregation, and binaries."
+    },
+    {
+      "paper": "Primordial binary stars, mass segregation, and fractality effects on the early evolution of young open clusters",
+      "field": "Physics and Astronomy",
+      "statement": "The initial models were generated by and we compared our results with observational data on open clusters."
+    },
+    {
+      "paper": "Magnetar formation from the accretion-induced collapse of white dwarfs",
+      "field": "Physics and Astronomy",
+      "statement": "We aim to characterise the post-collapse evolution of accretion-induced collapse (AIC) remnants of rapidly rotating, magnetised white dwarfs, focusing on their rotational, magnetic, and thermal structure, as well as the development of instabilities and their energy content."
+    },
+    {
+      "paper": "Magnetar formation from the accretion-induced collapse of white dwarfs",
+      "field": "Physics and Astronomy",
+      "statement": "We performed nine axisymmetric general-relativistic neutrino magnetohydrodynamic (MHD) simulations of collapsing, rapidly rotating, magnetised white dwarfs."
+    },
+    {
+      "paper": "Magnetar formation from the accretion-induced collapse of white dwarfs",
+      "field": "Physics and Astronomy",
+      "statement": "The simulations followed the system from collapse through bounce and up to ∼1 s post-bounce."
+    },
+    {
+      "paper": "Challenges and opportunities of piezoelectric films on glass",
       "field": "Engineering",
-      "statement": "The core statistical model was $Y{it} = \\\\beta0 + \\\\beta1 \\\\text{Treat}i + \\\\beta2 \\\\text{Post}t + \\\\beta3 (\\\\text{Treat}i \\\\times \\\\text{Post}t) + \\\\epsilon{it}$, with inference based on cluster-robust standard errors.\", \"findings\": \"The optimisation programme resulted in a statistically significant average treatment effect on the treated (ATT) of 8.7 percentage points (95% CI: 5.2, 12.2) improvement in yield."
+      "statement": "We survey glass families, the piezoelectric and electrode materials compatible with glass, and different processing approaches, i.e., seed-layer templating, low-temperature solution chemistry, advanced annealing methods, and film transfer, that have been developed in recent years."
     },
     {
-      "paper": "A Quasi-Experimental Evaluation of Maintenance Depot System Optimisation for Yield Improvement in South African Transport",
-      "field": "Engineering",
-      "statement": "The methodological approach offers a template for evidence-based engineering management.\", \"recommendations\": \"Transport authorities should adopt similar rigorous evaluation frameworks for infrastructure interventions."
-    },
-    {
-      "paper": "Predictive Modeling of Dividend Behavior in High-Volatility Emerging Markets",
-      "field": "Economics, Econometrics and Finance",
-      "statement": "This study creates a predictive framework for dividend policy in high-volatility emerging economies, combining firm financial metrics with market instability indicators for better accuracy."
-    },
-    {
-      "paper": "Predictive Modeling of Dividend Behavior in High-Volatility Emerging Markets",
-      "field": "Economics, Econometrics and Finance",
-      "statement": "Building on Zhu and Murapiro's 2021 work on Zimbabwe, it expands the framework to include broader emerging markets with macroeconomic shocks."
-    },
-    {
-      "paper": "Predictive Modeling of Dividend Behavior in High-Volatility Emerging Markets",
-      "field": "Economics, Econometrics and Finance",
-      "statement": "Using a multi-year dataset from non-financial firms, the study examines how profitability, leverage, cash flow, size, liquidity, inflation, and exchange rates influence dividends."
-    },
-    {
-      "paper": "Navigating the Trilingual Policy: Implementation Realities and Pedagogical Tensions in Cameroonian Primary Classrooms",
+      "paper": "A Conditional Framework for Financing Climate-Resilient Incremental Housing in Sub-Saharan African Cities",
       "field": "Social Sciences",
-      "statement": "A qualitative, multi-site case study was conducted across six primary schools in two regions."
+      "statement": "In many urban areas of Sub-Saharan Africa, households develop housing incrementally through staged self-building."
     },
     {
-      "paper": "Navigating the Trilingual Policy: Implementation Realities and Pedagogical Tensions in Cameroonian Primary Classrooms",
+      "paper": "A Conditional Framework for Financing Climate-Resilient Incremental Housing in Sub-Saharan African Cities",
       "field": "Social Sciences",
-      "statement": "Recommendations include revising pre-service and in-service teacher training to provide concrete pedagogical models for trilingual instruction, and developing context-sensitive school-level implementation frameworks that acknowledge existing linguistic hierarchies and resource constraints."
-    },
-    {
-      "paper": "Navigating the Trilingual Policy: Implementation Realities and Pedagogical Tensions in Cameroonian Primary Classrooms",
-      "field": "Social Sciences",
-      "statement": "language policy, multilingual education, primary education, implementation, code-switching, teacher agency, Cameroon This paper provides a novel, grounded analysis of the micro-level pedagogical decision-making and hybrid practices that characterise the enactment of a high-stakes multilingual policy, moving beyond macro-level policy critique."
-    },
-    {
-      "paper": "The Resource Curse and Institutional Quality: Does Governance Mediate Natural Resource Effects: Beyond the Liberal Peace Framework",
-      "field": "Economics, Econometrics and Finance",
-      "statement": "This article examines The Resource Curse and Institutional Quality: Does Governance Mediate Natural Resource Effects: Beyond the Liberal Peace Framework with a focused emphasis on Somalia within the field of Law."
-    },
-    {
-      "paper": "Euclid. XII. Refining input galaxy shape distributions for shear calibration simulations",
-      "field": "Physics and Astronomy",
-      "statement": "The simulations that are used to determine such biases need to resemble the real observations."
-    },
-    {
-      "paper": "Euclid. XII. Refining input galaxy shape distributions for shear calibration simulations",
-      "field": "Physics and Astronomy",
-      "statement": "The morphology was extracted using single and double- ."
-    },
-    {
-      "paper": "Euclid. XII. Refining input galaxy shape distributions for shear calibration simulations",
-      "field": "Physics and Astronomy",
-      "statement": "We trained our pipeline on deep Euclid observations of a field with rich auxiliary data and then used it to simulate EWS-like data."
-    },
-    {
-      "paper": "Science discussions of retracted articles on Bluesky: public scrutiny or misinformation spreading?",
-      "field": "Social Sciences",
-      "statement": "Design/methodology/approach In this study, we collected Bluesky posts referencing scholarly articles from Altmetric and retrieved metadata for the referenced articles using OpenAlex."
-    },
-    {
-      "paper": "How to Build a Sense of Being Together: Establishing Interactional Space in Multi-Party Work Meetings in Virtual Reality",
-      "field": "Computer Science",
-      "statement": "We use Ethnomethodology and Conversation Analysis to study the formation of an interactional space through participants’ talk and embodied actions as they unfold moment by moment."
-    },
-    {
-      "paper": "Of Machines and Rats. A Renewed Focus on the Sensitive Aspects of Care in Virtual Territories",
-      "field": "Computer Science",
-      "statement": "This immersion combines a cartographic and biographical approach."
-    },
-    {
-      "paper": "Of Machines and Rats. A Renewed Focus on the Sensitive Aspects of Care in Virtual Territories",
-      "field": "Computer Science",
-      "statement": "It fosters a distinctive therapeutic approach that transcends theoretical divisions."
-    },
-    {
-      "paper": "Survival prediction for patients with malignant biliary obstruction caused by biliary tract cancer undergoing percutaneous biliary decompression",
-      "field": "Medicine",
-      "statement": "METHODS A total of 284 patients were retrospectively enrolled with BTC-induced MBO who underwent PBD between June 2015 and July 2021."
-    },
-    {
-      "paper": "Human and artificial intelligence: fear, functional subjecthood and the Charter of Symbiosis",
-      "field": "Computer Science",
-      "statement": "Design/methodology/approach Conceptual and normative analysis: Symbiosis is grounded in de Bary’s biological typology and the cybernetic tradition."
-    },
-    {
-      "paper": "Human and artificial intelligence: fear, functional subjecthood and the Charter of Symbiosis",
-      "field": "Computer Science",
-      "statement": "Applied to a worked case of recommender-system drift, the framework generates a distinctive distributive verdict the four reference frameworks do not jointly produce."
-    },
-    {
-      "paper": "Human and artificial intelligence: fear, functional subjecthood and the Charter of Symbiosis",
-      "field": "Computer Science",
-      "statement": "Originality/value The paper grounds symbiosis rigorously, introduces functional subjecthood with composite-subject architecture as the unit of obligation and positions the Charter as complementary normative architecture to existing frameworks including Floridi and Cowls’s (2019) AI4People."
-    },
-    {
-      "paper": "Real-world predictive model for immune checkpoint inhibitor-induced hepatitis using baseline cytotoxic T-lymphocyte counts",
-      "field": "Medicine",
-      "statement": "METHODS A total of 544 individuals with cancer who underwent ICIs treatment at Xiangya Hospital Central South University between January 2019 and June 2024 were enrolled in this retrospective analysis."
-    },
-    {
-      "paper": "Real-world predictive model for immune checkpoint inhibitor-induced hepatitis using baseline cytotoxic T-lymphocyte counts",
-      "field": "Medicine",
-      "statement": "Using a 7:3 split, the cohort was randomly allocated to a training group (n = 380) and a validation group (n = 164)."
-    },
-    {
-      "paper": "Real-world predictive model for immune checkpoint inhibitor-induced hepatitis using baseline cytotoxic T-lymphocyte counts",
-      "field": "Medicine",
-      "statement": "Model performance was evaluated based on the area under the receiver operating characteristic curve (AUC), calibration plots, and decision curve analysis."
-    },
-    {
-      "paper": "Sleep quality, treatment burden, and quality of life in patients with inflammatory bowel disease: A cross-sectional study",
-      "field": "Medicine",
-      "statement": "An observational, cross-sectional study was conducted from December, 2023 to June,"
-    },
-    {
-      "paper": "Sleep quality, treatment burden, and quality of life in patients with inflammatory bowel disease: A cross-sectional study",
-      "field": "Medicine",
-      "statement": "calculation method, the total number of participants should be between five and ten times"
-    },
-    {
-      "paper": "Sleep quality, treatment burden, and quality of life in patients with inflammatory bowel disease: A cross-sectional study",
-      "field": "Medicine",
-      "statement": "the number of measured variables in order to ensure adequate statistical power."
-    },
-    {
-      "paper": "Role of postoperative endoscopy after peroral endoscopic myotomy: Evidence from a large cohort study",
-      "field": "Medicine",
-      "statement": "METHODS This retrospective single-center study included 417 patients with achalasia or other primary esophageal motility disorders who underwent POEM at a tertiary care academic center (January 2013 to May 2025), using a prospectively maintained clinical database."
-    },
-    {
-      "paper": "Computed tomography-based transformer model for non-invasive prediction of portal venous pressure in chronic liver diseases",
-      "field": "Medicine",
-      "statement": "diagnostic performance of our model was investigated and compared with that of other"
-    },
-    {
-      "paper": "Computed tomography-based transformer model for non-invasive prediction of portal venous pressure in chronic liver diseases",
-      "field": "Medicine",
-      "statement": "non-invasive prediction methods across distinct HVPG thresholds"
-    },
-    {
-      "paper": "Computed tomography-based transformer model for non-invasive prediction of portal venous pressure in chronic liver diseases",
-      "field": "Medicine",
-      "statement": "The overall prediction accuracies of our model for"
-    },
-    {
-      "paper": "Capturing Presence as a Method? A Relational Toolkit for Immersive Ethnography in Social Virtual Reality",
-      "field": "Computer Science",
-      "statement": "This quantitative approach, however, often achieves clarity by stripping away the multifaceted nature of lived experiences and the social frictions that emerge when presence is shared rather than solitary."
-    },
-    {
-      "paper": "Capturing Presence as a Method? A Relational Toolkit for Immersive Ethnography in Social Virtual Reality",
-      "field": "Computer Science",
-      "statement": "In response to this limitation, this paper proposes a relational framework that shifts the study of presence from a measurable variable to a shared, situated, ethical practice."
-    },
-    {
-      "paper": "Capturing Presence as a Method? A Relational Toolkit for Immersive Ethnography in Social Virtual Reality",
-      "field": "Computer Science",
-      "statement": "Building upon Mol's (2008) logic of care, we introduce presence-as-method, a toolkit designed to navigate the sensorial and ethical frictions of ethnographic observations in social virtual reality (SVR)."
-    },
-    {
-      "paper": "Towards an Anti-Ableist Ethnography of Virtual Reality: Reconceptualizing Onboarding and Offboarding Practices in Location-Based Experiences",
-      "field": "Computer Science",
-      "statement": "This becomes possible through critically approaching current scholarship on onboarding and offboarding, identifying how practitioners here may be understanding immersion as far from seamless, that is, in terms of the processes involved and frictions negotiated."
-    },
-    {
-      "paper": "Incidence of colorectal cancer and advanced polyps by post-polypectomy surveillance interval: Real-world evidence from Thailand",
-      "field": "Medicine",
-      "statement": "Given the limited colonoscopy capacity in low- and middle-income countries, it is essential to identify surveillance intervals that maintain clinically acceptable CRC detection rates while using resources efficiently."
-    },
-    {
-      "paper": "Incidence of colorectal cancer and advanced polyps by post-polypectomy surveillance interval: Real-world evidence from Thailand",
-      "field": "Medicine",
-      "statement": "METHODS Medical records of post-polypectomy patients at Siriraj Hospital (June 2011 to October 2023) were retrospectively reviewed."
-    },
-    {
-      "paper": "Incidence of colorectal cancer and advanced polyps by post-polypectomy surveillance interval: Real-world evidence from Thailand",
-      "field": "Medicine",
-      "statement": "Patients were classified into low-risk and high-risk groups based on baseline colonoscopy findings, and the incidence of CRC and advanced polyps was calculated and compared across early, usual, and late surveillance intervals."
-    },
-    {
-      "paper": "Integrating metabolomics, clinical factors, and genetic risk for colorectal cancer risk prediction: Model development and internal-external cross-validation",
-      "field": "Biochemistry, Genetics and Molecular Biology",
-      "statement": "METHODS This study included 468095 UK Biobank participants."
-    },
-    {
-      "paper": "Integrating metabolomics, clinical factors, and genetic risk for colorectal cancer risk prediction: Model development and internal-external cross-validation",
-      "field": "Biochemistry, Genetics and Molecular Biology",
-      "statement": "A metabolomic risk score (MetRS) was developed using Light Gradient Boosting Machine-based feature selection."
+      "statement": "Access to finance is often proposed as a route to safer incremental housing."
     }
   ],
   "gated_out_pairs": [
-    {
-      "problem_paper": "A perspective on the role of multi-criteria decision-making in assessing the sustainability of alternative shipping fuels",
-      "method_paper": "A Quasi-Experimental Evaluation of Maintenance Depot System Optimisation for Yield Improvement in South African Transport",
-      "problem_field": "Environmental Science",
-      "method_field": "Engineering",
-      "evidence_tier": "curated_bridge_only",
-      "reason": "retained as a retrieval lead; insufficient task-specific overlap or evidence/primary-method requirements for AI review",
-      "problem_statement": "The work indicates that: 1) future research should use Life Cycle Assessment for a more holistic approach to assessing the environmental impact of each fuel; 2) process simulation software can be used to develop the data required for comparing different fuel production pathways; 3) objective weighting methods can be used more in future research; 4) input from port stakeholders should be considered in future research; and 5) to generate a robust comparison, infrastructural requirements should be considered.",
-      "method_statement": "In the South African context, systemic inefficiencies within these depots contribute to suboptimal asset yield and increased operational costs, yet robust methodological evaluations of optimisation interventions are scarce.\", \"purpose and objectives\": \"This study aimed to develop and apply a quasi-experimental design to rigorously evaluate the impact of a depot system optimisation programme on yield improvement, measured as the ratio of available vehicle-days to total scheduled vehicle-days.\", \"methodology\": \"A difference-in-differences framework was employed, comparing yield metrics between a treatment group of six depots implementing the optimisation programme and a matched control group of six depots over a comparable period."
-    },
     {
       "problem_paper": "De-paradox Tree: Breaking Down Simpson’s Paradox via A Kernel-based Partition Algorithm",
       "method_paper": "Interlayer-aware postoperative facial appearance prediction in orthognathic surgery with bio-geometric guidance",
@@ -576,6 +566,16 @@
       "reason": "retained as a retrieval lead; insufficient task-specific overlap or evidence/primary-method requirements for AI review",
       "problem_statement": "Our approach addresses the limitations of traditional causal inference and machine learning methods by introducing an interpretable framework that supports non-expert practitioners while explicitly acknowledging causal assumptions and scope limitations, enabling more reliable and informed decision-making in complex observational data environments.",
       "method_statement": "By incorporating bio-geometric priors into a deep learning framework, our approach enables a more physically grounded and interpretable prediction paradigm, supporting efficient and clinically reliable surgical planning."
+    },
+    {
+      "problem_paper": "Trustworthy multilevel information fusion for glioma prognosis: A systematic survey and meta-analysis of data, architectures, evaluation, and clinical translation.",
+      "method_paper": "Estimated glucose disposal rate and severe abdominal aortic calcification: evidence from a nationally representative study with external validation",
+      "problem_field": "Life Sciences",
+      "method_field": "Medicine",
+      "evidence_tier": "direct_shared_concept_only",
+      "reason": "retained as a retrieval lead; insufficient task-specific overlap or evidence/primary-method requirements for AI review",
+      "problem_statement": "Collectively, these findings reframe glioma prognosis as a trustworthy information fusion problem in which transportability and missing-modality robustness represent the principal bottlenecks, advocating rigorous external validation standards, modality-aware fusion architectures, and individual participant data meta-analysis as necessary steps toward clinically deployable prognostic systems.",
+      "method_statement": "An independent external validation cohort including 745 participants was used to confirm the findings."
     },
     {
       "problem_paper": "Intelligent Browser-Extension For Real-Time Phishing Detection Using Hybrid Machine Learning Models",
@@ -608,6 +608,16 @@
       "method_statement": "Statistical, spatial, and risk analyses including chi-square tests, Mann–Whitney U test, Global Moran’s I, Getis-Ord Gi*, Monte Carlo simulation (10,000 iterations), and generalized linear modeling were applied."
     },
     {
+      "problem_paper": "Attitudes and Perceptions Regarding Active Learning Methods: a Nation-Wide Survey of Brazilian Medical Teachers.",
+      "method_paper": "De-paradox Tree: Breaking Down Simpson’s Paradox via A Kernel-based Partition Algorithm",
+      "problem_field": "Life Sciences",
+      "method_field": "Mathematics",
+      "evidence_tier": "curated_bridge_only",
+      "reason": "retained as a retrieval lead; insufficient task-specific overlap or evidence/primary-method requirements for AI review",
+      "problem_statement": "The APALM demonstrated good psychometric properties and revealed six factors: lack of knowledge and training, barriers related to professors, positive perceptions of ALMs, student barriers, institutional barriers, and comfort with traditional methods.",
+      "method_statement": "Our approach addresses the limitations of traditional causal inference and machine learning methods by introducing an interpretable framework that supports non-expert practitioners while explicitly acknowledging causal assumptions and scope limitations, enabling more reliable and informed decision-making in complex observational data environments."
+    },
+    {
       "problem_paper": "Intelligent Browser-Extension For Real-Time Phishing Detection Using Hybrid Machine Learning Models",
       "method_paper": "A robust rotating machinery fault diagnosis method under high noise based on hybrid multi-scale feature extraction and mamba-inspired linear transformer",
       "problem_field": "Computer Science",
@@ -618,14 +628,34 @@
       "method_statement": "Extensive experimental results on three datasets (BJTU-RAO, JNU, and Ottawa) show that under high noise interference, MDCambaFormer achieves higher accuracy and stronger robustness compared to state-of-the-art convolutional neural network and Transformer methods."
     },
     {
-      "problem_paper": "Highly correlated charge jumps in gamma-irradiated semiconductor quantum devices",
-      "method_paper": "Deformation measurement of irregularly shaped objects based on mask-guided digital image correlation network",
-      "problem_field": "cond-mat.mes-hall",
-      "method_field": "Computer Science",
+      "problem_paper": "A perspective on the role of multi-criteria decision-making in assessing the sustainability of alternative shipping fuels",
+      "method_paper": "Spatiotemporal and seasonal surveillance with risk assessment and multimarket analysis of aflatoxin contamination in Citrullus lanatus melon seeds across six Nigerian states",
+      "problem_field": "Environmental Science",
+      "method_field": "Agricultural and Biological Sciences",
       "evidence_tier": "curated_bridge_only",
       "reason": "retained as a retrieval lead; insufficient task-specific overlap or evidence/primary-method requirements for AI review",
-      "problem_statement": "The effect of ionizing radiation has not been studied for spin qubits based on semiconductor quantum dots.",
-      "method_statement": "In recent years, deep learning based DIC (DL-DIC) methods have been widely studied and made significant progress due to their high computational efficiency, simple parameter settings, and no sub-region smoothing effect."
+      "problem_statement": "The work indicates that: 1) future research should use Life Cycle Assessment for a more holistic approach to assessing the environmental impact of each fuel; 2) process simulation software can be used to develop the data required for comparing different fuel production pathways; 3) objective weighting methods can be used more in future research; 4) input from port stakeholders should be considered in future research; and 5) to generate a robust comparison, infrastructural requirements should be considered.",
+      "method_statement": "Statistical, spatial, and risk analyses including chi-square tests, Mann–Whitney U test, Global Moran’s I, Getis-Ord Gi*, Monte Carlo simulation (10,000 iterations), and generalized linear modeling were applied."
+    },
+    {
+      "problem_paper": "Posterior inference after multiple imputation: when are Rubin's rules appropriate?",
+      "method_paper": "Leveraging Bayesian Statistics in Educational Leadership and Policy Studies",
+      "problem_field": "stat.ME",
+      "method_field": "Mathematics",
+      "evidence_tier": "direct_shared_concept_only",
+      "reason": "retained as a retrieval lead; insufficient task-specific overlap or evidence/primary-method requirements for AI review",
+      "problem_statement": "In a cancer application, ABpool closely reproduces the results from Bayesian inference after MI, whereas Rubin's rules fails to capture posterior skewness.",
+      "method_statement": "A Bayesian multilevel modeling approach is employed to analyze the data, incorporating Markov chain Monte Carlo (MCMC) techniques for estimating posterior distributions."
+    },
+    {
+      "problem_paper": "Differentiating Ischemic From Nonischemic T-Wave Inversion Using a Multimodal Vision-Language Model With Reinforcement Learning (ECG-R1): Development and Validation Study",
+      "method_paper": "UniRadio: Learning Unified RF Foundation Models from Physical and Perceptual Knowledge",
+      "problem_field": "Medicine",
+      "method_field": "eess.SP",
+      "evidence_tier": "direct_shared_concept_only",
+      "reason": "retained as a retrieval lead; insufficient task-specific overlap or evidence/primary-method requirements for AI review",
+      "problem_statement": "Furthermore, although existing deep learning models have attempted to address this clinical bottleneck, they are frequently limited to single-modality, \"black box\" architectures.",
+      "method_statement": "Recent radio-frequency (RF) foundation models have emphasized larger pre-training datasets and encoder architectures, primarily using self-supervised learning objectives."
     },
     {
       "problem_paper": "Differentiating Ischemic From Nonischemic T-Wave Inversion Using a Multimodal Vision-Language Model With Reinforcement Learning (ECG-R1): Development and Validation Study",
@@ -636,26 +666,6 @@
       "reason": "retained as a retrieval lead; insufficient task-specific overlap or evidence/primary-method requirements for AI review",
       "problem_statement": "Furthermore, although existing deep learning models have attempted to address this clinical bottleneck, they are frequently limited to single-modality, \"black box\" architectures.",
       "method_statement": "Interpretable machine learning methods are important in high-risk situations such as overshooting top detection as they allow forecasters to have a better understanding of how exactly an identification is made."
-    },
-    {
-      "problem_paper": "CanadaFireSat: Towards high-resolution wildfire forecasting with multiple modalities",
-      "method_paper": "FireWatch: Dense Spatiotemporal Survival Prediction of Wildfires",
-      "problem_field": "Environmental Science",
-      "method_field": "cs.CV",
-      "evidence_tier": "direct_shared_concept_only",
-      "reason": "retained as a retrieval lead; insufficient task-specific overlap or evidence/primary-method requirements for AI review",
-      "problem_statement": "Fire forecasting tools based on Earth observation data exist, but they are limited both by the lack of label information and by their reliance on coarse-resolution environmental drivers and satellite products, which leads to wildfire occurrence prediction of reduced resolution, typically around ∼ 0 .",
-      "method_statement": "Our model, FireWatch, uses a spatiotemporal transformer with a neural operator head and a survival loss trained on Earth observation data."
-    },
-    {
-      "problem_paper": "Multimodal Characterization of Interfacial Niobium Silicide in Niobium Superconducting Quantum Devices",
-      "method_paper": "Physics-guided and data-corrected framework for long-term GNSS coordinate time series prediction",
-      "problem_field": "quant-ph",
-      "method_field": "Engineering",
-      "evidence_tier": "curated_bridge_only",
-      "reason": "retained as a retrieval lead; insufficient task-specific overlap or evidence/primary-method requirements for AI review",
-      "problem_statement": "However, the Nb/Si buried interfaces are susceptible to interdiffusion, leading to the formation of niobium silicides whose impact on superconducting quantum device performance remains underexplored.",
-      "method_statement": "However, traditional parametric models often struggle to capture nonlinear tectonic transients, whereas purely data-driven deep learning methods are prone to overfitting noise and lack physical interpretability, often leading to unstable long-term extrapolation."
     },
     {
       "problem_paper": "Toward an Integrated Digital-Age Framework for Forensic Accounting and Fraud Detection: Bridging Theory, Technology, and Practice",
@@ -678,14 +688,24 @@
       "method_statement": "The framework integrates Earth observation-based crop mapping, straw production estimation, environmental sustainability constraints, probabilistic reliability assessment (P80) and socio-economic mobilisation modelling within a unified workflow."
     },
     {
-      "problem_paper": "TransCapAI: An Optimization Framework for Series Capacitor Allocation to Improve Efficiency and Voltage Stability in Transmission Systems using Machine Learning Techniques",
-      "method_paper": "A Multi-Compartment Pickup and Delivery Problem: Parallel and Reinforcement Learning-Guided ALNS Approach",
-      "problem_field": "Engineering",
-      "method_field": "math.OC",
+      "problem_paper": "Attitudes and Perceptions Regarding Active Learning Methods: a Nation-Wide Survey of Brazilian Medical Teachers.",
+      "method_paper": "A contribution to the validation of the Climate Change Anxiety Scale: evidence from the Italian context",
+      "problem_field": "Life Sciences",
+      "method_field": "Social Sciences",
       "evidence_tier": "direct_shared_concept_only",
       "reason": "retained as a retrieval lead; insufficient task-specific overlap or evidence/primary-method requirements for AI review",
-      "problem_statement": "The findings highlight the potential of data driven optimization to support efficient and adaptive transmission planning and provide a foundation for future work on larger and more complex power system models.",
-      "method_statement": "Finally, combining the strengths of both extensions, we propose a modular metaheuristic framework (DRL-pALNS) that integrates parallelization and reinforcement learning capabilities, performing strongly on the largest and most difficult instances while offering potential for adaptation to other combinatorial optimization problems."
+      "problem_statement": "The APALM demonstrated good psychometric properties and revealed six factors: lack of knowledge and training, barriers related to professors, positive perceptions of ALMs, student barriers, institutional barriers, and comfort with traditional methods.",
+      "method_statement": "This study aims to examine the psychometric properties of the Italian version of the Climate Change Anxiety Scale (CCAS), focusing on its factorial structure and convergent validity, as well as the relationship between eco-anxiety, emotion regulation, and psychopathological symptoms."
+    },
+    {
+      "problem_paper": "CanadaFireSat: Towards high-resolution wildfire forecasting with multiple modalities",
+      "method_paper": "The art of acquiring, remembering and forgetting knowledge: resource reconfiguration for supply chain resilience and robustness",
+      "problem_field": "Environmental Science",
+      "method_field": "Business, Management and Accounting",
+      "evidence_tier": "curated_bridge_only",
+      "reason": "retained as a retrieval lead; insufficient task-specific overlap or evidence/primary-method requirements for AI review",
+      "problem_statement": "Fire forecasting tools based on Earth observation data exist, but they are limited both by the lack of label information and by their reliance on coarse-resolution environmental drivers and satellite products, which leads to wildfire occurrence prediction of reduced resolution, typically around ∼ 0 .",
+      "method_statement": "The data were analyzed using structural equation modeling and fuzzy set qualitative comparative analysis (fsQCA), which allowed to capture both the average linear effects and the configurational pathways leading to resilience and robustness."
     },
     {
       "problem_paper": "BiOLO-Wave: a bio-inspired chromatic-deformable attention network for camouflaged fish detection in turbid underwater environments",
@@ -708,44 +728,44 @@
       "method_statement": "Through theoretical derivations, we conducted an in-depth analysis of the attenuation patterns of ultrasound in nitrile butadiene rubber and used COMSOL for numerical simulation."
     },
     {
-      "problem_paper": "Highly correlated charge jumps in gamma-irradiated semiconductor quantum devices",
-      "method_paper": "Computed tomography-based transformer model for non-invasive prediction of portal venous pressure in chronic liver diseases",
-      "problem_field": "cond-mat.mes-hall",
-      "method_field": "Medicine",
-      "evidence_tier": "curated_bridge_only",
+      "problem_paper": "BiOLO-Wave: a bio-inspired chromatic-deformable attention network for camouflaged fish detection in turbid underwater environments",
+      "method_paper": "A multi-site laboratory evaluation of the MEDSCAN application for automated POC-CCA interpretation",
+      "problem_field": "Computer Science",
+      "method_field": "Engineering",
+      "evidence_tier": "direct_shared_concept_only",
       "reason": "retained as a retrieval lead; insufficient task-specific overlap or evidence/primary-method requirements for AI review",
-      "problem_statement": "The effect of ionizing radiation has not been studied for spin qubits based on semiconductor quantum dots.",
-      "method_statement": "A new regression machine learning model based on the transformer network has been"
+      "problem_statement": "However, traditional computer vision methods have limitations when faced with environmental constraints such as water turbidity, the natural camouflage of fish, degraded image quality, and the high similarity between objects of interest and the background.",
+      "method_statement": "We developed MEDSCAN (Mobile-Enabled Diagnostics for Schistosomiasis Control Analytics), a mobile application that uses smartphone imaging and computer vision to automate POC-CCA interpretation."
     },
     {
       "problem_paper": "Medicinal plant resources and endemism in Ukraine: current status and needs.",
-      "method_paper": "A Quasi-Experimental Evaluation of Maintenance Depot System Optimisation for Yield Improvement in South African Transport",
+      "method_paper": "Rigorous Modeling and Industrial-Scalable Optimization of Hydroquinone–Catechol Vacuum Distillation: Aspen Plus-RSM Integration for Thermally Labile Systems",
       "problem_field": "Life Sciences",
       "method_field": "Engineering",
       "evidence_tier": "curated_bridge_only",
       "reason": "retained as a retrieval lead; insufficient task-specific overlap or evidence/primary-method requirements for AI review",
       "problem_statement": "Conclusion Ukraine's strict endemic flora represents a high conservation priority and promising but underexplored source of bioactive compounds.",
-      "method_statement": "In the South African context, systemic inefficiencies within these depots contribute to suboptimal asset yield and increased operational costs, yet robust methodological evaluations of optimisation interventions are scarce.\", \"purpose and objectives\": \"This study aimed to develop and apply a quasi-experimental design to rigorously evaluate the impact of a depot system optimisation programme on yield improvement, measured as the ratio of available vehicle-days to total scheduled vehicle-days.\", \"methodology\": \"A difference-in-differences framework was employed, comparing yield metrics between a treatment group of six depots implementing the optimisation programme and a matched control group of six depots over a comparable period."
+      "method_statement": "Integrating sensitivity analysis, response surface methodology (RSM), and multiobjective optimization, a predictive model identifies optimal operating conditions: 10 kPa operating pressure, 16 theoretical plates, 11th-tray feed position, 3.143 mass reflux ratio, and an optimized distillate-to-feed (D/F) ratio of 0.092 (reduced from the industrial baseline D/F ratio of 0.121)."
     },
     {
       "problem_paper": "Natural bioactive compounds as antivirals against chikungunya virus: global research trends and current insights (2006-2025).",
-      "method_paper": "A Quasi-Experimental Evaluation of Maintenance Depot System Optimisation for Yield Improvement in South African Transport",
+      "method_paper": "Rigorous Modeling and Industrial-Scalable Optimization of Hydroquinone–Catechol Vacuum Distillation: Aspen Plus-RSM Integration for Thermally Labile Systems",
       "problem_field": "Life Sciences",
       "method_field": "Engineering",
       "evidence_tier": "curated_bridge_only",
       "reason": "retained as a retrieval lead; insufficient task-specific overlap or evidence/primary-method requirements for AI review",
       "problem_statement": "However, the global research landscape and pharmacological evidence on these compounds against CHIKV remain insufficiently characterized.",
-      "method_statement": "In the South African context, systemic inefficiencies within these depots contribute to suboptimal asset yield and increased operational costs, yet robust methodological evaluations of optimisation interventions are scarce.\", \"purpose and objectives\": \"This study aimed to develop and apply a quasi-experimental design to rigorously evaluate the impact of a depot system optimisation programme on yield improvement, measured as the ratio of available vehicle-days to total scheduled vehicle-days.\", \"methodology\": \"A difference-in-differences framework was employed, comparing yield metrics between a treatment group of six depots implementing the optimisation programme and a matched control group of six depots over a comparable period."
+      "method_statement": "Integrating sensitivity analysis, response surface methodology (RSM), and multiobjective optimization, a predictive model identifies optimal operating conditions: 10 kPa operating pressure, 16 theoretical plates, 11th-tray feed position, 3.143 mass reflux ratio, and an optimized distillate-to-feed (D/F) ratio of 0.092 (reduced from the industrial baseline D/F ratio of 0.121)."
     },
     {
-      "problem_paper": "Differentiating Ischemic From Nonischemic T-Wave Inversion Using a Multimodal Vision-Language Model With Reinforcement Learning (ECG-R1): Development and Validation Study",
-      "method_paper": "Development of an anemia detection model in emergency departments using lip region images based on medical knowledge and deep learning technology",
-      "problem_field": "Medicine",
-      "method_field": "Health Professions",
+      "problem_paper": "TransCapAI: An Optimization Framework for Series Capacitor Allocation to Improve Efficiency and Voltage Stability in Transmission Systems using Machine Learning Techniques",
+      "method_paper": "Fault Tolerant Design Using Single and Multicriteria Genetic Algorithm Optimization.",
+      "problem_field": "Engineering",
+      "method_field": "Computer Science",
       "evidence_tier": "direct_shared_concept_only",
       "reason": "retained as a retrieval lead; insufficient task-specific overlap or evidence/primary-method requirements for AI review",
-      "problem_statement": "Furthermore, although existing deep learning models have attempted to address this clinical bottleneck, they are frequently limited to single-modality, \"black box\" architectures.",
-      "method_statement": "To address this, we developed a deep learning model using the Detection Transformer framework for the rapid, non-invasive assessment of anemia severity in a real-world emergency department setting."
+      "problem_statement": "The findings highlight the potential of data driven optimization to support efficient and adaptive transmission planning and provide a foundation for future work on larger and more complex power system models.",
+      "method_statement": "A multicriteria genetic algorithm is created as a competitive means of generating the efficient (Pareto) set."
     },
     {
       "problem_paper": "De-paradox Tree: Breaking Down Simpson’s Paradox via A Kernel-based Partition Algorithm",
@@ -759,23 +779,23 @@
     },
     {
       "problem_paper": "Advancing Dermatological Diagnosis: A Semi-Supervised EfficientNet-B7 Architecture for Skin Lesion Classification Under Annotation Scarcity",
-      "method_paper": "Sensitivity Analysis for Treatment Effect Varieties with Application to Difference-in-Differences",
+      "method_paper": "CIF-UNet: a CNN–transformer hybrid U-Net with cross-interaction fusion for oil spill segmentation",
       "problem_field": "Medicine",
-      "method_field": "econ.EM",
+      "method_field": "Environmental Science",
       "evidence_tier": "direct_shared_concept_only",
       "reason": "retained as a retrieval lead; insufficient task-specific overlap or evidence/primary-method requirements for AI review",
       "problem_statement": "Nonetheless, the creation of an effective semi-supervised learning framework for medical image data classification is hindered by two key challenges.",
-      "method_statement": "We derive Neyman-orthogonal scores for debiased machine learning, report simulation evidence and apply the method to the effect of hospitalizations on out-of-pocket medical spending."
+      "method_statement": "We propose the cross-interaction fusion U-Net (CIF-UNet), a deep learning-based image analysis method for robust and precise oil-spill delineation in marine monitoring imagery."
     },
     {
-      "problem_paper": "SOLO: Self-Supervised On-Policy RL from Offline Agent Interactions",
-      "method_paper": "Optimal Management of Renewable Energy Certificates: A Reinforcement Learning Approach",
-      "problem_field": "cs.LG",
-      "method_field": "Engineering",
+      "problem_paper": "Toward an Integrated Digital-Age Framework for Forensic Accounting and Fraud Detection: Bridging Theory, Technology, and Practice",
+      "method_paper": "Health-related quality of life and demographic profiling of patients with selected noncommunicable diseases",
+      "problem_field": "Business, Management and Accounting",
+      "method_field": "Economics, Econometrics and Finance",
       "evidence_tier": "direct_shared_concept_only",
       "reason": "retained as a retrieval lead; insufficient task-specific overlap or evidence/primary-method requirements for AI review",
-      "problem_statement": "Online reinforcement learning (RL) has driven progress in large language model (LLM) agents, but building and running RL environments that faithfully simulate real-world workflows has become a bottleneck.",
-      "method_statement": "We develop a solution framework based on a deep reinforcement learning (DRL) algorithm that integrates state-of-the-art features, including dueling double deep Q-networks (DDDQNs) and graph neural networks (GNNs)."
+      "problem_statement": "Critically, the study identifies a pronounced digital competency gap as the primary barrier to technology adoption, with 76.2% of survey respondents reporting insufficient training in AI-driven forensic tools.",
+      "method_statement": "Methods: A quantitative cross-sectional survey was conducted."
     },
     {
       "problem_paper": "Quantitative comparison of causal inference methods for climate tipping points",
@@ -788,24 +808,14 @@
       "method_statement": "This study develops a counterfactual causal inference framework for crisis analysis by using high-frequency daily data during two ‘rare, extreme, and unpredictable’ Black Swan events–the Global Financial Crisis (GFC) and the COVID-19 crash."
     },
     {
-      "problem_paper": "Urban Sustainability through Smart Technologies: A Review of Global Practices and Research Progress",
-      "method_paper": "Finite Element Model Updating for Cable-Stayed Bridges Using Adaptive Wind-driven Optimization with Gradient Assistance",
-      "problem_field": "Social Sciences",
-      "method_field": "Engineering",
+      "problem_paper": "Posterior inference after multiple imputation: when are Rubin's rules appropriate?",
+      "method_paper": "An autonomous lab for data-driven homogeneous catalysis",
+      "problem_field": "stat.ME",
+      "method_field": "Materials Science",
       "evidence_tier": "direct_shared_concept_only",
       "reason": "retained as a retrieval lead; insufficient task-specific overlap or evidence/primary-method requirements for AI review",
-      "problem_statement": "The research notes that there are key gaps, such as the poor inclusion of social sustainability, a lack of assessment frameworks, absence of representation of the Global South, and the necessity of ethical digital governance.",
-      "method_statement": "Despite a 6.26% residual error in torsional mode due to simplified boundary modeling, this study provides a robust algorithm for creating high-fidelity digital twins of bridges."
-    },
-    {
-      "problem_paper": "Graph-attention-guided subgraph mining for functional connectome biomarker identification in Parkinson's disease.",
-      "method_paper": "A multi-site laboratory evaluation of the MEDSCAN application for automated POC-CCA interpretation",
-      "problem_field": "Life Sciences",
-      "method_field": "Engineering",
-      "evidence_tier": "curated_bridge_only",
-      "reason": "retained as a retrieval lead; insufficient task-specific overlap or evidence/primary-method requirements for AI review",
-      "problem_statement": "While functional magnetic resonance imaging (fMRI) provides a vital non-invasive technique to resolve this clinical ambiguity, extracting clinically meaningful features remains challenging.",
-      "method_statement": "We developed MEDSCAN (Mobile-Enabled Diagnostics for Schistosomiasis Control Analytics), a mobile application that uses smartphone imaging and computer vision to automate POC-CCA interpretation."
+      "problem_statement": "In a cancer application, ABpool closely reproduces the results from Bayesian inference after MI, whereas Rubin's rules fails to capture posterior skewness.",
+      "method_statement": "Here we report Flex-Cat, a closed-loop autonomous catalysis platform that couples parallel miniaturized batch reactors for pressurized gas-liquid chemistry with a hierarchical, plate-constrained Bayesian optimization framework for mixed discrete (ligand identity) and continuous (process) variables."
     },
     {
       "problem_paper": "An autonomous lab for data-driven homogeneous catalysis",
